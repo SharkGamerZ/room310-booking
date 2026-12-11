@@ -139,8 +139,9 @@ describe('room camera', () => {
       const contentH = extent.height * zoom * canvasH;
       const offset = roomContentOffset(canvasW, canvasH, CONTROL_RESERVE_PX, PHONE_STAGE_BAND_PX);
       const bottom = canvasH / 2 + contentH / 2 - offset;
-      // Wider than the stage by at most the margin (only empty wall tips and floor corners are cropped)...
+      // Never wider than the stage: the whole floor, tips included, is in view by default...
       expect(contentW).toBeLessThanOrEqual(canvasW * PHONE_STAGE_MARGIN + 1e-6);
+      expect(contentW).toBeLessThanOrEqual(canvasW);
       // ...and bigger than the old phone fit, unless the height is the limit.
       expect(zoom).toBeGreaterThanOrEqual(Math.min(
         roomZoom(spec, canvasW, canvasH, HABBO_ELEVATION),
