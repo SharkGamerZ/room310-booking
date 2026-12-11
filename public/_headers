@@ -18,5 +18,3 @@
   Cache-Control: public, max-age=31536000, immutable
 /room3d/habbo/hashed/*
   Cache-Control: public, max-age=31536000, immutable
-/room3d/diorama/hashed/*
-  Cache-Control: public, max-age=31536000, immutable

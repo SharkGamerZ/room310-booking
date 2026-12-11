@@ -4,10 +4,10 @@
  *
  *   node scripts/room3d/decompress-glb.mjs <source-dir> <out-dir>
  *
- * The Blender importer has no meshopt support, so the diorama exporters
- * (scripts/room3d/diorama/toy_*.py) read the habbo glbs from a plain copy.
- * They find it through TOY_SRC=<out-dir>. manifest.json files are copied as they are. Source files are never touched;
- * the out dir keeps the same relative layout.
+ * The Blender importer has no meshopt support, so scripts that import the
+ * room's glbs (the part preview, the old diorama exporters in archive/) read a
+ * plain copy. manifest.json files are copied as they are. Source files are
+ * never touched; the out dir keeps the same relative layout.
  */
 
 import { mkdir, readFile, readdir, stat, writeFile } from 'node:fs/promises';

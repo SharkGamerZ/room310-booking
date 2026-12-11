@@ -269,10 +269,10 @@ async function main() {
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: HOOK }, sessionId);
     await evaluate(cdp, sessionId, '1'); // keep the session warm
 
-    // Theme choice lives in localStorage: set it on the origin first.
+    // The 3D room is on by default; clear any ?room3d=0 opt-out stored on the origin.
     await cdp.send('Page.navigate', { url: `${BASE}/` }, sessionId);
     await waitFor(cdp, sessionId, "document.readyState === 'complete'");
-    await evaluate(cdp, sessionId, `localStorage.setItem('room310.room3d', '1'); localStorage.setItem('room310.theme', ${JSON.stringify(THEME)}); true`);
+    await evaluate(cdp, sessionId, `localStorage.removeItem('room310.room3d'); true`);
 
     // Throttling applies from the measured load on.
     if (profile.cpu > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: profile.cpu }, sessionId);

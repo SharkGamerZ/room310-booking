@@ -22,7 +22,7 @@ rows = [
     ('JS heap MB', lambda r: str(r['jsHeapMB'])),
     ('long tasks n / ms', lambda r: f"{r['longTasks']['count']} / {r['longTasks']['totalMs']}"),
 ]
-for theme in ('habbo', 'diorama'):
+for theme in ('habbo',):
     for profile in ('phone', 'fast'):
         cols = []
         for label in labels:

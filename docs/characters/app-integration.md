@@ -20,7 +20,7 @@ With the flag on (the default):
 | You tab | a "Your character" card with the same button (`CharacterEntryCard.svelte`) |
 | Sign-in "Add character" | after the new person enters, the editor opens first (`openEditorAfterJoin`) |
 | Admin page | section "Character looks": list, Edit, History and Restore, Reset (`AdminCharacters.svelte`) |
-| Habbo room | people are assembled from parts through the looks store (`roomLooksOptions`); the diorama keeps baked people |
+| Habbo room | people are assembled from parts through the looks store (`roomLooksOptions`); there is no other 3D theme any more (the diorama is archived) |
 
 ## Files
 

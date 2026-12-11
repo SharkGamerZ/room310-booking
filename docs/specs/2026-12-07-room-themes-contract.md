@@ -1,5 +1,8 @@
 # Room themes: asset contract (2026-12-07)
 
+> 2026-12-11: the `diorama` theme was removed from the app and archived in `archive/room3d-diorama/`. Habbo is the
+> only 3D look. The sections below that mention the diorama are history.
+
 The 3D room view has two switchable themes: `habbo` (pixel art) and `diorama` (chibi 3D).
 Art sources: the Opus mockups in `scripts/mockups-opus/habbo/full_scene.py` and
 `scripts/mockups-opus/diorama/full.py`; target look in `design-shots/mockups-opus/{habbo,diorama}/full/`.

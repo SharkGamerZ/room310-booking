@@ -2,10 +2,9 @@
  * Dynamic-import entry point for the 3D room view.
  *
  * `mountRoom` is the only thing the app loads on demand: it pulls three.js,
- * the glb loader, the theme scene builder and the avatars into a chunk that
- * stays out of the initial bundle. The Svelte component remounts it when the
- * Pixel/3D style changes, passing the current view and zoom back in; the
- * selected day and hour come from the app props.
+ * the glb loader, the room scene builder and the avatars into a chunk that
+ * stays out of the initial bundle. The selected day and hour come from the
+ * app props.
  */
 
 import {
@@ -29,7 +28,6 @@ import { batchStaticMeshes } from './batch';
 import { idleInterval } from './idle-schedule';
 import type { RoomLife } from './life';
 import { buildThemeRoomScene } from './theme-scene';
-import { readStoredQuality, type QualitySetting, type QualityTier } from './quality';
 import { createNameChipLayer, type NameAnchor } from './labels';
 import {
   assembledPeopleEnabled,
@@ -39,12 +37,7 @@ import {
 } from './avatar';
 import { createPropLayer } from './person-props';
 import type { ScreenKind, SeatScreen } from './screens';
-import {
-  ROOM_THEMES,
-  buildHabboPalette,
-  readStoredTheme,
-  type RoomTheme
-} from './theme';
+import { ROOM_THEMES, buildHabboPalette, type RoomTheme } from './theme';
 import { roomSpec } from './spec';
 import { createWhiteboardLayer, WHITEBOARD_HIT_NAME, type BoardImage } from './whiteboard';
 import type { ViewIndex } from './camera';
@@ -93,30 +86,23 @@ export interface RoomExtras {
 export interface RoomMountOptions {
   reducedMotion?: boolean;
   theme?: RoomTheme;
-  /** Restored view when the theme is switched. */
+  /** Starting view. */
   view?: ViewIndex;
-  /** Restored zoom when the theme is switched. */
+  /** Starting zoom. */
   zoom?: number;
   /** Animation clock factor: 1 normal, 0.1 shows every effect ten times slower (dev stills). */
   timeScale?: number;
-  /**
-   * Diorama quality: a tier, or 'auto' (the default, from the device and the
-   * saved `room310.quality` choice). Pixel ignores it.
-   */
-  quality?: QualitySetting;
-  /** Called when the diorama changes tier (auto-degrade or setQuality). */
-  onQualityChange?: (tier: QualityTier) => void;
   /** Cap on the device pixel ratio (the wall display passes 1). Default 3. */
   maxPixelRatio?: number;
   /** Cap on drawn frames per second (the wall display passes 30). Default none. */
   maxFps?: number;
-  /** Art-grid refinement of the people (habbo): 1 draws them once on the room grid (cheaper). Default: the theme's. */
+  /** Art-grid refinement of the people: 1 draws them once on the room grid (cheaper). Default: the theme's. */
   avatarScale?: number;
   /** Bottom band kept free for controls, px. Default: the app's reserve; the wall display has none. */
   controlReservePx?: number;
   /**
-   * CUSTOM-R1: assemble the habbo people from character parts (T20: always on for
-   * habbo, the per-person glbs are archived). The diorama keeps its baked people.
+   * CUSTOM-R1: assemble the people from character parts (T20: always on, the
+   * per-person glbs are archived).
    */
   assembled?: boolean;
   /**
@@ -139,9 +125,8 @@ export interface RoomHandle {
   setDate(date: string): void;
   /**
    * The shown hour (the app's 08-20 slider): drives the light, the sun patch,
-   * the sky and the evening glow (both themes; the live screens and the window
-   * sky are Pixel only). Until it is called the
-   * room keeps its neutral midday look.
+   * the sky and the evening glow. Until it is called the room keeps its
+   * neutral midday look.
    */
   setHour(hour: number): void;
   setSeatStates(states: Map<number, SeatDiscState>): void;
@@ -167,10 +152,6 @@ export interface RoomHandle {
    * canvas, or null for the painted board the theme glb ships with.
    */
   setWhiteboard(image: string | BoardImage | null): Promise<void>;
-  /** Diorama only: pick a quality tier ('auto' re-detects). No-op for Pixel. */
-  setQuality(setting: QualitySetting): void;
-  /** Diorama only: the tier in use, or null for Pixel. */
-  quality(): QualityTier | null;
   /**
    * Art tools (scripts/tv-pi): hold every seated person in this idle pose (null: rest) and draw the
    * room's live content (monitor screens, snow, tree lights) as it looks `seconds` into its loop.
@@ -191,14 +172,11 @@ function seatNumberFromName(name: string | null): number | null {
 
 interface LoadedRoom {
   room: RoomScene;
-  /** Pixel-pass palette for habbo; the old app palette for diorama chrome. */
+  /** Pixel-pass palette built from the glb colours. */
   palette: number[];
 }
 
-function themePalette(theme: RoomTheme, root: Object3D): number[] {
-  if (theme !== 'habbo') {
-    return DEFAULT_PALETTE;
-  }
+function themePalette(root: Object3D): number[] {
   const built = buildHabboPalette(collectThemeColours(root));
   return built.length > 0 ? built : DEFAULT_PALETTE;
 }
@@ -215,12 +193,8 @@ async function loadRoom(
     applyThemeMaterials(gltf.scene, theme);
     // The palette reads the material colours: take it before batching moves
     // the colours into vertex attributes.
-    const palette = themePalette(theme, gltf.scene);
-    // The diorama is already ~60 draws: merging it would only cost the
-    // front-to-back draw order (more overdraw), so only habbo is batched.
-    if (theme === 'habbo') {
-      batchStaticMeshes(gltf.scene);
-    }
+    const palette = themePalette(gltf.scene);
+    batchStaticMeshes(gltf.scene);
     return {
       room: buildThemeRoomScene(spec, gltf.scene),
       palette
@@ -242,7 +216,7 @@ async function loadRoom(
     }
   }
   const room = buildRoomScene(spec, assets);
-  return { room, palette: themePalette(theme, room.root) };
+  return { room, palette: themePalette(room.root) };
 }
 
 /** CUSTOM-R1: repo defaults (and saved overrides) through the R3 looks store. */
@@ -267,7 +241,7 @@ export async function mountRoom(
   const loader = new GLTFLoader();
   loader.setMeshoptDecoder(MeshoptDecoder);
 
-  const theme = options.theme ?? readStoredTheme();
+  const theme: RoomTheme = options.theme ?? 'habbo';
   const config = ROOM_THEMES[theme];
   const reducedMotion = options.reducedMotion ?? false;
   const spec = roomSpec();
@@ -275,27 +249,14 @@ export async function mountRoom(
   const loaded = await loadRoom(loader, theme);
   const room = loaded.room;
 
-  // CUSTOM-R1: the assembler is habbo only; the diorama keeps its baked people.
-  const assembled =
-    theme === 'habbo' && (options.assembled ?? assembledPeopleEnabled());
+  const assembled = options.assembled ?? assembledPeopleEnabled();
   let looks = options.looks ?? null;
   if (assembled && !looks) {
     looks = await defaultLooks();
   }
 
-  // Diorama-only code (toon materials, light rig, post passes) loads here,
-  // before anything lit is built; the habbo path never fetches it.
-  const diorama =
-    theme === 'diorama'
-      ? await Promise.all([import('./toon'), import('./diorama-post')]).then(
-          ([toon, post]) => ({ toon, post })
-        )
-      : null;
-
-  // Habbo's pixel-art pass (shaders, palette snap, outlines) is its own chunk:
-  // only the habbo theme downloads it.
-  const createPixelPass =
-    theme === 'habbo' ? (await import('./pixel-pass')).createPixelPass : undefined;
+  // The pixel-art pass (shaders, palette snap, outlines) is its own chunk.
+  const { createPixelPass } = await import('./pixel-pass');
 
   const renderer = createRoomRenderer(canvas, {
     createPixelPass,
@@ -303,19 +264,15 @@ export async function mountRoom(
     reducedMotion,
     elevation: config.elevation,
     pixelPass: config.pixelPass,
-    snapPalette: theme !== 'habbo',
+    snapPalette: false,
     avatarScale: options.avatarScale ?? config.avatarScale,
-    antialias: config.antialias,
-    createPost: diorama?.post.createDioramaPost,
-    quality: options.quality ?? readStoredQuality(),
-    onQualityChange: options.onQualityChange,
     maxPixelRatio: options.maxPixelRatio,
     maxFps: options.maxFps,
     controlReservePx: options.controlReservePx
   });
 
   // The room's own life (time of day, screens, snow, sparkles) is a separate
-  // lazy chunk, habbo only; calls made before it loads are replayed.
+  // lazy chunk; calls made before it loads are replayed.
   let life: RoomLife | null = null;
   let wantedHour: number | null = null;
 
@@ -324,9 +281,6 @@ export async function mountRoom(
   scene.add(room.root);
   // The shared whiteboard: click target, hover frame and the drawing texture.
   const board = createWhiteboardLayer(room.root);
-  if (diorama) {
-    diorama.toon.createDioramaLights(scene);
-  }
 
   // Hover outline, built here so the room builders stay focused on the room.
   // It sits just outside the small seat ring and follows the chair anchor.
@@ -375,7 +329,7 @@ export async function mountRoom(
     requestFrame: renderer.requestFrame
   });
 
-  // One DOM name chip above every seated person's head, in both themes.
+  // One DOM name chip above every seated person's head.
   const labels = createNameChipLayer(canvas);
 
   const extras =
@@ -591,8 +545,7 @@ export async function mountRoom(
     }
     life = createRoomLife(room.root, {
       reducedMotion,
-      requestFrame: renderer.requestFrame,
-      theme
+      requestFrame: renderer.requestFrame
     });
     life.setDate(shownDate || new Date().toISOString().slice(0, 10));
     if (wantedHour !== null) {
@@ -648,8 +601,6 @@ export async function mountRoom(
     pickWhiteboard,
     onWhiteboardClick,
     setWhiteboard,
-    setQuality: (setting: QualitySetting) => renderer.setQuality(setting),
-    quality: () => renderer.quality(),
     holdPose: (pose: AvatarIdlePose | null, lifeSeconds?: number) => {
       avatars.holdPose(pose);
       if (lifeSeconds !== undefined) {

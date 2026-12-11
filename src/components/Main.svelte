@@ -165,8 +165,8 @@
   let closedMap = $derived(new Map((week?.closed ?? []).map((entry) => [entry.date, entry.label] as const)));
   let closedLabel = $derived(closedMap.get(selectedDate) ?? null);
 
-  /* ---------------- 3D room (hidden behind SHOW_ROOM_3D) ---------------- */
-  let viewMode = $state<ViewMode>('plan');
+  /* ---------------- 3D room (default view on desktop; ?room3d=0 opts out, the phone keeps the 2D map) ---------------- */
+  let viewMode = $state<ViewMode>(SHOW_ROOM_3D ? 'room' : 'plan');
   let roomComponent = $state<Component<RoomViewProps> | null>(null);
   let roomLoading = $state(false);
   let roomFailed = $state(false);
@@ -348,7 +348,7 @@
     return data !== null && data.days.some((day) => day >= data.today);
   });
 
-  // Legacy seat views, only for the hidden 3D room.
+  // Seat views for the 3D room.
   let seatViews = $derived.by((): SeatViewData[] => {
     if (!SHOW_ROOM_3D) return [];
     return seats.map((seat) => {
@@ -469,6 +469,7 @@
     const query = matchMedia(PHONE_QUERY);
     const onChange = () => {
       phone = query.matches;
+      if (!phone && SHOW_ROOM_3D && viewMode === 'room') void ensureRoom();
     };
     query.addEventListener('change', onChange);
     const onOnline = () => {
@@ -487,7 +488,7 @@
       }
     });
     void loadInsights();
-    if (SHOW_ROOM_3D && viewMode === 'room') void ensureRoom();
+    if (SHOW_ROOM_3D && !phone && viewMode === 'room') void ensureRoom();
     return () => {
       query.removeEventListener('change', onChange);
       window.removeEventListener('online', onOnline);

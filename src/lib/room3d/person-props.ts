@@ -189,7 +189,7 @@ export function createPropLayer(options: PropLayerOptions): PropLayer {
           koi = manifest.koi ?? null;
           return manifest;
         } catch {
-          // A theme without props (diorama) simply shows none.
+          // A missing props manifest simply shows none.
           return null;
         }
       })();
@@ -205,7 +205,7 @@ export function createPropLayer(options: PropLayerOptions): PropLayer {
     const promise = (async () => {
       try {
         const gltf = await loader.loadAsync(`${base}props/${file}`);
-        applyThemeMaterials(gltf.scene, theme, { lit: theme === 'diorama' });
+        applyThemeMaterials(gltf.scene, theme);
         return gltf.scene;
       } catch {
         return null;

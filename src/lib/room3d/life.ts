@@ -1,7 +1,7 @@
 /**
  * The habbo room's own life: everything that is not furniture or a person.
  *
- * Lazy-loaded by `index.ts` (both themes) so it never counts against the
+ * Lazy-loaded by `index.ts` so it never counts against the
  * three.js chunk budget. It owns
  *
  *   - the time of day (`daylight.ts`): grade, sun patch, sky;
@@ -272,8 +272,6 @@ export interface RoomLife {
 
 export interface RoomLifeOptions {
   reducedMotion: boolean;
-  /** Both themes get the light and the sky; only the habbo glb has live screens. */
-  theme?: 'habbo' | 'diorama';
   requestFrame: () => void;
 }
 
@@ -283,7 +281,7 @@ export function createRoomLife(root: Object3D, options: RoomLifeOptions): RoomLi
   group.name = 'room-life';
   root.add(group);
 
-  const daylight: Daylight = createDaylight(root, group, options.theme ?? 'habbo');
+  const daylight: Daylight = createDaylight(root, group);
   const screens: ScreenLayer = createScreenLayer(root, group);
   const wallNorth = root.getObjectByName('wall-n');
   const tree = root.getObjectByName('tree');

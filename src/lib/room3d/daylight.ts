@@ -1,9 +1,7 @@
 /**
  * Time of day for the habbo room: the hour on the slider drives the light.
  *
- * Everything here is lazy-loaded by `life.ts`. The grade, the sun patch and the
- * window sky repaint work in both themes (the diorama's sky is one baked colour
- * on the north wall's `glow` primitive, repainted the same way).
+ * Everything here is lazy-loaded by `life.ts`.
  * The room is unlit (flat colours), so the light is built from three cheap,
  * pixel-art friendly parts:
  *
@@ -30,7 +28,6 @@ import {
   type Material,
   type Object3D
 } from 'three';
-import { DIORAMA_GLOW_BOOST } from './materials';
 import { roomSpec } from './spec';
 
 export interface LightState {
@@ -370,19 +367,7 @@ export interface Daylight {
 /** Skin and hair take a gentler share of the tint than furniture. */
 const PERSON_TINT = 0.65;
 
-/**
- * The diorama bakes its window sky into the `glow` primitive of the north
- * wall: one linear colour (the habbo sky dimmed to 0.6), drawn through a
- * material whose colour is DIORAMA_GLOW_BOOST. Repainting a vertex to
- * `band / boost` gives the sky band exactly on screen.
- */
-const DIORAMA_SKY_LINEAR: [number, number, number] = [0.357, 0.447, 0.479];
-
-export function createDaylight(
-  room: Object3D,
-  parent: Object3D,
-  theme: 'habbo' | 'diorama' = 'habbo'
-): Daylight {
+export function createDaylight(room: Object3D, parent: Object3D): Daylight {
   const desks = deskRects();
   const core = patchMesh('sun-core', '#FFF4D6', 0.2);
   const penumbra = patchMesh('sun-penumbra', '#FFF4D6', 0.1);
@@ -397,8 +382,7 @@ export function createDaylight(
   let state = lightAt(12);
   let skyTarget: Color | null = null;
 
-  const skyLinear =
-    theme === 'diorama' ? new Color(...DIORAMA_SKY_LINEAR) : new Color('#C6D8DE');
+  const skyLinear = new Color('#C6D8DE');
 
   function isPerson(object: Object3D): boolean {
     let current: Object3D | null = object;
@@ -419,11 +403,9 @@ export function createDaylight(
       }
       const list = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       for (const material of list) {
-        // Habbo rooms are flat basic materials; the diorama's people are toon
-        // materials. Both carry a plain `color` the grade can multiply.
+        // The room is flat basic materials with a plain `color` the grade can multiply.
         const basic = material as MeshBasicMaterial;
-        const tintable = basic.isMeshBasicMaterial || (material as { isMeshToonMaterial?: boolean }).isMeshToonMaterial;
-        if (!tintable || graded.has(basic) || basic.userData.noGrade || basic.transparent) {
+        if (!basic.isMeshBasicMaterial || graded.has(basic) || basic.userData.noGrade || basic.transparent) {
           continue;
         }
         if (NO_GRADE.test(basic.name)) {
@@ -479,11 +461,7 @@ export function createDaylight(
     }
     const [top, mid, low] = state.sky.map((hex) => new Color(hex));
     // Pre-divide by the tint so the sky keeps its own colours under the grade.
-    // The diorama's sky material is not graded but boosted for the bloom.
-    const [tr, tg, tb] =
-      theme === 'diorama'
-        ? [DIORAMA_GLOW_BOOST, DIORAMA_GLOW_BOOST, DIORAMA_GLOW_BOOST]
-        : state.tint;
+    const [tr, tg, tb] = state.tint;
     skyTarget ??= new Color();
     for (const { attribute, indices, height } of skyAttributes) {
       for (let k = 0; k < indices.length; k += 1) {

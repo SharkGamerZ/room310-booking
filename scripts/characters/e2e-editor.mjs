@@ -14,7 +14,7 @@
  *   1. Matteo opens "Edit my character" from the account menu, changes hair and colour, saves.
  *   2. After a reload the editor shows the saved hair and /api/me/look has the override.
  *   3. Chiara saves a look in another context; Matteo's open room refetches /api/looks by itself.
- *   4. The room shows both edited people (screenshot), the diorama still loads no part files.
+ *   4. The room shows both edited people (screenshot).
  *   5. The admin lists both looks, edits Chiara's look and resets Matteo's; Matteo's override is gone.
  *   6. "Add character" on the sign-in screen opens the editor for the new person, who already has the suit look as
  *      their saved look (T20); saving works.
@@ -500,18 +500,9 @@ async function main() {
   const listing = await pageJson(a, '/api/looks');
   check('a second browser sees both looks in /api/looks', !!listing.looks?.matteo && !!listing.looks?.chiara);
 
-  // ---- 4. the room with two edited people; the diorama keeps baked people
+  // ---- 4. the room with two edited people
   await sleep(2000);
   await a.shot('room-two-edited-1280');
-  const mark3d = Date.now();
-  await a.click('.room-style-button', '3D');
-  await a.wait("document.querySelector('.room-style-button.active')?.textContent.trim() === '3D'", 30000, '3D style active');
-  await sleep(4000);
-  await a.shot('room-diorama-baked-1280');
-  const dioramaParts = a.requests.filter((r) => r.at > mark3d && r.url.includes('/room3d/habbo/parts/')).length;
-  check('the 3D (diorama) style loads no habbo part files (keeps baked people)', dioramaParts === 0, `${dioramaParts} requests`);
-  await a.click('.room-style-button', 'Pixel');
-  await sleep(1500);
 
   // ---- 5. admin: list, edit Chiara, reset Matteo
   const c = await openPage(cdp, 'admin', { width: 1100, height: 900 });

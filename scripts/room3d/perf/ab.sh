@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Interleaved A/B: ab.sh <out-dir> <base-url> <new-url>
-# Runs the probe for both themes and both profiles against the baseline app and
+# Runs the probe for both profiles against the baseline app and
 # the new app, alternating so machine load drifts the same way for both.
 set -u
 OUT="$1"; BASE_URL="$2"; NEW_URL="$3"
 mkdir -p "$OUT/data"
 DIR="$(dirname "$0")"
-for THEME in habbo diorama; do
+for THEME in habbo; do
   for PROFILE in phone fast; do
     for SIDE in before after; do
       URL="$NEW_URL"; [ "$SIDE" = before ] && URL="$BASE_URL"

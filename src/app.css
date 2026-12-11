@@ -774,48 +774,6 @@ h2 {
   gap: 8px;
 }
 
-.room-style-toggle {
-  display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  background: var(--raised);
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  box-shadow: var(--shadow-card);
-}
-
-.room-style-button {
-  min-width: 56px;
-  min-height: 38px;
-  padding: 0 12px;
-  background: transparent;
-  border: 0;
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 18px;
-  cursor: pointer;
-  transition:
-    color var(--dur-color) var(--ease-standard),
-    background-color var(--dur-color) var(--ease-standard);
-}
-
-.room-style-button:hover:not(:disabled, .active) {
-  color: var(--ink);
-}
-
-.room-style-button.active {
-  background: var(--surface);
-  color: var(--ink);
-  box-shadow: 0 1px 2px rgba(20, 30, 36, .12);
-}
-
-.room-style-button:disabled {
-  opacity: 0.5;
-  cursor: wait;
-}
-
 .room-turn {
   display: inline-flex;
   width: 44px;
@@ -863,12 +821,6 @@ h2 {
     padding: 7px 10px 8px;
     background: var(--surface);
     border-top: 1px solid var(--line);
-  }
-
-  .room-style-button {
-    min-width: 48px;
-    min-height: 36px;
-    padding: 0 8px;
   }
 
   .room-stage {

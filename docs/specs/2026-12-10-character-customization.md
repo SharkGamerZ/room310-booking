@@ -1,5 +1,7 @@
 # Character customization: design spec (2026-12-10)
 
+> 2026-12-11: the diorama theme was removed (archive/room3d-diorama/); section 12 is history.
+
 Status: draft for the owner. No implementation yet. Companion plan:
 docs/plans/2026-12-10-character-customization.md.
 

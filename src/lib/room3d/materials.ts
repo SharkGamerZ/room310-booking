@@ -1,12 +1,10 @@
 /**
  * Material conversion for the theme assets.
  *
- * The contract asks for unlit materials in both themes: habbo keeps the
- * material base colour plus one small nearest-filtered person texture (the
- * pixel pass supplies the shading and resolves the texture at art-pixel
- * resolution), diorama keeps the baked vertex colours or the small texture
- * atlas. The glb files may still be exported as PBR, so the app normalises
- * everything to MeshBasicMaterial.
+ * The room is drawn unlit: every material keeps its base colour plus, for a
+ * person, one small nearest-filtered texture (the pixel pass supplies the
+ * shading and resolves the texture at art-pixel resolution). The glb files may
+ * still be exported as PBR, so the app normalises everything to MeshBasicMaterial.
  */
 
 import {
@@ -22,7 +20,6 @@ import {
   type Texture
 } from 'three';
 import type { RoomTheme } from './theme';
-import { toonMaterial } from './toon-registry';
 
 /**
  * The exporter prefixes hair materials with `hair-` (see
@@ -111,39 +108,19 @@ export function preparePixelTexture(map: Texture): Texture {
   return map;
 }
 
-/** Brightness multiplier of the diorama `glow` material (HDR with post). */
-export const DIORAMA_GLOW_BOOST = 1.55;
-
-function toBasic(source: Material, theme: RoomTheme): MeshBasicMaterial {
+function toBasic(source: Material): MeshBasicMaterial {
   const input = source as SourceMaterial;
   const colour = input.color ? input.color.clone() : new Color(0xffffff);
-  // Diorama glbs bake the light into COLOR_0. glTF stores those values in
-  // linear-sRGB and three treats vertex colours as working-space linear, so
-  // they must not be converted again here. A white material colour keeps the
-  // baked colour untouched.
-  const vertexColour = theme === 'diorama' && input.vertexColors === true;
-  const texture = theme === 'habbo' && input.map
-    ? preparePixelTexture(input.map)
-    : input.map;
+  const texture = input.map ? preparePixelTexture(input.map) : null;
   const material = new MeshBasicMaterial({
-    color: vertexColour || texture ? new Color(0xffffff) : colour,
+    color: texture ? new Color(0xffffff) : colour,
     side: source.side,
     transparent: source.transparent,
     opacity: source.opacity,
     alphaTest: source.alphaTest,
-    depthWrite: source.depthWrite,
-    vertexColors: vertexColour
+    depthWrite: source.depthWrite
   });
   material.name = source.name;
-  if (vertexColour && source.name === 'glow') {
-    // Screens, LEDs and the window: pushed above 1 so the bloom pass picks
-    // them up. Without the post chain the value simply clips.
-    material.color.setScalar(DIORAMA_GLOW_BOOST);
-    material.userData.glow = true;
-  }
-  if (vertexColour && source.name === 'glass') {
-    material.depthWrite = false;
-  }
   material.userData.hair = isHairMaterial(source.name);
   material.userData.detail = isDetailMaterial(source.name);
   if (texture) {
@@ -240,28 +217,19 @@ export function markMaterialFlags(
  * unlit ones. One source material maps to one output material, so meshes that
  * shared a material keep sharing it (disposal still deduplicates).
  */
-export function applyThemeMaterials(
-  root: Object3D,
-  theme: RoomTheme,
-  options: { lit?: boolean } = {}
-): void {
+export function applyThemeMaterials(root: Object3D, _theme: RoomTheme = 'habbo'): void {
   const cache = new Map<Material, Material>();
-  // Diorama people and props are lit at runtime (soft toon); the room itself
-  // carries its light in vertex colours and stays unlit.
-  const lit =
-    theme === 'diorama' &&
-    (options.lit ?? root.getObjectByName('head') !== undefined);
   // A person rig is the only asset with a `head` node. The pixel pass reads
   // aPerson to outline the figure as a whole and to leave the seams between
   // its own parts (shirt stripes, hair clumps, fingers) alone.
-  const person = theme === 'habbo' && root.getObjectByName('head') !== undefined;
+  const person = root.getObjectByName('head') !== undefined;
 
   function convert(source: Material): Material {
     const cached = cache.get(source);
     if (cached) {
       return cached;
     }
-    const material = lit ? toonMaterial(source) : toBasic(source, theme);
+    const material = toBasic(source);
     cache.set(source, material);
     return material;
   }
@@ -283,37 +251,35 @@ export function applyThemeMaterials(
       }
       current = current.parent;
     }
-    if (theme === 'habbo') {
-      if (person) {
-        markMaterialFlags(mesh.geometry, sources, () => true, 'aPerson');
-      }
-      if (onHead) {
-        markMaterialFlags(mesh.geometry, sources, () => true, 'aHead');
-      }
-      markMaterialFlags(mesh.geometry, sources, (item) => isHairMaterial(item.name), 'aHair');
-      markMaterialFlags(
-        mesh.geometry,
-        sources,
-        (item) => isSkinMaterial(item.name),
-        'aSkin'
-      );
-      markMaterialFlags(
-        mesh.geometry,
-        sources,
-        (item) => isDetailMaterial(item.name),
-        'aFeature'
-      );
-      // The painted face atlas is the one detail on the head; the jacket and
-      // sleeve prints sit lower. The pass protects the face from the pattern
-      // cleanup that simplifies plaid and stripes at room size.
-      markMaterialFlags(
-        mesh.geometry,
-        sources,
-        (item) => onHead && isDetailMaterial(item.name) && !isFrameMaterial(item.name),
-        'aFace'
-      );
-      markMaterialFlags(mesh.geometry, sources, (item) => isFrameMaterial(item.name), 'aFrame');
+    if (person) {
+      markMaterialFlags(mesh.geometry, sources, () => true, 'aPerson');
     }
+    if (onHead) {
+      markMaterialFlags(mesh.geometry, sources, () => true, 'aHead');
+    }
+    markMaterialFlags(mesh.geometry, sources, (item) => isHairMaterial(item.name), 'aHair');
+    markMaterialFlags(
+      mesh.geometry,
+      sources,
+      (item) => isSkinMaterial(item.name),
+      'aSkin'
+    );
+    markMaterialFlags(
+      mesh.geometry,
+      sources,
+      (item) => isDetailMaterial(item.name),
+      'aFeature'
+    );
+    // The painted face atlas is the one detail on the head; the jacket and
+    // sleeve prints sit lower. The pass protects the face from the pattern
+    // cleanup that simplifies plaid and stripes at room size.
+    markMaterialFlags(
+      mesh.geometry,
+      sources,
+      (item) => onHead && isDetailMaterial(item.name) && !isFrameMaterial(item.name),
+      'aFace'
+    );
+    markMaterialFlags(mesh.geometry, sources, (item) => isFrameMaterial(item.name), 'aFrame');
     for (const material of sources) {
       material.userData.hair = isHairMaterial(material.name);
       material.userData.detail = isDetailMaterial(material.name);
