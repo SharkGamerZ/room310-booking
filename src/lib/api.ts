@@ -1,5 +1,6 @@
 import { net, OFFLINE_MESSAGE } from './net.svelte';
 import type { BadgeSummary, PersonStats } from '../../worker/stats';
+import type { OfficeStats } from '../../worker/office-stats';
 import { withoutVisitors } from './visitors';
 
 export { startLiveUpdates, type LiveOptions } from './live';
@@ -368,6 +369,11 @@ export const api = {
 
   badges() {
     return request<BadgesData>('/api/badges');
+  },
+
+  /** The Stats tab: how full the room is, and the free seats of the next office days. */
+  officeStats() {
+    return request<OfficeStats>('/api/office-stats');
   },
 
   async week(start: string) {

@@ -32,6 +32,7 @@ import {
   type RuleCode
 } from './rules';
 import { registerStatsRoutes } from './stats-routes';
+import { registerOfficeStats } from './office-stats';
 import { registerDisplayRoutes } from './display';
 import {
   closedDaysInRange,
@@ -493,6 +494,7 @@ registerStatsRoutes(app, async (c) => {
   const person = await currentPerson(c);
   return person && !isVisitorRow(person) ? person : null;
 });
+registerOfficeStats(app, currentPerson); // office stats (own file: worker/office-stats.ts)
 
 // ---------------------------------------------------------------------------
 // Bookings
