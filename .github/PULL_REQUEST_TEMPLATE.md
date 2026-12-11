@@ -6,8 +6,15 @@
 
 ## Checks
 
+CI runs these on every pull request, none of them needs Blender: `tsc`, `vitest`, `vite build`, the bundle size
+budgets, the Habbo room check, `npm run part:check`, `npm run characters:check`, `pack.mjs --check`, the audit
+(secrets, home paths, emails, photos), the character pixel diff and the `tv-pi` tests. All must be green to merge.
+Run the ones that touch your change before you push:
+
 - [ ] `npm run characters:check` is green
 - [ ] `npm run part:check` is green (parts only)
+- [ ] `node scripts/characters/pack.mjs --check` is green (looks and parts)
+- [ ] `npx tsc --noEmit -p . && npx vitest run` are green (code changes)
 - [ ] I looked at the rendered sheet (`npm run character -- <slug>`) or the part preview
 - [ ] Parts: I ran `npm run part:build` and `npm run part:pack` and committed the files, or I sent the source only and a maintainer will build it (CI does not run Blender)
 

@@ -31,7 +31,7 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
-import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
@@ -188,6 +188,17 @@ async function main() {
     const file = path.join(partsOut, name);
     if (checkOnly) {
       let current = existsSync(file) ? await readFile(file) : null;
+      let expected = data;
+      if (name === 'pack.json') {
+        // `gzip` is the size of the committed .bin file, which depends on the zlib version that wrote it (Node 22 and
+        // Node 26 differ): check it against the file on disk instead of a fresh gzip.
+        const wanted = JSON.parse(data.toString('utf8'));
+        for (const kind of ['seated', 'stand']) {
+          const bin = path.join(partsOut, `pack.${kind}.bin`);
+          if (existsSync(bin)) wanted[kind].gzip = (await stat(bin)).size;
+        }
+        expected = Buffer.from(`${JSON.stringify(wanted, null, 1)}\n`);
+      }
       if (current !== null && rawPacks[name]) {
         try {
           // the sliced pack must match; the gzip bytes themselves depend on the zlib version
@@ -196,7 +207,7 @@ async function main() {
           // not gzip: stale, reported below
         }
       }
-      if (current === null || !current.equals(data)) {
+      if (current === null || !current.equals(expected)) {
         console.log(`out of date: ${path.relative(root, file)} (run pack.mjs)`);
         stale += 1;
       }

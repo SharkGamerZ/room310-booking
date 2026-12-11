@@ -60,6 +60,20 @@ node scripts/room3d/check-bundle.mjs   # chunk size budgets
 
 `scripts/deploy.mjs` runs all of these before it deploys.
 
+### CI
+
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every pull request and every push to `main`, on Node 22
+(`.nvmrc`) and Python 3.12. It has three jobs:
+
+- **Checks:** `npm ci`, the commands above, `python3 -I scripts/room3d/habbo/check.py` and
+  `node scripts/audit-history.mjs` (secrets, home paths, emails and photos, in the tree and the full history).
+- **Character pixel diff:** `npm run characters:diff` renders the roster in headless Chrome with software GL and
+  compares it with the baseline images.
+- **Display program:** the `tv-pi` tests with `SDL_VIDEODRIVER=dummy` and the pinned pygame.
+
+CI never runs Blender: parts are built by a maintainer and committed as glb files. A pull request merges only when
+all three jobs are green.
+
 ## Deploy to your own Cloudflare account
 
 You need a free Cloudflare account. The name `room310-booking` and the D1 id in `wrangler.jsonc` belong to the

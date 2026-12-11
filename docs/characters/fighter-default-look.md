@@ -8,8 +8,8 @@ hairline, big smile.
 
 The parts exist and the switch-over is made:
 
-- `characters/default-new.json` is the look of a new person (copy of `characters/_wip/fighter-default.json`, with the
-  jacket). `scripts/characters/pack.mjs` carries it in `public/room3d/habbo/characters.json` under the slug
+- `characters/default-new.json` is the look of a new person (copy of `archive/characters-wip/fighter-default.json`, with
+  the jacket; the working files were archived on 2026-12-11). `scripts/characters/pack.mjs` carries it in `public/room3d/habbo/characters.json` under the slug
   `default-new`. It is not a roster member (`rosterFromLooks` skips it), and its parts load as single files, so the
   roster pack stays under its budget.
 - `POST /api/join` with `create: true` saves that look as the person's own saved look (`character_looks` rev 1, one
