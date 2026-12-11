@@ -77,6 +77,9 @@
   let error = $state('');
   let confirming = $state<'none' | 'clear' | 'discard'>('none');
   let info = $state<WhiteboardState | null>(null);
+  /** Short notice (a role=status line that clears itself), e.g. after a 409. */
+  let notice = $state('');
+  let noticeTimer: ReturnType<typeof setTimeout> | undefined;
   let revision = $state(0);
 
   let dialog = $state<HTMLDivElement | undefined>(undefined);
@@ -148,6 +151,7 @@
   async function prepare(): Promise<void> {
     loading = true;
     error = '';
+    notice = '';
     confirming = 'none';
     history.reset();
     baseImage = null;
@@ -304,6 +308,36 @@
     return null;
   }
 
+  /** The save id the drawing starts from: the newest one the overlay loaded, 0 before anyone drew. */
+  function baseVersion(): number {
+    return info?.drawn && info.version !== null ? info.version : 0;
+  }
+
+  function showNotice(text: string): void {
+    notice = text;
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => (notice = ''), 6000);
+  }
+
+  /**
+   * Someone else saved first (409). Load their board as the new base, keep this person's strokes on top
+   * (undo/redo still work) and tell them; the next Save is against the newer version.
+   */
+  async function reloadAfterConflict(latest: WhiteboardState | null): Promise<void> {
+    try {
+      info = latest ?? (await api.whiteboard());
+      baseImage =
+        info.drawn && info.version !== null ? await loadImage(whiteboardImageUrl(info.version)) : null;
+      repaintCommitted();
+      // The room shows the newer board too, without waiting for the next sync.
+      shown = info.drawn ? info.version : null;
+      void room?.setWhiteboard(info.drawn && info.version !== null ? whiteboardImageUrl(info.version) : null);
+      showNotice('Someone else just saved the board. It is reloaded, with your strokes on top. Save again to keep both.');
+    } catch {
+      error = 'Someone else saved the board and the new version could not be loaded. Close and open the board again.';
+    }
+  }
+
   async function save(): Promise<void> {
     if (busy || loading || !committed) return;
     busy = true;
@@ -314,7 +348,7 @@
         error = 'This drawing is too detailed to save. Undo a few strokes or erase some.';
         return;
       }
-      const result = await api.saveWhiteboard(blob);
+      const result = await api.saveWhiteboard(blob, baseVersion());
       history.markSaved();
       revision += 1;
       // Hand the room a copy so the overlay can keep (or drop) its own canvas.
@@ -326,6 +360,11 @@
       void room?.setWhiteboard(copy);
       open = false;
     } catch (caught) {
+      if (caught instanceof ApiError && caught.status === 409 && caught.code === 'board_changed') {
+        const board = caught.extra.board as WhiteboardState | undefined;
+        await reloadAfterConflict(board && typeof board === 'object' ? board : null);
+        return;
+      }
       error =
         caught instanceof ApiError && caught.code === 'offline'
           ? caught.message
@@ -465,6 +504,9 @@
         {/if}
       </div>
 
+      {#if notice}
+        <p class="wb-notice" role="status">{notice}</p>
+      {/if}
       {#if error}
         <p class="wb-error" role="alert">{error}</p>
       {/if}
@@ -724,6 +766,15 @@
     font-size: 14px;
   }
 
+  .wb-notice {
+    margin: 0;
+    padding: 8px 12px;
+    background: var(--accent-soft);
+    border-radius: 10px;
+    color: var(--accent-soft-ink);
+    font-size: 14px;
+    line-height: 20px;
+  }
   .wb-error {
     margin: 0;
     padding: 8px 12px;

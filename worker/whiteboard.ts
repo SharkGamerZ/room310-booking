@@ -18,6 +18,19 @@ export const BOARD_MAX_BYTES = 256 * 1024;
 /** How many saves the history keeps (the newest is the live board). */
 export const BOARD_HISTORY = 20;
 
+/** Request header with the board version (newest save id, 0 = nothing drawn yet) the client edited. */
+export const BOARD_VERSION_HEADER = 'X-Board-Version';
+
+/**
+ * Read the edited version from the header. `undefined`: no header (an older client, last write wins);
+ * `null`: present but not a whole number >= 0; a number: the version the drawing started from.
+ */
+export function parseBaseVersion(value: string | null | undefined): number | null | undefined {
+  if (value === null || value === undefined || value.trim() === '') return undefined;
+  if (!/^\d{1,15}$/.test(value.trim())) return null;
+  return Number.parseInt(value.trim(), 10);
+}
+
 export type BoardMime = 'image/png' | 'image/webp';
 
 export type BoardCode = 'empty' | 'too_big' | 'bad_type' | 'bad_size';
