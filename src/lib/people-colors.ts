@@ -1,13 +1,20 @@
 /**
  * One colour per person, the same on every device. The ten people of the
  * roster have fixed slots so no two neighbours look alike; any other name falls
- * back to a hash. Colours are CSS variables (--pc0 .. --pc10 in app.css, light
+ * back to a hash. Colours are CSS variables (--pc0 .. --pc12 in app.css, light
  * and dark) and every use also shows the name or the initial, never colour
- * alone. None is red or pink: red is "yours" on the plan. Pontarelli, a visitor,
- * has the one slot no member uses (4, Emerald) so he no longer lands on a hash
- * colour that matches Francesco. De Sensi, the other visitor, still hashes.
+ * alone. None is red or pink: red is "yours" on the plan.
+ *
+ * Slots 0..10 are the 11 hues a member can pick (the database allows 0..10 only)
+ * and the ones the hash falls back to. Slots 11 and 12 (Magenta, Slate) belong to
+ * the two visitors, De Sensi and Pontarelli: nobody can pick them and the hash
+ * never lands on them, so a visitor shares a colour with nobody. Visitors never
+ * book, but the TV table and the stats still draw them.
  */
 export const PERSON_COLOR_COUNT = 11;
+
+/** All slots, the two visitor ones included (--pc0 .. --pc12 in app.css). */
+export const PERSON_COLOR_SLOTS = 13;
 
 const ROSTER: Record<string, number> = {
   lorenzo: 7,
@@ -21,7 +28,9 @@ const ROSTER: Record<string, number> = {
   chiara: 8,
   taha: 2,
   saverio: 6,
-  pontarelli: 4
+  'de sensi': 11,
+  desensi: 11,
+  pontarelli: 12
 };
 
 function hash(text: string): number {
@@ -33,7 +42,7 @@ function hash(text: string): number {
   return value >>> 0;
 }
 
-/** Names of the 11 hues, for screen readers and tooltips (the palette itself is CSS: --pc0 .. --pc10). */
+/** Names of the 11 pickable hues, for screen readers and tooltips (the palette itself is CSS: --pc0 .. --pc12). */
 export const PERSON_COLOR_NAMES = [
   'Amber',
   'Olive',
@@ -47,6 +56,9 @@ export const PERSON_COLOR_NAMES = [
   'Violet',
   'Purple'
 ] as const;
+
+/** Names of the two visitor hues, slots 11 and 12. */
+export const VISITOR_COLOR_NAMES = ['Magenta', 'Slate'] as const;
 
 /** A person's own pick by name: only people who chose a colour are in it. */
 export type ColorOverrides = ReadonlyMap<string, number> | Readonly<Record<string, number>>;
@@ -66,7 +78,7 @@ export function colorOverridesOf(people: ReadonlyArray<{ name: string; color?: n
   return map;
 }
 
-/** Slot 0..10 for a person name: their own pick when they made one, else the automatic slot. */
+/** Slot 0..12 for a person name: their own pick (0..10) when they made one, else the automatic slot. */
 export function colorSlot(name: string, overrides?: ColorOverrides): number {
   const own = overrideFor(overrides, name);
   if (own !== undefined) return own;

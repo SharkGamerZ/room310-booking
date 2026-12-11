@@ -7,6 +7,8 @@ import {
   colorSlot,
   PERSON_COLOR_COUNT,
   PERSON_COLOR_NAMES,
+  PERSON_COLOR_SLOTS,
+  VISITOR_COLOR_NAMES,
   personColor
 } from '../people-colors';
 import { figureFor, FIGHTER_KEYS, fighterKey, portraitUrl, SILVIO_KEY } from './keys';
@@ -110,11 +112,12 @@ describe('own colour', () => {
     for (const name of PERSON_COLOR_NAMES) expect(name).not.toMatch(/red|pink|rose|crimson/i);
   });
 
-  it('the names follow the CSS palette (same 11 slots in light and dark)', () => {
+  it('the names follow the CSS palette (same slots in light and dark, the visitor ones included)', () => {
     const css = readFileSync(join(__dirname, '..', '..', 'app.css'), 'utf8');
-    for (let slot = 0; slot < PERSON_COLOR_COUNT; slot += 1) {
+    for (let slot = 0; slot < PERSON_COLOR_SLOTS; slot += 1) {
       expect(css.match(new RegExp(`--pc${slot}:`, 'g'))?.length ?? 0).toBeGreaterThanOrEqual(2);
     }
-    expect(css).not.toMatch(new RegExp(`--pc${PERSON_COLOR_COUNT}:`));
+    expect(css).not.toMatch(new RegExp(`--pc${PERSON_COLOR_SLOTS}:`));
+    expect(PERSON_COLOR_SLOTS).toBe(PERSON_COLOR_COUNT + VISITOR_COLOR_NAMES.length);
   });
 });
