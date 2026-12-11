@@ -100,6 +100,8 @@ export interface RoomMountOptions {
   avatarScale?: number;
   /** Bottom band kept free for controls, px. Default: the app's reserve; the wall display has none. */
   controlReservePx?: number;
+  /** Phone stage: bottom band kept free for the turn buttons, px. Default 0 (the old phone framing). */
+  phoneBandPx?: number;
   /**
    * CUSTOM-R1: assemble the people from character parts (T20: always on, the
    * per-person glbs are archived).
@@ -268,7 +270,8 @@ export async function mountRoom(
     avatarScale: options.avatarScale ?? config.avatarScale,
     maxPixelRatio: options.maxPixelRatio,
     maxFps: options.maxFps,
-    controlReservePx: options.controlReservePx
+    controlReservePx: options.controlReservePx,
+    phoneBandPx: options.phoneBandPx
   });
 
   // The room's own life (time of day, screens, snow, sparkles) is a separate

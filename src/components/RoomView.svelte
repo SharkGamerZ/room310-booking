@@ -5,7 +5,7 @@
   import WhiteboardOverlay from './WhiteboardOverlay.svelte'; // WHITEBOARD (1/5)
   import { noteWeekLooks, roomLooksOptions } from '../lib/characters/room-looks'; // CUSTOM-E4 (9/22)
   import type { RoomHandle } from '../lib/room3d/index';
-  import type { ViewIndex } from '../lib/room3d/camera';
+  import { PHONE_STAGE_BAND_PX, type ViewIndex } from '../lib/room3d/camera';
   import {
     clampZoom,
     initialViewState,
@@ -25,7 +25,10 @@
     seatStates,
     selectedSeat,
     past = false,
+    phone = false,
     onSelectSeat,
+    onEmptyTap,
+    onReady,
     onUnavailable
   }: {
     week: WeekData;
@@ -34,7 +37,13 @@
     seatStates: SeatViewData[];
     selectedSeat: number | null;
     past?: boolean;
+    /** Phone stage: fills its parent edge to edge, thumb controls in a bottom band. */
+    phone?: boolean;
     onSelectSeat: (seat: number) => void;
+    /** A tap on nothing (not a seat, a person or the board). */
+    onEmptyTap?: () => void;
+    /** The scene is drawn and the room is interactive. */
+    onReady?: () => void;
     onUnavailable: () => void;
   } = $props();
 
@@ -217,7 +226,10 @@
     if (!tapAllowed(performance.now(), lastTurnAt)) {
       return;
     }
-    room?.tap(event.clientX, event.clientY);
+    if (room) {
+      const seat = room.tap(event.clientX, event.clientY);
+      if (seat === null && !room.pickWhiteboard(event.clientX, event.clientY)) onEmptyTap?.();
+    }
     hover = null;
     room?.setHover(null);
   }
@@ -255,6 +267,17 @@
     room.setHover(null);
     view = room.turn(direction);
   }
+
+  function goToView(next: ViewIndex): void {
+    if (!room || next === view) return;
+    lastTurnAt = performance.now();
+    hover = null;
+    room.setHover(null);
+    room.setView(next, true);
+    view = next;
+  }
+
+  const VIEWS: readonly ViewIndex[] = [0, 1, 2, 3];
 
   function onKeydown(event: KeyboardEvent): void {
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) {
@@ -302,6 +325,7 @@
           reducedMotion,
           view: startView,
           zoom: startZoom,
+          phoneBandPx: phone ? PHONE_STAGE_BAND_PX : 0,
           ...roomLooks // CUSTOM-E4 (11/22)
         });
         if (cancelled || seq !== mountSeq) {
@@ -312,6 +336,7 @@
         mounted.onWhiteboardClick(() => (boardOpen = true)); // WHITEBOARD (4/5)
         room = mounted;
         ready = true;
+        onReady?.();
       } catch (error) {
         console.error('3D room failed to load', error);
         if (!cancelled && seq === mountSeq) onUnavailable();
@@ -333,6 +358,7 @@
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div
   class="room-view"
+  class:is-phone={phone}
   bind:this={roomElement}
   role="group"
   aria-label={`Room 310 3D room, view ${view + 1} of 4`}
@@ -384,7 +410,7 @@
       </p>
     {/if}
 
-    <div class="room-turn-controls">
+    <div class="room-turn-controls" class:phone>
       <button
         class="room-turn"
         type="button"
@@ -407,6 +433,20 @@
           <path d="m14 6-6 6 6 6" />
         </svg>
       </button>
+      {#if phone}
+        <div class="room-views" role="group" aria-label="View">
+          {#each VIEWS as k}
+            <button
+              class="room-view-dot"
+              type="button"
+              aria-label={`View ${k + 1} of 4`}
+              aria-pressed={view === k}
+              disabled={!ready}
+              onclick={() => goToView(k)}
+            ><span aria-hidden="true"></span></button>
+          {/each}
+        </div>
+      {/if}
       <button
         class="room-turn"
         type="button"

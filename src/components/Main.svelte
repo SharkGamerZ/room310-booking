@@ -14,6 +14,7 @@
   import { seats } from '../lib/layout';
   import type { SeatViewData } from '../lib/seat-view';
   import { SHOW_ROOM_3D } from '../lib/features';
+  import { browserHints, browserStorage, rememberPhoneView, resolvePhoneView, type PhoneView } from '../lib/phone-view';
   import {
     PLAN_FIRST_HOUR,
     PLAN_HOURS,
@@ -66,7 +67,10 @@
     seatStates: SeatViewData[];
     selectedSeat: number | null;
     past: boolean;
+    phone?: boolean;
     onSelectSeat: (seat: number) => void;
+    onEmptyTap?: () => void;
+    onReady?: () => void;
     onUnavailable: () => void;
   }
 
@@ -166,24 +170,41 @@
   let closedMap = $derived(new Map((week?.closed ?? []).map((entry) => [entry.date, entry.label] as const)));
   let closedLabel = $derived(closedMap.get(selectedDate) ?? null);
 
-  /* ---------------- 3D room (default view on desktop; ?room3d=0 opts out, the phone keeps the 2D map) ---------------- */
-  let viewMode = $state<ViewMode>(SHOW_ROOM_3D ? 'room' : 'plan');
-  let roomComponent = $state<Component<RoomViewProps> | null>(null);
-  let roomLoading = $state(false);
-  let roomFailed = $state(false);
-  let showRoom = $derived(SHOW_ROOM_3D && !phone && viewMode === 'room' && !roomFailed);
-
+  /* ---------------- 3D room (default view; ?room3d=0 opts out) ----------------
+     Desktop: Room by default, the Plan toggle stays. Phone: Room by default on a device with WebGL2 that is not
+     low-memory / data-saving, otherwise the Plan; the phone remembers its last choice per browser. The plan
+     is drawn first and stays under the room until the room is ready, so the first paint is the 2D map. */
+  let webgl2Memo: boolean | null = null;
   function webgl2Available(): boolean {
+    if (webgl2Memo !== null) return webgl2Memo;
     try {
       const canvas = document.createElement('canvas');
       const context = canvas.getContext('webgl2');
-      if (!context) return false;
+      if (!context) {
+        webgl2Memo = false;
+        return false;
+      }
       context.getExtension('WEBGL_lose_context')?.loseContext();
-      return true;
+      webgl2Memo = true;
     } catch {
-      return false;
+      webgl2Memo = false;
     }
+    return webgl2Memo;
   }
+
+  let viewMode = $state<ViewMode>(SHOW_ROOM_3D ? 'room' : 'plan');
+  let phoneView = $state<PhoneView>(SHOW_ROOM_3D ? resolvePhoneView(browserStorage(), browserHints(), webgl2Available()) : 'plan');
+  let roomComponent = $state<Component<RoomViewProps> | null>(null);
+  let roomLoading = $state(false);
+  let roomFailed = $state(false);
+  /** The phone room has drawn its first frame (until then the plan is still shown under it). */
+  let roomReady = $state(false);
+  let wantRoom = $derived(SHOW_ROOM_3D && (phone ? phoneView === 'room' : viewMode === 'room'));
+  let showRoom = $derived(wantRoom && !roomFailed);
+  /** The phone has a Room/Plan toggle when it can draw the room at all. */
+  let phoneToggle = $derived(SHOW_ROOM_3D && webgl2Available());
+  /** The phone is showing the 3D room (not only waiting for it). */
+  let phoneRoomOn = $derived(phone && showRoom && roomComponent !== null);
 
   async function ensureRoom(): Promise<void> {
     if (!SHOW_ROOM_3D || roomComponent || roomLoading || roomFailed) return;
@@ -204,8 +225,14 @@
   }
 
   function selectViewMode(mode: ViewMode): void {
-    viewMode = mode;
+    if (phone) {
+      phoneView = mode;
+      rememberPhoneView(browserStorage(), mode);
+    } else {
+      viewMode = mode;
+    }
     roomFailed = false;
+    roomReady = false;
     if (mode === 'room') void ensureRoom();
   }
 
@@ -470,7 +497,7 @@
     const query = matchMedia(PHONE_QUERY);
     const onChange = () => {
       phone = query.matches;
-      if (!phone && SHOW_ROOM_3D && viewMode === 'room') void ensureRoom();
+      if (wantRoom) void ensureRoom();
     };
     query.addEventListener('change', onChange);
     const onOnline = () => {
@@ -480,6 +507,8 @@
     window.addEventListener('online', onOnline);
     const stopLive = startLiveUpdates(() => void refreshQuiet());
     void loadWeek().then(() => {
+      // Phone: the plan paints first, the room chunk is fetched right after.
+      if (phone && wantRoom) void ensureRoom();
       if (pendingSeat !== null) {
         selectSeat(pendingSeat);
         pendingSeat = null;
@@ -489,7 +518,7 @@
       }
     });
     void loadInsights();
-    if (SHOW_ROOM_3D && !phone && viewMode === 'room') void ensureRoom();
+    if (!phone && wantRoom) void ensureRoom();
     return () => {
       query.removeEventListener('change', onChange);
       window.removeEventListener('online', onOnline);
@@ -954,7 +983,8 @@
   let swallowClick = false;
   function stageDown(event: PointerEvent): void {
     swallowClick = false;
-    swipe = { x: event.clientX, y: event.clientY };
+    // The 3D room owns its gestures (drag pans, pinch zooms): no hour swipe over it.
+    swipe = phoneRoomOn ? null : { x: event.clientX, y: event.clientY };
   }
   function stageUp(event: PointerEvent): void {
     if (!swipe) return;
@@ -978,11 +1008,14 @@
       event.preventDefault();
       return;
     }
+    if (phoneRoomOn) return; // a tap on empty floor closes the sheet through the room's onEmptyTap
     const onSeat = (event.target as Element).closest('.ptile');
     if (!onSeat && sheetSeat !== null) closeSeat();
   }
 
   let mapShift = $state(0);
+  /** Phone 3D room: px of the stage the open seat sheet covers; the room is fitted above it. */
+  let roomInset = $state(0);
   let sheetEl = $state<HTMLElement | null>(null);
   let appEl = $state<HTMLElement | null>(null);
   let stageEl = $state<HTMLElement | null>(null);
@@ -990,10 +1023,18 @@
 
   async function fitSheet(): Promise<void> {
     await tick();
-    if (!phone || sheetSeat === null || !sheetEl || !appEl || !stageEl || !mapInEl) {
+    if (!phone || sheetSeat === null || sheetStatus === null || !sheetEl || !appEl || !stageEl || !mapInEl) {
       mapShift = 0;
+      roomInset = 0;
       return;
     }
+    if (phoneRoomOn) {
+      mapShift = 0;
+      const sheetTop = appEl.getBoundingClientRect().bottom - sheetEl.offsetHeight;
+      roomInset = Math.max(0, Math.round(stageEl.getBoundingClientRect().bottom - sheetTop));
+      return;
+    }
+    roomInset = 0;
     const tile = mapInEl.querySelector(`.ptile[data-seat="${sheetSeat}"] .tile`);
     if (!tile) return;
     const tileRect = tile.getBoundingClientRect();
@@ -1014,6 +1055,8 @@
     void selectedDate;
     void stageH;
     void panelKey;
+    void phoneRoomOn;
+    void sheetStatus;
     void fitSheet();
   });
 
@@ -1521,7 +1564,13 @@
   <!-- ======================= phone: header / map / hour dock ======================= -->
   <div class="app" bind:this={appEl}>
     <header class="top">
-      <span class="wm">Room 310</span>
+      <span class="wm" class:visually-hidden={phoneToggle}>Room 310</span>
+      {#if phoneToggle}
+        <div class="view-toggle phone" role="group" aria-label="View">
+          <button type="button" aria-pressed={showRoom} onclick={() => selectViewMode('room')}><span class="seg">Room</span></button>
+          <button type="button" aria-pressed={!showRoom} onclick={() => selectViewMode('plan')}><span class="seg">Plan</span></button>
+        </div>
+      {/if}
       {#if nowChip?.kind === 'button'}
         <button
           class="when can"
@@ -1557,6 +1606,7 @@
     <main
       class="stage"
       class:stale={switching}
+      class:room-on={phoneRoomOn && roomReady}
       aria-label="Floor plan"
       aria-busy={loading ? 'true' : undefined}
       bind:this={stageEl}
@@ -1569,7 +1619,7 @@
     >
       <div class="pmap" class:is-closed={closedLabel !== null}>
         <div class="map-in" bind:this={mapInEl} style:transform={mapShift ? `translateY(${-mapShift}px)` : undefined}>
-          {#if week && phoneScale > 0}
+          {#if week && phoneScale > 0 && !(phoneRoomOn && roomReady)}
             <FloorPlan
               mode="phone"
               scale={phoneScale}
@@ -1592,6 +1642,30 @@
           {/if}
         </div>
       </div>
+      {#if phoneRoomOn && week && roomComponent}
+        {@const RoomViewComponent = roomComponent}
+        <div class="room-slot" class:ready={roomReady} style:bottom={roomInset > 0 ? `${roomInset}px` : undefined}>
+          <RoomViewComponent
+            {week}
+            date={selectedDate}
+            {hour}
+            seatStates={seatViews}
+            selectedSeat={sheetSeat}
+            {past}
+            phone
+            onSelectSeat={(number) => selectSeat(number)}
+            onEmptyTap={() => {
+              if (sheetSeat !== null) closeSeat();
+            }}
+            onReady={() => (roomReady = true)}
+            onUnavailable={() => {
+              roomFailed = true;
+              roomComponent = null;
+              roomReady = false;
+            }}
+          />
+        </div>
+      {/if}
       {#if closedLabel !== null}<p class="closed-pill phone" role="status">Closed · {closedLabel}</p>{/if}
       {#if focusName}
         <button type="button" class="fpill" onclick={() => (focusId = null)} aria-label={`Showing ${focusName} on the map. Clear`}>
@@ -1649,12 +1723,12 @@
       <div class="grab" aria-hidden="true"></div>
       {#if weekSheet && week}
         <div class="ws-head">
-          <button class="wk-arrow" type="button" aria-label="Previous week" disabled={weekIndex === 0}
+          <button class="wk-arrow" type="button" aria-label="Previous week" disabled={weekIndex === 0} class:gone={weekTab === 'you' || weekTab === 'stats'} inert={weekTab === 'you' || weekTab === 'stats'}
             onclick={() => selectWeek(weekIndex - 1)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
           </button>
-          <h2 id="ws-t">{weekOfText(weekStart)}</h2>
-          <button class="wk-arrow" type="button" aria-label="Next week" disabled={weekIndex === session.weeks.length - 1}
+          <h2 id="ws-t">{weekTab === 'you' ? 'You' : weekTab === 'stats' ? 'Stats' : weekOfText(weekStart)}</h2>
+          <button class="wk-arrow" type="button" aria-label="Next week" disabled={weekIndex === session.weeks.length - 1} class:gone={weekTab === 'you' || weekTab === 'stats'} inert={weekTab === 'you' || weekTab === 'stats'}
             onclick={() => selectWeek(weekIndex + 1)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg>
           </button>
@@ -1770,6 +1844,10 @@
   }
   .wk-arrow:hover:not(:disabled) {
     background: var(--surface-2);
+  }
+  /* The You and Stats tabs are not about one week: the arrows keep their place (the title stays centred) but vanish. */
+  .wk-arrow.gone {
+    visibility: hidden;
   }
   .wk-arrow:disabled {
     color: var(--line-strong);
@@ -2454,9 +2532,63 @@
   div.when {
     cursor: default;
   }
-  .stage.stale .pmap {
+  .stage.stale .pmap,
+  .stage.stale .room-slot.ready {
     opacity: 0.55;
     pointer-events: none;
+  }
+  /* The phone 3D room fills the stage; it fades in over the plan once its first frame is drawn. */
+  .room-slot {
+    position: absolute;
+    inset: 0 0 0 0;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-tabs) var(--ease-standard);
+  }
+  .room-slot.ready {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .stage.room-on .closed-pill.phone {
+    top: 12px;
+    left: 50%;
+    width: auto;
+    padding: 6px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+    z-index: 4;
+  }
+  .view-toggle.phone {
+    flex: none;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .view-toggle.phone button {
+    min-height: 44px;
+    padding: 0 3px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+  }
+  .view-toggle.phone button[aria-pressed='true'] {
+    background: transparent;
+    color: var(--on-accent);
+  }
+  .view-toggle.phone .seg {
+    display: block;
+    padding: 0 11px;
+    border-radius: 999px;
+    font: 700 13px/34px var(--font-sans);
+  }
+  .view-toggle.phone button[aria-pressed='true'] .seg {
+    background: var(--accent);
   }
   .pmap {
     transition: opacity var(--dur-color) var(--ease-standard);

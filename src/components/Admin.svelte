@@ -1110,7 +1110,8 @@
   }
 
   .admin-window-sep {
-    color: var(--line-strong);
+    /* --line-strong is a border colour (3.2:1 on the page); the separator is text and needs 4.5:1 */
+    color: var(--muted);
   }
 
   .admin-content .global-notice {
@@ -1198,6 +1199,27 @@
   .person-colour select {
     min-width: 0;
     width: 120px;
+  }
+
+  @media (max-width: 599px) {
+    /* The phone card gives the colour field half a row: the select takes what the swatch leaves ("Automatic" was cut) */
+    .person-colour {
+      min-width: 0;
+    }
+
+    .person-colour select {
+      flex: 1 1 auto;
+      width: auto;
+    }
+
+    /* Half a row is too narrow for "Automatic" (it was cut to "Automat"): the colour field gets a whole row. */
+    .person-seat:has(.person-colour) {
+      grid-column: 1 / -1;
+    }
+
+    .person-form .button-danger.person-save {
+      grid-column: 1 / -1;
+    }
   }
 
   .person-identity {
