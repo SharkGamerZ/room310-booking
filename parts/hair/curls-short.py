@@ -69,8 +69,11 @@ def build(ctx):
             part.lump('curl%d' % (first + i), (hw * fx, hd * fy, h0 + hh * fz), r * shh, c, M=M,
                       scale=(sx, sy, sz), rot=math.radians(rot))
 
-    place(crown, CROWN, 0)
-    place(fringe, FRINGE, len(CROWN))
+    # round 1211b: the crown curls stand a little higher and the fringe curls are round, not flattened, so the
+    # front edge breaks into curls instead of a straight brim
+    place(crown, [(fx, fy, fz + 0.025, r, sx, sy, sz * 1.1, rot) for fx, fy, fz, r, sx, sy, sz, rot in CROWN], 0)
+    place(fringe, [(fx, fy + 0.02, fz + (0.02 if i % 2 else -0.015), r * 1.1, sx, sy, 1.0, rot)
+                   for i, (fx, fy, fz, r, sx, sy, sz, rot) in enumerate(FRINGE)], len(CROWN))
     place(head, SIDES, len(CROWN) + len(FRINGE))
 
     def hairline(az):

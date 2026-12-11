@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   AVATAR_SUPERSAMPLE_MAX_ART_PIXELS,
@@ -231,6 +233,12 @@ describe('pixel pass flat skin at room size', () => {
     expect(skinToneFor([0, 1, 0])).toBe(0);
     expect(skinToneFor([0, -1, 0])).toBe(1);
     expect(skinToneFor([0, 0.44, 0.9])).toBe(1);
+  });
+
+  it('tones the painted face decal like the head skin around it (no light or dark face rectangle)', () => {
+    // The resolve shader is a template string; the face decal (flag 0.55) must share the head-skin rule.
+    const source = readFileSync(fileURLToPath(new URL('./pixel-pass.ts', import.meta.url)), 'utf8');
+    expect(source).toMatch(/\(isHeadSkin\(flag\) \|\| isFace\(flag\)\) \? skinToneFor\(normal\)/);
   });
 });
 
