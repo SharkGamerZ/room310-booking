@@ -7,7 +7,7 @@ import {
   Vector3
 } from 'three';
 import { describe, expect, it } from 'vitest';
-import { createAvatarLayer } from './avatar';
+import { coveredFraction, createAvatarLayer } from './avatar';
 import type { AssembledCharacter } from '../characters/assemble';
 import { demoLook } from '../characters/assemble.fixture';
 import type { Look } from '../characters/types';
@@ -103,6 +103,28 @@ describe('avatar layer visibility', () => {
     material = monitor.material as MeshBasicMaterial;
     expect(material.transparent).toBe(false);
     expect(material.opacity).toBe(1);
+
+    avatars.dispose();
+  });
+
+  it('ghosts a monitor that covers part of the face even when the head centre is clear of it', async () => {
+    const { avatars, monitor } = layer();
+    await avatars.sync(new Map([[1, { name: 'Francesco', isGuest: false, personId: 'p' }]]));
+    const camera = new OrthographicCamera(-2, 2, 2, -2, 0.1, 100);
+    camera.position.set(0, 0, 10);
+    camera.lookAt(0, 0, 0);
+    camera.updateMatrixWorld();
+
+    // The head box is about 0.31 m wide centred on x = 0. A 0.8 m monitor whose edge ends 0.05 m
+    // right of the head centre hides ~ a third of it, but not the centre point.
+    monitor.position.x = -0.4 - 0.05;
+    avatars.update(camera);
+    expect((monitor.material as MeshBasicMaterial).opacity).toBeCloseTo(0.35);
+
+    // A monitor that only grazes the head edge stays solid.
+    monitor.position.x = -0.4 - 0.15;
+    avatars.update(camera);
+    expect((monitor.material as MeshBasicMaterial).opacity).toBe(1);
 
     avatars.dispose();
   });
@@ -259,5 +281,20 @@ describe('CUSTOM-R1 assembled hand-off', () => {
     expect(assembledCalls).toBe(0);
     expect(avatars.seatKeys().get(1)).toBe('ciz');
     avatars.dispose();
+  });
+});
+
+describe('coveredFraction', () => {
+  const head = { minX: 0, maxX: 2, minY: 0, maxY: 2 };
+
+  it('is 1 when fully covered, 0 when apart or the box is empty', () => {
+    expect(coveredFraction(head, { minX: -1, maxX: 3, minY: -1, maxY: 3 })).toBe(1);
+    expect(coveredFraction(head, { minX: 3, maxX: 4, minY: 0, maxY: 2 })).toBe(0);
+    expect(coveredFraction({ minX: 1, maxX: 1, minY: 0, maxY: 2 }, head)).toBe(0);
+  });
+
+  it('is the share of the head area covered', () => {
+    expect(coveredFraction(head, { minX: 1, maxX: 5, minY: -1, maxY: 3 })).toBeCloseTo(0.5);
+    expect(coveredFraction(head, { minX: 1, maxX: 5, minY: 1, maxY: 3 })).toBeCloseTo(0.25);
   });
 });

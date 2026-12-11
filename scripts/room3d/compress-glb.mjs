@@ -18,10 +18,7 @@
  * stream, which compresses far better than ~900 tiny buffers:
  *   POSITION   float32 x3, exponential filter, 22 mantissa bits (< 0.01 mm)
  *   NORMAL     int16 normalized x3 (+pad), octahedral filter, 16 bits
- *   COLOR_0, TEXCOORD_0: float32, lossless (texel centres must not move);
- *     exception: COLOR_0 of files under a `diorama/` folder keeps 10 mantissa
- *     bits (DIORAMA_COLOUR_BITS), which packs the baked light far better
- *     (room.glb 2.21 -> 1.91 MB) with a largest on-screen colour step of 2/255
+ *   COLOR_0, TEXCOORD_0: float32, lossless (texel centres must not move)
  *   indices    lossless triangle codec
  * Every stream is decoded again and compared with the source before the file
  * is written; the script aborts without touching the file when a stream is off.
@@ -33,30 +30,9 @@ import path from 'node:path';
 import { MeshoptEncoder } from 'meshoptimizer/encoder';
 import { MeshoptDecoder } from 'meshoptimizer/decoder';
 
-// 22 bits: 24 overflows the exponent range of the diorama's baked room.
+// 22 bits: 24 overflows the exponent range of a baked room.
 const POSITION_BITS = Number(process.env.POSITION_BITS ?? 22);
 const NORMAL_BITS = Number(process.env.NORMAL_BITS ?? 16);
-// Diorama only: float32 vertex colours keep this many mantissa bits (the
-// others are zeroed before meshopt, which then packs the repeated high bytes
-// far better). 23 = lossless. Habbo colours stay exact: its materials are
-// matched against a palette. 10 bits is a step of 1/1024 of the value, well
-// under one 8-bit display level.
-const DIORAMA_COLOUR_BITS = Number(process.env.DIORAMA_COLOUR_BITS ?? 10);
-
-/** Zero the low mantissa bits of float32 values (in place), keeping `bits`. */
-function truncateMantissa(floats, bits) {
-  if (bits >= 23) {
-    return floats;
-  }
-  const words = new Uint32Array(floats.buffer, floats.byteOffset, floats.length);
-  const mask = (0xffffffff << (23 - bits)) >>> 0;
-  const half = 1 << (22 - bits);
-  for (let i = 0; i < words.length; i += 1) {
-    // Round to nearest (a carry into the exponent is the right answer).
-    words[i] = ((words[i] + half) & mask) >>> 0;
-  }
-  return floats;
-}
 
 const COMPONENT = {
   5120: { size: 1, array: Int8Array },
@@ -297,9 +273,6 @@ async function compress(file, { checkOnly }) {
       for (const { index } of stream.accessors) {
         const data = readAccessor(json, bin, index);
         const count = json.accessors[index].count;
-        if (plan.kind === 'plain-COLOR_0' && plan.componentType === 5126 && /[\\/]diorama[\\/]/.test(file)) {
-          truncateMantissa(data, DIORAMA_COLOUR_BITS);
-        }
         const raw = new Uint8Array(data.buffer, data.byteOffset, data.byteLength);
         for (let i = 0; i < count; i += 1) {
           decoded.set(raw.subarray(i * rowBytes, (i + 1) * rowBytes), (element + i) * plan.stride);

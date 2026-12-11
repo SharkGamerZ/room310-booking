@@ -1,21 +1,16 @@
 /**
  * What the room needs to show saved looks (task E4). T20: independent of the editor flag, because
- * the habbo people are always assembled from looks. A no-op for the diorama theme, which keeps
- * its baked people.
+ * the people are always assembled from looks.
  */
 
 import type { AvatarLooks } from '../room3d/avatar';
-import type { RoomTheme } from '../room3d/theme';
 
 /**
  * Extra `mountRoom` options: the habbo people assembled from parts, drawn from the looks store
  * (repo defaults plus saved overrides). The defaults and the overrides are fetched first so the
  * first frame already has the right people.
  */
-export async function roomLooksOptions(
-  theme: RoomTheme
-): Promise<{ assembled?: boolean; looks?: AvatarLooks }> {
-  if (theme !== 'habbo') return {};
+export async function roomLooksOptions(): Promise<{ assembled?: boolean; looks?: AvatarLooks }> {
   const { looks } = await import('./store');
   await Promise.all([looks.loadDefaults(), looks.refresh()]);
   return { assembled: true, looks };

@@ -3,8 +3,9 @@
  * roster have fixed slots so no two neighbours look alike; any other name falls
  * back to a hash. Colours are CSS variables (--pc0 .. --pc10 in app.css, light
  * and dark) and every use also shows the name or the initial, never colour
- * alone. None is red or pink: red is "yours" on the plan. De Sensi and
- * Pontarelli are visitors, not members, and have no colour.
+ * alone. None is red or pink: red is "yours" on the plan. Pontarelli, a visitor,
+ * has the one slot no member uses (4, Emerald) so he no longer lands on a hash
+ * colour that matches Francesco. De Sensi, the other visitor, still hashes.
  */
 export const PERSON_COLOR_COUNT = 11;
 
@@ -19,7 +20,8 @@ const ROSTER: Record<string, number> = {
   elia: 3,
   chiara: 8,
   taha: 2,
-  saverio: 6
+  saverio: 6,
+  pontarelli: 4
 };
 
 function hash(text: string): number {

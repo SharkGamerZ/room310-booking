@@ -6,7 +6,7 @@
  * z = 0 and the south wall at z = depth.
  *
  * The camera is orthographic with an azimuth of 45 + 90k degrees. The
- * elevation is a per-theme choice: habbo uses 30 degrees, diorama 35. The
+ * elevation is 30 degrees (the Habbo angle). The
  * frustum is one metre tall at zoom 1, so `fitZoom` returns a three.js camera
  * zoom.
  */
@@ -20,17 +20,13 @@ export type WallSide = 'n' | 'e' | 's' | 'w';
 /** Habbo camera elevation: exactly 30 degrees. */
 export const HABBO_ELEVATION = (30 * Math.PI) / 180;
 
-/** Diorama camera elevation: 35 degrees. */
-export const DIORAMA_ELEVATION = (35 * Math.PI) / 180;
-
 /** Fallback elevation for callers that do not pass a theme. */
 export const ELEVATION = HABBO_ELEVATION;
 
 /**
- * Top of the theme glbs used for framing. Since the 2026-12-09 model round the
- * habbo walls stand at the real 2.90 m (the ceiling step over the door wall
- * needs them; caps reach 2.93 m). The diorama still tops out at 2.56 m and is
- * framed a little smaller than before.
+ * Top of the room glb used for framing. Since the 2026-12-09 model round the
+ * walls stand at the real 2.90 m (the ceiling step over the door wall
+ * needs them; caps reach 2.93 m).
  */
 export const MODEL_HEIGHT = 2.93;
 

@@ -5,13 +5,13 @@
  * comes back here as a texture on a plane laid just over the board face. The
  * layer also owns the click target and the hover frame.
  *
- * Both theme glbs already paint a board (frame, tray, a few formulas and
+ * The room glb already paints a board (frame, tray, a few formulas and
  * magnets). While nobody has drawn on the shared board that painted board stays
  * as it is; a drawing covers the face, and the frame, tray and magnets stay
  * around it.
  *
  * Coordinates are the three.js room frame (metres, y up, north wall interior
- * at z = 0.04): the same numbers as the board in the habbo export.
+ * at z = 0.04): the same numbers as the board in the room export.
  */
 
 import {
@@ -61,7 +61,7 @@ export type BoardImage = HTMLImageElement | HTMLCanvasElement | OffscreenCanvas;
 
 export interface WhiteboardLayer {
   readonly group: Group;
-  /** Show a drawing, or null to go back to the painted (habbo) / blank (diorama) board. */
+  /** Show a drawing, or null to go back to the painted board. */
   setImage(source: BoardImage | null): void;
   hasImage(): boolean;
   setView(k: ViewIndex): void;
@@ -158,8 +158,17 @@ export function createWhiteboardLayer(parent: Object3D): WhiteboardLayer {
     }
     faceMaterial.map = texture;
     faceMaterial.needsUpdate = true;
-    face.visible = texture !== null;
+    syncFace();
     previous?.dispose();
+  }
+
+  /**
+   * The drawing plane shows only with a drawing AND with the north wall full height. In the
+   * views where that wall is a near wall the glb swaps it for a 12 cm stub; a plane left
+   * visible there floats in mid-air over the people at the north desks.
+   */
+  function syncFace(): void {
+    face.visible = texture !== null && live;
   }
 
   function setView(k: ViewIndex): void {
@@ -167,6 +176,7 @@ export function createWhiteboardLayer(parent: Object3D): WhiteboardLayer {
     if (!live) {
       hover.visible = false;
     }
+    syncFace();
   }
 
   function setHover(on: boolean): void {

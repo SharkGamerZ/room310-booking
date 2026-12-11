@@ -1,23 +1,50 @@
 /**
- * Feature flags. The 3D room ships later: while SHOW_ROOM_3D is false the
- * Room/Plan toggle is hidden, the 2D plan is the only view and the RoomView
- * chunk is never requested.
+ * Feature flags.
  *
- * Preview: open the app with ?room3d=1 to turn the 3D room on in this browser
- * (remembered), ?room3d=0 to turn it off again. Everyone else keeps the 2D plan.
+ * SHOW_ROOM_3D: the 3D (Habbo) room is on for everybody and is the default view; the 2D
+ * Plan toggle stays, and a browser without WebGL2 falls back to the plan on its own.
+ * Per browser opt-out: ?room3d=0 turns the 3D room off in this browser (remembered),
+ * ?room3d=1 turns it back on.
  */
-function previewFlag(): boolean {
+const ROOM3D_KEY = 'room310.room3d';
+
+/** The flag from the query string and a storage (null when storage is unavailable). Pure, for tests. */
+export function resolveRoom3dFlag(
+  search: string,
+  storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null
+): boolean {
+  let param: string | null = null;
   try {
-    const param = new URLSearchParams(window.location.search).get('room3d');
-    if (param === '1') localStorage.setItem('room310.room3d', '1');
-    if (param === '0') localStorage.removeItem('room310.room3d');
-    return localStorage.getItem('room310.room3d') === '1';
+    param = new URLSearchParams(search).get('room3d');
   } catch {
-    return false;
+    // An unreadable query string is no choice at all.
+  }
+  try {
+    if (param === '0') storage?.setItem(ROOM3D_KEY, '0');
+    if (param === '1') storage?.removeItem(ROOM3D_KEY);
+  } catch {
+    // Private mode: the choice still holds for this page load.
+  }
+  if (param === '0') return false;
+  if (param === '1') return true;
+  try {
+    return storage?.getItem(ROOM3D_KEY) !== '0';
+  } catch {
+    return true;
   }
 }
 
-export const SHOW_ROOM_3D: boolean = typeof window !== 'undefined' && previewFlag();
+function room3dFlag(): boolean {
+  let storage: Storage | null = null;
+  try {
+    storage = window.localStorage;
+  } catch {
+    // Blocked storage: use the default.
+  }
+  return resolveRoom3dFlag(window.location.search, storage);
+}
+
+export const SHOW_ROOM_3D: boolean = typeof window !== 'undefined' && room3dFlag();
 
 /**
  * CUSTOM-E4 (1/22): the character editor ("Edit my character", the admin Characters

@@ -1253,8 +1253,7 @@ export async function buildDay(
     // ?avatarScale=1 reproduces the old single art grid for before/after shots.
     avatarScale: Number(
       new URLSearchParams(window.location.search).get('avatarScale') ?? config.avatarScale
-    ),
-    antialias: false
+    )
   });
   const avatars = createAvatarLayer({
     room,

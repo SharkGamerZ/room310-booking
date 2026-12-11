@@ -52,14 +52,6 @@ describe('hair material flag', () => {
     expect(hairMaterial.userData.hair).toBe(true);
   });
 
-  it('does not add the pixel flag for the diorama theme', () => {
-    const root = new Group();
-    const hair = mesh('hair-h-mat', 0);
-    root.add(hair);
-    applyThemeMaterials(root, 'diorama');
-    expect(hair.geometry.getAttribute('aHair')).toBeUndefined();
-  });
-
   it('keeps an existing flag when marking shared geometry', () => {
     const geometry = new BoxGeometry(1, 1, 1);
     markHairGeometry(geometry, true);

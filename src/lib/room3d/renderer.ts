@@ -32,13 +32,6 @@ import {
   viewAzimuth,
   type ViewIndex
 } from './camera';
-import {
-  QualityGovernor,
-  pickInitialTier,
-  type QualitySetting,
-  type QualityTier
-} from './quality';
-import type { DioramaPost, DioramaPostOptions } from './diorama-post';
 import type { PixelPass, PixelPassOptions } from './pixel-pass';
 import { roomSpec, type RoomSpec } from './spec';
 import { WHITEBOARD_HIT_NAME } from './whiteboard';
@@ -46,35 +39,23 @@ import { WHITEBOARD_HIT_NAME } from './whiteboard';
 export interface RoomRendererOptions {
   palette: number[];
   reducedMotion: boolean;
-  /** Camera elevation in radians, from the active theme. */
+  /** Camera elevation in radians. */
   elevation: number;
-  /** Habbo draws through the pixel pass; diorama renders plainly. */
+  /** Draw through the pixel pass (false renders plainly: tests only). */
   pixelPass: boolean;
   /**
-   * Factory of the pixel pass. Passed only for habbo, which loads it with a
-   * dynamic import so the diorama never downloads the pixel-art shaders.
+   * Factory of the pixel pass, loaded with a dynamic import so the shaders stay
+   * out of the entry chunk.
    */
   createPixelPass?: (
     renderer: WebGLRenderer,
     palette: number[],
     options: PixelPassOptions
   ) => PixelPass;
-  /** Snap the pixel pass to the palette. Off for habbo's glb colours. */
+  /** Snap the pixel pass to the palette. Off for the glb colours. */
   snapPalette?: boolean;
-  /** Art-grid refinement for the people (pixel pass only), from the theme. */
+  /** Art-grid refinement for the people (pixel pass only). */
   avatarScale?: number;
-  /** Plain-render antialiasing, from the active theme. */
-  antialias: boolean;
-  /**
-   * Factory of the diorama post chain (bloom, tilt-shift, MSAA target) with
-   * its quality tiers. Passed only for the diorama, which loads it with a
-   * dynamic import; habbo has the pixel pass instead and never loads it.
-   */
-  createPost?: (renderer: WebGLRenderer, options: DioramaPostOptions) => DioramaPost;
-  /** Quality setting for the post chain; 'auto' picks from the device. */
-  quality?: QualitySetting;
-  /** Called when the chain changes tier (auto-degrade or the user's choice). */
-  onQualityChange?: (tier: QualityTier) => void;
   /** Upper bound for the device pixel ratio (default 3). The wall display passes 1. */
   maxPixelRatio?: number;
   /** Hard cap on drawn frames per second (default: none). The wall display passes 30. */
@@ -94,10 +75,6 @@ export interface RoomRenderer {
   isTurning(): boolean;
   /** Called before every draw, after the camera has been updated. */
   setBeforeRender(cb: ((camera: OrthographicCamera) => void) | null): void;
-  /** Change the diorama quality tier; 'auto' re-runs the device guess. */
-  setQuality(setting: QualitySetting): void;
-  /** Current diorama tier, or null without a post chain. */
-  quality(): QualityTier | null;
   /**
    * `cb` receives seconds and returns the milliseconds until its next tick,
    * or null when nothing animates (the loop then parks until the next
@@ -159,13 +136,13 @@ export function createRoomRenderer(
 
   const renderer = new WebGLRenderer({
     canvas,
-    antialias: options.antialias,
+    antialias: false,
     alpha: false,
     powerPreference: 'high-performance'
   });
   renderer.outputColorSpace = SRGBColorSpace;
   // Vertex colours and material colours are authored linear; tone mapping
-  // would grey them, and the diorama preview is a plain Standard view.
+  // would grey them.
   renderer.toneMapping = NoToneMapping;
   renderer.toneMappingExposure = 1;
   renderer.setClearColor(0x000000, 1);
@@ -180,30 +157,6 @@ export function createRoomRenderer(
         avatarScale: options.avatarScale ?? 1
       })
     : null;
-
-  const hints = () => ({
-    width: canvas.clientWidth || 1280,
-    height: canvas.clientHeight || 800,
-    dpr: window.devicePixelRatio || 1,
-    cores: typeof navigator === 'undefined' ? undefined : navigator.hardwareConcurrency,
-    coarsePointer:
-      typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches,
-    deviceMemory:
-      typeof navigator === 'undefined'
-        ? undefined
-        : (navigator as Navigator & { deviceMemory?: number }).deviceMemory
-  });
-  const startTier: QualityTier =
-    options.quality && options.quality !== 'auto'
-      ? options.quality
-      : pickInitialTier(hints());
-  const post: DioramaPost | null =
-    options.createPost && !pixelPassEnabled
-      ? options.createPost(renderer, { quality: startTier })
-      : null;
-  const governor = post ? new QualityGovernor(startTier) : null;
-  let autoQuality = !options.quality || options.quality === 'auto';
-  let lastLoopAt = 0;
 
   const elevation = options.elevation;
   const camera = new OrthographicCamera(-0.5, 0.5, 0.5, -0.5, 0.1, 100);
@@ -299,8 +252,6 @@ export function createRoomRenderer(
     beforeRender?.(camera);
     if (pixelPass) {
       pixelPass.render(currentScene, camera);
-    } else if (post) {
-      post.render(currentScene, camera);
     } else {
       renderer.render(currentScene, camera);
     }
@@ -346,7 +297,6 @@ export function createRoomRenderer(
     running = false;
     rafId = 0;
     if (paused()) {
-      lastLoopAt = 0;
       return;
     }
 
@@ -360,19 +310,6 @@ export function createRoomRenderer(
       }, Math.max(1, frameCapMs - (now - lastDrawAt)));
       return;
     }
-
-    // Frame time while a turn animation runs at full rate feeds the
-    // auto-degrade governor (idle frames are throttled and say nothing).
-    if (governor && autoQuality && turn && lastLoopAt > 0) {
-      const next = governor.feed(now - lastLoopAt);
-      if (next && post) {
-        post.setQuality(next);
-        options.onQualityChange?.(next);
-        resizeToQuality();
-        dirty = true;
-      }
-    }
-    lastLoopAt = turn ? now : 0;
 
     let needsRender = dirty;
     dirty = false;
@@ -429,38 +366,13 @@ export function createRoomRenderer(
     viewportArtPx = artPx;
     pixelRatio = nextPixelRatio;
 
-    if (post) {
-      post.resize(width, height, nextPixelRatio);
-    } else {
-      renderer.setPixelRatio(pixelRatio);
-      renderer.setSize(width, height, false);
-    }
+    renderer.setPixelRatio(pixelRatio);
+    renderer.setSize(width, height, false);
     baseZoom = roomZoom(spec, width, height, elevation, controlReserve);
     frameOffset = roomContentOffset(width, height, controlReserve) / (baseZoom * height);
     updateProjection();
     pixelPass?.resize(width, height, artPx);
     requestFrame();
-  }
-
-  /** Re-apply the canvas size after the tier changed the pixel-ratio cap. */
-  function resizeToQuality(): void {
-    if (!post) {
-      return;
-    }
-    post.resize(viewportWidth, viewportHeight, pixelRatio);
-    requestFrame();
-  }
-
-  function setQuality(setting: QualitySetting): void {
-    if (!post || !governor) {
-      return;
-    }
-    autoQuality = setting === 'auto';
-    const tier = setting === 'auto' ? pickInitialTier(hints()) : setting;
-    governor.set(tier);
-    post.setQuality(tier);
-    options.onQualityChange?.(tier);
-    resizeToQuality();
   }
 
   function nearestTurn(from: number, to: number): number {
@@ -634,7 +546,6 @@ export function createRoomRenderer(
     beforeRender = null;
     currentScene = null;
     pixelPass?.dispose();
-    post?.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
   }
@@ -648,8 +559,6 @@ export function createRoomRenderer(
     requestFrame,
     isTurning: () => turn !== null,
     setBeforeRender,
-    setQuality,
-    quality: () => post?.quality ?? null,
     startIdle,
     dispose
   };

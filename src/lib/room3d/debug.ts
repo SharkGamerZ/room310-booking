@@ -7,12 +7,11 @@
  * in `design-shots/room3d/`.
  *
  * Query parameters:
- *   theme=habbo|diorama  pick the room theme (default habbo)
  *   view=<0..3>          turn the room
  *   zoom=<1..3>          close up, centred on seat `zoomseat` (default 2)
  *   zoomseat=<1..10>     seat the close-up centres on
  *   seats=real           the owner's usual seat map (seat 9 empty)
- *   quality=<tier>       diorama quality tier: high, medium or low
+ *   board=1             draw a demo drawing on the shared whiteboard (the face plane)
  *   hour=<8..20>         time of day (light, sun patch, sky, evening glow)
  *   date=YYYY-MM-DD      shown date (December: tree, snow, tree lights)
  *   motion=1             keep animations on (default off for stills)
@@ -25,11 +24,10 @@
 import { Vector3 } from 'three';
 import type { Occupant } from '../occupancy';
 import { fitZoom, viewAzimuth, type ViewIndex } from './camera';
-import { parseQuality } from './quality';
 import { mountRoom } from './index';
 import type { SeatDiscState } from './scene';
 import { roomSpec } from './spec';
-import { ROOM_THEMES, isRoomTheme, type RoomTheme } from './theme';
+import { ROOM_THEMES } from './theme';
 
 declare global {
   interface Window {
@@ -39,8 +37,8 @@ declare global {
 }
 
 const params = new URLSearchParams(window.location.search);
-const requestedTheme = params.get('theme');
-const theme: RoomTheme = isRoomTheme(requestedTheme) ? requestedTheme : 'habbo';
+const theme = 'habbo';
+const boardDemo = params.get('board') === '1';
 
 const requested = Number(params.get('view') ?? '0');
 const view = (Number.isFinite(requested)
@@ -167,6 +165,33 @@ function centreOnSeat(
   room.pan(-delta.dot(right) / worldPerPixel, delta.dot(up) / worldPerPixel);
 }
 
+/** A stand-in for a saved drawing: ink scribbles on white, same ratio as the board. */
+function demoBoardImage(): HTMLCanvasElement {
+  const board = document.createElement('canvas');
+  board.width = 1000;
+  board.height = 645;
+  const context = board.getContext('2d');
+  if (context) {
+    context.fillStyle = '#ffffff';
+    context.fillRect(0, 0, board.width, board.height);
+    context.lineWidth = 8;
+    context.lineCap = 'round';
+    context.strokeStyle = '#1d4ed8';
+    context.beginPath();
+    context.moveTo(80, 120);
+    context.bezierCurveTo(300, 20, 500, 220, 900, 100);
+    context.stroke();
+    context.strokeStyle = '#dc2626';
+    context.beginPath();
+    context.moveTo(120, 320);
+    context.lineTo(880, 360);
+    context.moveTo(200, 500);
+    context.bezierCurveTo(400, 400, 600, 600, 840, 480);
+    context.stroke();
+  }
+  return board;
+}
+
 async function main(): Promise<void> {
   const canvas = document.getElementById('room');
   if (!(canvas instanceof HTMLCanvasElement)) {
@@ -177,13 +202,15 @@ async function main(): Promise<void> {
     theme,
     view,
     zoom,
-    quality: parseQuality(params.get('quality')),
     reducedMotion: !motion,
     timeScale: Number.isFinite(slow) && slow > 0 ? 1 / slow : 1
   });
 
   room.setSeatStates(new Map(DEMO_STATES));
   room.setSelected(3);
+  if (boardDemo) {
+    await room.setWhiteboard(demoBoardImage());
+  }
   room.setDate(dateParam);
   if (hourParam !== null) {
     room.setHour(hourParam);

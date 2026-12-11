@@ -51,6 +51,14 @@ describe('people colours', () => {
     expect(slots.every((slot) => slot >= 0 && slot < PERSON_COLOR_COUNT)).toBe(true);
   });
 
+  it('gives Pontarelli a fixed slot of his own, not a hash that lands on a member', () => {
+    const members = ['Lorenzo', 'Andrea', 'Marco', 'Francesco', 'Vladimiro', 'Matteo', 'Elia', 'Chiara', 'Taha', 'Saverio'];
+    const slot = colorSlot('Pontarelli');
+    expect(slot).toBe(4);
+    expect(colorSlot('pontarelli')).toBe(slot);
+    expect(members.map((name) => colorSlot(name))).not.toContain(slot);
+  });
+
   it('is stable, case-blind, and treats Ciz as Francesco', () => {
     expect(colorSlot('ELIA')).toBe(colorSlot('Elia'));
     expect(colorSlot('Ciz')).toBe(colorSlot('Francesco'));

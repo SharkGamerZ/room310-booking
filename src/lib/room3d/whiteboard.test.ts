@@ -57,6 +57,26 @@ describe('whiteboard layer', () => {
     expect(parent.children).toHaveLength(0);
   });
 
+  it('hides the drawing plane in the views where the north wall is a near wall', () => {
+    // Regression: the plane floated over the people at the north desks (Lorenzo half covered)
+    // in the views where the wall is cut to its 12 cm stub.
+    const layer = createWhiteboardLayer(new Group());
+    const face = layer.group.getObjectByName('whiteboard-face') as Mesh;
+    layer.setImage(fakeImage);
+    for (const k of [0, 1, 2, 3] as const) {
+      layer.setView(k);
+      expect(face.visible, `view ${k}`).toBe(boardVisibleInView(k));
+    }
+    // A drawing that arrives while a near-wall view is shown stays hidden until the turn.
+    layer.setView(2);
+    layer.setImage(null);
+    layer.setImage(fakeImage);
+    expect(face.visible).toBe(false);
+    layer.setView(0);
+    expect(face.visible).toBe(true);
+    layer.dispose();
+  });
+
   it('adds only the drawing face and the click target, no second board', () => {
     const layer = createWhiteboardLayer(new Group());
     expect(layer.group.getObjectByName('whiteboard-frame')).toBeUndefined();

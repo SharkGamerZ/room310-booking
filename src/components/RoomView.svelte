@@ -14,11 +14,6 @@
     type Point
   } from '../lib/room3d/view-state';
   import {
-    readStoredTheme,
-    storeTheme,
-    type RoomTheme
-  } from '../lib/room3d/theme';
-  import {
     seatAccessibleLabel,
     type SeatViewData
   } from '../lib/seat-view';
@@ -55,9 +50,6 @@
   let lastTurnAt: number | null = null;
   let zoom = initial.zoom;
   let view = $state<ViewIndex>(initial.view);
-  let theme = $state<RoomTheme>(
-    typeof window === 'undefined' ? 'habbo' : readStoredTheme()
-  );
   let mountSeq = 0;
   let boardOpen = $state(false); // WHITEBOARD (2/5)
 
@@ -278,14 +270,6 @@
     }
   }
 
-  function selectTheme(next: RoomTheme): void {
-    if (next === theme) return;
-    theme = next;
-    storeTheme(next);
-    hover = null;
-    room?.setHover(null);
-  }
-
   $effect(() => {
     if (!room) return;
     room.setSeatStates(
@@ -300,11 +284,9 @@
   // CUSTOM-E4 (12/22): the week payload carries looksRev; when it moves the looks store refetches.
   $effect(() => noteWeekLooks(week));
 
-  // One mount per theme. Svelte recreates the keyed canvas so the diorama gets
-  // a fresh antialiased WebGL context; the view and zoom survive the switch.
+  // One mount per canvas.
   $effect(() => {
     const element = canvas;
-    const wantedTheme = theme;
     if (!element) return;
 
     let cancelled = false;
@@ -315,10 +297,9 @@
     void (async () => {
       try {
         const { mountRoom } = await import('../lib/room3d/index');
-        const roomLooks = await roomLooksOptions(wantedTheme); // CUSTOM-E4 (10/22): saved looks (T20: habbo always)
+        const roomLooks = await roomLooksOptions(); // CUSTOM-E4 (10/22): saved looks (T20: always)
         const mounted = await mountRoom(element, {
           reducedMotion,
-          theme: wantedTheme,
           view: startView,
           zoom: startZoom,
           ...roomLooks // CUSTOM-E4 (11/22)
@@ -374,20 +355,18 @@
   </ul>
 
   <div class="room-stage">
-    {#key theme}
-      <canvas
-        class="room-canvas"
-        bind:this={canvas}
-        aria-hidden="true"
-        onpointerdown={onPointerDown}
-        onpointermove={onPointerMove}
-        onpointerup={onPointerUp}
-        onpointercancel={onPointerCancel}
-        onpointerleave={onPointerLeave}
-        onwheel={onWheel}
-        oncontextmenu={(event) => event.preventDefault()}
-      ></canvas>
-    {/key}
+    <canvas
+      class="room-canvas"
+      bind:this={canvas}
+      aria-hidden="true"
+      onpointerdown={onPointerDown}
+      onpointermove={onPointerMove}
+      onpointerup={onPointerUp}
+      onpointercancel={onPointerCancel}
+      onpointerleave={onPointerLeave}
+      onwheel={onWheel}
+      oncontextmenu={(event) => event.preventDefault()}
+    ></canvas>
 
     {#if !ready}
       <p class="room-loading" role="status">Loading the room…</p>
@@ -406,28 +385,6 @@
     {/if}
 
     <div class="room-turn-controls">
-      <div class="room-style-toggle" role="group" aria-label="Room style">
-        <button
-          class="room-style-button"
-          class:active={theme === 'habbo'}
-          type="button"
-          aria-pressed={theme === 'habbo'}
-          disabled={!ready}
-          onclick={() => selectTheme('habbo')}
-        >
-          Pixel
-        </button>
-        <button
-          class="room-style-button"
-          class:active={theme === 'diorama'}
-          type="button"
-          aria-pressed={theme === 'diorama'}
-          disabled={!ready}
-          onclick={() => selectTheme('diorama')}
-        >
-          3D
-        </button>
-      </div>
       <button
         class="room-turn"
         type="button"

@@ -23,7 +23,6 @@ import type { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { Occupant } from '../occupancy';
 import { personFirstName, type NameAnchor } from './labels';
 import { applyThemeMaterials } from './materials';
-import { restoreToonHooks } from './toon-registry';
 import { PERSON_BATCH_OPTIONS, batchStaticMeshes } from './batch';
 import type { IdleActivity } from './idle-schedule';
 import {
@@ -93,7 +92,7 @@ export function avatarKey(
 /**
  * CUSTOM-R1 / T20: the habbo people are assembled from character parts. The per-person glbs
  * (`people/`, `standing/`) now live in `archive/legacy-people/` and the app no longer loads them,
- * so there is no switch left: the habbo theme always assembles, the diorama keeps its baked people.
+ * so there is no switch left: the room always assembles.
  */
 export const USE_ASSEMBLED_PEOPLE = true;
 
@@ -407,7 +406,6 @@ function cloneMaterials(root: Object3D): void {
       return cached;
     }
     const next = source.clone();
-    restoreToonHooks(next);
     cache.set(source, next);
     return next;
   }
@@ -477,15 +475,22 @@ interface GhostNode {
   ghostOpacity: number;
   /** Fraction of the projected box ignored on each side when testing heads. */
   inset: number;
+  /** Share of a head's projected box the (inset) node must hide to ghost. */
+  cover: number;
 }
 
 /**
  * The habbo coat rack fades lightly, and only when a head sits behind its
- * core: its bounding box is loose. The diorama keeps the rack and its
- * jackets solid (a half-transparent toy looks broken in close-ups); the
- * monitors and laptops still fade there.
+ * core: its bounding box is loose.
  */
-const COAT_RACK_GHOST = { opacity: 0.62, inset: 0.24 } as const;
+const COAT_RACK_GHOST = { opacity: 0.62, inset: 0.24, cover: 0.3 } as const;
+
+/**
+ * A monitor or laptop also fades when it hides this share of a head's projected box, not only
+ * when the head centre sits behind it: a screen that covers half a face but not its centre point
+ * used to stay solid.
+ */
+export const HEAD_COVER_FRACTION = 0.2;
 
 /**
  * Optional extras the lazy room life plugs in (pop-in, shrink-out, hover lift,
@@ -566,9 +571,9 @@ export interface AvatarLayer {
 export const GHOST_EXTRA_NODES = ['coat-rack'] as const;
 
 /** Every monitor-<seat> and laptop-<seat> node of the room, plus the extras. */
-function collectGhostNodes(root: Object3D, theme: RoomTheme): Object3D[] {
+function collectGhostNodes(root: Object3D): Object3D[] {
   const nodes: Object3D[] = [];
-  for (const name of theme === 'diorama' ? [] : GHOST_EXTRA_NODES) {
+  for (const name of GHOST_EXTRA_NODES) {
     const node = root.getObjectByName(name);
     if (node) {
       nodes.push(node);
@@ -585,9 +590,9 @@ function collectGhostNodes(root: Object3D, theme: RoomTheme): Object3D[] {
   return nodes;
 }
 
-function prepareGhosts(root: Object3D, theme: RoomTheme): GhostNode[] {
+function prepareGhosts(root: Object3D): GhostNode[] {
   const ghosts: GhostNode[] = [];
-  for (const node of collectGhostNodes(root, theme)) {
+  for (const node of collectGhostNodes(root)) {
     const materials = new Map<Material, GhostMaterialState>();
     node.traverse((object) => {
       const mesh = object as Mesh;
@@ -621,7 +626,8 @@ function prepareGhosts(root: Object3D, theme: RoomTheme): GhostNode[] {
         materials: [...materials.values()],
         ghosted: false,
         ghostOpacity: rack ? COAT_RACK_GHOST.opacity : 0.35,
-        inset: rack ? COAT_RACK_GHOST.inset : 0
+        inset: rack ? COAT_RACK_GHOST.inset : 0,
+        cover: rack ? COAT_RACK_GHOST.cover : HEAD_COVER_FRACTION
       });
     }
   }
@@ -632,6 +638,8 @@ interface ScreenPoint {
   x: number;
   y: number;
   z: number;
+  /** Projected box of the head, when the rig has a head node. */
+  rect: ScreenRect | null;
 }
 
 interface ScreenRect {
@@ -678,6 +686,20 @@ function projectBox(
   return { minX, maxX, minY, maxY, centerZ: (minZ + maxZ) / 2 };
 }
 
+/** Share of `inner`'s area that `outer` covers on screen, 0 to 1. */
+export function coveredFraction(
+  inner: Pick<ScreenRect, 'minX' | 'maxX' | 'minY' | 'maxY'>,
+  outer: Pick<ScreenRect, 'minX' | 'maxX' | 'minY' | 'maxY'>
+): number {
+  const area = (inner.maxX - inner.minX) * (inner.maxY - inner.minY);
+  if (!(area > 0)) {
+    return 0;
+  }
+  const width = Math.min(inner.maxX, outer.maxX) - Math.max(inner.minX, outer.minX);
+  const height = Math.min(inner.maxY, outer.maxY) - Math.max(inner.minY, outer.minY);
+  return width > 0 && height > 0 ? (width * height) / area : 0;
+}
+
 function looksMap(source: AvatarLooks | undefined): Record<string, Look> | null {
   if (!source) {
     return null;
@@ -713,11 +735,12 @@ interface WantedAvatar {
 
 export function createAvatarLayer(options: AvatarLayerOptions): AvatarLayer {
   const { room, theme, base, loader, reducedMotion, requestFrame } = options;
-  const assembled = options.assembled === true && theme === 'habbo';
+  const assembled = options.assembled === true;
   const avatars = new Map<number, AvatarEntry>();
   const templates = new Map<string, TemplateRecord>();
-  const ghosts = prepareGhosts(room.root, options.theme);
+  const ghosts = prepareGhosts(room.root);
   const headBox = new Box3();
+  const corner = new Vector3();
   const ghostBox = new Box3();
   const point = new Vector3();
   let generation = 0;
@@ -810,19 +833,17 @@ export function createAvatarLayer(options: AvatarLayerOptions): AvatarLayer {
           batchStaticMeshes(person.root, PERSON_BATCH_OPTIONS);
           return { object: person.scene, dispose: () => person.dispose() };
         }
-        // Baked glb path: the diorama theme (and tests). T20: habbo always has a look, the habbo
-        // baked glbs are archived (archive/legacy-people) and not asked for by the app.
+        // Baked glb path (tests only). T20: every person has a look, the baked glbs are
+        // archived (archive/legacy-people) and not asked for by the app.
         const gltf = await loader.loadAsync(`${base}people/${want.slug}.glb`);
         const template = gltf.scene;
         applyThemeMaterials(template, theme);
         // One mesh per flat-colour rig part instead of one per material: the
         // pixel pass draws every person twice per frame.
-        if (theme === 'habbo') {
-          batchStaticMeshes(
-            template.getObjectByName(`person-${want.slug}`) ?? template,
-            PERSON_BATCH_OPTIONS
-          );
-        }
+        batchStaticMeshes(
+          template.getObjectByName(`person-${want.slug}`) ?? template,
+          PERSON_BATCH_OPTIONS
+        );
         return { object: template };
       } catch {
         // Assets are produced separately; a missing person must not fail the room.
@@ -1086,9 +1107,11 @@ export function createAvatarLayer(options: AvatarLayerOptions): AvatarLayer {
     for (const entry of avatars.values()) {
       entry.root.updateMatrixWorld(true);
       const head = entry.rig.head?.node;
+      let headRect: ScreenRect | null = null;
       if (head) {
         headBox.setFromObject(head);
         headBox.getCenter(point);
+        headRect = projectBox(headBox, camera, corner);
       } else {
         headBox.setFromObject(entry.root);
         headBox.getCenter(point);
@@ -1096,7 +1119,7 @@ export function createAvatarLayer(options: AvatarLayerOptions): AvatarLayer {
       }
       const projected = point.clone().project(camera);
       entry.headTop.set(point.x, headBox.max.y, point.z);
-      heads.push({ x: projected.x, y: projected.y, z: projected.z });
+      heads.push({ x: projected.x, y: projected.y, z: projected.z, rect: headRect });
     }
 
     for (const ghost of ghosts) {
@@ -1105,7 +1128,7 @@ export function createAvatarLayer(options: AvatarLayerOptions): AvatarLayer {
       const rect = projectBox(ghostBox, camera, point);
       const padX = rect ? (rect.maxX - rect.minX) * ghost.inset : 0;
       const padY = rect ? (rect.maxY - rect.minY) * ghost.inset : 0;
-      const covered =
+      const centreBehind =
         rect !== null &&
         heads.some(
           (head) =>
@@ -1115,6 +1138,25 @@ export function createAvatarLayer(options: AvatarLayerOptions): AvatarLayer {
             head.y <= rect.maxY - padY &&
             head.z > rect.centerZ
         );
+      const core =
+        rect === null
+          ? null
+          : {
+              minX: rect.minX + padX,
+              maxX: rect.maxX - padX,
+              minY: rect.minY + padY,
+              maxY: rect.maxY - padY
+            };
+      const faceCovered =
+        rect !== null &&
+        core !== null &&
+        heads.some(
+          (head) =>
+            head.rect !== null &&
+            head.z > rect.centerZ &&
+            coveredFraction(head.rect, core) >= ghost.cover
+        );
+      const covered = centreBehind || faceCovered;
       setGhosted(ghost, covered);
     }
   }
