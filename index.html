@@ -26,6 +26,30 @@
         if (m) m.content = t === 'dark' ? '#131715' : '#EDE9E1';
       })();
     </script>
+    <script>
+      // Start the 3D room's model download now instead of after the app code has loaded (the room is the
+      // default view). Same conditions as the app: not when the room is switched off (?room3d=0 or the
+      // stored choice), not for a phone that last chose the plan or a data-saving / low-memory phone
+      // with no choice (src/lib/phone-view.ts). The URL must match src/lib/room3d/theme.ts.
+      (function () {
+        try {
+          var s = localStorage;
+          var param = /[?&]room3d=([01])\b/.exec(location.search);
+          var off = param ? param[1] === '0' : s.getItem('room310.room3d') === '0';
+          var phone = matchMedia('(max-width: 599px)').matches;
+          var view = s.getItem('room310.phoneView');
+          var c = navigator.connection;
+          var low = (c && c.saveData) || (typeof navigator.deviceMemory === 'number' && navigator.deviceMemory < 4);
+          if (off || (phone && (view === 'plan' || (view !== 'room' && low)))) return;
+          var l = document.createElement('link');
+          l.rel = 'preload';
+          l.as = 'fetch';
+          l.href = '/room3d/habbo/room.glb';
+          l.crossOrigin = 'anonymous';
+          document.head.appendChild(l);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="app"></div>

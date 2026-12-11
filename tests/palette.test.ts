@@ -107,8 +107,9 @@ describe.each(themes)('%s theme', (_name, t) => {
   });
 
   it('person colours: a 3 px outline that reads on the taken tile, white or dark initials, and never red', () => {
-    const slots = Array.from({ length: 11 }, (_, index) => get(`pc${index}`));
-    expect(new Set(slots).size).toBe(11);
+    // 11 hues a member can pick, plus Magenta and Slate for the two visitors
+    const slots = Array.from({ length: 13 }, (_, index) => get(`pc${index}`));
+    expect(new Set(slots).size).toBe(13);
     const hue = (value: string): number => {
       const [r, g, b] = rgb(value).map((c) => c / 255);
       const max = Math.max(r, g, b);

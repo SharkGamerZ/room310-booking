@@ -49,11 +49,14 @@ const DESKTOP_MIN_WIDTH = 600;
 
 /**
  * Phone stage framing (the 3D room fills the phone stage edge to edge, the
- * controls sit in a band at its bottom). The room is a diamond on screen, so
- * only about 0.4 m of empty floor tip and wall column per side can be cropped:
- * 1.06 of the canvas width fills the stage without cutting off a seat.
+ * controls sit in a band at its bottom). The room is a diamond on screen whose
+ * width is the same in all four views, so the width is what limits the zoom on
+ * a portrait phone: 0.98 of the canvas width shows the whole floor, left and
+ * right tips included, with about 1% of air on each side. (1.06, used until
+ * 2026-12-11, cut off a cupboard and a wall column at the edges.) Pinch and pan
+ * start from this framing.
  */
-export const PHONE_STAGE_MARGIN = 1.06;
+export const PHONE_STAGE_MARGIN = 0.98;
 
 /** Bottom band of the phone stage kept free for the turn buttons (44 px + 12 px air). */
 export const PHONE_STAGE_BAND_PX = 56;

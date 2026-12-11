@@ -75,9 +75,11 @@ import { registerHistoryRoutes } from './history';
 import {
   BOARD_HISTORY,
   BOARD_MAX_BYTES,
+  BOARD_VERSION_HEADER,
   base64ToBytes,
   bytesToBase64,
-  inspectBoardImage
+  inspectBoardImage,
+  parseBaseVersion
 } from './whiteboard';
 
 import { versionBody, type VersionVars } from './version';
@@ -1365,23 +1367,56 @@ app.put('/api/whiteboard', async (c) => {
   const check = inspectBoardImage(bytes);
   if (!check.ok) return fail(c, 400, check.code, check.reason);
 
+  // Optimistic concurrency: the client names the version it edited (0 = an empty board). If someone saved in
+  // between, nothing is written and the answer is 409 with the current board, so the client can reload it.
+  const base = parseBaseVersion(c.req.header(BOARD_VERSION_HEADER));
+  if (base === null) {
+    return fail(c, 400, 'bad_version', 'The board version is not a number.');
+  }
   const db = c.env.DB;
+  const changed = async () => {
+    const current = await db
+      .prepare(`${BOARD_LIST} ORDER BY s.id DESC LIMIT 1`)
+      .first<BoardRow>();
+    return fail(
+      c,
+      409,
+      'board_changed',
+      'Someone saved the board while you were drawing. The newest board is loaded again.',
+      { board: boardView(current) }
+    );
+  };
+
   const savedAt = nowIso();
-  await db.batch([
-    db
-      .prepare(
-        `INSERT INTO whiteboard_saves (person_id, saved_at, mime, bytes, image_base64)
-         VALUES (?, ?, ?, ?, ?)`
-      )
-      .bind(person.id, savedAt, check.mime, bytes.length, bytesToBase64(bytes)),
+  // The insert itself checks the version (one statement, so two saves cannot both pass); the event row
+  // is only written when the insert went through.
+  const insert =
+    base === undefined
+      ? db
+          .prepare(
+            `INSERT INTO whiteboard_saves (person_id, saved_at, mime, bytes, image_base64)
+             VALUES (?, ?, ?, ?, ?)`
+          )
+          .bind(person.id, savedAt, check.mime, bytes.length, bytesToBase64(bytes))
+      : db
+          .prepare(
+            `INSERT INTO whiteboard_saves (person_id, saved_at, mime, bytes, image_base64)
+             SELECT ?, ?, ?, ?, ?
+             WHERE (SELECT COALESCE(MAX(id), 0) FROM whiteboard_saves) = ?`
+          )
+          .bind(person.id, savedAt, check.mime, bytes.length, bytesToBase64(bytes), base);
+  const results = await db.batch([
+    insert,
     eventStatement(
       db,
       personEvent(c, person, {
         action: 'whiteboard_save',
         detail: { mime: check.mime, bytes: bytes.length }
-      })
+      }),
+      WHEN_PREVIOUS_CHANGED
     )
   ]);
+  if (base !== undefined && changesOf(results[0]) === 0) return changed();
   const row = await db
     .prepare(
       `SELECT id FROM whiteboard_saves WHERE person_id = ? AND saved_at = ?

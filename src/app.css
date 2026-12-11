@@ -72,6 +72,8 @@
      No red or pink, so none is read as "yours" (Sapienza red). Each is >= 3.4:1 on the taken tile
      (--s-taken) and carries white initials at 5.5:1. */
   --pc0: #886216; --pc1: #6C6C12; --pc2: #4D7413; --pc3: #177914; --pc4: #137849; --pc5: #137571; --pc6: #196F9A; --pc7: #2461DB; --pc8: #5555E3; --pc9: #7A46E1; --pc10: #9F27DC;
+  /* slots 11 and 12 belong to the two visitors (De Sensi, Pontarelli): Magenta and Slate, never picked, never hashed */
+  --pc11: #9E2B9E; --pc12: #566470;
   --pc-ink: #FFFFFF; --pc-ring: #FFFDF9;
 
   /* shape and motion */
@@ -202,6 +204,7 @@
 
 
   --pc0: #D8AD57; --pc1: #B9B92B; --pc2: #88C42E; --pc3: #36CE30; --pc4: #30CB83; --pc5: #2FC6C1; --pc6: #76BCDF; --pc7: #99B3E7; --pc8: #ADADEC; --pc9: #BEA8EB; --pc10: #D1A1E9;
+  --pc11: #EC78F0; --pc12: #A9B3BF;
   --pc-ink: #0F1A19; --pc-ring: #1B201E;
 
   --shadow-seat-hover: 0 4px 10px rgba(0, 0, 0, .32);

@@ -426,10 +426,16 @@ export const api = {
     return request<WhiteboardState>('/api/whiteboard');
   },
 
-  saveWhiteboard(image: Blob) {
+  /**
+   * Save the board. `baseVersion` is the version the drawing started from (0 = nobody had drawn yet): when
+   * someone saved in between, the worker answers 409 `board_changed` with the current board in `extra.board`.
+   */
+  saveWhiteboard(image: Blob, baseVersion?: number) {
+    const headers: Record<string, string> = { 'Content-Type': image.type || 'image/png' };
+    if (baseVersion !== undefined) headers['X-Board-Version'] = String(baseVersion);
     return request<WhiteboardState>('/api/whiteboard', {
       method: 'PUT',
-      headers: { 'Content-Type': image.type || 'image/png' },
+      headers,
       body: image
     });
   },
