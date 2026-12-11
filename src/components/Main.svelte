@@ -133,10 +133,11 @@
   let celebrate = $state<number | null>(null);
   let celebrateTimer: ReturnType<typeof setTimeout> | undefined;
   let showHelp = $state(false);
-  let weekTab = $state<'week' | 'people' | 'you'>('week');
+  let weekTab = $state<'week' | 'people' | 'you' | 'stats'>('week');
   let peoplePanel = $state<{ focusSearch: () => void } | null>(null);
   let PeoplePanelView = $state<PanelComponent | null>(null);
   let YouPanelView = $state<PanelComponent | null>(null);
+  let StatsPanelView = $state<PanelComponent | null>(null);
   let badges = $state<BadgesData['people'] | null>(null);
   /** Day the week being loaded will show (same weekday as now), so the chips move at once. */
   let targetDate = $state<string | null>(null);
@@ -1095,10 +1096,11 @@
   }
 
   /* ---------------- lazy panels and badges ---------------- */
-  async function ensurePanel(tab: 'people' | 'you'): Promise<void> {
+  async function ensurePanel(tab: 'people' | 'you' | 'stats'): Promise<void> {
     try {
       if (tab === 'people' && !PeoplePanelView) PeoplePanelView = (await import('./PeoplePanel.svelte')).default as unknown as PanelComponent;
       if (tab === 'you' && !YouPanelView) YouPanelView = (await import('./YouPanel.svelte')).default as unknown as PanelComponent;
+      if (tab === 'stats' && !StatsPanelView) StatsPanelView = (await import('./stats/OfficeStats.svelte')).default as unknown as PanelComponent;
     } catch (caught) {
       console.error('panel failed to load', caught);
     }
@@ -1451,8 +1453,8 @@
         </section>
 
         <section class="card info-card" aria-label="Week, people and you">
-          <div class="tabs" role="tablist" aria-label="Week, people and you">
-            {#each [['week', 'Week'], ['people', 'People'], ['you', 'You']] as [id, label]}
+          <div class="tabs four" role="tablist" aria-label="Week, people, you and stats">
+            {#each [['week', 'Week'], ['people', 'People'], ['you', 'You'], ['stats', 'Stats']] as [id, label]}
               <button type="button" role="tab" id={`dt-${id}`} aria-selected={weekTab === id} aria-controls="dt-panel" onclick={() => (weekTab = id as typeof weekTab)}>{label}</button>
             {/each}
           </div>
@@ -1478,6 +1480,8 @@
               </div>
             {:else if weekTab === 'you'}
               <div class="you-card">{#if YouPanelView}{@render youBlock(false)}{:else}<div class="panel-wait" aria-busy="true"></div>{/if}</div>
+            {:else if weekTab === 'stats'}
+              {#if StatsPanelView}<StatsPanelView {today} onOpenYou={() => (weekTab = 'you')} />{:else}<div class="panel-wait" aria-busy="true"></div>{/if}
             {:else}
               <div class="heat-card">
                 <p class="lead">People in each hour. Select a cell to show it on the map.</p>
@@ -1654,8 +1658,8 @@
             <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" /></svg>
           </button>
         </div>
-        <div class="tabs" role="tablist" aria-label="Week sheet">
-          {#each [['week', 'Week'], ['people', 'People'], ['you', 'You']] as [id, label]}
+        <div class="tabs four" role="tablist" aria-label="Week sheet">
+          {#each [['week', 'Week'], ['people', 'People'], ['you', 'You'], ['stats', 'Stats']] as [id, label]}
             <button type="button" role="tab" id={`wt-${id}`} aria-selected={weekTab === id} aria-controls="wt-panel" onclick={() => (weekTab = id as typeof weekTab)}>{label}</button>
           {/each}
         </div>
@@ -1680,6 +1684,10 @@
         {:else if weekTab === 'you'}
           <div class="ws-scroll" id="wt-panel" role="tabpanel" aria-labelledby="wt-you">
             {@render youBlock(true)}
+          </div>
+        {:else if weekTab === 'stats'}
+          <div class="ws-scroll" id="wt-panel" role="tabpanel" aria-labelledby="wt-stats">
+            {#if StatsPanelView}<StatsPanelView {today} onOpenYou={() => (weekTab = 'you')} />{:else}<div class="panel-wait" aria-busy="true"></div>{/if}
           </div>
         {:else}
         <div class="ws-lead" aria-live="polite" id="wt-panel" role="tabpanel" aria-labelledby="wt-week">
@@ -2252,6 +2260,9 @@
   }
   .info-card .tabs {
     margin: 0 0 14px;
+  }
+  .tabs.four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
   .info-body {
     min-width: 0;
