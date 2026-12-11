@@ -65,6 +65,19 @@ describe('seat tiles', () => {
     }
   });
 
+  it('phone: tiles are wider for names, still clear of desks and objects, and inside the room', () => {
+    const g = planGeometry.phone;
+    const wide = planGeometry.wide.seats[0];
+    // wide tiles are 70 x 92 (rotated on the phone: 92 high becomes the width), the phone tile grew towards the wall
+    expect(g.seats[0].w).toBeGreaterThan(wide.h);
+    for (const tile of g.seats) {
+      for (const obj of g.objects) expect(overlap(tile, obj)).toBe(0);
+      for (const desk of g.desks) expect(overlap(tile, desk)).toBe(0);
+      expect(tile.x).toBeGreaterThanOrEqual(0);
+      expect(tile.x + tile.w).toBeLessThanOrEqual(380) /* the 3.8 m room depth is the phone plan width */;
+    }
+  });
+
   it('keeps the real 6.0 x 3.8 m room and fits the page boxes', () => {
     const vb = planGeometry.wide.viewBox;
     expect(PLAN_ROOM_W).toBe(600);

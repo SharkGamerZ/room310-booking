@@ -115,6 +115,9 @@
     border-radius: 8px;
     user-select: none;
     -webkit-user-select: none;
+    /* short screens draw thinner cells (36 px), the touch area stays 44 px: padding grows it, the negative margin keeps the layout */
+    padding-block: max(0px, calc((44px - var(--hs-h, 40px)) / 2));
+    margin-block: min(0px, calc((var(--hs-h, 40px) - 44px) / 2));
   }
   .hs i {
     position: relative;

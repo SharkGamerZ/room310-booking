@@ -18,6 +18,7 @@
     onFindSeat,
     hasBookings = false,
     closed = false,
+    closedLabel = null,
     onCalendar
   }: {
     info: MyDay;
@@ -30,6 +31,8 @@
     hasBookings?: boolean;
     /** The office is closed on this day: no "Find a seat". */
     closed?: boolean;
+    /** Why it is closed (a holiday name), for the closed line. */
+    closedLabel?: string | null;
     onCalendar?: () => void;
   } = $props();
 
@@ -53,6 +56,8 @@
       <span class="md-acts">
         <button type="button" class="ui-btn" onclick={() => onOpenSeat(info.seat)}>Open seat</button>
       </span>
+    {:else if closed}
+      <span class="md-text"><b>{dayText}: closed</b>{#if closedLabel}<span class="md-sub">&nbsp;· {closedLabel}</span>{/if}</span>
     {:else}
       <span class="md-text"><b>No seat {isToday ? 'today' : `on ${dayText}`}</b></span>
       <span class="md-acts">

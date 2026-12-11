@@ -62,7 +62,6 @@
     onUsual,
     onRepeat,
     onCalendar,
-    onShare,
     name,
     ownColor,
     autoColor,
@@ -84,7 +83,6 @@
     onUsual: () => void;
     onRepeat: () => void;
     onCalendar: () => void;
-    onShare: () => void;
     /** The viewer's name, their chosen colour slot (null = automatic) and the automatic slot. */
     name: string;
     ownColor: number | null;
@@ -146,7 +144,7 @@
 </script>
 
 <div class="you" class:compact>
-  {#if compact}
+  {#if compact && (suggestion || repeatDays > 0 || hasBookings)}
     <div class="acts">
       {#if suggestion}
         <button type="button" class="ui-btn act primary" disabled={busy} onclick={onUsual}>
@@ -166,10 +164,6 @@
           <span class="s">This week's bookings</span>
         </button>
       {/if}
-      <button type="button" class="ui-btn act" onclick={onShare}>
-        <span class="l">Copy link</span>
-        <span class="s">Same day, hour and seat</span>
-      </button>
     </div>
   {/if}
 
@@ -359,6 +353,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
     margin-bottom: 4px;
+  }
+  /* an odd button out takes the whole row */
+  .acts .act:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
   .acts .act {
     flex-direction: column;
