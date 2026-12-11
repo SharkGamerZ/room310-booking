@@ -1,12 +1,15 @@
 #!/usr/bin/env bash
-# Usage: scripts/room3d/run-fit-shots.sh <outDir> [port]
-# Starts `wrangler dev` on a throw-away local database and runs capture-phone-fit.mjs against it, in ONE shell
-# (a ds-sandbox shell cannot reach another shell's ports):
-#   npx vite build && ds-sandbox build exec -- scripts/room3d/run-fit-shots.sh design-shots/round-1211b/W10/after
-# Env: TAG, SIZES, SCHEMES (see capture-phone-fit.mjs).
+# Usage: scripts/room3d/run-fit-shots.sh <probe script> [probe args...]
+# Starts `wrangler dev` on a throw-away local database and runs one probe against it, in ONE shell (a ds-sandbox
+# shell cannot reach another shell's ports, and it does not pass environment variables in, so use arguments):
+#   npx vite build
+#   ds-sandbox build exec -- scripts/room3d/run-fit-shots.sh scripts/room3d/capture-phone-fit.mjs design-shots/round-1211b/W10/after
+#   ds-sandbox build exec -- scripts/room3d/run-fit-shots.sh scripts/room3d/measure-preload.mjs 5
+# The probe finds the server in ROOM_BASE (set here, port 8851).
 set -u
-OUT="${1:?output folder}"
-PORT="${2:-8851}"
+PROBE="${1:?probe script}"
+shift
+PORT=8851
 cd "$(dirname "$0")/../.."
 STATE=".wrangler/fit-shots-state"
 LOG=".wrangler/fit-shots"
@@ -18,5 +21,5 @@ for _ in $(seq 1 90); do
   curl -s -o /dev/null "http://127.0.0.1:$PORT/api/version" && break
   sleep 1
 done
-ROOM_BASE="http://127.0.0.1:$PORT" node scripts/room3d/capture-phone-fit.mjs "$OUT"
+ROOM_BASE="http://127.0.0.1:$PORT" node "$PROBE" "$@"
 kill "$WPID"

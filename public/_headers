@@ -4,6 +4,11 @@
 # right for index.html, sw.js, version.json, the manifest and every room3d file that is not content hashed:
 # the browser revalidates (a cheap 304) and never serves a stale build. So only the immutable files need a rule.
 #
+# room.glb, furniture.glb, the parts pack, characters.json and the other room3d files keep their names when they
+# change, so they are NOT immutable: they revalidate (ETag, a 304 is a few hundred bytes) and a returning visitor
+# gets the new model at once. index.html starts the room.glb download early (see the preload script there).
+# To make one of them immutable, publish it under a "hashed" folder with its content hash in the name (below).
+#
 # Do not add a catch-all rule: headers from every matching rule are joined, so a "/*" rule would be merged into
 # the immutable values below.
 
