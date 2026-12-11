@@ -1,17 +1,14 @@
-"""Short messy hair: a smooth shell round the back and sides, a rounded crown with a few knobs and a ragged fringe.
+"""Short messy hair: a rounded cap with a ragged front edge, a few knobs on top, tidy round the ears and nape.
 
-Three sub-meshes so hats can sit on it: the crown is `hair-crown` (a cap hides it), the fringe is
-`hair-fringe` (a beanie hides it too), the shell round the ears and the nape is always shown.
-Channel `main` is the hair colour. Authored on the reference head with the SDK's shell helpers.
-
-The side shell is a single curved surface on the head's own rounded section, tapered to a point at
-the temples and tucked under the crown, so from behind and the side it reads as hair over the skull
-instead of a box wall.
+The cap follows the skull (1.3 cm off it, bevels concentric with the head's own, 9.5 head units vertical and
+8.5 on top). Seven pointed locks lie on the forehead just proud of the cap, so the front edge is ragged but part of
+the surface: no loose boxes stand out from the face. Four low knobs on top break the outline. The cap and the
+knobs are `hair-crown` (a cap hides them), the locks `hair-fringe` (a beanie hides them too), the band round the
+ears and the nape is always shown. Channel `main` is the hair colour.
 """
 
-import math
-
-from lib.hair import fringe_row, hair_bumps, rrect_azimuth
+from lib.hair import hair_bumps
+from lib.hairshell import Skull, band, dome
 
 META = dict(
     id='short-messy', name='Short messy', category='hair', tags=['short', 'messy'],
@@ -19,77 +16,36 @@ META = dict(
     channels={'main': dict(label='Hair', default='#3a2a23', family='hair')},
 )
 
+EDGE = [(0, 0.835), (32, 0.830), (46, 0.808), (54, 0.745), (64, 0.690),
+        (90, 0.655), (105, 0.610), (120, 0.500), (150, 0.372), (180, 0.335)]
+LOW = [(60, 0.760), (75, 0.630), (90, 0.570), (120, 0.400), (150, 0.290), (180, 0.250)]
+RINGS = (0.0, 0.26, 0.52, 0.76, 0.92, 0.99)
+N = 24
+TEETH = (-40.0, -26.0, -13.0, 0.0, 13.0, 26.0, 40.0)
+DROP = (0.060, 0.095, 0.050, 0.085, 0.055, 0.100, 0.060)   # how far each tooth hangs below the hairline (head heights)
+
 
 def build(ctx):
-    hw, hd, h0, hh, h1, shh = ctx.hw, ctx.hd, ctx.h0, ctx.hh, ctx.h1, ctx.shh
-    M = ctx.M_head
+    S = Skull(ctx)
+    u, h1, M = S.u, S.h1, ctx.M_head
     c = ctx.channel('main')
-    geo = ctx.geo
-    shell = ctx.part('head')
     crown = ctx.part('head', tag='hair-crown')
     fringe = ctx.part('head', tag='hair-fringe')
-    u = shh
-    o = 1.4
-    r_top, r_bot = 8.5 * u, 8.0 * u
-    # the shell's corners are concentric with the head's own bevel plus the offset, so it blends
-    # into the crown box below its top bevel
-    r_corner = 9.5 * u
-    z_band = h1 - 8.5 * u
+    shell = ctx.part('head')
 
-    def table(edge, deg):
-        for k in range(len(edge) - 1):
-            a0, v0 = edge[k]
-            a1, v1 = edge[k + 1]
-            if deg <= a1:
-                return h0 + hh * (v0 + (v1 - v0) * (deg - a0) / (a1 - a0))
-        return h0 + hh * edge[-1][1]
+    dome(crown, 'cap', c, M, S, lambda a: S.table(EDGE, abs(a)), h1 + 1.6 * u, gap=1.3, taper=2.6, n=N, rings=RINGS)
+    hair_bumps(crown, 'bump', M, c, ctx.geo, [(-8, -2, 2.4), (6, 4, 2.6), (0, -9, 2.2), (-3, 9, 1.9)], r=4.2, h=2.2)
+    band(shell, 'nape', c, M, S, lambda a: S.table(LOW, abs(a)), lambda a: S.table(EDGE, abs(a)) - 0.2 * u, gap=1.1)
 
-    def section(z):
-        ax, ay = hw / 2, hd / 2
-        inset = 0.0
-        if z > h1 - r_top:
-            q = min(1.0, (z - (h1 - r_top)) / r_top)
-            inset = r_top * (1.0 - math.sqrt(max(0.0, 1.0 - q * q)))
-        elif z < h0 + r_bot:
-            q = min(1.0, (h0 + r_bot - z) / r_bot)
-            inset = r_bot * (1.0 - math.sqrt(max(0.0, 1.0 - q * q)))
-        return ax - inset, ay - inset, inset
-
-    def surf(th, deg, z, g):
-        ax, ay, inset = section(z)
-        ax += g
-        ay += g
-        rr = min(max(r_corner - inset, 1.0 * u) + g, 0.95 * min(ax, ay))
-        return rrect_azimuth(th, ax, ay, rr)
-
-    # the sides and the back: one curved band from the nape up under the crown, tapering to a
-    # point in front of the ears so both ears stay free and the wall never reads as a slab
-    d0 = 46.0
-    na = 22
-    rows = (0.0, 0.42, 0.76, 1.0)
-    m = len(rows)
-    edge = [(46, 0.780), (56, 0.740), (65, 0.700), (75, 0.620), (90, 0.520), (110, 0.400),
-            (140, 0.300), (165, 0.265), (180, 0.255)]
+    # the ragged fringe: seven pointed locks lying on the forehead (a hair's breadth proud of the cap), so the
+    # front edge is jagged but part of the surface: no loose boxes stand out from the face
     verts, faces = [], []
-    for k in range(na + 1):
-        deg_s = d0 + (360.0 - 2 * d0) * k / na
-        th = math.radians(90.0 + deg_s)
-        deg = abs((deg_s + 180) % 360 - 180)
-        zb = table(edge, deg)
-        for r in rows:
-            z = zb + (z_band - zb) * r
-            x, y = surf(th, deg, z, o - 0.2)
+    for a, d in zip(TEETH, DROP):
+        z_hi = S.table(EDGE, abs(a)) + 0.05 * S.hh
+        z_lo = S.table(EDGE, abs(a)) - d * S.hh
+        for da, z in ((-6.0, z_hi), (6.0, z_hi), (0.0, z_lo)):
+            x, y = S.surf(S.th(a + da), z, 1.5)
             verts.append((x, y, z))
-    for k in range(na):
-        for r in range(m - 1):
-            faces.append((k * m + r, (k + 1) * m + r, (k + 1) * m + r + 1, k * m + r + 1))
-    shell.mesh('band', verts, faces, c, M=M)
-
-    # the crown: a rounded block over the top of the head, a little wider than the skull
-    # the bevels are concentric with the head's own (9.5 and 8.5 head units, seg 2), plus the shell
-    # offset, so no bare skin shows at the corners of the crown
-    crown.box('crown', (-hw / 2 - o, -hd / 2 - o, h1 - 9 * u), (hw / 2 + o, hd / 2 + o - 3, h1 + 2.2), c,
-              M=M, rv=9.5 * u + o, rt=8.5 * u + o, seg=2)
-    hair_bumps(crown, 'bump', M, c, geo, [(-8, -2, 2.4), (6, 4, 2.6), (0, -9, 2.2), (-3, 9, 1.9)], r=4.2, h=2.2)
-    # ragged fringe over the forehead, kept above the brows so both eyes stay open
-    fringe_row(fringe, 'fr', M, c, geo, [-12, -4.5, 3.5, 11.5], [0.80, 0.77, 0.81, 0.78], depth=3.0, w=4.2, front=2.4)
+        k = len(verts) - 3
+        faces.append((k, k + 2, k + 1))
+    fringe.mesh('locks', verts, faces, c, M=M)

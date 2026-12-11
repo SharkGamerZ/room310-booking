@@ -4,7 +4,7 @@ The head stays almost bare: a thin cap follows the skull (0.9 cm off it, bevels 
 head's own, 9.5 head units vertical and 8.5 on top) and keeps the top low. The only volume is one
 swept tuft at the front, a soft mass that climbs from the crown, peaks above the forehead and curls
 forward and down at its tip, overhanging the face by about 6 cm. The cap and the back of the tuft are
-`hair-crown`, the curled tip over the forehead is `hair-fringe`. Channel `main` is the hair; the
+`hair-crown`, the curled tip over the forehead is `hair-crown` too (a cap hides it, it must not poke through the cap). Channel `main` is the hair; the
 sides are cropped with a lighter, shorter band.
 """
 
@@ -28,7 +28,7 @@ def build(ctx):
     hair = ctx.channel('main')
     sides = ctx.channel('main', 'l1')
     crown = ctx.part('head', tag='hair-crown')
-    fringe = ctx.part('head', tag='hair-fringe')
+    fringe = ctx.part('head', tag='hair-crown')   # the front lock hides under a cap too, it must not poke through it
     shell = ctx.part('head')
 
     # a low, tight cap: the head keeps its round top

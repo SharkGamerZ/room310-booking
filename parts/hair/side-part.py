@@ -4,7 +4,7 @@ The cap follows the skull (1.4 cm off it, bevels concentric with the head's own,
 vertical and 8.5 on top) and is fuller on the sweep side. The front edge is one diagonal: the
 hairline sits high on the part side (forehead bare) and slides down to the temple on the other side,
 where a thick swept lock hangs along it. A thin darker groove runs back from the high end of the
-edge, the part. The swept lock is `hair-fringe`, the cap and the part line `hair-crown`. Channel
+edge, the part. The swept lock, the cap and the part line are all `hair-crown` (a cap hides the lock, it must not poke through it). Channel
 `main` is the hair, its dark tone the part, its light tone the cropped sides.
 """
 
@@ -36,7 +36,7 @@ def build(ctx):
     sides = ctx.channel('main', 'l1')
     sheen = sides
     crown = ctx.part('head', tag='hair-crown')
-    fringe = ctx.part('head', tag='hair-fringe')
+    fringe = ctx.part('head', tag='hair-crown')   # the front lock hides under a cap too, it must not poke through it
     shell = ctx.part('head')
     z_top = h1 + 2.2 * u
     gap = 1.4
@@ -78,7 +78,7 @@ def build(ctx):
 
     # the swept lock along the diagonal edge, thicker towards the temple
     stations = []
-    for s, w in ((-14.0, 1.5), (-2.0, 2.2), (10.0, 2.9), (22.0, 3.4), (34.0, 3.6), (46.0, 3.2)):
+    for s, w in ((-14.0, 1.5), (-2.0, 2.2), (10.0, 2.9), (22.0, 3.2), (32.0, 2.6)):
         z = hairline(s) + 0.2 * u
         x, y = S.surf(S.th(s), z, gap + 0.9, z_top, 2.6, *bulge(s, z))
         stations.append((x, y, z, w * u, 1.5 * u, (0.0, 0.0, 1.0)))

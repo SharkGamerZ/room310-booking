@@ -423,3 +423,34 @@ describe('batching an assembled person', () => {
     });
   });
 });
+
+describe('veil tones: shaved and stubble shading follows the hair colour', () => {
+  const withBeard = (main: string, skin = '#e8b592'): Look => {
+    const base = demoLook();
+    const wear = { ...base.wear, beard: { id: 'stubble', colors: { main } } };
+    delete wear.moustache;
+    return demoLook({ body: { ...base.body, skin }, wear });
+  };
+
+  it('tints the stubble shadow with the beard colour over the skin, in the skin family', async () => {
+    const dark = await assembleCharacter(withBeard('#3a2a23'), 'seated', nodeLibrary());
+    const blond = await assembleCharacter(withBeard('#d8b56a'), 'seated', nodeLibrary());
+    const skinOf = (names: string[]) => names.filter((name) => name.startsWith('habbo-skin-') && name !== 'habbo-skin-e8b592');
+    // veilTone('#3a2a23', '#e8b592', 'v1') and the blond one are different shades of that skin
+    expect(skinOf(meshMaterials(dark.root))).toEqual(['habbo-skin-a27d66']);
+    const blondShade = skinOf(meshMaterials(blond.root));
+    expect(blondShade).toHaveLength(1);
+    expect(blondShade[0]).not.toBe('habbo-skin-a27d66');
+    dark.dispose();
+    blond.dispose();
+  });
+
+  it('follows the wearer\'s skin too', async () => {
+    const light = await assembleCharacter(withBeard('#3a2a23'), 'seated', nodeLibrary());
+    const brown = await assembleCharacter(withBeard('#3a2a23', '#9a5f45'), 'seated', nodeLibrary());
+    expect(meshMaterials(light.root)).not.toEqual(meshMaterials(brown.root));
+    expect(meshMaterials(brown.root).some((name) => name.startsWith('habbo-skin-') && name !== 'habbo-skin-9a5f45')).toBe(true);
+    light.dispose();
+    brown.dispose();
+  });
+});

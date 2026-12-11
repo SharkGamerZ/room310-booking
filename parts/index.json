@@ -1,6 +1,83 @@
 {
   "version": 1,
   "parts": {
+    "afro": {
+      "id": "afro",
+      "name": "Afro",
+      "category": "hair",
+      "tags": [
+        "afro",
+        "big",
+        "curly",
+        "round"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#2c211b",
+          "family": "hair"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/afro.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 40,
+          "min": [
+            -0.3108,
+            0.17856,
+            -0.276057
+          ],
+          "max": [
+            0.3108,
+            0.42036,
+            0.257432
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 260,
+          "min": [
+            -0.309242,
+            0.223944,
+            -0.276335
+          ],
+          "max": [
+            0.309242,
+            0.6324,
+            0.249763
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#2c211b"
+      },
+      "tris": {
+        "seated": 300,
+        "stand": 300
+      },
+      "source_hash": "bcb539577b3cef11e5b7dd57da774b99ae2aedb3fc1164cf4f76cb042135b69b",
+      "bytes": 13144
+    },
     "anchor": {
       "id": "anchor",
       "name": "Anchor beard",
@@ -360,7 +437,10 @@
       ],
       "occupies": [],
       "layer": 2,
-      "hides": [],
+      "hides": [
+        "hair-crown",
+        "hair-fringe"
+      ],
       "conflicts": [],
       "channels": {
         "main": {
@@ -403,7 +483,7 @@
         "seated": 432,
         "stand": 432
       },
-      "source_hash": "7a8bd1e6ac9e849ee13b329619e7e9e796c7518faca4071d57f8fa9bfdcc666c",
+      "source_hash": "a21218b635a73afae243490350952cd79c9f92b614b5a22aec31d4b91ecccfce",
       "bytes": 12144
     },
     "beard-trim": {
@@ -451,67 +531,68 @@
       },
       "nodes": {
         "head#length=long": {
-          "tris": 172,
+          "tris": 228,
           "min": [
-            -0.2278,
-            0.005,
-            -0.030752
+            -0.218263,
+            0.0025,
+            0.036532
           ],
           "max": [
-            0.2278,
-            0.25792,
-            0.2092
+            0.218263,
+            0.182,
+            0.198351
           ]
         },
         "head#length=medium": {
-          "tris": 172,
+          "tris": 228,
           "min": [
-            -0.2238,
-            0.005,
-            -0.030752
+            -0.218263,
+            0.0025,
+            0.036532
           ],
           "max": [
-            0.2238,
-            0.25792,
-            0.2052
+            0.218263,
+            0.182,
+            0.198351
           ]
         },
         "head#length=short": {
-          "tris": 172,
+          "tris": 228,
           "min": [
-            -0.2198,
-            0.005,
-            -0.030752
+            -0.218263,
+            0.0025,
+            0.036532
           ],
           "max": [
-            0.2198,
-            0.25792,
-            0.2012
+            0.218263,
+            0.182,
+            0.198351
           ]
         },
         "tag:beard-chin": {
-          "tris": 44,
+          "tris": 38,
           "min": [
-            -0.109616,
-            -0.0992,
-            0.0
+            -0.09927,
+            -0.075431,
+            0.065708
           ],
           "max": [
-            0.109616,
-            0.03,
-            0.2092
+            0.09927,
+            0.0025,
+            0.149491
           ]
         }
       },
       "materials": {
-        "ch:main": "#3a2a23"
+        "ch:main": "#3a2a23",
+        "ch:main:d1": "#010100"
       },
       "tris": {
-        "seated": 216,
-        "stand": 216
+        "seated": 266,
+        "stand": 266
       },
-      "source_hash": "48620e7d13f8e552cc6edffbdce2cb4af871932d3efe28d5bef160747383ea39",
-      "bytes": 16172
+      "source_hash": "6c38c0212cb2dd49226ba3d9e22e3765e12f58281db17663ffcc2ab910000b2a",
+      "bytes": 30100
     },
     "belt-plain": {
       "id": "belt-plain",
@@ -793,6 +874,83 @@
       },
       "source_hash": "e19b879d2e52e9729af99c8bad69c4aafbc61e85bb306b8bade28e2842d9ea1a",
       "bytes": 25868
+    },
+    "bob": {
+      "id": "bob",
+      "name": "Bob",
+      "category": "hair",
+      "tags": [
+        "bob",
+        "fringe",
+        "medium"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#6b4e33",
+          "family": "hair"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/bob.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 200,
+          "min": [
+            -0.2458,
+            0.01684,
+            -0.218104
+          ],
+          "max": [
+            0.2458,
+            0.336453,
+            0.125934
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 300,
+          "min": [
+            -0.2258,
+            0.27776,
+            -0.2072
+          ],
+          "max": [
+            0.2258,
+            0.51584,
+            0.207134
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#6b4e33",
+        "ch:main:d1": "#2d2115"
+      },
+      "tris": {
+        "seated": 500,
+        "stand": 500
+      },
+      "source_hash": "8d82c6d1d3dbdc9dc58d3631df8ef1155bf5b1fb57a92dfa22513fa2984852dd",
+      "bytes": 18512
     },
     "boots-work": {
       "id": "boots-work",
@@ -1144,6 +1302,11 @@
           "label": "Hair",
           "default": "#221c1c",
           "family": "hair"
+        },
+        "shade": {
+          "label": "Scalp",
+          "default": "#e8b592",
+          "family": "skin"
         }
       },
       "options": {},
@@ -1188,14 +1351,97 @@
       },
       "materials": {
         "ch:main": "#221c1c",
-        "ch:main:l1": "#443838"
+        "ch:shade:v2": "#6d5649"
       },
       "tris": {
         "seated": 432,
         "stand": 432
       },
-      "source_hash": "4659b1f5fc1f05e4b88db46aa6687a568780f040cee7df705e866398db2c44f0",
+      "source_hash": "88fb8088eb4e7831c3e3139c1624dd06468127d462c3e45043a56ee767bb13af",
       "bytes": 15652
+    },
+    "caesar": {
+      "id": "caesar",
+      "name": "Caesar crop",
+      "category": "hair",
+      "tags": [
+        "crop",
+        "fade",
+        "fringe",
+        "short"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#2b211c",
+          "family": "hair"
+        },
+        "shade": {
+          "label": "Shaved sides",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/caesar.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 72,
+          "min": [
+            -0.2143,
+            0.11904,
+            -0.1957
+          ],
+          "max": [
+            0.2143,
+            0.347696,
+            0.118854
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 420,
+          "min": [
+            -0.2228,
+            0.1736,
+            -0.2042
+          ],
+          "max": [
+            0.2228,
+            0.5146,
+            0.2142
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#2b211c",
+        "ch:shade:v2": "#735949"
+      },
+      "tris": {
+        "seated": 492,
+        "stand": 492
+      },
+      "source_hash": "ba56873d44f81a1b7e80cb435b9ad3c367cd91147e112692189f929b9ed85511",
+      "bytes": 14820
     },
     "cap-baseball": {
       "id": "cap-baseball",
@@ -1605,42 +1851,42 @@
       },
       "nodes": {
         "head#length=long": {
-          "tris": 108,
+          "tris": 40,
           "min": [
-            -0.114,
-            0.168,
+            -0.102,
+            0.149,
             0.1892
           ],
           "max": [
-            0.114,
-            0.2,
-            0.2022
+            0.102,
+            0.204,
+            0.2062
           ]
         },
         "head#length=medium": {
-          "tris": 108,
+          "tris": 40,
           "min": [
-            -0.106,
-            0.168,
+            -0.092,
+            0.149,
             0.1892
           ],
           "max": [
-            0.106,
-            0.2,
-            0.2022
+            0.092,
+            0.204,
+            0.2062
           ]
         },
         "head#length=short": {
-          "tris": 108,
+          "tris": 40,
           "min": [
-            -0.098,
-            0.168,
+            -0.082,
+            0.149,
             0.1892
           ],
           "max": [
-            0.098,
-            0.2,
-            0.2022
+            0.082,
+            0.204,
+            0.2062
           ]
         }
       },
@@ -1649,11 +1895,11 @@
         "ch:main:d1": "#010100"
       },
       "tris": {
-        "seated": 108,
-        "stand": 108
+        "seated": 40,
+        "stand": 40
       },
-      "source_hash": "f1d81727d16c8802d95019c3b0f74d2ed8e3168ddcdb09ac68853365481cb5b8",
-      "bytes": 9036
+      "source_hash": "3e13c2eeb30c976a6b929de552358861ef1981ae2e71d3dbc9d2b589d60aebdb",
+      "bytes": 5868
     },
     "chin-strap": {
       "id": "chin-strap",
@@ -1702,40 +1948,40 @@
         "head#length=long": {
           "tris": 348,
           "min": [
-            -0.221746,
+            -0.222741,
             0.0025,
             0.037223
           ],
           "max": [
-            0.221746,
-            0.262132,
-            0.191882
+            0.222741,
+            0.288732,
+            0.194495
           ]
         },
         "head#length=medium": {
           "tris": 348,
           "min": [
-            -0.220884,
+            -0.221248,
             0.0025,
             0.037223
           ],
           "max": [
-            0.220884,
-            0.235532,
-            0.187963
+            0.221248,
+            0.258332,
+            0.190576
           ]
         },
         "head#length=short": {
           "tris": 348,
           "min": [
-            -0.21876,
+            -0.219975,
             0.0025,
             0.037223
           ],
           "max": [
-            0.21876,
-            0.208932,
-            0.184045
+            0.219975,
+            0.227932,
+            0.186657
           ]
         }
       },
@@ -1747,8 +1993,8 @@
         "seated": 348,
         "stand": 348
       },
-      "source_hash": "f0da3a9fa5b09781d6676730ab98cc6a131854ffaeeb9e0f88641053db8bb7b7",
-      "bytes": 34292
+      "source_hash": "d64e6ed14f71f04cbf7639c5f77579ce4042978d691f0d7d3f163c209e78a0b4",
+      "bytes": 34268
     },
     "circle": {
       "id": "circle",
@@ -1798,55 +2044,42 @@
       },
       "nodes": {
         "head#length=long": {
-          "tris": 164,
+          "tris": 280,
           "min": [
-            -0.104,
-            0.118,
-            0.1892
+            -0.094951,
+            0.0025,
+            0.132649
           ],
           "max": [
-            0.104,
-            0.193,
-            0.2077
+            0.094951,
+            0.192,
+            0.202199
           ]
         },
         "head#length=medium": {
-          "tris": 164,
+          "tris": 280,
           "min": [
-            -0.104,
-            0.118,
-            0.1892
+            -0.094951,
+            0.0025,
+            0.132649
           ],
           "max": [
-            0.104,
-            0.193,
-            0.2077
+            0.094951,
+            0.192,
+            0.202199
           ]
         },
         "head#length=short": {
-          "tris": 164,
+          "tris": 280,
           "min": [
-            -0.104,
-            0.118,
-            0.1892
+            -0.094951,
+            0.0025,
+            0.132649
           ],
           "max": [
-            0.104,
-            0.193,
-            0.2077
-          ]
-        },
-        "tag:beard-chin": {
-          "tris": 24,
-          "min": [
-            -0.096,
-            -0.052,
-            0.1802
-          ],
-          "max": [
-            0.096,
-            0.13,
-            0.2022
+            0.094951,
+            0.192,
+            0.202199
           ]
         }
       },
@@ -1855,11 +2088,11 @@
         "ch:main:d1": "#010100"
       },
       "tris": {
-        "seated": 188,
-        "stand": 188
+        "seated": 280,
+        "stand": 280
       },
-      "source_hash": "36f35364ea94984384dda759aa08fdba35102b51ea57516c2149cd6528da70da",
-      "bytes": 14660
+      "source_hash": "f589320f88214a6fb5edd43135df670b1bd01777f7568e69d1479ca0fdfb3af5",
+      "bytes": 24852
     },
     "ciz-glasses": {
       "id": "ciz-glasses",
@@ -2059,7 +2292,7 @@
     },
     "crew": {
       "id": "crew",
-      "name": "Crew cut",
+      "name": "Flat top",
       "category": "hair",
       "tags": [
         "crew",
@@ -2110,7 +2343,7 @@
           ]
         },
         "tag:hair-crown": {
-          "tris": 300,
+          "tris": 340,
           "min": [
             -0.2308,
             0.17856,
@@ -2118,20 +2351,7 @@
           ],
           "max": [
             0.2308,
-            0.53568,
-            0.208933
-          ]
-        },
-        "tag:hair-fringe": {
-          "tris": 40,
-          "min": [
-            -0.1178,
-            0.41168,
-            0.1782
-          ],
-          "max": [
-            0.1178,
-            0.44392,
+            0.56544,
             0.2152
           ]
         }
@@ -2144,8 +2364,8 @@
         "seated": 412,
         "stand": 412
       },
-      "source_hash": "d5e840505b8e2f810c63b5237023be01b37be54bfeaadcae3150049e6261a23c",
-      "bytes": 13772
+      "source_hash": "f366083d7b6719c76a0a2dbfce257bd9ea83de5d4b345d521a36767f00939bd4",
+      "bytes": 13564
     },
     "crop-fade": {
       "id": "crop-fade",
@@ -2874,6 +3094,101 @@
       "source_hash": "aa24b14e8549a801b13fb325a63ec5d48ade16c10ed3c9b5b57367e8784ed2bd",
       "bytes": 17924
     },
+    "fu-manchu": {
+      "id": "fu-manchu",
+      "name": "Fu Manchu",
+      "category": "moustache",
+      "tags": [
+        "long",
+        "moustache"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "moustache"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Moustache",
+          "default": "#3a2a23",
+          "family": "hair"
+        }
+      },
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      },
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "moustache/fu-manchu.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head#length=long": {
+          "tris": 164,
+          "min": [
+            -0.089,
+            0.015,
+            0.1892
+          ],
+          "max": [
+            0.089,
+            0.192,
+            0.2032
+          ]
+        },
+        "head#length=medium": {
+          "tris": 164,
+          "min": [
+            -0.089,
+            0.05,
+            0.1892
+          ],
+          "max": [
+            0.089,
+            0.192,
+            0.2032
+          ]
+        },
+        "head#length=short": {
+          "tris": 164,
+          "min": [
+            -0.089,
+            0.09,
+            0.1892
+          ],
+          "max": [
+            0.089,
+            0.192,
+            0.2032
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#3a2a23",
+        "ch:main:d1": "#010100"
+      },
+      "tris": {
+        "seated": 164,
+        "stand": 164
+      },
+      "source_hash": "1829a1c516212337ea550c9474d11399bec9109e8f36a07ebfde9afa5f75b608",
+      "bytes": 11776
+    },
     "full-heavy-moustache": {
       "id": "full-heavy-moustache",
       "name": "Full beard, heavy moustache",
@@ -3061,55 +3376,42 @@
       },
       "nodes": {
         "head#length=long": {
-          "tris": 164,
+          "tris": 216,
           "min": [
-            -0.096,
-            0.116,
-            0.1892
+            -0.097905,
+            -0.052147,
+            0.142561
           ],
           "max": [
-            0.096,
-            0.193,
-            0.2067
+            0.097905,
+            0.192,
+            0.202479
           ]
         },
         "head#length=medium": {
-          "tris": 164,
+          "tris": 216,
           "min": [
-            -0.096,
-            0.116,
-            0.1892
+            -0.097905,
+            -0.028727,
+            0.142561
           ],
           "max": [
-            0.096,
-            0.193,
-            0.2067
+            0.097905,
+            0.192,
+            0.202479
           ]
         },
         "head#length=short": {
-          "tris": 164,
+          "tris": 216,
           "min": [
-            -0.096,
-            0.116,
-            0.1892
+            -0.097905,
+            -0.007258,
+            0.142561
           ],
           "max": [
-            0.096,
-            0.193,
-            0.2067
-          ]
-        },
-        "tag:beard-chin": {
-          "tris": 24,
-          "min": [
-            -0.082,
-            -0.08,
-            0.1802
-          ],
-          "max": [
-            0.082,
-            0.128,
-            0.2012
+            0.097905,
+            0.192,
+            0.202479
           ]
         }
       },
@@ -3118,11 +3420,11 @@
         "ch:main:d1": "#010100"
       },
       "tris": {
-        "seated": 188,
-        "stand": 188
+        "seated": 216,
+        "stand": 216
       },
-      "source_hash": "efb0ed5d09abb01a126c84402d545fd4eb20f120a3ec48ef8e232fc3863d48f0",
-      "bytes": 14680
+      "source_hash": "152eeae4107a64b50e90ee8b8aefba8859cf591e190a445167cc7e50de07a3d2",
+      "bytes": 20928
     },
     "grey-wire": {
       "id": "grey-wire",
@@ -3235,40 +3537,40 @@
         "head#length=long": {
           "tris": 164,
           "min": [
-            -0.117,
+            -0.126,
             0.159,
             0.1892
           ],
           "max": [
-            0.117,
-            0.217,
-            0.2022
+            0.126,
+            0.25,
+            0.2042
           ]
         },
         "head#length=medium": {
           "tris": 164,
           "min": [
-            -0.109,
+            -0.118,
             0.159,
             0.1892
           ],
           "max": [
-            0.109,
-            0.211,
-            0.2022
+            0.118,
+            0.236,
+            0.2042
           ]
         },
         "head#length=short": {
           "tris": 164,
           "min": [
-            -0.101,
+            -0.11,
             0.159,
             0.1892
           ],
           "max": [
-            0.101,
-            0.205,
-            0.2022
+            0.11,
+            0.222,
+            0.2042
           ]
         }
       },
@@ -3280,8 +3582,8 @@
         "seated": 164,
         "stand": 164
       },
-      "source_hash": "273636df514b245c1fd1dc2bb4d42596c34f9892dc001725cd5de65bad21b15e",
-      "bytes": 11500
+      "source_hash": "7425f173d63a47487ce5195f7d6eea4d517210b3f02f9a5fa8eaeca74d3c9992",
+      "bytes": 11672
     },
     "hoodie-pullover": {
       "id": "hoodie-pullover",
@@ -3998,6 +4300,84 @@
       "source_hash": "640996d2c907635978c1cd2d54cf225ba2468003f3a4139090567245138aced5",
       "bytes": 57816
     },
+    "long-sleek": {
+      "id": "long-sleek",
+      "name": "Long sleek",
+      "category": "hair",
+      "tags": [
+        "long",
+        "parted",
+        "sleek",
+        "straight"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#5a3b26",
+          "family": "hair"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/long-sleek.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 336,
+          "min": [
+            -0.245674,
+            -0.22124,
+            -0.210476
+          ],
+          "max": [
+            0.245674,
+            0.351333,
+            0.125934
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 312,
+          "min": [
+            -0.2258,
+            0.27776,
+            -0.2072
+          ],
+          "max": [
+            0.2258,
+            0.5196,
+            0.205306
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#5a3b26",
+        "ch:main:d1": "#19110b"
+      },
+      "tris": {
+        "seated": 648,
+        "stand": 648
+      },
+      "source_hash": "a20f46cf7f1a62920bc3277aad41afb1dce62178c3c9bc378a3fa81f0a874918",
+      "bytes": 24848
+    },
     "long-straight": {
       "id": "long-straight",
       "name": "Long straight hair",
@@ -4027,7 +4407,7 @@
       "options": {},
       "patterns": [],
       "seated": "show",
-      "deprecated": false,
+      "deprecated": true,
       "poses": [
         "seated",
         "stand"
@@ -4058,7 +4438,7 @@
         "seated": 632,
         "stand": 632
       },
-      "source_hash": "12975dd4025b0c1874aeadc0973ab897fe9fc07b1cd44b9d371d7ed2bd64c116",
+      "source_hash": "0ec31fefcbbc390eda7875db5925853112ad041b3548e7229a40aa8444081bdd",
       "bytes": 17260
     },
     "mohawk": {
@@ -4085,6 +4465,11 @@
           "label": "Hair",
           "default": "#211a17",
           "family": "hair"
+        },
+        "shade": {
+          "label": "Shaved sides",
+          "default": "#e8b592",
+          "family": "skin"
         }
       },
       "options": {},
@@ -4142,13 +4527,13 @@
       },
       "materials": {
         "ch:main": "#211a17",
-        "ch:main:l1": "#453630"
+        "ch:shade:v2": "#6d5546"
       },
       "tris": {
         "seated": 588,
         "stand": 588
       },
-      "source_hash": "3f6a099b7e3118ae3308db04797405643a36141a359c58f4fdcdda23b15b89a3",
+      "source_hash": "25d2931a4e91ecdaaf61a63e3fafa311b41c6485cc3e23732cc7884fccb8c443",
       "bytes": 20352
     },
     "moustache-classic": {
@@ -4175,7 +4560,13 @@
           "family": "hair"
         }
       },
-      "options": {},
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      },
       "patterns": [],
       "seated": "show",
       "deprecated": false,
@@ -4188,17 +4579,43 @@
         "stand": null
       },
       "nodes": {
-        "head": {
+        "head#length=long": {
           "tris": 84,
           "min": [
-            -0.101184,
-            0.14224,
+            -0.106,
+            0.148,
             0.1902
           ],
           "max": [
-            0.101184,
-            0.19096,
-            0.2072
+            0.106,
+            0.194,
+            0.2052
+          ]
+        },
+        "head#length=medium": {
+          "tris": 84,
+          "min": [
+            -0.096,
+            0.148,
+            0.1902
+          ],
+          "max": [
+            0.096,
+            0.194,
+            0.2052
+          ]
+        },
+        "head#length=short": {
+          "tris": 84,
+          "min": [
+            -0.086,
+            0.148,
+            0.1902
+          ],
+          "max": [
+            0.086,
+            0.194,
+            0.2052
           ]
         }
       },
@@ -4209,8 +4626,8 @@
         "seated": 84,
         "stand": 84
       },
-      "source_hash": "4ccbf3aea06508202c681d47778a86f57c19f5dd8e5cd311c2d26c46ae3ead54",
-      "bytes": 3104
+      "source_hash": "f85fcba1aefd1d092aaf3172c703262badbc4b43f0a9454b492f2d1b8c9bc2e4",
+      "bytes": 6684
     },
     "mutton-chops": {
       "id": "mutton-chops",
@@ -4901,55 +5318,136 @@
       },
       "nodes": {
         "head#length=long": {
-          "tris": 108,
+          "tris": 28,
           "min": [
-            -0.1,
-            0.1775,
-            0.1902
+            -0.106,
+            0.174,
+            0.1912
           ],
           "max": [
-            0.1,
-            0.193,
-            0.2002
+            0.106,
+            0.189,
+            0.2012
           ]
         },
         "head#length=medium": {
-          "tris": 108,
+          "tris": 28,
           "min": [
-            -0.092,
-            0.1775,
-            0.1902
+            -0.09,
+            0.174,
+            0.1912
           ],
           "max": [
-            0.092,
-            0.193,
-            0.2002
+            0.09,
+            0.189,
+            0.2012
           ]
         },
         "head#length=short": {
-          "tris": 108,
+          "tris": 28,
           "min": [
-            -0.084,
-            0.1775,
-            0.1902
+            -0.076,
+            0.174,
+            0.1912
           ],
           "max": [
-            0.084,
-            0.193,
-            0.2002
+            0.076,
+            0.189,
+            0.2012
           ]
         }
       },
       "materials": {
-        "ch:main": "#3a2a23",
-        "ch:main:d1": "#010100"
+        "ch:main": "#3a2a23"
       },
       "tris": {
-        "seated": 108,
-        "stand": 108
+        "seated": 28,
+        "stand": 28
       },
-      "source_hash": "e35de5b4517d74b552bd75a4912a5d1696b27597cca082788830be13ebd41df8",
-      "bytes": 8860
+      "source_hash": "b43dd9744a3d9c55f9e1dbc5d4f6af7e6e7bc48ecb71fd103e56a9f1cac7a82e",
+      "bytes": 3968
+    },
+    "pigtails": {
+      "id": "pigtails",
+      "name": "Pigtails",
+      "category": "hair",
+      "tags": [
+        "medium",
+        "pigtails",
+        "tails"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#8a5a2e",
+          "family": "hair"
+        },
+        "tie": {
+          "label": "Ties",
+          "default": "#d9567a",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/pigtails.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 224,
+          "min": [
+            -0.354313,
+            0.06786,
+            -0.2042
+          ],
+          "max": [
+            0.354313,
+            0.35836,
+            0.123148
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 300,
+          "min": [
+            -0.2238,
+            0.25792,
+            -0.2052
+          ],
+          "max": [
+            0.2238,
+            0.51212,
+            0.203306
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#8a5a2e",
+        "ch:tie": "#d9567a"
+      },
+      "tris": {
+        "seated": 524,
+        "stand": 524
+      },
+      "source_hash": "cbf6649caa1a7e504c638fecb40830c56aca6ad4e88adfe2b7927413f226404d",
+      "bytes": 18812
     },
     "plain-full": {
       "id": "plain-full",
@@ -5382,7 +5880,7 @@
           ]
         },
         "tag:hair-crown": {
-          "tris": 424,
+          "tris": 460,
           "min": [
             -0.2248,
             0.165664,
@@ -5392,19 +5890,6 @@
             0.2248,
             0.65169,
             0.267834
-          ]
-        },
-        "tag:hair-fringe": {
-          "tris": 36,
-          "min": [
-            -0.162745,
-            0.3475,
-            0.19386
-          ],
-          "max": [
-            0.162745,
-            0.5205,
-            0.232888
           ]
         }
       },
@@ -5417,8 +5902,8 @@
         "seated": 532,
         "stand": 532
       },
-      "source_hash": "6a0caf2caef31d5b7668b18d5420c17d02acf706eeb3b271cf89b1a201be4043",
-      "bytes": 18876
+      "source_hash": "0e629751b75472058b612bdd94d7dd265751f01b9b7e40ae63d9aad92ac5dbb6",
+      "bytes": 18424
     },
     "ponytail-low": {
       "id": "ponytail-low",
@@ -5556,7 +6041,7 @@
           ]
         },
         "tag:hair-crown": {
-          "tris": 336,
+          "tris": 392,
           "min": [
             -0.2198,
             0.166656,
@@ -5565,19 +6050,6 @@
           "max": [
             0.2198,
             0.59272,
-            0.2046
-          ]
-        },
-        "tag:hair-fringe": {
-          "tris": 56,
-          "min": [
-            -0.155669,
-            0.328879,
-            0.17212
-          ],
-          "max": [
-            0.155669,
-            0.588722,
             0.307962
           ]
         }
@@ -5590,8 +6062,8 @@
         "seated": 464,
         "stand": 464
       },
-      "source_hash": "16dcc67d8d28732899bb6687dbb477c413a69f49cc461487c3ae7a1f9b106e42",
-      "bytes": 16316
+      "source_hash": "d58b4ac95710c1f51d781c5195965b29433055f1f9429356dc23275960412c67",
+      "bytes": 15864
     },
     "round-gold": {
       "id": "round-gold",
@@ -6595,7 +7067,7 @@
       "options": {},
       "patterns": [],
       "seated": "show",
-      "deprecated": false,
+      "deprecated": true,
       "poses": [
         "seated",
         "stand"
@@ -6641,7 +7113,7 @@
         "seated": 724,
         "stand": 724
       },
-      "source_hash": "6aa7efd805b63dcaa146424faa88474c9e8d7ce877c185c0549c7c0b726418d0",
+      "source_hash": "41c6fa4c7cbd23f9bc7ff493bff9270416f1c11639b68aa597e55958e82c06c7",
       "bytes": 23460
     },
     "short-dark": {
@@ -6900,42 +7372,42 @@
       },
       "nodes": {
         "head": {
-          "tris": 132,
+          "tris": 72,
           "min": [
-            -0.2228,
-            0.12648,
-            -0.2042
+            -0.2218,
+            0.124,
+            -0.2032
           ],
           "max": [
-            0.2228,
-            0.3906,
-            0.172211
+            0.2218,
+            0.37696,
+            0.122643
           ]
         },
         "tag:hair-crown": {
-          "tris": 268,
+          "tris": 440,
           "min": [
-            -0.2248,
-            0.3844,
-            -0.2062
+            -0.2238,
+            0.16616,
+            -0.2052
           ],
           "max": [
-            0.2248,
+            0.2238,
             0.54188,
-            0.1762
+            0.202793
           ]
         },
         "tag:hair-fringe": {
-          "tris": 160,
+          "tris": 7,
           "min": [
-            -0.19468,
-            0.38192,
-            0.1622
+            -0.174907,
+            0.362545,
+            0.168905
           ],
           "max": [
-            0.20088,
-            0.476,
-            0.2162
+            0.174907,
+            0.43896,
+            0.2072
           ]
         }
       },
@@ -6943,11 +7415,11 @@
         "ch:main": "#3a2a23"
       },
       "tris": {
-        "seated": 560,
-        "stand": 560
+        "seated": 519,
+        "stand": 519
       },
-      "source_hash": "e965197eb75ff18f45b8f236b32088926c6a7130a3181a054c417b846660772c",
-      "bytes": 13208
+      "source_hash": "3fa343aa504de9c90cedeeaafb18090c28439a50265070fc966c14af17f39847",
+      "bytes": 16272
     },
     "short-middle-part": {
       "id": "short-middle-part",
@@ -7191,7 +7663,7 @@
           ]
         },
         "tag:hair-crown": {
-          "tris": 328,
+          "tris": 384,
           "min": [
             -0.2248,
             0.165664,
@@ -7200,20 +7672,7 @@
           "max": [
             0.2248,
             0.52328,
-            0.205934
-          ]
-        },
-        "tag:hair-fringe": {
-          "tris": 68,
-          "min": [
-            -0.056558,
-            0.333111,
-            0.163842
-          ],
-          "max": [
-            0.197293,
-            0.46163,
-            0.23371
+            0.233729
           ]
         }
       },
@@ -7223,11 +7682,11 @@
         "ch:main:l1": "#634636"
       },
       "tris": {
-        "seated": 468,
-        "stand": 468
+        "seated": 456,
+        "stand": 456
       },
-      "source_hash": "55e0a0abbdf55c721b603fc4e7c02ff6f93bdaa0a2041d7e3e0e0c7d7e8d7f68",
-      "bytes": 17064
+      "source_hash": "d51196f48940cc0f200bdafd6e88fb75e39a9c8e2ffa2def9fddae79b0046140",
+      "bytes": 16652
     },
     "silver": {
       "id": "silver",
@@ -7347,30 +7806,29 @@
           ]
         },
         "tag:hair-crown": {
-          "tris": 560,
+          "tris": 388,
           "min": [
             -0.2218,
             0.0744,
-            -0.2292
+            -0.255158
           ],
           "max": [
             0.2218,
-            0.510068,
+            0.509068,
             0.172901
           ]
         }
       },
       "materials": {
         "ch:main": "#211a18",
-        "ch:main:d1": "#000000",
         "ch:main:l1": "#443632"
       },
       "tris": {
-        "seated": 632,
-        "stand": 632
+        "seated": 460,
+        "stand": 460
       },
-      "source_hash": "5323ec3b3d5cbc7ea4450277252158c40168bc9e3850d5e2464400bb81dd59ec",
-      "bytes": 19148
+      "source_hash": "65c3bf9bc7b58abc8fc020f4a141073b8db23796e293c43dd400c0b2327d3333",
+      "bytes": 16232
     },
     "sneakers-desensi": {
       "id": "sneakers-desensi",
@@ -7908,29 +8366,29 @@
       },
       "nodes": {
         "head#length=medium": {
-          "tris": 40,
+          "tris": 62,
           "min": [
-            -0.0295,
-            0.092,
-            0.1912
+            -0.034788,
+            0.054,
+            0.177733
           ],
           "max": [
-            0.0295,
-            0.123,
-            0.1982
+            0.034788,
+            0.109,
+            0.203199
           ]
         },
         "head#length=short": {
-          "tris": 40,
+          "tris": 62,
           "min": [
-            -0.0255,
-            0.096,
-            0.1912
+            -0.034788,
+            0.072857,
+            0.181638
           ],
           "max": [
-            0.0255,
-            0.119,
-            0.1982
+            0.034788,
+            0.109,
+            0.203199
           ]
         }
       },
@@ -7939,11 +8397,87 @@
         "ch:main:d1": "#010100"
       },
       "tris": {
-        "seated": 40,
-        "stand": 40
+        "seated": 62,
+        "stand": 62
       },
-      "source_hash": "b54f7b700172443802550bb4bf343357b032e0c993db8afa0797c98049e99238",
-      "bytes": 4424
+      "source_hash": "4d8ee7e8867ff2fca855c52ee3572454bc6860345266a6aff3de4c54817019e3",
+      "bytes": 6804
+    },
+    "spiky": {
+      "id": "spiky",
+      "name": "Spiky",
+      "category": "hair",
+      "tags": [
+        "short",
+        "spikes",
+        "spiky"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#3a2a23",
+          "family": "hair"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/spiky.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 72,
+          "min": [
+            -0.2198,
+            0.124,
+            -0.2012
+          ],
+          "max": [
+            0.2198,
+            0.372,
+            0.121633
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 404,
+          "min": [
+            -0.2208,
+            0.166656,
+            -0.2022
+          ],
+          "max": [
+            0.2208,
+            0.6274,
+            0.199211
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#3a2a23"
+      },
+      "tris": {
+        "seated": 476,
+        "stand": 476
+      },
+      "source_hash": "05b0e91f2f0e40e29cecacabb5490565aeb106821eced31ce43f56b15bd30d46",
+      "bytes": 15484
     },
     "square": {
       "id": "square",
@@ -8172,14 +8706,14 @@
       },
       "nodes": {
         "head#length=short": {
-          "tris": 412,
+          "tris": 386,
           "min": [
-            -0.215745,
+            -0.213377,
             0.0025,
             0.04772
           ],
           "max": [
-            0.215745,
+            0.213377,
             0.185,
             0.197128
           ]
@@ -8187,14 +8721,14 @@
       },
       "materials": {
         "ch:main:l1": "#60463a",
-        "ch:shade:s1": "#d2a384"
+        "ch:shade:v1": "#a27d66"
       },
       "tris": {
-        "seated": 412,
-        "stand": 412
+        "seated": 386,
+        "stand": 386
       },
-      "source_hash": "1133d143fbb99cc78b672739987d2a6466fec7c69047896c1c3212580e4465df",
-      "bytes": 13204
+      "source_hash": "13eb20212665b094847b8965456f633047d7b5c2d4f4733d7930104f8087f3be",
+      "bytes": 12900
     },
     "stud": {
       "id": "stud",
@@ -9066,41 +9600,42 @@
       },
       "nodes": {
         "head": {
-          "tris": 112,
+          "tris": 72,
           "min": [
-            -0.2268,
-            0.16864,
-            -0.2082
+            -0.2218,
+            0.11904,
+            -0.2032
           ],
           "max": [
-            0.2268,
-            0.4464,
-            0.156
+            0.2218,
+            0.39184,
+            0.122643
           ]
         },
         "tag:hair-crown": {
-          "tris": 112,
+          "tris": 332,
           "min": [
-            -0.235383,
-            0.05952,
-            -0.21252
+            -0.2238,
+            0.14384,
+            -0.2232
           ],
           "max": [
-            0.235383,
-            0.52576,
-            0.210944
+            0.2238,
+            0.534157,
+            0.198876
           ]
         }
       },
       "materials": {
-        "ch:main": "#1d1612"
+        "ch:main": "#1d1612",
+        "ch:main:l1": "#433329"
       },
       "tris": {
-        "seated": 224,
-        "stand": 224
+        "seated": 404,
+        "stand": 404
       },
-      "source_hash": "865953f02af3f39be752ec79dbf9930b3a71f7b73e487b226aa1a9d9545ab14e",
-      "bytes": 8452
+      "source_hash": "d80fc169a2e20c1fb2f8fd7b3f98f51a71a581608ee72629dd7cc6bc467ea58f",
+      "bytes": 14520
     },
     "tee-crew": {
       "id": "tee-crew",
@@ -10651,6 +11186,89 @@
       "source_hash": "aab9d5c0c9950ae3346076a7c492fdea23fba85bc90cc37c85ee4f821e0dc8fe",
       "bytes": 11476
     },
+    "twin-buns": {
+      "id": "twin-buns",
+      "name": "Twin buns",
+      "category": "hair",
+      "tags": [
+        "bun",
+        "buns",
+        "updo"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#3a2a23",
+          "family": "hair"
+        },
+        "tie": {
+          "label": "Ties",
+          "default": "#e0b24a",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/twin-buns.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 72,
+          "min": [
+            -0.2198,
+            0.124,
+            -0.2012
+          ],
+          "max": [
+            0.2198,
+            0.386172,
+            0.121633
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 396,
+          "min": [
+            -0.2208,
+            0.16864,
+            -0.2022
+          ],
+          "max": [
+            0.2208,
+            0.6386,
+            0.192257
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#3a2a23",
+        "ch:main:d1": "#010100",
+        "ch:tie": "#e0b24a"
+      },
+      "tris": {
+        "seated": 468,
+        "stand": 468
+      },
+      "source_hash": "cd968c0bf9e0a99b7f08f53e8b76b2712cc5a1c22095aec85694b1b0ac71d3bf",
+      "bytes": 16396
+    },
     "undercut": {
       "id": "undercut",
       "name": "Undercut",
@@ -10676,7 +11294,7 @@
           "default": "#261d18",
           "family": "hair"
         },
-        "skin": {
+        "shade": {
           "label": "Shaved sides",
           "default": "#e8b592",
           "family": "skin"
@@ -10709,7 +11327,7 @@
           ]
         },
         "tag:hair-crown": {
-          "tris": 340,
+          "tris": 400,
           "min": [
             -0.2428,
             0.36952,
@@ -10718,34 +11336,21 @@
           "max": [
             0.2428,
             0.55056,
-            0.223426
-          ]
-        },
-        "tag:hair-fringe": {
-          "tris": 60,
-          "min": [
-            -0.119143,
-            0.455563,
-            0.096576
-          ],
-          "max": [
-            0.119143,
-            0.551088,
-            0.271835
+            0.270462
           ]
         }
       },
       "materials": {
         "ch:main": "#261d18",
         "ch:main:d1": "#000000",
-        "ch:skin": "#e8b592"
+        "ch:shade:v2": "#705746"
       },
       "tris": {
         "seated": 440,
         "stand": 440
       },
-      "source_hash": "829f5a036dbc623ed89d16b8cbe0eaa5d80a77ab4a7dcbbac14edccf144fa6a7",
-      "bytes": 17656
+      "source_hash": "7cafc236ffbe460cd5536c447c1423c41f1c7cfbc2c7e074adadc87d2c7cc586",
+      "bytes": 17204
     },
     "van-dyke": {
       "id": "van-dyke",
@@ -10904,40 +11509,40 @@
         "head#length=long": {
           "tris": 108,
           "min": [
-            -0.114,
-            0.131,
+            -0.126,
+            0.087,
             0.1892
           ],
           "max": [
-            0.114,
-            0.192,
-            0.2032
+            0.126,
+            0.196,
+            0.2072
           ]
         },
         "head#length=medium": {
           "tris": 108,
           "min": [
-            -0.108,
-            0.139,
+            -0.116,
+            0.099,
             0.1892
           ],
           "max": [
-            0.108,
-            0.192,
-            0.2032
+            0.116,
+            0.196,
+            0.2072
           ]
         },
         "head#length=short": {
           "tris": 108,
           "min": [
-            -0.102,
-            0.147,
+            -0.106,
+            0.111,
             0.1892
           ],
           "max": [
-            0.102,
-            0.192,
-            0.2032
+            0.106,
+            0.196,
+            0.2072
           ]
         }
       },
@@ -10949,8 +11554,8 @@
         "seated": 108,
         "stand": 108
       },
-      "source_hash": "99ed9c15fefb50a3df165ec69e831f52dbd675f13c2b65aa95b21cbec5753546",
-      "bytes": 9044
+      "source_hash": "09aed4a4cc66e748440c2d6869b2b91db56a196097828bcdaf09bd3f8672f140",
+      "bytes": 9128
     },
     "watch": {
       "id": "watch",

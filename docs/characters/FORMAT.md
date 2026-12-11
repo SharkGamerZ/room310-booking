@@ -82,6 +82,10 @@ Every mesh uses one of three material kinds, named exactly:
   `src/lib/characters/palettes.ts`, equal to `HABBO_LIGHTEN` and `HABBO_DARKEN`; a test pins that).
   `ch:<channel>:s1` is the shadow tone: the channel colour mixed `SHADOW_MIX` (0.12) of the way into `#2e211c`
   (`shadowTone()`). On a skin channel it is a light shadow in the skin's own hue (stubble); `d1` would turn skin orange.
+  `ch:<channel>:v1` and `:v2` are the veil tones (W3): the wearer's skin mixed `VEIL_MIX` (0.4 and 0.62) of the way
+  toward the item's own `main` colour (hair or beard colour), `veilTone()` in `palettes.ts`. Put them on a skin-family
+  channel (usually `shade`) to paint a shaved side, a scalp shadow or stubble that follows both the skin and the chosen
+  hair or beard colour. The colour comes from the `main` channel of the same item, so `main` must exist.
 - `fx:<name>`: fixed colour stored in the glb (black soles, glint white). Never recoloured.
 - `atlas`: samples the painted per-character atlas. UVs point into the named cells of section 4.
 

@@ -17,7 +17,7 @@ import { HEAD_SCALE, REFERENCE_BODY, bodyFrame } from './body';
 import { type PartKind, type PartLibrary } from './loader';
 import { renderHash } from './hash';
 import { paintAtlas, type AtlasImage } from './paint';
-import { deriveTone, materialName, shadowTone, type Tone } from './palettes';
+import { deriveTone, materialName, shadowTone, veilTone, type Tone } from './palettes';
 import {
   RIG_NODES,
   SLOTS,
@@ -262,8 +262,16 @@ function mapMaterial(source: Material, context: PartContext, box: MaterialBox): 
     const declared = own(context.part.channels, channel);
     const hex = declared ? channelHex(context, channel, declared.family, box.skin) : null;
     if (declared && hex) {
+      // `v1` / `v2`: the item's `main` colour over the wearer's skin (stubble, shaved sides follow the hair colour)
+      const veilBase = tone === 'v1' || tone === 'v2' ? (channelHex(context, 'main', 'hair', box.skin) ?? hex) : hex;
       const shade =
-        tone === 'd1' || tone === 'l1' ? deriveTone(hex, tone as Tone) : tone === 's1' ? shadowTone(hex) : hex;
+        tone === 'd1' || tone === 'l1'
+          ? deriveTone(hex, tone as Tone)
+          : tone === 's1'
+            ? shadowTone(hex)
+            : tone === 'v1' || tone === 'v2'
+              ? veilTone(veilBase, box.skin, tone)
+              : hex;
       return coloured(box, materialName(declared.family, context.slot, shade), shade);
     }
   }

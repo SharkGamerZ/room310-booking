@@ -44,6 +44,11 @@ export type Tone = 'd1' | 'l1';
 export const SHADOW_MIX = 0.12;
 export const SHADOW_COLOUR = '#2e211c';
 
+/** The veil tones (`v1`, `v2`): the part's `main` colour mixed this far into the wearer's skin, so a stubble shadow or a
+ * shaved scalp takes the hair or beard colour and stays a shade of skin. `v1` is light (stubble), `v2` is darker
+ * (a shaved side that shows a dark scalp). */
+export const VEIL_MIX = { v1: 0.4, v2: 0.62 } as const;
+
 function hexToRgb(hex: string): [number, number, number] {
   const value = Number.parseInt(hex.slice(1), 16);
   return [((value >> 16) & 255) / 255, ((value >> 8) & 255) / 255, (value & 255) / 255];
@@ -109,6 +114,15 @@ export function shadowTone(hex: string): string {
   const [r, g, b] = hexToRgb(hex);
   const [sr, sg, sb] = hexToRgb(SHADOW_COLOUR);
   return toHex([r + (sr - r) * SHADOW_MIX, g + (sg - g) * SHADOW_MIX, b + (sb - b) * SHADOW_MIX]);
+}
+
+/** The veil tone of a colour over the wearer's skin: `hex` mixed `VEIL_MIX[tone]` of the way into `skin`'s opposite, i.e.
+ * the skin with that share of `hex` in it, per sRGB byte. */
+export function veilTone(hex: string, skin: string, tone: 'v1' | 'v2'): string {
+  const [r, g, b] = hexToRgb(hex);
+  const [sr, sg, sb] = hexToRgb(skin);
+  const k = VEIL_MIX[tone];
+  return toHex([sr + (r - sr) * k, sg + (g - sg) * k, sb + (b - sb) * k]);
 }
 
 /**

@@ -1,5 +1,8 @@
 """Long straight hair: one smooth sheet down the back and slim wavy locks at the sides.
 
+Deprecated 2026-12-11: it has no crown of its own (the bandana covers the top), so worn alone the head is bald on top.
+Use `long-sleek` instead; this part stays for the looks that already wear it (Marco, with the bandana).
+
 Wrapped from the hair half of `hair_marco` of the legacy export, body unchanged. The bandana is a
 separate part (`headband/bandana-tied`): the hair starts under its edge, a closed rounded tube hangs
 from under the bandana to the middle of the back with an uneven hem, and three locks per side frame
@@ -13,7 +16,7 @@ from lib.legacy_tess import fixed_diagonal
 META = dict(
     id='long-straight', name='Long straight hair', category='hair',
     tags=['long', 'straight', 'legacy'],
-    author='room310', licence='CC0-1.0', legacy=True, layer=1,
+    author='room310', licence='CC0-1.0', legacy=True, layer=1, deprecated=True,
     channels={'main': dict(label='Hair', default='#6b4e33', family='hair')},
 )
 
