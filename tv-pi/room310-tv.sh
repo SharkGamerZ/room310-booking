@@ -13,6 +13,7 @@
 # even when the program itself is broken.
 APP=/opt/room310-tv
 set -a
+# shellcheck source=/dev/null
 [ -r /etc/default/room310-tv ] && . /etc/default/room310-tv
 set +a
 export ROOM310_STATE="${ROOM310_STATE:-/var/lib/room310-tv}" ROOM310_APP="$APP/app"
