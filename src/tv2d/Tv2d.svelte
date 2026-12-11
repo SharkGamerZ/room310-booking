@@ -26,6 +26,7 @@
     showCursor();
     window.addEventListener('mousemove', showCursor);
     window.addEventListener('mousedown', showCursor);
+    window.addEventListener('keydown', forwardKey);
     handle = startTv2d(canvas, {
       onStage: (next) => {
         stage = next;
@@ -35,11 +36,25 @@
       window.clearTimeout(hideTimer);
       window.removeEventListener('mousemove', showCursor);
       window.removeEventListener('mousedown', showCursor);
+      window.removeEventListener('keydown', forwardKey);
       document.removeEventListener('contextmenu', prevent);
       handle?.destroy();
       handle = null;
     };
   });
+
+  /**
+   * Inside the office kiosk shell (an iframe), a click here takes keyboard focus away from the shell.
+   * Once paired, hand the view keys (1-9, Left, Right) back so they still switch tabs. The pairing
+   * form keeps every key, so the code can be typed.
+   */
+  function forwardKey(event: KeyboardEvent): void {
+    if (window.parent === window || stage === 'pair') return;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (!/^[1-9]$/.test(event.key) && event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    window.parent.postMessage({ type: 'display-shell-key', key: event.key }, '*');
+  }
 
   function prevent(event: Event): void {
     event.preventDefault();
