@@ -27,7 +27,7 @@ function versionFile(): Plugin {
   };
 }
 
-/** Dev server only: /tv serves tv.html (in production Cloudflare serves /tv from tv.html itself). */
+/** Dev server only: /tv and /tv2d serve their html (in production Cloudflare serves /tv and /tv2d from the files). */
 function tvRoute(): Plugin {
   return {
     name: 'room310-tv-route',
@@ -36,6 +36,8 @@ function tvRoute(): Plugin {
       server.middlewares.use((req, _res, next) => {
         if (req.url === '/tv' || req.url?.startsWith('/tv?')) {
           req.url = req.url.replace(/^\/tv/, '/tv.html');
+        } else if (req.url === '/tv2d' || req.url?.startsWith('/tv2d?')) {
+          req.url = req.url.replace(/^\/tv2d/, '/tv2d.html');
         }
         next();
       });
@@ -56,11 +58,12 @@ export default defineConfig({
     // The 3D room chunk (three.js) is lazy and not loaded while SHOW_ROOM_3D is off.
     chunkSizeWarningLimit: 760,
     // Two pages: the booking app and the office display (/tv). Separate entries, so
-    // the display's code never loads in the booking app.
+    // the display's code never loads in the booking app. /tv2d is the light Canvas 2D display.
     rollupOptions: {
       input: {
         main: path.join(ROOT, 'index.html'),
-        tv: path.join(ROOT, 'tv.html')
+        tv: path.join(ROOT, 'tv.html'),
+        tv2d: path.join(ROOT, 'tv2d.html')
       }
     }
   },

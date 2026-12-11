@@ -1,0 +1,56 @@
+/* The light office display: a full-viewport Canvas 2D, no WebGL. The picture is drawn at the viewport's
+   own pixel size and every sprite is scaled crisp, so it fits any 4:3, 5:4 or 16:9 monitor. */
+html,
+body.tv2d-body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #38111c;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#tv2d {
+  position: fixed;
+  inset: 0;
+}
+
+.tv2d {
+  width: 100%;
+  height: 100%;
+}
+
+.tv2d-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+/* The display has no pointer: the cursor disappears after five seconds of stillness. */
+.tv2d.idle,
+.tv2d.idle * {
+  cursor: none;
+}
+
+.tv2d-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+}
+
+.tv2d-layer.boot {
+  --u: min(calc(100vw / 1024), calc(100vh / 768));
+  display: grid;
+  place-items: center;
+  background: var(--page);
+  color: var(--accent);
+}
+
+.tv2d-layer.boot p {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: calc(var(--u) * 56);
+  font-weight: 800;
+}
