@@ -44,15 +44,16 @@ import {
   planDemoSeed
 } from './demo';
 import {
+  ACTOR_ADMIN,
   changesOf,
   currentVersion,
+  deviceHint,
   eventStatement,
   insertBookingStatement,
   isUniqueError,
   isVisitorRow,
   loadClosedDayRows,
   loadStateRange,
-  logEvent,
   newId,
   nowIso,
   personByToken,
@@ -60,11 +61,16 @@ import {
   sha256Hex,
   toBooking,
   toPerson,
+  WHEN_PREVIOUS_CHANGED,
+  whenBookingExists,
   type BookingRow,
   type DeviceRow,
+  type EventInput,
   type PersonRow,
   type ReleaseRow
 } from './db';
+import type { D1PreparedStatement } from './env';
+import { registerHistoryRoutes } from './history';
 import {
   BOARD_HISTORY,
   BOARD_MAX_BYTES,
@@ -252,19 +258,58 @@ function isHourRange(value: unknown): value is number {
 const PERSON_COLUMNS =
   'id, name, name_key, fixed_seat, created_at, visitor, color, default_look';
 
-/** Links this browser to a person: a new device row and the session cookie. */
-async function linkDevice(c: AppContext, person: PersonRow): Promise<void> {
+/** The history log's device column for this request (a coarse label, never an address). */
+function deviceOf(c: AppContext): string | null {
+  return deviceHint(c.req.header('user-agent'));
+}
+
+type EventFields = Omit<EventInput, 'personId' | 'actor' | 'personName' | 'device'>;
+
+/** A log row for something a signed-in person did about themselves. */
+function personEvent(c: AppContext, person: PersonRow, fields: EventFields): EventInput {
+  return {
+    ...fields,
+    personId: person.id,
+    actor: person.id,
+    personName: person.name,
+    device: deviceOf(c)
+  };
+}
+
+/** A log row for something the admin did. `subject` is the person it is about, if any. */
+function adminEvent(
+  c: AppContext,
+  fields: EventFields,
+  subject: { id: string; name?: string } | null = null
+): EventInput {
+  return {
+    ...fields,
+    personId: subject?.id ?? null,
+    actor: ACTOR_ADMIN,
+    // No name: the log looks it up in the people table when the row is written.
+    personName: subject?.name || null,
+    device: deviceOf(c)
+  };
+}
+
+/**
+ * The statement that links this browser to a person (a new device row) and the session token for
+ * it. The cookie is set by the caller once the batch that holds the statement has gone through.
+ */
+async function deviceStatement(
+  c: AppContext,
+  person: Pick<PersonRow, 'id'>
+): Promise<{ statement: D1PreparedStatement; token: string }> {
   const token = randomToken(32);
   const tokenHash = await sha256Hex(token);
   const now = nowIso();
-  await c.env.DB
+  const statement = c.env.DB
     .prepare(
       `INSERT INTO devices (id, token_hash, person_id, created_at, last_seen_at)
        VALUES (?, ?, ?, ?, ?)`
     )
-    .bind(newId('d'), tokenHash, person.id, now, now)
-    .run();
-  setSessionCookie(c, token);
+    .bind(newId('d'), tokenHash, person.id, now, now);
+  return { statement, token };
 }
 
 /**
@@ -301,8 +346,15 @@ app.post('/api/join', async (c) => {
     if (isVisitorRow(chosen)) {
       return fail(c, 403, 'visitor', 'That character is not available.');
     }
-    await logEvent(db, { personId: chosen.id, action: 'link' });
-    await linkDevice(c, chosen);
+    const device = await deviceStatement(c, chosen);
+    await db.batch([
+      eventStatement(
+        db,
+        { personId: chosen.id, actor: chosen.id, personName: chosen.name, action: 'link', device: deviceOf(c), detail: { via: 'character_list' } }
+      ),
+      device.statement
+    ]);
+    setSessionCookie(c, device.token);
     return c.json({ person: toPerson(chosen), linked: true });
   }
 
@@ -350,14 +402,25 @@ app.post('/api/join', async (c) => {
       color: null,
       default_look: null
     };
+    const device = await deviceStatement(c, row);
     try {
-      await db
-        .prepare(
-          `INSERT INTO people (id, name, name_key, fixed_seat, created_at)
-           VALUES (?, ?, ?, NULL, ?)`
-        )
-        .bind(row.id, row.name, row.name_key, created)
-        .run();
+      await db.batch([
+        db
+          .prepare(
+            `INSERT INTO people (id, name, name_key, fixed_seat, created_at)
+             VALUES (?, ?, ?, NULL, ?)`
+          )
+          .bind(row.id, row.name, row.name_key, created),
+        eventStatement(db, {
+          personId: row.id,
+          actor: row.id,
+          personName: row.name,
+          action: 'join',
+          device: deviceOf(c),
+          detail: { via: create ? 'new_character' : 'name' }
+        }),
+        device.statement
+      ]);
     } catch (error) {
       if (isUniqueError(error)) {
         return fail(
@@ -370,7 +433,7 @@ app.post('/api/join', async (c) => {
       throw error;
     }
     person = row;
-    await logEvent(db, { personId: person.id, action: 'join' });
+    setSessionCookie(c, device.token);
     // T20: the new person starts with the suit look as their saved look (replaces the old
     // default_look marker). A failure here must not stop the sign-in: the room draws a guest
     // until the first save, and the next read of /api/looks backfills nothing for unmarked people,
@@ -383,20 +446,44 @@ app.post('/api/join', async (c) => {
     }
   } else {
     linked = true;
-    await logEvent(db, { personId: person.id, action: 'link' });
+    const device = await deviceStatement(c, person);
+    await db.batch([
+      eventStatement(db, {
+        personId: person.id,
+        actor: person.id,
+        personName: person.name,
+        action: 'link',
+        device: deviceOf(c),
+        detail: { via: 'name_confirm' }
+      }),
+      device.statement
+    ]);
+    setSessionCookie(c, device.token);
   }
 
-  await linkDevice(c, person);
   return c.json({ person: toPerson(person), linked });
 });
 
 app.post('/api/logout', async (c) => {
   const token = getCookie(c, SESSION_COOKIE);
   if (token) {
+    const db = c.env.DB;
     const hash = await sha256Hex(token);
-    await c.env.DB.prepare('DELETE FROM devices WHERE token_hash = ?')
-      .bind(hash)
-      .run();
+    const person = await personByToken(db, hash);
+    const statements = [
+      db.prepare('DELETE FROM devices WHERE token_hash = ?').bind(hash)
+    ];
+    // The event goes first and only counts while the device row is still there.
+    if (person) {
+      statements.unshift(
+        eventStatement(
+          db,
+          personEvent(c, person, { action: 'logout', quiet: true }),
+          { sql: 'EXISTS (SELECT 1 FROM devices WHERE token_hash = ?)', params: [hash] }
+        )
+      );
+    }
+    await db.batch(statements);
   }
   deleteCookie(c, SESSION_COOKIE, { path: '/' });
   return c.json({ ok: true });
@@ -535,18 +622,35 @@ app.post('/api/bookings', async (c) => {
   const id = newId('b');
   const createdAt = nowIso();
   try {
-    const result = await insertBookingStatement(db, {
-      id,
-      personId: person.id,
-      date,
-      seat,
-      startHour,
-      endHour,
-      isGuest: guest,
-      guestName,
-      createdAt
-    }).run();
-    if (changesOf(result) === 0) {
+    const results = await db.batch([
+      insertBookingStatement(db, {
+        id,
+        personId: person.id,
+        date,
+        seat,
+        startHour,
+        endHour,
+        isGuest: guest,
+        guestName,
+        createdAt
+      }),
+      // The log row counts only while the booking exists, in the same batch as the insert.
+      eventStatement(
+        db,
+        personEvent(c, person, {
+          action: 'book',
+          date,
+          seat,
+          startHour,
+          endHour,
+          guest: guest ? guestName ?? 'guest' : null,
+          bookingId: id,
+          detail: { mode: 'single', after: { seat, startHour, endHour } }
+        }),
+        whenBookingExists(id)
+      )
+    ]);
+    if (changesOf(results[0]) === 0) {
       const fresh = await loadStateRange(db, date, date);
       const recheck = canBook(
         fresh,
@@ -587,17 +691,6 @@ app.post('/api/bookings', async (c) => {
     }
     throw error;
   }
-
-  await logEvent(db, {
-    personId: person.id,
-    action: 'book',
-    date,
-    seat,
-    startHour,
-    endHour,
-    guest: guest ? guestName ?? 'guest' : null,
-    detail: 'single day'
-  });
 
   return c.json({
     booking: {
@@ -665,6 +758,7 @@ app.post('/api/bookings/move', async (c) => {
   }
 
   const id = newId('b');
+  const cutTo = plan.cancel.action === 'cut' ? plan.cancel.newEndHour : null;
   const cancelStatement =
     plan.cancel.action === 'cut'
       ? db
@@ -685,7 +779,25 @@ app.post('/api/bookings/move', async (c) => {
         isGuest: false,
         guestName: null,
         createdAt: nowIso()
-      })
+      }),
+      // One log row for the whole move, only if the new booking went in.
+      eventStatement(
+        db,
+        personEvent(c, person, {
+          action: 'move',
+          date,
+          seat,
+          startHour,
+          endHour,
+          bookingId: id,
+          detail: {
+            before: { seat: row.seat, startHour: row.start_hour, endHour: row.end_hour, bookingId: row.id },
+            after: { seat, startHour, endHour },
+            oldBookingCutAt: cutTo
+          }
+        }),
+        whenBookingExists(id)
+      )
     ]);
   } catch (error) {
     if (!isUniqueError(error)) throw error;
@@ -727,27 +839,6 @@ app.post('/api/bookings/move', async (c) => {
       { fresh: true }
     );
   }
-
-  await logEvent(db, {
-    personId: person.id,
-    action: 'cancel',
-    date,
-    seat: row.seat,
-    startHour: row.start_hour,
-    endHour: plan.cancel.action === 'cut' ? plan.cancel.newEndHour : row.end_hour,
-    guest: null,
-    detail: `moved to seat ${seat}`
-  });
-  await logEvent(db, {
-    personId: person.id,
-    action: 'book',
-    date,
-    seat,
-    startHour,
-    endHour,
-    guest: null,
-    detail: `moved from seat ${row.seat}`
-  });
 
   return c.json({
     booking: {
@@ -817,19 +908,39 @@ app.post('/api/bookings/week', async (c) => {
   }
 
   const createdAt = nowIso();
-  const statements = plan.dates.map((date) =>
-    insertBookingStatement(db, {
-      id: newId('b'),
-      personId: person.id,
-      date,
-      seat,
-      startHour,
-      endHour,
-      isGuest: guest,
-      guestName,
-      createdAt
-    })
-  );
+  const bookingIds = plan.dates.map(() => newId('b'));
+  const statements = [
+    ...plan.dates.map((date, index) =>
+      insertBookingStatement(db, {
+        id: bookingIds[index],
+        personId: person.id,
+        date,
+        seat,
+        startHour,
+        endHour,
+        isGuest: guest,
+        guestName,
+        createdAt
+      })
+    ),
+    // One log row per booked day, in the same batch; a day that was lost to a race logs nothing.
+    ...plan.dates.map((date, index) =>
+      eventStatement(
+        db,
+        personEvent(c, person, {
+          action: 'book',
+          date,
+          seat,
+          startHour,
+          endHour,
+          guest: guest ? guestName ?? 'guest' : null,
+          bookingId: bookingIds[index],
+          detail: { mode: 'week', weekStart: start, after: { seat, startHour, endHour } }
+        }),
+        whenBookingExists(bookingIds[index])
+      )
+    )
+  ];
 
   let results: unknown[];
   try {
@@ -871,23 +982,6 @@ app.post('/api/bookings/week', async (c) => {
     );
   }
 
-  if (booked.length > 0) {
-    await db.batch(
-      booked.map((date) =>
-        eventStatement(db, {
-          personId: person.id,
-          action: 'book',
-          date,
-          seat,
-          startHour,
-          endHour,
-          guest: guest ? guestName ?? 'guest' : null,
-          detail: 'whole week'
-        })
-      )
-    );
-  }
-
   return c.json({ booked, skipped });
 });
 
@@ -919,41 +1013,58 @@ app.delete('/api/bookings/:id', async (c) => {
   }
 
   const guest = booking.is_guest === 1 ? booking.guest_name ?? 'guest' : null;
+  // The columns describe the booking as it was; detail.after says what is left of it.
+  const cancelled = {
+    action: 'cancel',
+    date: booking.date,
+    seat: booking.seat,
+    startHour: booking.start_hour,
+    endHour: booking.end_hour,
+    guest,
+    bookingId: booking.id
+  };
+  const before = {
+    seat: booking.seat,
+    startHour: booking.start_hour,
+    endHour: booking.end_hour
+  };
   if (plan.action === 'cut') {
     const result = await db.batch([
+      // The log row counts only if the booking still runs past the cut, as the update does.
+      eventStatement(
+        db,
+        personEvent(c, person, {
+          ...cancelled,
+          detail: {
+            mode: 'cut',
+            before,
+            after: { seat: booking.seat, startHour: booking.start_hour, endHour: plan.newEndHour }
+          }
+        }),
+        {
+          sql: 'EXISTS (SELECT 1 FROM bookings WHERE id = ? AND end_hour > ?)',
+          params: [booking.id, plan.newEndHour]
+        }
+      ),
       db
         .prepare(
           'UPDATE bookings SET end_hour = ? WHERE id = ? AND end_hour > ?'
         )
-        .bind(plan.newEndHour, booking.id, plan.newEndHour),
-      eventStatement(db, {
-        personId: person.id,
-        action: 'cancel',
-        date: booking.date,
-        seat: booking.seat,
-        startHour: booking.start_hour,
-        endHour: plan.newEndHour,
-        guest,
-        detail: `cut at ${formatHour(plan.newEndHour)}`
-      })
+        .bind(plan.newEndHour, booking.id, plan.newEndHour)
     ]);
-    if (changesOf(result[0]) === 0) {
+    if (changesOf(result[1]) === 0) {
       return fail(c, 409, 'past', 'This booking has already ended.');
     }
     return c.json({ ok: true, cutAtHour: plan.newEndHour });
   }
 
   await db.batch([
-    db.prepare('DELETE FROM bookings WHERE id = ?').bind(booking.id),
-    eventStatement(db, {
-      personId: person.id,
-      action: 'cancel',
-      date: booking.date,
-      seat: booking.seat,
-      startHour: booking.start_hour,
-      endHour: booking.end_hour,
-      guest
-    })
+    eventStatement(
+      db,
+      personEvent(c, person, { ...cancelled, detail: { mode: 'cancel', before, after: null } }),
+      whenBookingExists(booking.id)
+    ),
+    db.prepare('DELETE FROM bookings WHERE id = ?').bind(booking.id)
   ]);
 
   return c.json({ ok: true });
@@ -1008,14 +1119,17 @@ app.post('/api/away', async (c) => {
           )
           .bind(person.id, date, hour, nowIso())
       ),
-      eventStatement(db, {
-        personId: person.id,
-        action: 'away',
-        date,
-        seat: person.fixed_seat,
-        startHour,
-        endHour
-      })
+      eventStatement(
+        db,
+        personEvent(c, person, {
+          action: 'away',
+          date,
+          seat: person.fixed_seat,
+          startHour,
+          endHour,
+          detail: { mode: 'single', after: { startHour, endHour } }
+        })
+      )
     ]);
     return c.json({ ok: true });
   }
@@ -1033,56 +1147,59 @@ app.post('/api/away', async (c) => {
     return fail(c, plan.code === 'no-fixed-seat' ? 403 : 400, plan.code, plan.reason);
   }
 
-  const result = await db
-    .prepare(
-      `DELETE FROM releases
-       WHERE person_id = ? AND date = ? AND hour >= ? AND hour < ?
-         AND NOT EXISTS (
-           SELECT 1 FROM bookings b
-           WHERE b.date = ? AND b.seat = ?
-             AND b.start_hour <= releases.hour AND b.end_hour > releases.hour
-         )
-         AND NOT EXISTS (
-           SELECT 1 FROM bookings b
-           WHERE b.person_id = ? AND b.date = ? AND b.is_guest = 0
-             AND b.seat <> ?
-             AND b.start_hour <= releases.hour AND b.end_hour > releases.hour
-         )`
+  const removedStart = Math.min(startHour, ...plan.remove.map((range) => range.startHour));
+  const removedEnd = Math.max(endHour, ...plan.remove.map((range) => range.endHour));
+  const spanStart = plan.remove.length > 0 ? removedStart : startHour;
+  const spanEnd = plan.remove.length > 0 ? removedEnd : endHour;
+  const results = await db.batch([
+    db
+      .prepare(
+        `DELETE FROM releases
+         WHERE person_id = ? AND date = ? AND hour >= ? AND hour < ?
+           AND NOT EXISTS (
+             SELECT 1 FROM bookings b
+             WHERE b.date = ? AND b.seat = ?
+               AND b.start_hour <= releases.hour AND b.end_hour > releases.hour
+           )
+           AND NOT EXISTS (
+             SELECT 1 FROM bookings b
+             WHERE b.person_id = ? AND b.date = ? AND b.is_guest = 0
+               AND b.seat <> ?
+               AND b.start_hour <= releases.hour AND b.end_hour > releases.hour
+           )`
+      )
+      .bind(
+        person.id,
+        date,
+        startHour,
+        endHour,
+        date,
+        person.fixed_seat,
+        person.id,
+        date,
+        person.fixed_seat
+      ),
+    // One log row for the request, only if the delete just before it removed something.
+    eventStatement(
+      db,
+      personEvent(c, person, {
+        action: 'undo_away',
+        date,
+        seat: person.fixed_seat,
+        startHour: spanStart,
+        endHour: spanEnd,
+        detail: { mode: 'single', removed: plan.remove, kept: plan.keep }
+      }),
+      WHEN_PREVIOUS_CHANGED
     )
-    .bind(
-      person.id,
-      date,
-      startHour,
-      endHour,
-      date,
-      person.fixed_seat,
-      person.id,
-      date,
-      person.fixed_seat
-    )
-    .run();
+  ]);
 
-  if (changesOf(result) === 0) {
+  if (changesOf(results[0]) === 0) {
     return fail(
       c,
       409,
       'occupied',
       'Those hours are booked; only free away hours can be undone.'
-    );
-  }
-
-  if (plan.remove.length > 0) {
-    await db.batch(
-      plan.remove.map((range) =>
-        eventStatement(db, {
-          personId: person.id,
-          action: 'undo_away',
-          date,
-          seat: person.fixed_seat,
-          startHour: range.startHour,
-          endHour: range.endHour
-        })
-      )
     );
   }
 
@@ -1147,15 +1264,17 @@ app.post('/api/away/week', async (c) => {
   );
   statements.push(
     ...plan.dates.map((date) =>
-      eventStatement(db, {
-        personId: person.id,
-        action: 'away',
-        date,
-        seat: person.fixed_seat,
-        startHour,
-        endHour,
-        detail: 'whole week'
-      })
+      eventStatement(
+        db,
+        personEvent(c, person, {
+          action: 'away',
+          date,
+          seat: person.fixed_seat,
+          startHour,
+          endHour,
+          detail: { mode: 'week', weekStart: start, after: { startHour, endHour } }
+        })
+      )
     )
   );
   await db.batch(statements);
@@ -1244,14 +1363,31 @@ app.put('/api/whiteboard', async (c) => {
   const check = inspectBoardImage(bytes);
   if (!check.ok) return fail(c, 400, check.code, check.reason);
 
-  const row = await c.env.DB
-    .prepare(
-      `INSERT INTO whiteboard_saves (person_id, saved_at, mime, bytes, image_base64)
-       VALUES (?, ?, ?, ?, ?) RETURNING id`
+  const db = c.env.DB;
+  const savedAt = nowIso();
+  await db.batch([
+    db
+      .prepare(
+        `INSERT INTO whiteboard_saves (person_id, saved_at, mime, bytes, image_base64)
+         VALUES (?, ?, ?, ?, ?)`
+      )
+      .bind(person.id, savedAt, check.mime, bytes.length, bytesToBase64(bytes)),
+    eventStatement(
+      db,
+      personEvent(c, person, {
+        action: 'whiteboard_save',
+        detail: { mime: check.mime, bytes: bytes.length }
+      })
     )
-    .bind(person.id, nowIso(), check.mime, bytes.length, bytesToBase64(bytes))
+  ]);
+  const row = await db
+    .prepare(
+      `SELECT id FROM whiteboard_saves WHERE person_id = ? AND saved_at = ?
+       ORDER BY id DESC LIMIT 1`
+    )
+    .bind(person.id, savedAt)
     .first<{ id: number }>();
-  await pruneBoard(c.env.DB);
+  await pruneBoard(db);
   return c.json({ version: row?.id ?? null, drawn: true, by: person.name });
 });
 
@@ -1387,11 +1523,17 @@ app.patch('/api/admin/people/:id', async (c) => {
         db
           .prepare('UPDATE people SET name = ?, name_key = ? WHERE id = ?')
           .bind(result.name, result.key, person.id),
-        eventStatement(db, {
-          personId: person.id,
-          action: 'admin_rename',
-          detail: `${person.name} -> ${result.name}`
-        })
+        eventStatement(
+          db,
+          adminEvent(
+            c,
+            {
+              action: 'admin_rename',
+              detail: { before: { name: person.name }, after: { name: result.name } }
+            },
+            { id: person.id, name: result.name }
+          )
+        )
       );
       nextName = result.name;
     }
@@ -1444,12 +1586,18 @@ app.patch('/api/admin/people/:id', async (c) => {
         db
           .prepare('UPDATE people SET fixed_seat = ? WHERE id = ?')
           .bind(seat, person.id),
-        eventStatement(db, {
-          personId: person.id,
-          action: 'admin_fixed_seat',
-          seat,
-          detail: `${person.fixed_seat ?? 'none'} -> ${seat ?? 'none'}`
-        })
+        eventStatement(
+          db,
+          adminEvent(
+            c,
+            {
+              action: 'admin_fixed_seat',
+              seat,
+              detail: { before: { fixedSeat: person.fixed_seat }, after: { fixedSeat: seat } }
+            },
+            { id: person.id, name: nextName }
+          )
+        )
       );
       nextSeat = seat;
     }
@@ -1464,11 +1612,17 @@ app.patch('/api/admin/people/:id', async (c) => {
     if (raw !== nextColor) {
       statements.push(
         db.prepare('UPDATE people SET color = ? WHERE id = ?').bind(raw, person.id),
-        eventStatement(db, {
-          personId: person.id,
-          action: 'admin_color',
-          detail: raw === null ? 'auto' : String(raw)
-        })
+        eventStatement(
+          db,
+          adminEvent(
+            c,
+            {
+              action: 'admin_color',
+              detail: { before: { color: nextColor }, after: { color: raw } }
+            },
+            { id: person.id, name: nextName }
+          )
+        )
       );
       nextColor = raw;
     }
@@ -1523,13 +1677,29 @@ app.post('/api/admin/whiteboard/:id/restore', async (c) => {
     }>();
   if (!source) return fail(c, 404, 'not_found', 'Save not found.');
 
+  const savedAt = nowIso();
+  await db.batch([
+    db
+      .prepare(
+        `INSERT INTO whiteboard_saves
+           (person_id, saved_at, mime, bytes, image_base64, restored_from)
+         VALUES (?, ?, ?, ?, ?, ?)`
+      )
+      .bind(source.person_id, savedAt, source.mime, source.bytes, source.image_base64, source.id),
+    eventStatement(
+      db,
+      adminEvent(c, {
+        action: 'admin_whiteboard_restore',
+        detail: { restoredFrom: source.id, drawnBy: source.person_id, bytes: source.bytes }
+      })
+    )
+  ]);
   const row = await db
     .prepare(
-      `INSERT INTO whiteboard_saves
-         (person_id, saved_at, mime, bytes, image_base64, restored_from)
-       VALUES (?, ?, ?, ?, ?, ?) RETURNING id`
+      `SELECT id FROM whiteboard_saves WHERE saved_at = ? AND restored_from = ?
+       ORDER BY id DESC LIMIT 1`
     )
-    .bind(source.person_id, nowIso(), source.mime, source.bytes, source.image_base64, source.id)
+    .bind(savedAt, source.id)
     .first<{ id: number }>();
   await pruneBoard(db);
   return c.json({ ok: true, version: row?.id ?? null });
@@ -1591,6 +1761,9 @@ app.post('/api/admin/merge', async (c) => {
   }
 
   const statements = [];
+  let movedBookings = 0;
+  let cancelledBookings = 0;
+  let fixedSeatMoved: number | null = null;
   for (const row of fromBookingRows.results) {
     const booking = toBooking(row);
     const targetOwn = toBookings.filter(
@@ -1631,18 +1804,31 @@ app.post('/api/admin/merge', async (c) => {
     }
 
     if (overlapsOwn || fixedConflict || guestConflict) {
+      cancelledBookings += 1;
       statements.push(
         db.prepare('DELETE FROM bookings WHERE id = ?').bind(booking.id),
-        eventStatement(db, {
-          personId: to.id,
-          action: 'admin_cancel',
-          date: booking.date,
-          seat: booking.seat,
-          startHour: booking.startHour,
-          endHour: booking.endHour,
-          guest: booking.isGuest ? booking.guestName ?? 'guest' : null,
-          detail: `cancelled while merging ${from.name}`
-        })
+        eventStatement(
+          db,
+          adminEvent(
+            c,
+            {
+              action: 'admin_cancel',
+              date: booking.date,
+              seat: booking.seat,
+              startHour: booking.startHour,
+              endHour: booking.endHour,
+              guest: booking.isGuest ? booking.guestName ?? 'guest' : null,
+              bookingId: booking.id,
+              detail: {
+                reason: 'merge',
+                mergedInto: { id: to.id, name: to.name },
+                before: { seat: booking.seat, startHour: booking.startHour, endHour: booking.endHour },
+                after: null
+              }
+            },
+            { id: from.id, name: from.name }
+          )
+        )
       );
     } else {
       statements.push(
@@ -1651,6 +1837,7 @@ app.post('/api/admin/merge', async (c) => {
           .bind(to.id, booking.id)
       );
       toBookings.push({ ...booking, personId: to.id });
+      movedBookings += 1;
     }
   }
 
@@ -1675,6 +1862,7 @@ app.post('/api/admin/merge', async (c) => {
       .bind(from.fixed_seat, from.id, to.id)
       .first<{ id: string }>();
     if (!owner) {
+      fixedSeatMoved = from.fixed_seat;
       statements.push(
         db
           .prepare('UPDATE people SET fixed_seat = ? WHERE id = ?')
@@ -1685,11 +1873,24 @@ app.post('/api/admin/merge', async (c) => {
 
   statements.push(
     db.prepare('DELETE FROM people WHERE id = ?').bind(from.id),
-    eventStatement(db, {
-      personId: to.id,
-      action: 'admin_merge',
-      detail: `merged ${from.name} (${from.id}) into ${to.name}`
-    })
+    eventStatement(
+      db,
+      adminEvent(
+        c,
+        {
+          action: 'admin_merge',
+          detail: {
+            from: { id: from.id, name: from.name, fixedSeat: from.fixed_seat },
+            into: { id: to.id, name: to.name, fixedSeat: to.fixed_seat },
+            movedBookings,
+            cancelledBookings,
+            awayHoursMoved: fromReleaseRows.results.length,
+            fixedSeatMoved
+          }
+        },
+        { id: to.id, name: to.name }
+      )
+    )
   );
 
   await db.batch(statements);
@@ -1713,17 +1914,29 @@ app.delete('/api/admin/bookings/:id', async (c) => {
   if (!booking) return fail(c, 404, 'not_found', 'Booking not found.');
 
   await db.batch([
-    db.prepare('DELETE FROM bookings WHERE id = ?').bind(booking.id),
-    eventStatement(db, {
-      personId: booking.person_id,
-      action: 'admin_cancel',
-      date: booking.date,
-      seat: booking.seat,
-      startHour: booking.start_hour,
-      endHour: booking.end_hour,
-      guest: booking.is_guest === 1 ? booking.guest_name ?? 'guest' : null,
-      detail: 'cancelled by admin'
-    })
+    eventStatement(
+      db,
+      adminEvent(
+        c,
+        {
+          action: 'admin_cancel',
+          date: booking.date,
+          seat: booking.seat,
+          startHour: booking.start_hour,
+          endHour: booking.end_hour,
+          guest: booking.is_guest === 1 ? booking.guest_name ?? 'guest' : null,
+          bookingId: booking.id,
+          detail: {
+            reason: 'admin',
+            before: { seat: booking.seat, startHour: booking.start_hour, endHour: booking.end_hour },
+            after: null
+          }
+        },
+        { id: booking.person_id }
+      ),
+      whenBookingExists(booking.id)
+    ),
+    db.prepare('DELETE FROM bookings WHERE id = ?').bind(booking.id)
   ]);
   return c.json({ ok: true });
 });
@@ -1752,6 +1965,12 @@ app.post('/api/admin/closed-days', async (c) => {
     );
   }
 
+  const currentRows = await db
+    .prepare('SELECT date, label, source FROM closed_days WHERE date = ?')
+    .bind(date)
+    .all<ClosedDayRow>();
+  const was = closedDaysInRange(date, date, currentRows.results)[0] ?? null;
+
   // One row per date: an 'open' override is replaced, a label is updated.
   await db.batch([
     db
@@ -1760,12 +1979,17 @@ app.post('/api/admin/closed-days', async (c) => {
          ON CONFLICT (date) DO UPDATE SET label = excluded.label, source = 'admin'`
       )
       .bind(date, label),
-    eventStatement(db, {
-      personId: null,
-      action: 'admin_closed_add',
-      date,
-      detail: label
-    })
+    eventStatement(
+      db,
+      adminEvent(c, {
+        action: 'admin_closed_add',
+        date,
+        detail: {
+          before: was ? { closed: true, label: was.label, source: was.source } : { closed: false },
+          after: { closed: true, label, source: 'admin' }
+        }
+      })
+    )
   ]);
   const existing = await db
     .prepare('SELECT COUNT(*) AS count FROM bookings WHERE date = ?')
@@ -1808,12 +2032,17 @@ app.delete('/api/admin/closed-days/:date', async (c) => {
       ]
     : [db.prepare('DELETE FROM closed_days WHERE date = ?').bind(date)];
   statements.push(
-    eventStatement(db, {
-      personId: null,
-      action: 'admin_closed_remove',
-      date,
-      detail: closed.label
-    })
+    eventStatement(
+      db,
+      adminEvent(c, {
+        action: 'admin_closed_remove',
+        date,
+        detail: {
+          before: { closed: true, label: closed.label, source: closed.source },
+          after: { closed: false }
+        }
+      })
+    )
   );
   await db.batch(statements);
   return c.json({ ok: true });
@@ -1833,12 +2062,17 @@ app.post('/api/admin/closed-days/:date/restore', async (c) => {
     db
       .prepare("DELETE FROM closed_days WHERE date = ? AND source = 'open'")
       .bind(date),
-    eventStatement(db, {
-      personId: null,
-      action: 'admin_closed_restore',
-      date,
-      detail: holiday.label
-    })
+    eventStatement(
+      db,
+      adminEvent(c, {
+        action: 'admin_closed_restore',
+        date,
+        detail: {
+          before: { closed: false, label: holiday.label, source: 'national' },
+          after: { closed: true, label: holiday.label, source: 'national' }
+        }
+      })
+    )
   ]);
   return c.json({ ok: true });
 });
@@ -1893,7 +2127,7 @@ app.post('/api/admin/demo/seed', async (c) => {
   const plan = planDemoSeed(state, { today, nowHour, until: last, random: Math.random });
 
   const createdAt = nowIso();
-  const statements = [
+  const statements: D1PreparedStatement[] = [
     ...plan.bookings.map((entry) =>
       db
         .prepare(
@@ -1922,15 +2156,24 @@ app.post('/api/admin/demo/seed', async (c) => {
         .bind(entry.personId, entry.date, entry.hour, createdAt)
     )
   ];
+  // The log row goes last, in the final batch: it is what bumps /api/version.
+  statements.push(
+    eventStatement(
+      db,
+      adminEvent(c, {
+        action: 'admin_demo_seed',
+        detail: {
+          bookings: plan.bookings.length,
+          awayHours: plan.away.length,
+          until: last,
+          addedPeople: missing
+        }
+      })
+    )
+  );
   for (let index = 0; index < statements.length; index += DEMO_BATCH) {
     await db.batch(statements.slice(index, index + DEMO_BATCH));
   }
-  // The event goes last: it is what bumps /api/version.
-  await logEvent(db, {
-    personId: null,
-    action: 'admin_demo_seed',
-    detail: `${plan.bookings.length} bookings, ${plan.away.length} away hours, until ${last}`
-  });
 
   return c.json({
     ok: true,
@@ -1947,17 +2190,24 @@ app.post('/api/admin/demo/clear', async (c) => {
     return fail(c, 401, 'admin_required', 'Enter the admin code.');
   }
   const db = c.env.DB;
+  const [bookingCount, awayCount] = await Promise.all([
+    db.prepare('SELECT COUNT(*) AS n FROM bookings WHERE demo = 1').first<{ n: number }>(),
+    db.prepare('SELECT COUNT(*) AS n FROM releases WHERE demo = 1').first<{ n: number }>()
+  ]);
   const results = await db.batch([
     db.prepare('DELETE FROM bookings WHERE demo = 1'),
-    db.prepare('DELETE FROM releases WHERE demo = 1')
+    db.prepare('DELETE FROM releases WHERE demo = 1'),
+    // Counted just before, in the same request; the log row is part of the delete batch.
+    eventStatement(
+      db,
+      adminEvent(c, {
+        action: 'admin_demo_clear',
+        detail: { bookings: bookingCount?.n ?? 0, awayHours: awayCount?.n ?? 0 }
+      })
+    )
   ]);
   const bookings = changesOf(results[0]);
   const awayHours = changesOf(results[1]);
-  await logEvent(db, {
-    personId: null,
-    action: 'admin_demo_clear',
-    detail: `${bookings} bookings, ${awayHours} away hours`
-  });
   return c.json({ ok: true, bookings, awayHours });
 });
 
@@ -1974,12 +2224,23 @@ app.delete('/api/admin/devices/:id', async (c) => {
   if (!device) return fail(c, 404, 'not_found', 'Device not found.');
 
   await db.batch([
-    db.prepare('DELETE FROM devices WHERE id = ?').bind(device.id),
-    eventStatement(db, {
-      personId: device.person_id,
-      action: 'admin_unlink_device',
-      detail: device.id
-    })
+    eventStatement(
+      db,
+      adminEvent(
+        c,
+        {
+          action: 'admin_unlink_device',
+          detail: {
+            deviceId: device.id,
+            linkedAt: device.created_at,
+            lastSeenAt: device.last_seen_at
+          }
+        },
+        { id: device.person_id }
+      ),
+      { sql: 'EXISTS (SELECT 1 FROM devices WHERE id = ?)', params: [device.id] }
+    ),
+    db.prepare('DELETE FROM devices WHERE id = ?').bind(device.id)
   ]);
   return c.json({ ok: true });
 });
@@ -1987,6 +2248,8 @@ app.delete('/api/admin/devices/:id', async (c) => {
 // ---------------------------------------------------------------------------
 // Unknown API routes and static assets
 // ---------------------------------------------------------------------------
+
+registerHistoryRoutes(app, { isAdmin });
 
 registerFighter(app, { currentPerson, isAdmin });
 

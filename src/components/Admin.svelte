@@ -17,6 +17,7 @@
   import { formatHourRange } from '../../worker/rules';
   import { colorSlot, PERSON_COLOR_COUNT, PERSON_COLOR_NAMES } from '../lib/people-colors';
   import AdminCharacters from './AdminCharacters.svelte'; // CUSTOM-E4 (19/22)
+  import AdminHistory from './AdminHistory.svelte';
 
   const SEAT_OPTIONS = Array.from({ length: 10 }, (_, index) => index + 1);
 
@@ -621,6 +622,8 @@
         </section>
 
         <AdminCharacters /> <!-- CUSTOM-E4 (20/22): character looks, editor flag only -->
+
+        <AdminHistory />
 
         <section class="panel admin-section" aria-labelledby="admin-closed-title">
           <div class="admin-section-head">

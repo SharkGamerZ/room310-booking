@@ -18,7 +18,7 @@
 
 import type { Context, Hono } from 'hono';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
-import { eventStatement, isVisitorRow, type PersonRow } from './db';
+import { ACTOR_ADMIN, deviceHint, eventStatement, isVisitorRow, type PersonRow } from './db';
 import type { Bindings } from './env';
 
 type AppContext = Context<{ Bindings: Bindings }>;
@@ -109,8 +109,11 @@ export function registerFighter(app: Hono<{ Bindings: Bindings }>, deps: Fighter
       db.prepare('UPDATE people SET color = ? WHERE id = ?').bind(color, person.id),
       eventStatement(db, {
         personId: person.id,
+        actor: person.id,
+        personName: person.name,
         action: 'color',
-        detail: color === null ? 'auto' : String(color)
+        device: deviceHint(c.req.header('user-agent')),
+        detail: { before: { color: person.color ?? null }, after: { color } }
       })
     ]);
     return c.json({ color });
@@ -156,10 +159,14 @@ export function registerFighter(app: Hono<{ Bindings: Bindings }>, deps: Fighter
       db.prepare('DELETE FROM devices WHERE person_id = ?').bind(person.id),
       db.prepare('DELETE FROM releases WHERE person_id = ?').bind(person.id),
       db.prepare('DELETE FROM people WHERE id = ?').bind(person.id),
+      // The person row goes in this batch, so the log row keeps the name itself.
       eventStatement(db, {
-        personId: null,
+        personId: person.id,
+        actor: ACTOR_ADMIN,
+        personName: person.name,
         action: 'admin_remove_person',
-        detail: person.name
+        device: deviceHint(c.req.header('user-agent')),
+        detail: { before: { name: person.name, fixedSeat: person.fixed_seat }, after: null }
       })
     ]);
     return c.json({ ok: true });

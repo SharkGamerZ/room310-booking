@@ -94,46 +94,133 @@ export async function sha256Hex(value: string): Promise<string> {
   ).join('');
 }
 
+/** Who did it, when it is not a person: the admin page, or the app itself. */
+export const ACTOR_ADMIN = 'admin';
+export const ACTOR_SYSTEM = 'system';
+
+/**
+ * One row of the history log (table `events`, append only: nothing ever deletes or edits one).
+ *
+ *   personId    the subject: whose booking, away hours or colour it is (null when nobody in particular)
+ *   actor       who did it: a person id, 'admin' or 'system' (default: the subject, else 'system')
+ *   personName  name of the subject now, so the row stays readable after a rename, merge or removal
+ *   detail      a JSON object (before / after and the like), a plain string for old call sites, or null
+ */
 export interface EventInput {
   personId: string | null;
   action: string;
+  actor?: string | null;
+  personName?: string | null;
   seat?: number | null;
   date?: string | null;
   startHour?: number | null;
   endHour?: number | null;
   guest?: string | null;
-  detail?: string | null;
+  bookingId?: string | null;
+  device?: string | null;
+  /** History only: does not move the live version counter (display pairing, sign-out). */
+  quiet?: boolean;
+  detail?: string | Record<string, unknown> | null;
+}
+
+/**
+ * An extra condition that must hold at write time. It makes "log it only if it happened" part of the
+ * same batch: for example an event that only counts while a booking row exists.
+ */
+export interface EventGuard {
+  sql: string;
+  params: unknown[];
+}
+
+/** Event that is written only while the booking with this id exists. */
+export function whenBookingExists(id: string): EventGuard {
+  return { sql: 'EXISTS (SELECT 1 FROM bookings WHERE id = ?)', params: [id] };
+}
+
+/** Event that is written only if the statement just before it in the batch changed a row. */
+export const WHEN_PREVIOUS_CHANGED: EventGuard = { sql: 'changes() > 0', params: [] };
+
+function detailText(detail: EventInput['detail']): string | null {
+  if (detail === undefined || detail === null) return null;
+  return typeof detail === 'string' ? detail : JSON.stringify(detail);
 }
 
 export function eventStatement(
   db: D1Database,
-  event: EventInput
+  event: EventInput,
+  guard?: EventGuard
 ): D1PreparedStatement {
+  // person_name: the caller's name when it has one, else the name in the people table right now
+  // (so call sites that only know the id still leave a readable row behind).
+  const values = [
+    newId('e'),
+    nowIso(),
+    event.personId,
+    event.action,
+    event.seat ?? null,
+    event.date ?? null,
+    event.startHour ?? null,
+    event.endHour ?? null,
+    event.guest ?? null,
+    detailText(event.detail),
+    event.actor ?? event.personId ?? ACTOR_SYSTEM,
+    event.personName ?? null,
+    event.personId,
+    event.bookingId ?? null,
+    event.device ?? null,
+    event.quiet ? 1 : 0
+  ];
+  const columns = `id, at, person_id, action, seat, date, start_hour, end_hour, guest, detail,
+         actor, person_name, booking_id, device, quiet`;
+  const marks = values
+    .map((_, index): string | null => {
+      if (index === 11) return 'COALESCE(?, (SELECT name FROM people WHERE id = ?))';
+      return index === 12 ? null : '?'; // 12 is the id for the lookup above, no mark of its own
+    })
+    .filter((mark): mark is string => mark !== null)
+    .join(', ');
+  if (!guard) {
+    return db
+      .prepare(`INSERT INTO events (${columns}) VALUES (${marks})`)
+      .bind(...values);
+  }
   return db
-    .prepare(
-      `INSERT INTO events
-         (id, at, person_id, action, seat, date, start_hour, end_hour, guest, detail)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-    )
-    .bind(
-      newId('e'),
-      nowIso(),
-      event.personId,
-      event.action,
-      event.seat ?? null,
-      event.date ?? null,
-      event.startHour ?? null,
-      event.endHour ?? null,
-      event.guest ?? null,
-      event.detail ?? null
-    );
+    .prepare(`INSERT INTO events (${columns}) SELECT ${marks} WHERE ${guard.sql}`)
+    .bind(...values, ...guard.params);
 }
 
 export async function logEvent(
   db: D1Database,
-  event: EventInput
+  event: EventInput,
+  guard?: EventGuard
 ): Promise<void> {
-  await eventStatement(db, event).run();
+  await eventStatement(db, event, guard).run();
+}
+
+/**
+ * A coarse device label from the User-Agent, for the history log: "iPhone, Safari", "Windows, Edge".
+ * No version numbers, no addresses, nothing that identifies one browser. Null when there is no hint.
+ */
+export function deviceHint(userAgent: string | null | undefined): string | null {
+  const ua = (userAgent ?? '').slice(0, 400);
+  if (ua === '') return null;
+  let os = '';
+  if (/iPhone/i.test(ua)) os = 'iPhone';
+  else if (/iPad/i.test(ua)) os = 'iPad';
+  else if (/Android/i.test(ua)) os = 'Android';
+  else if (/CrOS/i.test(ua)) os = 'ChromeOS';
+  else if (/Windows/i.test(ua)) os = 'Windows';
+  else if (/Macintosh|Mac OS X/i.test(ua)) os = 'Mac';
+  else if (/Linux|X11/i.test(ua)) os = 'Linux';
+  let browser = '';
+  if (/Edg(e|A|iOS)?\//i.test(ua)) browser = 'Edge';
+  else if (/OPR\/|Opera/i.test(ua)) browser = 'Opera';
+  else if (/Firefox\/|FxiOS/i.test(ua)) browser = 'Firefox';
+  else if (/Chrome\/|CriOS/i.test(ua)) browser = 'Chrome';
+  else if (/Safari\//i.test(ua)) browser = 'Safari';
+  else if (/curl|wget|python|node|undici|bot|spider/i.test(ua)) browser = 'script';
+  const parts = [os, browser].filter((part) => part !== '');
+  return parts.length > 0 ? parts.join(', ') : null;
 }
 
 export async function loadPeople(db: D1Database): Promise<PersonRow[]> {
@@ -212,7 +299,7 @@ export async function loadClosedDayRows(
 /** Current event counter: it grows with every change, so it works as a version. */
 export async function currentVersion(db: D1Database): Promise<number> {
   const row = await db
-    .prepare('SELECT MAX(rowid) AS v FROM events')
+    .prepare('SELECT rowid AS v FROM events WHERE quiet = 0 ORDER BY rowid DESC LIMIT 1')
     .first<{ v: number | null }>();
   return row?.v ?? 0;
 }

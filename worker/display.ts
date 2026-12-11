@@ -15,7 +15,16 @@
 import type { Context, Hono } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import type { Bindings, D1Database } from './env';
-import { newId, nowIso, randomToken, sha256Hex } from './db';
+import {
+  ACTOR_ADMIN,
+  ACTOR_SYSTEM,
+  deviceHint,
+  eventStatement,
+  newId,
+  nowIso,
+  randomToken,
+  sha256Hex
+} from './db';
 import { addDays, hourInRome, startOfWeek, todayInRome } from './rules';
 import { buildPiPayload } from './tv-pi';
 import type { TvData } from '../src/tv/summary';
@@ -90,9 +99,27 @@ async function storedCode(db: D1Database): Promise<{ code: string; updatedAt: st
   return row ? { code: row.value, updatedAt: row.updated_at } : null;
 }
 
-/** Replace the code and sign every display out, in one batch. */
-async function replaceCode(db: D1Database, code: string): Promise<void> {
+/**
+ * Replace the code and sign every display out, in one batch with its history row. The code itself
+ * is never written to the log: only that it changed, and how many displays were signed out.
+ */
+async function replaceCode(
+  db: D1Database,
+  code: string,
+  log: { device: string | null; generated: boolean }
+): Promise<void> {
+  const paired = await db
+    .prepare('SELECT COUNT(*) AS n FROM display_tokens')
+    .first<{ n: number }>();
   await db.batch([
+    eventStatement(db, {
+      personId: null,
+      actor: ACTOR_ADMIN,
+      action: 'admin_display_code_set',
+      quiet: true,
+      device: log.device,
+      detail: { generated: log.generated, signedOutDisplays: paired?.n ?? 0 }
+    }),
     db
       .prepare(
         `INSERT INTO display_settings (key, value, updated_at) VALUES ('code', ?, ?)
@@ -198,12 +225,20 @@ export function registerDisplayRoutes(
     }
 
     const token = randomToken();
-    await db
-      .prepare(
-        'INSERT INTO display_tokens (id, token_hash, created_at, last_seen_at) VALUES (?, ?, ?, ?)'
-      )
-      .bind(newId('dt'), await sha256Hex(token), nowIso(), nowIso())
-      .run();
+    await db.batch([
+      db
+        .prepare(
+          'INSERT INTO display_tokens (id, token_hash, created_at, last_seen_at) VALUES (?, ?, ?, ?)'
+        )
+        .bind(newId('dt'), await sha256Hex(token), nowIso(), nowIso()),
+      eventStatement(db, {
+        personId: null,
+        actor: ACTOR_SYSTEM,
+        action: 'display_login',
+        quiet: true,
+        device: deviceHint(c.req.header('user-agent'))
+      })
+    ]);
     setDisplayCookie(c, token);
     return c.json({ ok: true });
   });
@@ -211,9 +246,22 @@ export function registerDisplayRoutes(
   app.post('/api/tv/logout', async (c) => {
     const token = getCookie(c, DISPLAY_COOKIE);
     if (token) {
-      await c.env.DB.prepare('DELETE FROM display_tokens WHERE token_hash = ?')
-        .bind(await sha256Hex(token))
-        .run();
+      const db = c.env.DB;
+      const hash = await sha256Hex(token);
+      await db.batch([
+        eventStatement(
+          db,
+          {
+            personId: null,
+            actor: ACTOR_SYSTEM,
+            action: 'display_logout',
+            quiet: true,
+            device: deviceHint(c.req.header('user-agent'))
+          },
+          { sql: 'EXISTS (SELECT 1 FROM display_tokens WHERE token_hash = ?)', params: [hash] }
+        ),
+        db.prepare('DELETE FROM display_tokens WHERE token_hash = ?').bind(hash)
+      ]);
     }
     deleteCookie(c, DISPLAY_COOKIE, { path: '/' });
     return c.json({ ok: true });
@@ -310,14 +358,15 @@ export function registerDisplayRoutes(
       raw = undefined;
     }
     let code: string;
-    if (raw === undefined || raw === null || raw === '') {
+    const generated = raw === undefined || raw === null || raw === '';
+    if (generated) {
       code = generateDisplayCode();
     } else {
       const check = validateDisplayCode(raw);
       if (!check.ok) return c.json({ error: 'display_code', message: check.message }, 400);
       code = check.code;
     }
-    await replaceCode(c.env.DB, code);
+    await replaceCode(c.env.DB, code, { device: deviceHint(c.req.header('user-agent')), generated });
     c.header('Cache-Control', 'no-store');
     return c.json({ code, displays: 0 });
   });
@@ -327,9 +376,21 @@ export function registerDisplayRoutes(
     if (!(await deps.isAdmin(c))) {
       return c.json({ error: 'admin_required', message: 'Enter the admin code.' }, 401);
     }
-    await c.env.DB.batch([
-      c.env.DB.prepare("DELETE FROM display_settings WHERE key = 'code'"),
-      c.env.DB.prepare('DELETE FROM display_tokens')
+    const db = c.env.DB;
+    const paired = await db
+      .prepare('SELECT COUNT(*) AS n FROM display_tokens')
+      .first<{ n: number }>();
+    await db.batch([
+      eventStatement(db, {
+        personId: null,
+        actor: ACTOR_ADMIN,
+        action: 'admin_display_off',
+        quiet: true,
+        device: deviceHint(c.req.header('user-agent')),
+        detail: { signedOutDisplays: paired?.n ?? 0 }
+      }),
+      db.prepare("DELETE FROM display_settings WHERE key = 'code'"),
+      db.prepare('DELETE FROM display_tokens')
     ]);
     return c.json({ ok: true });
   });

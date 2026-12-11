@@ -416,7 +416,12 @@ describe('DELETE /api/admin/people/:id', () => {
     expect(count(`SELECT COUNT(*) AS c FROM people WHERE id = '${id}'`)).toBe(0);
     expect(count(`SELECT COUNT(*) AS c FROM devices WHERE person_id = '${id}'`)).toBe(0);
     expect(count(`SELECT COUNT(*) AS c FROM releases WHERE person_id = '${id}'`)).toBe(0);
-    expect(count("SELECT COUNT(*) AS c FROM events WHERE action = 'admin_remove_person' AND detail = 'Typo'")).toBe(1);
+    // The log keeps the removed person: the row names them and is not tied to the deleted people row.
+    expect(
+      count(
+        `SELECT COUNT(*) AS c FROM events WHERE action = 'admin_remove_person' AND person_id = '${id}' AND person_name = 'Typo' AND actor = 'admin'`
+      )
+    ).toBe(1);
     expect((await me(cookie)).status).toBe(401);
     expect((await characters()).map((entry) => entry.name)).not.toContain('Typo');
   });

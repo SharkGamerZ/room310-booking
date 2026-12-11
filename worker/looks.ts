@@ -38,7 +38,15 @@ import {
 import { ID_PATTERN, type Look, type SlimIndex, type ValidationIssue } from '../src/lib/characters/types';
 import { own } from '../src/lib/characters/util';
 import { firstIssueMessage, validateLook } from '../src/lib/characters/validate';
-import { logEvent, nowIso, type PersonRow } from './db';
+import {
+  ACTOR_ADMIN,
+  WHEN_PREVIOUS_CHANGED,
+  deviceHint,
+  eventStatement,
+  nowIso,
+  type EventInput,
+  type PersonRow
+} from './db';
 import type { Bindings, D1PreparedStatement } from './env';
 
 type AppContext = Context<{ Bindings: Bindings }>;
@@ -180,6 +188,22 @@ export function newCharacterLookStatements(
   ];
 }
 
+/** The history row for a look written by the backfill: the app did it, for this person. */
+function backfillEvent(db: Bindings['DB'], person: Pick<PersonRow, 'id' | 'name'>, slug: string): D1PreparedStatement {
+  return eventStatement(
+    db,
+    {
+      personId: person.id,
+      actor: 'system',
+      personName: person.name,
+      action: 'look_seeded',
+      detail: { slug, reason: 'backfill', after: { rev: 1 } }
+    },
+    // The look and its history row were just written, or the backfill found a look and wrote nothing.
+    WHEN_PREVIOUS_CHANGED
+  );
+}
+
 /** Marker of a character made before T20 (migration 0006): `people.default_look`. */
 const LEGACY_DEFAULT_LOOK_MARKER = 'berlusconi';
 
@@ -212,7 +236,7 @@ export async function backfillNewCharacterLooks(db: Bindings['DB'], deps: NewLoo
     if (have.has(slugForPerson(roster, person))) continue;
     const statements = newCharacterLookStatements(db, deps, person);
     if (!statements) continue;
-    await db.batch(statements);
+    await db.batch([...statements, backfillEvent(db, person, slugForPerson(roster, person))]);
     have.add(slugForPerson(roster, person));
     written += 1;
   }
@@ -334,21 +358,71 @@ export function registerLooks(app: Hono<{ Bindings: Bindings }>, deps: LooksDeps
       .bind(slug, cutoff, HISTORY_KEEP);
   }
 
+  /** Top-level look fields that differ between the stored look and the new one (for the history log). */
+  function changedFields(oldJson: string | null, next: Look): string[] {
+    let before: Record<string, unknown> = {};
+    if (oldJson !== null) {
+      try {
+        const parsed: unknown = JSON.parse(oldJson);
+        if (parsed !== null && typeof parsed === 'object') before = parsed as Record<string, unknown>;
+      } catch {
+        before = {};
+      }
+    }
+    const after = JSON.parse(canonicalJson(next)) as Record<string, unknown>;
+    return [...new Set([...Object.keys(before), ...Object.keys(after)])]
+      .filter((key) => JSON.stringify(before[key]) !== JSON.stringify(after[key]))
+      .sort();
+  }
+
+  /** What the history log needs from a route: the event base and any extra detail. */
+  interface LookLog {
+    event: Omit<EventInput, 'detail'>;
+    extra?: Record<string, unknown>;
+  }
+
+  function personLog(c: AppContext, person: PersonRow, action: string): LookLog {
+    return {
+      event: {
+        personId: person.id,
+        actor: person.id,
+        personName: person.name,
+        action,
+        device: deviceHint(c.req.header('user-agent'))
+      }
+    };
+  }
+
+  function adminLog(c: AppContext, action: string, extra?: Record<string, unknown>): LookLog {
+    return {
+      event: {
+        personId: null,
+        actor: ACTOR_ADMIN,
+        action,
+        device: deviceHint(c.req.header('user-agent'))
+      },
+      extra
+    };
+  }
+
   /**
    * Write a look if the stored rev still equals `expectedRev` (0 = no override yet). The compare and
-   * the write are one SQL statement, so two devices racing cannot both win. Returns the new rev, or
-   * null when the rev did not match.
+   * the write are one SQL statement, so two devices racing cannot both win. The history log row is in
+   * the same batch and only counts if the write went through. Returns the new rev, or null when the
+   * rev did not match.
    */
   async function writeLook(
     db: Bindings['DB'],
     slug: string,
     look: Look,
     expectedRev: number,
-    by: string
+    by: string,
+    log: LookLog
   ): Promise<number | null> {
     const json = canonicalJson(look);
     const at = nowIso();
     const next = expectedRev + 1;
+    const old = await rowFor(db, slug);
     const results = (await db.batch([
       db
         .prepare(
@@ -368,13 +442,31 @@ export function registerLooks(app: Hono<{ Bindings: Bindings }>, deps: LooksDeps
             WHERE slug = ?1 AND rev = ?2 AND updated_at = ?3 AND updated_by = ?4 AND look_json = ?5`
         )
         .bind(slug, next, at, by, json),
+      eventStatement(
+        db,
+        {
+          ...log.event,
+          detail: {
+            slug,
+            before: { rev: expectedRev },
+            after: { rev: next },
+            changed: changedFields(old?.look_json ?? null, look),
+            ...log.extra
+          }
+        },
+        {
+          sql: 'EXISTS (SELECT 1 FROM character_looks WHERE slug = ? AND rev = ? AND updated_at = ? AND updated_by = ?)',
+          params: [slug, next, at, by]
+        }
+      ),
       pruneStatement(db, slug)
     ])) as { meta?: { changes?: number } }[];
     return (results[0]?.meta?.changes ?? 0) > 0 ? next : null;
   }
 
-  /** Remove an override, keeping the removed look in the history. */
-  async function resetLook(db: Bindings['DB'], slug: string, by: string): Promise<void> {
+  /** Remove an override, keeping the removed look in the history (and one row in the history log). */
+  async function resetLook(db: Bindings['DB'], slug: string, by: string, log: LookLog): Promise<void> {
+    const old = await rowFor(db, slug);
     await db.batch([
       db
         .prepare(
@@ -382,6 +474,14 @@ export function registerLooks(app: Hono<{ Bindings: Bindings }>, deps: LooksDeps
            SELECT slug, look_json, ?2, ?3 FROM character_looks WHERE slug = ?1`
         )
         .bind(slug, nowIso(), `${by}:reset`),
+      eventStatement(
+        db,
+        {
+          ...log.event,
+          detail: { slug, before: { rev: old?.rev ?? null }, after: { rev: 0 }, ...log.extra }
+        },
+        { sql: 'EXISTS (SELECT 1 FROM character_looks WHERE slug = ?)', params: [slug] }
+      ),
       db.prepare('DELETE FROM character_looks WHERE slug = ?').bind(slug),
       pruneStatement(db, slug)
     ]);
@@ -484,7 +584,7 @@ export function registerLooks(app: Hono<{ Bindings: Bindings }>, deps: LooksDeps
       return err(c, 429, 'rate_limited', `You can save at most ${LOOKS_PER_HOUR} times per hour. Try again later.`);
     }
 
-    const rev = await writeLook(db, slug, prepared.look, expected, `person:${person.id}`);
+    const rev = await writeLook(db, slug, prepared.look, expected, `person:${person.id}`, personLog(c, person, 'look_saved'));
     if (rev === null) {
       const current = await rowFor(db, slug);
       return err(c, 409, 'conflict', 'Your look was changed somewhere else. Reload it before saving.', {
@@ -492,7 +592,6 @@ export function registerLooks(app: Hono<{ Bindings: Bindings }>, deps: LooksDeps
         look: current ? parseStored(current.look_json) : null
       });
     }
-    await logEvent(db, { personId: person.id, action: 'look_saved', detail: slug });
     return c.json({ slug, look: prepared.look, rev, looksRev: await looksRev(db) });
   });
 
@@ -508,8 +607,7 @@ export function registerLooks(app: Hono<{ Bindings: Bindings }>, deps: LooksDeps
     if ((await personSavesLastHour(db, person.id)) >= LOOKS_PER_HOUR) {
       return err(c, 429, 'rate_limited', `You can save at most ${LOOKS_PER_HOUR} times per hour. Try again later.`);
     }
-    await resetLook(db, slug, `person:${person.id}`);
-    await logEvent(db, { personId: person.id, action: 'look_reset', detail: slug });
+    await resetLook(db, slug, `person:${person.id}`, personLog(c, person, 'look_reset'));
     return c.json({ slug, default: defaultFor(slug) ?? null, rev: 0, looksRev: await looksRev(db) });
   });
 
@@ -583,7 +681,7 @@ export function registerLooks(app: Hono<{ Bindings: Bindings }>, deps: LooksDeps
       return err(c, 400, 'invalid_if_match', 'If-Match must be a revision number.');
     }
     const expected = explicit ?? (await rowFor(db, target.slug))?.rev ?? 0;
-    const rev = await writeLook(db, target.slug, prepared.look, expected, 'admin');
+    const rev = await writeLook(db, target.slug, prepared.look, expected, 'admin', adminLog(c, 'look_saved'));
     if (rev === null) {
       const current = await rowFor(db, target.slug);
       return err(c, 409, 'conflict', 'This look was changed in the meantime. Reload it before saving.', {
@@ -591,7 +689,6 @@ export function registerLooks(app: Hono<{ Bindings: Bindings }>, deps: LooksDeps
         look: current ? parseStored(current.look_json) : null
       });
     }
-    await logEvent(db, { personId: null, action: 'look_saved', detail: `admin:${target.slug}` });
     return c.json({ slug: target.slug, look: prepared.look, rev, looksRev: await looksRev(db) });
   });
 
@@ -604,8 +701,7 @@ export function registerLooks(app: Hono<{ Bindings: Bindings }>, deps: LooksDeps
     if (!(await rowFor(db, target.slug))) {
       return err(c, 404, 'no_override', 'That character has no saved look.');
     }
-    await resetLook(db, target.slug, 'admin');
-    await logEvent(db, { personId: null, action: 'look_reset', detail: `admin:${target.slug}` });
+    await resetLook(db, target.slug, 'admin', adminLog(c, 'look_reset'));
     return c.json({ slug: target.slug, default: defaultFor(target.slug) ?? null, rev: 0, looksRev: await looksRev(db) });
   });
 
@@ -634,11 +730,17 @@ export function registerLooks(app: Hono<{ Bindings: Bindings }>, deps: LooksDeps
       });
     }
     const expected = (await rowFor(db, target.slug))?.rev ?? 0;
-    const rev = await writeLook(db, target.slug, prepared.look, expected, 'admin');
+    const rev = await writeLook(
+      db,
+      target.slug,
+      prepared.look,
+      expected,
+      'admin',
+      adminLog(c, 'look_restored', { restoredFromHistory: historyId })
+    );
     if (rev === null) {
       return err(c, 409, 'conflict', 'This look was changed in the meantime. Try again.');
     }
-    await logEvent(db, { personId: null, action: 'look_restored', detail: `admin:${target.slug}:${historyId}` });
     return c.json({ slug: target.slug, look: prepared.look, rev, looksRev: await looksRev(db) });
   });
 }

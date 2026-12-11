@@ -508,8 +508,12 @@ describe('PUT /api/me/look', () => {
   it('logs look_saved in the events table', async () => {
     const w = withPeople();
     await w.call('p1', 'PUT', '/api/me/look', storedBase(), IF0);
-    const events = w.db.prepare("SELECT person_id, action, detail FROM events WHERE action LIKE 'look_%'").all();
-    expect(events).toEqual([{ person_id: 'p1', action: 'look_saved', detail: 'matteo' }]);
+    const events = w.db.prepare("SELECT person_id, actor, action, detail FROM events WHERE action LIKE 'look_%'").all();
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({ person_id: 'p1', actor: 'p1', action: 'look_saved' });
+    const detail = JSON.parse(String(events[0].detail));
+    expect(detail).toMatchObject({ slug: 'matteo', before: { rev: 0 }, after: { rev: 1 } });
+    expect(detail.changed).toContain('body');
   });
 });
 
@@ -780,8 +784,10 @@ describe('admin routes', () => {
     const id = (w.db.prepare('SELECT id FROM character_look_history').get() as { id: number }).id;
     await w.call('admin', 'POST', `/api/admin/looks/matteo/restore/${id}`);
     await w.call('admin', 'DELETE', '/api/admin/looks/matteo');
-    const events = w.db.prepare("SELECT person_id, action, detail FROM events WHERE action LIKE 'look_%'").all();
+    const events = w.db.prepare("SELECT person_id, actor, action, detail FROM events WHERE action LIKE 'look_%'").all();
     expect(events.map((event) => event.action).sort()).toEqual(['look_reset', 'look_restored', 'look_saved']);
     expect(events.every((event) => event.person_id === null)).toBe(true);
+    expect(events.every((event) => event.actor === 'admin')).toBe(true);
+    expect(events.every((event) => JSON.parse(String(event.detail)).slug === 'matteo')).toBe(true);
   });
 });
