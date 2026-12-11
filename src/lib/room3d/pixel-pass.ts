@@ -714,7 +714,11 @@ void main() {
     // Hair takes gentler tones; the strong light/dark shifts are tuned for
     // the mid-light skin and clothes. Dark hair keeps the full highlight, or
     // its curls vanish into one flat blob at room size.
-    float tone = isHeadSkin(flag) ? skinToneFor(normal)
+    // The painted face decal sits on the head's front plane, so it takes the
+    // head-skin tone rule too. With toneFor() it was one step lighter than the
+    // skin around it when the face looks at the camera and one step darker in
+    // the view that sees it from the shadow side: a visible rectangle.
+    float tone = (isHeadSkin(flag) || isFace(flag)) ? skinToneFor(normal)
       : (isSkin(flag) ? 1.0 : toneFor(normal));
     float scale = isDetail(flag) ? 0.55 : 1.0;
     if (isHair(flag)) {
