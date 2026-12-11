@@ -165,6 +165,13 @@ def material_colour(group, meta, fx_colours):
             # shadow tone: the colour mixed 12 % into #2e211c (`shadowTone` in palettes.ts)
             return '#' + ''.join('%02x' % int(round(min(255, max(0, c * 255 + (t - c * 255) * 0.12)))) for c, t in
                                  zip(hex_to_rgb(colour), (0x2e, 0x21, 0x1c)))
+        if len(bits) == 3 and bits[2] in ('v1', 'v2'):
+            # veil tone: the part's `main` colour mixed into the skin (`veilTone` in palettes.ts); the glb keeps
+            # the colour for the reference skin, the assembler recolours it per wearer
+            share = {'v1': 0.4, 'v2': 0.62}[bits[2]]
+            main = meta['channels']['main']['default']
+            return '#' + ''.join('%02x' % int(round(min(255, max(0, s + (c * 255 - s) * share)))) for c, s in
+                                 zip(hex_to_rgb(main), (0xe8, 0xb5, 0x92)))
         return derive_tone(colour, bits[2]) if len(bits) == 3 else colour
     raise BuildError('material group %r: parts may only use ch:<channel>, fx:<name> and atlas '
                      '(wrap legacy palette names in ctx.channel or ctx.fx)' % group)

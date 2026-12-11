@@ -1,10 +1,11 @@
 """Stubble: a light, even five-o'clock shadow over the cheeks, the jaw, the chin and the upper lip.
 
 Two layers on the head (the shared `lib/ribbon.py` surface). The base is a very thin skin with a window for the
-mouth, in the skin's own shadow tone (channel `shade`, family skin, tone `s1`: the skin mixed a little into dark
-brown), so it is always visibly lighter than the beard colour of every other beard and reads as a shadow of the
-skin, not as hair. On it, a fine regular stipple of beard colour (channel `main`, one light step), one art pixel a dot at about one
-cell in eight, makes it hair. Channel `main` is the beard colour.
+mouth, in the veil tone of the beard colour over the wearer's skin (channel `shade`, family skin, tone `v1`: the
+beard colour mixed 40 % into the skin), so the shadow follows the chosen colour (grey under a grey beard, warm
+brown under a brown one) and is always lighter than the beard itself: a shadow of the skin, not hair. On it, a
+fine regular stipple of beard colour (channel `main`, one light step), one art pixel a dot at about one cell in
+eight, makes it hair. Channel `main` is the beard colour.
 """
 from lib.ribbon import columns, dots, ribbon, smooth
 
@@ -29,7 +30,8 @@ def cheek(u):
         return 10.1
     if au < 10.0:
         return 10.1 + 8.4 * smooth((au - 5.6) / 4.4)
-    return 18.5
+    # the cheek line falls toward the ear: a jaw-shaped shadow, not a rectangle
+    return 18.5 - 9.0 * smooth((au - 10.0) / (U_END - 10.0))
 
 
 def stipple():
@@ -52,7 +54,7 @@ def stipple():
 
 
 def build(ctx, length='short'):
-    shade = 'ch:shade:s1'
+    shade = 'ch:shade:v1'
     segs = [(0.0, 0.0, 0.0, OFF, shade, 1), (0.0, OFF, 0.85, OFF, shade, 1), (0.85, OFF, 1.0, 0.0, shade, 1)]
     ribbon(ctx, 'jaw', columns(ctx, U_END, -U_END, 3.4), lambda u: 0.25, cheek, segs, snap=True)
     # the upper lip, between the mouth and the nose

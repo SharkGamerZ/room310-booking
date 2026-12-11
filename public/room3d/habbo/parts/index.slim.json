@@ -5,6 +5,31 @@
     "stand": 242
   },
   "parts": {
+    "afro": {
+      "id": "afro",
+      "name": "Afro",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2c211b",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 300,
+        "stand": 300
+      },
+      "tags": [
+        "afro",
+        "big",
+        "curly",
+        "round"
+      ]
+    },
     "anchor": {
       "id": "anchor",
       "name": "Anchor beard",
@@ -149,6 +174,10 @@
         "bandana",
         "legacy",
         "tied"
+      ],
+      "hides": [
+        "hair-crown",
+        "hair-fringe"
       ]
     },
     "beard-trim": {
@@ -166,8 +195,8 @@
         }
       },
       "tris": {
-        "seated": 216,
-        "stand": 216
+        "seated": 266,
+        "stand": 266
       },
       "tags": [
         "beard",
@@ -273,6 +302,30 @@
       ],
       "patterns": [
         "plain"
+      ]
+    },
+    "bob": {
+      "id": "bob",
+      "name": "Bob",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6b4e33",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 500,
+        "stand": 500
+      },
+      "tags": [
+        "bob",
+        "fringe",
+        "medium"
       ]
     },
     "boots-work": {
@@ -405,6 +458,11 @@
           "default": "#221c1c",
           "family": "hair",
           "label": "Hair"
+        },
+        "shade": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Scalp"
         }
       },
       "tris": {
@@ -413,6 +471,36 @@
       },
       "tags": [
         "buzz",
+        "short"
+      ]
+    },
+    "caesar": {
+      "id": "caesar",
+      "name": "Caesar crop",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2b211c",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "shade": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Shaved sides"
+        }
+      },
+      "tris": {
+        "seated": 492,
+        "stand": 492
+      },
+      "tags": [
+        "crop",
+        "fade",
+        "fringe",
         "short"
       ]
     },
@@ -561,8 +649,8 @@
         }
       },
       "tris": {
-        "seated": 108,
-        "stand": 108
+        "seated": 40,
+        "stand": 40
       },
       "tags": [
         "moustache"
@@ -620,8 +708,8 @@
         }
       },
       "tris": {
-        "seated": 188,
-        "stand": 188
+        "seated": 280,
+        "stand": 280
       },
       "occupies": [
         "moustache"
@@ -717,7 +805,7 @@
     },
     "crew": {
       "id": "crew",
-      "name": "Crew cut",
+      "name": "Flat top",
       "category": "hair",
       "slots": [
         "hair"
@@ -946,6 +1034,36 @@
         ]
       }
     },
+    "fu-manchu": {
+      "id": "fu-manchu",
+      "name": "Fu Manchu",
+      "category": "moustache",
+      "slots": [
+        "moustache"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Moustache"
+        }
+      },
+      "tris": {
+        "seated": 164,
+        "stand": 164
+      },
+      "tags": [
+        "long",
+        "moustache"
+      ],
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
     "full-heavy-moustache": {
       "id": "full-heavy-moustache",
       "name": "Full beard, heavy moustache",
@@ -1020,8 +1138,8 @@
         }
       },
       "tris": {
-        "seated": 188,
-        "stand": 188
+        "seated": 216,
+        "stand": 216
       },
       "occupies": [
         "moustache"
@@ -1332,6 +1450,31 @@
         ]
       }
     },
+    "long-sleek": {
+      "id": "long-sleek",
+      "name": "Long sleek",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#5a3b26",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 648,
+        "stand": 648
+      },
+      "tags": [
+        "long",
+        "parted",
+        "sleek",
+        "straight"
+      ]
+    },
     "long-straight": {
       "id": "long-straight",
       "name": "Long straight hair",
@@ -1354,7 +1497,8 @@
         "legacy",
         "long",
         "straight"
-      ]
+      ],
+      "deprecated": true
     },
     "mohawk": {
       "id": "mohawk",
@@ -1368,6 +1512,11 @@
           "default": "#211a17",
           "family": "hair",
           "label": "Hair"
+        },
+        "shade": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Shaved sides"
         }
       },
       "tris": {
@@ -1400,7 +1549,14 @@
       },
       "tags": [
         "moustache"
-      ]
+      ],
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
     },
     "mutton-chops": {
       "id": "mutton-chops",
@@ -1629,8 +1785,8 @@
         }
       },
       "tris": {
-        "seated": 108,
-        "stand": 108
+        "seated": 28,
+        "stand": 28
       },
       "tags": [
         "moustache"
@@ -1642,6 +1798,35 @@
           "long"
         ]
       }
+    },
+    "pigtails": {
+      "id": "pigtails",
+      "name": "Pigtails",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#8a5a2e",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "tie": {
+          "default": "#d9567a",
+          "family": "cloth",
+          "label": "Ties"
+        }
+      },
+      "tris": {
+        "seated": 524,
+        "stand": 524
+      },
+      "tags": [
+        "medium",
+        "pigtails",
+        "tails"
+      ]
     },
     "plain-full": {
       "id": "plain-full",
@@ -2158,7 +2343,8 @@
         "crop",
         "fade",
         "short"
-      ]
+      ],
+      "deprecated": true
     },
     "short-dark": {
       "id": "short-dark",
@@ -2249,8 +2435,8 @@
         }
       },
       "tris": {
-        "seated": 560,
-        "stand": 560
+        "seated": 519,
+        "stand": 519
       },
       "tags": [
         "messy",
@@ -2331,8 +2517,8 @@
         }
       },
       "tris": {
-        "seated": 468,
-        "stand": 468
+        "seated": 456,
+        "stand": 456
       },
       "tags": [
         "parted",
@@ -2379,8 +2565,8 @@
         }
       },
       "tris": {
-        "seated": 632,
-        "stand": 632
+        "seated": 460,
+        "stand": 460
       },
       "tags": [
         "short",
@@ -2555,8 +2741,8 @@
         }
       },
       "tris": {
-        "seated": 40,
-        "stand": 40
+        "seated": 62,
+        "stand": 62
       },
       "tags": [
         "beard",
@@ -2568,6 +2754,30 @@
           "medium"
         ]
       }
+    },
+    "spiky": {
+      "id": "spiky",
+      "name": "Spiky",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 476,
+        "stand": 476
+      },
+      "tags": [
+        "short",
+        "spikes",
+        "spiky"
+      ]
     },
     "square": {
       "id": "square",
@@ -2636,8 +2846,8 @@
         }
       },
       "tris": {
-        "seated": 412,
-        "stand": 412
+        "seated": 386,
+        "stand": 386
       },
       "tags": [
         "beard",
@@ -2929,8 +3139,8 @@
         }
       },
       "tris": {
-        "seated": 224,
-        "stand": 224
+        "seated": 404,
+        "stand": 404
       },
       "tags": [
         "receding",
@@ -3390,6 +3600,35 @@
         "plain"
       ]
     },
+    "twin-buns": {
+      "id": "twin-buns",
+      "name": "Twin buns",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "tie": {
+          "default": "#e0b24a",
+          "family": "cloth",
+          "label": "Ties"
+        }
+      },
+      "tris": {
+        "seated": 468,
+        "stand": 468
+      },
+      "tags": [
+        "bun",
+        "buns",
+        "updo"
+      ]
+    },
     "undercut": {
       "id": "undercut",
       "name": "Undercut",
@@ -3403,7 +3642,7 @@
           "family": "hair",
           "label": "Hair"
         },
-        "skin": {
+        "shade": {
           "default": "#e8b592",
           "family": "skin",
           "label": "Shaved sides"

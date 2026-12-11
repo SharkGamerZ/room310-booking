@@ -77,3 +77,30 @@ bevel bends. Edges end in a chamfer back into the head (`off` 0), so the pixel p
 small square patches on the same surface (the stubble stipple). Keep the file small: share vertices (done), use
 columns every 2 to 3 cm, one row per flat wall. `stubble` uses a second channel `shade` (family skin) with the new
 `:s1` tone (FORMAT.md section 3.2).
+
+## Hair, beard and moustache audit (stream W3, 2026-12-11)
+
+Owner: "some hairstyles are broken or really ugly". Every hair, beard and moustache part was rendered on a neutral body
+(4 directions, room size and close-up, four colours, under cap, bandana and sweatband) with
+`node scripts/characters/render-hair-audit.mjs --out <dir>`, then judged. Sheets: `scripts/characters/hair-audit-sheets.py`
+and `hair-audit-closeups.py`; the before/after report: `hair-audit-report.py`. The dev page is
+`scripts/room3d/habbo/hair-audit.html`.
+
+- **New parts**: hair `afro`, `spiky`, `bob`, `long-sleek`, `pigtails`, `twin-buns`, `caesar`; moustache `fu-manchu`.
+- **Reworked**: `short-messy`, `slick-back`, `swept-back-receding`, `undercut`, `beard-trim`, `circle`, `goatee`,
+  `soul-patch`, `stubble`, and all moustaches (`walrus`, `handlebar`, `chevron`, `pencil`, `moustache-classic`).
+- **Fixed**: `buzz`, `crew`, `mohawk`, `side-part`, `quiff`, `pompadour`, `chin-strap`.
+- **Deprecated** (`deprecated=True`, hidden from editor and randomizer, still render): `long-straight` (no crown: bald on
+  top; only Marco wears it, with a bandana) and `short-crop` (look-alike of `crop-fade`).
+- **Left alone on purpose**: every part the 13 room310 people wear (`crop-fade`, `short-round`, `curls-*`, `ponytail-low`
+  and so on), `anchor`, `mutton-chops`, `van-dyke`, `long-full`. Known weak spots there: `ponytail-low` has a thin tail and
+  white streaks, `short-round` is helmet-like, the curls are noisy at room size. Changing them would change a person.
+- **Veil tones** `:v1` and `:v2` (FORMAT.md section 3.2): a skin-family `shade` channel that follows the hair or beard
+  colour. Used by `stubble`, `buzz`, `mohawk`, `undercut`, `caesar`.
+- **Hat rules**: the front lock of `crew`, `pompadour`, `quiff`, `side-part`, `undercut` and `caesar` is tagged
+  `hair-crown`, so a cap hides it (before, the `hair-fringe` lock poked through the cap). A hair crown also z-fought under
+  the bandana, so `bandana-tied` now has `hides: [hair-crown, hair-fringe]`. `short-messy` keeps small `hair-fringe` locks
+  (the parts-library test relies on it).
+- **New helpers**: `lib/beardkit.py` (`patch`, a beard patch on the face surface), `lib/hairlong.py` (`curtain`, a flared
+  hair skin for bob and long-sleek). No change to `sdk.py` or `hairshell.py`, so untouched parts keep their hash.
+- Moustaches are still small at room size by nature; they now differ by shape and length.

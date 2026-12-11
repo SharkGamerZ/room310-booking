@@ -1,4 +1,7 @@
-"""Short neat crop with a skin fade on the sides and the back.
+"""Short neat crop with a skin fade (deprecated 2026-12-11: it looks the same as `crop-fade` and its fade is a fixed
+brown that ignores the hair colour; use `caesar`, whose shaved sides follow the hair colour).
+
+Short neat crop with a skin fade on the sides and the back.
 
 Wrapped from `hair_taha_current` of the legacy export (Taha's hair). A close cap follows the
 rounded head at a small gap, a little fuller on top towards the front, with a squared hairline over
@@ -14,7 +17,7 @@ from lib.hair import rrect_azimuth
 
 META = dict(
     id='short-crop', name='Short crop', category='hair', tags=['short', 'crop', 'fade'],
-    author='room310', licence='CC0-1.0', legacy=True, layer=1,
+    author='room310', licence='CC0-1.0', legacy=True, layer=1, deprecated=True,
     channels={
         'main': dict(label='Hair', default='#221c1e', family='hair'),
         'fade': dict(label='Fade', default='#8e684e', family='cloth'),

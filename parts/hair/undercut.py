@@ -1,12 +1,13 @@
 """Undercut: shaved, skin-toned sides and back under a long block of hair that overhangs them.
 
-Two layers. The sides and the nape are a very thin skin-coloured shell (channel `skin`, 0.35 cm off
-the skull, the body's skin colour), from the nape up to the temples: the shaved part, always shown.
+Two layers. The sides and the nape are a very thin shell (channel `shade`, tone `v2`: the hair colour mixed into
+the wearer's skin, so a dark head shows a dark shadow and a blond one a pale one; 0.35 cm off the skull), from the
+nape up to the temples: the shaved part, always shown.
 Above it a separate heavy block 3.4 cm off the skull starts at the same line and rises into a long
 top with a lock hanging forward over the brow; its underside is a flat ledge, so the step from
 the shaved sides to the block is obvious from the room camera. The bevels are concentric with the
 head's own (9.5 head units vertical, 8.5 on top). The block is `hair-crown`, the forward lock
-`hair-fringe`; the shaved shell is untagged, so a cap keeps it. Channel `main` is the hair.
+`hair-crown` too (a cap hides it, it must not poke through the cap); the shaved shell is untagged, so a cap keeps it. Channel `main` is the hair.
 """
 
 from lib.hairshell import Skull, dome, loaf
@@ -15,7 +16,7 @@ META = dict(
     id='undercut', name='Undercut', category='hair', tags=['short', 'undercut', 'swept'],
     author='room310', licence='CC0-1.0', layer=1,
     channels={'main': dict(label='Hair', default='#261d18', family='hair'),
-              'skin': dict(label='Shaved sides', default='#e8b592', family='skin')},
+              'shade': dict(label='Shaved sides', default='#e8b592', family='skin')},
 )
 
 # the block's lower edge: lower over the forehead, high at the sides where the shave begins
@@ -31,9 +32,9 @@ def build(ctx):
     S = Skull(ctx)
     u, h1, M = S.u, S.h1, ctx.M_head
     hair = ctx.channel('main')
-    skin = ctx.channel('skin')
+    skin = 'ch:shade:v2'
     crown = ctx.part('head', tag='hair-crown')
-    fringe = ctx.part('head', tag='hair-fringe')
+    fringe = ctx.part('head', tag='hair-crown')   # the front lock hides under a cap too, it must not poke through it
     shell = ctx.part('head')
     gap_thin, gap_top = 0.35, 3.2
     z_top = h1 + 4.4 * u
@@ -75,8 +76,8 @@ def build(ctx):
     crown.mesh('ledge', verts, faces, ctx.channel('main', 'd1'), M=M)
 
     # a long lock of the top hanging forward over the brow
-    lock = [(8.0 * u, h1 + 4.6 * u, h1 + 0.8 * u, 10.0 * u),
-            (15.0 * u, h1 + 4.2 * u, h1 - 0.5 * u, 10.4 * u),
-            (19.6 * u, h1 + 2.2 * u, h1 - 3.4 * u, 9.6 * u),
-            (20.6 * u, h1 - 1.0 * u, h1 - 4.2 * u, 7.6 * u)]
+    lock = [(8.0 * u, h1 + 3.8 * u, h1 + 0.6 * u, 10.0 * u),
+            (15.0 * u, h1 + 3.4 * u, h1 - 0.8 * u, 10.4 * u),
+            (19.6 * u, h1 + 1.6 * u, h1 - 3.4 * u, 9.6 * u),
+            (20.6 * u, h1 - 1.2 * u, h1 - 4.2 * u, 7.6 * u)]
     loaf(fringe, 'lock', hair, M, lock, sides=8)

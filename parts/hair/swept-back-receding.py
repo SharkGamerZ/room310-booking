@@ -1,11 +1,13 @@
-"""Swept-back hair with a receding hairline: a side shell, a low nape, two temple tufts and a crown.
+"""Swept-back hair with a receding hairline: bare temples, a widow's peak, a full back swept over the crown.
 
-The crown is a hollow cap tagged `hair-crown`, so a hat can sit on it; its front edge sits high on
-the skull, leaving the forehead bare (the receding hairline), while the sides and the nape keep a
-short shell. Two small tufts stand proud at the temples. Channel `main` is the hair colour.
+A cap follows the skull (1.3 cm off it, bevels concentric with the head's own, 9.5 head units vertical and 8.5
+on top). The front hairline is an M: high at the two temples, which stay bare, and dipping to a small peak in the
+middle, so the forehead reads as receding. The back is fuller: a soft roll of hair sits on the crown and the
+sides are cropped short. The cap and the roll are `hair-crown` (a cap hides them); the cropped sides are always
+shown. Channel `main` is the hair, its light tone the roll.
 """
 
-from lib.hair import hair_dome
+from lib.hairshell import Skull, band, dome, loaf
 
 META = dict(
     id='swept-back-receding', name='Swept back, receding', category='hair', tags=['short', 'swept', 'receding'],
@@ -13,24 +15,31 @@ META = dict(
     channels={'main': dict(label='Hair', default='#1d1612', family='hair')},
 )
 
+# M-shaped front: the peak in the middle (0), the bare temples (40..58 degrees), then the short sides
+EDGE = [(0, 0.860), (14, 0.880), (28, 0.925), (42, 0.945), (54, 0.900), (62, 0.760), (72, 0.690),
+        (90, 0.650), (110, 0.590), (125, 0.480), (150, 0.340), (180, 0.290)]
+LOW = [(64, 0.700), (78, 0.600), (90, 0.540), (120, 0.390), (150, 0.280), (180, 0.240)]
+RINGS = (0.0, 0.16, 0.34, 0.54, 0.72, 0.86, 0.95, 0.99)
+
 
 def build(ctx):
-    hw, hd, h0, hh, h1, shh = ctx.hw, ctx.hd, ctx.h0, ctx.hh, ctx.h1, ctx.shh
-    M = ctx.M_head
-    c = ctx.channel('main')
-    geo = ctx.geo
-    shell = ctx.part('head')
+    S = Skull(ctx)
+    u, h1, M = S.u, S.h1, ctx.M_head
+    hair = ctx.channel('main')
+    roll_c = ctx.channel('main', 'l1')
     crown = ctx.part('head', tag='hair-crown')
-    o = 1.6
-    # sides and the back of the skull, open over the face
-    side_cut = ((-hw / 2 + 5 * shh, hd * 0.10, h0 - 10), (hw / 2 - 5 * shh, hd, h1 + 10))
-    shell.box('shell', (-hw / 2 - o, -hd / 2 - o, h0 + hh * 0.48), (hw / 2 + o, hd / 2 + o, h1 - 4 * shh),
-              c, M=M, rv=10.5 * shh, rb=3 * shh, seg=1, cuts=[side_cut])
-    # the nape, lower than the sides, so the ears stay free
-    shell.box('nape', (-hw / 2 + 7 * shh, -hd / 2 - o + 0.2, h0 + hh * 0.34),
-              (hw / 2 - 7 * shh, -hd * 0.14, h0 + hh * 0.52), c, M=M, rv=2.2, rb=1.6, seg=1)
-    # the crown: a hollow cap with the hairline high over the forehead (receding) and a short
-    # temple point each side, which is the two tufts; lower again at the sides and the nape
-    edge = [(0, 0.92), (20, 0.91), (40, 0.85), (50, 0.73), (58, 0.57), (66, 0.65), (76, 0.64),
-            (90, 0.62), (112.5, 0.44), (135, 0.32), (157.5, 0.18), (180, 0.12)]
-    hair_dome(crown, 'crown', M, c, geo, top=2.4, rings=(0.0, 0.36, 0.64, 0.85), taper=2.6, edge=edge, sides=16)
+    shell = ctx.part('head')
+    z_top = h1 + 1.8 * u
+
+    def bulge(a, z):
+        w = max(0.0, (abs(a) - 90.0) / 90.0)
+        return 0.0, 1.8 * w
+
+    dome(crown, 'cap', hair, M, S, lambda a: S.table(EDGE, abs(a)), z_top, gap=1.3, taper=3.0, rings=RINGS,
+         bulge=bulge)
+    # a soft roll of hair swept back over the crown
+    roll = [(6.0 * u, z_top + 1.2, z_top - 2.2 * u, 8.0 * u), (-1.0 * u, z_top + 1.6, z_top - 2.6 * u, 9.6 * u),
+            (-8.0 * u, S.top_z(-8.0 * u) + 2.0, S.top_z(-8.0 * u) - 2.4 * u, 9.2 * u)]
+    loaf(crown, 'roll', roll_c, M, roll, sides=6)
+    band(shell, 'sides', hair, M, S, lambda a: S.table(LOW, abs(a)), lambda a: S.table(EDGE, abs(a)) - 0.2 * u,
+         gap=1.1)

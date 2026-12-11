@@ -15,7 +15,7 @@ META = dict(
 )
 
 # band width (cm, measured across the band), how far out of the head it lies
-LENGTHS = {'short': (4.4, 0.8), 'medium': (5.8, 0.95), 'long': (7.2, 1.1)}
+LENGTHS = {'short': (5.4, 0.9), 'medium': (7.0, 1.05), 'long': (8.6, 1.2)}
 
 U_FLAT = 22.0   # the band runs along the bottom edge up to here (end of the front corner)
 U_END = 31.0    # and ends below the ear (the ear spans u 26 to 32)

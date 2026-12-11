@@ -14,7 +14,7 @@ from lib.legacy_tess import fixed_diagonal
 META = dict(
     id='bandana-tied', name='Tied bandana', category='headband',
     tags=['bandana', 'band', 'tied', 'legacy'],
-    author='room310', licence='CC0-1.0', legacy=True, layer=2,
+    author='room310', licence='CC0-1.0', legacy=True, layer=2, hides=['hair-crown', 'hair-fringe'],
     channels={'main': dict(label='Cloth', default='#232327', family='cloth')},
 )
 

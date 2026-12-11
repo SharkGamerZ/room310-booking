@@ -37,7 +37,7 @@ BANDS = {'top': (0.4, 1.0), 'outer': (1.2, 2.2), 'bottom': (0.4, 1.0), 'shoes': 
 BAND_SLACK = 0.6
 
 PART_BYTES_HARD = 32 * 1024
-MATERIAL_RE = re.compile(r'^(atlas|ch:[a-z0-9-]+(:d[12]|:l1|:s1)?|fx:[a-z0-9-]+)$')
+MATERIAL_RE = re.compile(r'^(atlas|ch:[a-z0-9-]+(:d[12]|:l1|:s1|:v[12])?|fx:[a-z0-9-]+)$')
 NODE_RE = re.compile(r'^(?:(torso|head|arm-l|arm-r|legs)(?:@([a-z]+))?'
                      r'(?:#([a-z0-9-]+=[a-z0-9-]+(?:,[a-z0-9-]+=[a-z0-9-]+)*))?|tag:[a-z0-9-]+)$')
 

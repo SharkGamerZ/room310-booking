@@ -5,7 +5,7 @@ vertical and 8.5 on top). On it sits one broad loaf of hair nearly as wide as th
 forward over the hairline, rises about 12 head units (15 cm) over the head line at its crest and rolls back
 and down behind the crown, so the front silhouette climbs well above the head. A darker groove along the
 crest follows the roll. The roll and the cap are `hair-crown`; the front lip over the hairline is
-`hair-fringe`. Channel `main` is the hair, its dark tone the groove.
+`hair-crown` too (a cap hides it). Channel `main` is the hair, its dark tone the groove.
 """
 
 from lib.hairshell import Skull, dome, band, loaf
@@ -29,7 +29,7 @@ def build(ctx):
     groove = ctx.channel('main', 'd1')
     sides = ctx.channel('main', 'l1')
     crown = ctx.part('head', tag='hair-crown')
-    fringe = ctx.part('head', tag='hair-fringe')
+    fringe = ctx.part('head', tag='hair-crown')   # the front lock hides under a cap too, it must not poke through it
     shell = ctx.part('head')
 
     dome(crown, 'cap', hair, M, S, lambda a: S.table(EDGE, abs(a)), h1 + 1.6 * u, gap=1.4,

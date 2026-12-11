@@ -1,9 +1,12 @@
-"""Trimmed beard with three lengths: a jaw shell with a window for the mouth, sideburns and a chin pad.
+"""Trimmed beard: a neat jaw beard from sideburn to sideburn with a short chin pad, no moustache.
 
-Option `length` (`short`, `medium`, `long`) bakes three variants: the shell thickens a little and the
-chin pad hangs lower. The chin pad is the `beard-chin` sub-mesh, hidden by a high collar. Channel
-`main` is the beard colour; the moustache is a separate part (slot `moustache`).
+The jaw part is a thin skin hugging the head (the shared `lib/ribbon.py` surface) that follows the jaw line, rises
+to a sharp sideburn at the ear and leaves the mouth and the cheeks bare. It has no loose boxes: edges are chamfered
+back into the skull, so there is no step at the ears. Option `length` (`short`, `medium`, `long`): the chin pad
+hangs lower (the `beard-chin` sub-mesh, hidden by a high collar). Channel `main` is the beard colour, its darker
+tone the lower edge; the moustache is a separate part (slot `moustache`).
 """
+from lib.ribbon import columns, ribbon, smooth
 
 META = dict(
     id='beard-trim', name='Trimmed beard', category='beard', tags=['beard', 'trimmed'],
@@ -12,26 +15,33 @@ META = dict(
     channels={'main': dict(label='Beard', default='#3a2a23', family='hair')},
 )
 
-LENGTHS = {'short': (0.9, 1.5), 'medium': (1.3, 4.0), 'long': (1.7, 8.0)}
+DROP = {'short': 1.5, 'medium': 4.0, 'long': 8.0}
+OFF = 0.75
+U_END = 31.0
+HANG_W = 10.0
+
+
+def fill(u):
+    return 0.1 + 0.3 * (1.0 - smooth((abs(u) - 3.0) / 12.0))
+
+
+def top(u):
+    au = abs(u)
+    if au < 7.0:
+        return 10.2
+    return 10.2 + 8.0 * smooth((au - 7.0) / 22.0)
 
 
 def build(ctx, length='short'):
-    hw, hd, h0, hh, shh = ctx.hw, ctx.hd, ctx.h0, ctx.hh, ctx.shh
-    M = ctx.M_head
-    c = ctx.channel('main')
-    bo, chin = LENGTHS[length]
-    # the corner radius must stay under half the shell depth (22 cm), or the bevel collapses the front face
-    cham = 8.4 * shh
-    face = ctx.part('head')
-    pad = ctx.part('head', tag='beard-chin')
-    cutz = h0 + hh * 0.28
-    mouth_cut = ((-hw * 0.27, hd / 2 - 1.5, h0 + hh * 0.10), (hw * 0.27, hd / 2 + 4, cutz + 1))
-    face.box('shell', (-hw / 2 - bo, -hd * 0.05, h0 + 0.5), (hw / 2 + bo, hd / 2 + bo, cutz), c, M=M,
-             rv=cham, rt=0, rb=6 * shh, seg=1, cuts=[mouth_cut])
-    for sx in (-1, 1):
-        x0, x1 = sorted((sx * (hw / 2 - 1.2), sx * (hw / 2 + bo)))
-        face.box('sideburn%d' % sx, (x0, hd * -0.08, h0 + hh * 0.28), (x1, hd * 0.20, h0 + hh * 0.52), c, M=M,
-                 rv=0.8, seg=1)
-    # the chin pad hangs below the jaw line, narrower than the shell
-    pad.box('chin', (-hw * 0.26, hd * 0.0, h0 - chin * shh), (hw * 0.26, hd / 2 + bo, h0 + 3), c, M=M,
-            rv=2.0, rb=1.5, seg=1)
+    drop = DROP[length]
+    main, edge = 'ch:main', 'ch:main:d1'
+    segs = [(0.0, -0.5, 0.0, OFF, main, 1), (0.0, OFF, 0.1, OFF, edge, 1), (0.1, OFF, 0.9, OFF, main, 1),
+            (0.9, OFF, 1.0, 0.0, main, 1)]
+    ribbon(ctx, 'jaw', columns(ctx, U_END, -U_END, 5.0), lambda u: 0.25, top, segs, fill=fill, snap=True)
+
+    def hang_lo(u):
+        x = min(1.0, abs(u) / HANG_W)
+        return 0.25 - (drop + 0.25) * (1.0 - x ** 1.7) ** 0.85
+
+    hang = [(0.0, -2.5, 0.0, OFF, main, 1), (0.0, OFF, 0.12, OFF, edge, 1), (0.12, OFF, 1.0, OFF, main, 1)]
+    ribbon(ctx, 'hang', columns(ctx, HANG_W, -HANG_W, 4.0), hang_lo, lambda u: 0.25, hang, fill=fill, tag='beard-chin')

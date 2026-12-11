@@ -1,8 +1,8 @@
 """Buzz cut: almost no volume, the bare skull shows through, a soft shadow marks the hairline.
 
 Two thin skins that follow the skull (concentric with the head's own 9.5 / 8.5 head-unit bevels). The
-inner one is the scalp shadow, one lighter step of the hair colour, a little larger than the hair so a
-soft low-contrast fade runs round the whole hairline and down the nape. The outer one
+inner one is the scalp shadow, the hair colour mixed into the wearer's skin (channel `shade`, tone `v2`), a little
+larger than the hair so the shaved scalp shows as a soft tinted fade round the whole hairline and down the nape. The outer one
 is the stubble itself in the hair colour, only 0.5 cm off the head and 0.2 head units high at the top,
 so the head keeps its own round shape. Both are `hair-crown` (a cap hides them), the fade at the nape
 is always shown. Channel `main` is the hair colour.
@@ -13,7 +13,8 @@ from lib.hairshell import Skull, dome, band
 META = dict(
     id='buzz', name='Buzz cut', category='hair', tags=['short', 'buzz'],
     author='room310', licence='CC0-1.0', layer=1,
-    channels={'main': dict(label='Hair', default='#221c1c', family='hair')},
+    channels={'main': dict(label='Hair', default='#221c1c', family='hair'),
+              'shade': dict(label='Scalp', default='#e8b592', family='skin')},
 )
 
 # hair hairline, and the lower scalp-shadow line (fraction of the head height by |azimuth|)
@@ -28,7 +29,7 @@ def build(ctx):
     S = Skull(ctx)
     u, M = S.u, ctx.M_head
     hair = ctx.channel('main')
-    shadow = ctx.channel('main', 'l1')
+    shadow = 'ch:shade:v2'
     crown = ctx.part('head', tag='hair-crown')
     shell = ctx.part('head')
 

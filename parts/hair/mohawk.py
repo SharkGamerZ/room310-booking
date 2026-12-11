@@ -3,8 +3,8 @@
 The crest is a ridge swept along the skull's own outline in the sagittal plane, 1.5 cm off it and
 sunk into the scalp so it never floats. It is about 10 cm wide at the base (a quarter of the head)
 with a flat top, 8 head units tall over the crown, with seven spikes on its top edge, so it reads as a
-bold strip from the front and from the back, not as a crack. The sides are shaved: a thin stubble
-shell one lighter step of the hair colour follows the skull. The front flap over the forehead is
+bold strip from the front and from the back, not as a crack. The sides are shaved: a thin shell (channel `shade`,
+tone `v2`: the hair colour mixed into the wearer's skin) follows the skull. The front flap over the forehead is
 `hair-fringe`, the crest and the stubble over the crown are `hair-crown`, the nape tip and the
 stubble round the ears are always shown. Channel `main` is the hair.
 """
@@ -16,7 +16,8 @@ from lib.hairshell import Skull, dome, band
 META = dict(
     id='mohawk', name='Mohawk', category='hair', tags=['mohawk', 'crest', 'shaved'],
     author='room310', licence='CC0-1.0', layer=1,
-    channels={'main': dict(label='Hair', default='#211a17', family='hair')},
+    channels={'main': dict(label='Hair', default='#211a17', family='hair'),
+              'shade': dict(label='Shaved sides', default='#e8b592', family='skin')},
 )
 
 STUBBLE = [(0, 0.830), (32, 0.826), (46, 0.806), (54, 0.740), (64, 0.690),
@@ -29,7 +30,7 @@ def build(ctx):
     S = Skull(ctx)
     M = ctx.M_head
     c = ctx.channel('main')
-    stub = ctx.channel('main', 'l1')
+    stub = 'ch:shade:v2'
     crown = ctx.part('head', tag='hair-crown')
     fringe = ctx.part('head', tag='hair-fringe')
     shell = ctx.part('head')

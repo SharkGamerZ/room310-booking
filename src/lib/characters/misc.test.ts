@@ -12,6 +12,7 @@ import {
   TONE_LIGHTEN,
   deriveTone,
   shadowTone,
+  veilTone,
   SHADOW_MIX,
   isHex,
   materialName,
@@ -94,6 +95,16 @@ describe('palettes', () => {
     // `d1` on the same skin turns it orange: the shadow tone is much closer to the skin
     const green = (hex: string): number => Number.parseInt(hex.slice(3, 5), 16);
     expect(green(shadowTone('#e8b592'))).toBeGreaterThan(green(deriveTone('#e8b592', 'd1')));
+  });
+
+  it('derives the veil tones: the hair colour mixed into the wearer\'s skin', () => {
+    // dark beard on light skin: a mid brown, between the two
+    expect(veilTone('#3a2a23', '#e8b592', 'v1')).toBe('#a27d66');
+    // v2 is darker than v1, and a blond veil is lighter than a dark one, on any skin
+    expect(veilTone('#3a2a23', '#e8b592', 'v2') < veilTone('#3a2a23', '#e8b592', 'v1')).toBe(true);
+    expect(veilTone('#d8b56a', '#c08a63', 'v1') > veilTone('#3a2a23', '#c08a63', 'v1')).toBe(true);
+    // same colour as the skin: no change
+    expect(veilTone('#e8b592', '#e8b592', 'v2')).toBe('#e8b592');
   });
 
   it('hex helpers', () => {

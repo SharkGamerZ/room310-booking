@@ -1,7 +1,7 @@
-"""Chevron moustache
+"""Chevron moustache: a thick, square block of hair that fills the whole upper lip
 
-Sits on the upper lip between the nose and the painted mouth. Channel `main` is the colour;
-the face painter draws the matching dark stripe under the nose.
+Sits on the upper lip between the nose and the painted mouth. Channel `main` is the colour; the face painter
+draws the matching dark stripe under the nose. Tall and straight-edged (no droop, no tips), the heaviest short moustache.
 """
 
 META = dict(
@@ -10,7 +10,7 @@ META = dict(
     channels={'main': dict(label='Moustache', default='#3a2a23', family='hair')},
 )
 
-SPAN = {'short': 9.8, 'medium': 10.6, 'long': 11.4}
+SPAN = {'short': 8.2, 'medium': 9.2, 'long': 10.2}
 
 
 def build(ctx, length='medium'):
@@ -20,10 +20,7 @@ def build(ctx, length='medium'):
     c = ctx.channel('main')
     edge = ctx.channel('main', 'd1')
     front = hd / 2
-    y0, y1 = front - 0.2, front + 1.0
+    y0, y1 = front - 0.2, front + 1.4
     span = SPAN[length]
-    face.box('pad', (-4.6, y0, h0 + 16.8), (4.6, y1, h0 + 19.0), c, M=M, rv=0.9, seg=1)
-    for sx in (-1, 1):
-        xa, xb = sorted((sx * 3.9, sx * span))
-        face.box('wing%d' % sx, (xa, y0, h0 + 17.3), (xb, y1 - 0.12, h0 + 20.0), c, M=M, rv=0.8, seg=1)
-        face.box('edge%d' % sx, (xa, y0 - 0.1, h0 + 17.0), (xb, y1 - 0.35, h0 + 17.45), edge, M=M)
+    face.box('block', (-span, y0, h0 + 15.2), (span, y1, h0 + 20.4), c, M=M, rv=1.0, seg=1)
+    face.box('edge', (-span + 0.4, y0 - 0.1, h0 + 14.9), (span - 0.4, y1 - 0.4, h0 + 15.5), edge, M=M)
