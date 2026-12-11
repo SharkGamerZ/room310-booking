@@ -43,7 +43,10 @@ The legacy painter drew the straight brows and the moustache stripe in the **hai
 | desensi | straight `#4a392c` | `#3b2d23` | smile `#7c4d39` | | `#4a392c` |
 | pontarelli | straight `#87847f` | `#3a2c22` | smile `#8a5444` | | `#87847f` |
 | saverio | straight `#30231d` | `#241a16` | smile `#7c4d39` | | `#30231d` |
-| guest | none | `#3c444c` | none | nose `none` | |
+| guest | thick `#22170f` | `#1a1512` | grin `#6e2a22` | nose `small` | |
+
+The guest row was the legacy grey face (no brows, no mouth, no nose) until round 1211b W8 stage 2 (2026-12-11),
+which made the guest the default character, a 1994 Berlusconi caricature (`characters/room310/guest.json`).
 
 The stripe is painted from the worn beard's hair-family colour. The legacy stripe was the hair colour. For Taha (beard
 `#463427`), De Sensi (beard `#3b2d23`), Pontarelli (beard `#c2c0b9`) and Saverio (beard `#4a392c`) that differs from the hair; the

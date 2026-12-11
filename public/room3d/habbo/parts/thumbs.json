@@ -4,7 +4,7 @@
  "columns": 16,
  "width": 2048,
  "height": 1024,
- "hash": "0a102f7d9e",
+ "hash": "a23baf2ba0",
  "thumbs": {
   "afro": [
    0,
@@ -390,96 +390,100 @@
    1920,
    640
   ],
-  "suit-jacket": [
+  "suit-double": [
    0,
+   768
+  ],
+  "suit-jacket": [
+   128,
    768
   ],
   "sweatband": [
-   128,
+   256,
    768
   ],
   "sweater-crew": [
-   256,
+   384,
    768
   ],
   "sweater-ribbed": [
-   384,
+   512,
    768
   ],
   "swept-back-bun": [
-   512,
+   640,
    768
   ],
   "swept-back-receding": [
-   640,
+   768,
    768
   ],
   "tee-crew": [
-   768,
-   768
-  ],
-  "tee-crew-heather": [
    896,
    768
   ],
-  "tee-crew-print-banana": [
+  "tee-crew-heather": [
    1024,
    768
   ],
-  "tee-crew-print-marco": [
+  "tee-crew-print-banana": [
    1152,
    768
   ],
-  "tee-long": [
+  "tee-crew-print-marco": [
    1280,
    768
   ],
-  "tee-scoop-fitted": [
+  "tee-long": [
    1408,
    768
   ],
-  "tie-classic": [
+  "tee-scoop-fitted": [
    1536,
    768
   ],
-  "tortoise-round": [
+  "tie-classic": [
    1664,
    768
   ],
-  "track-jacket": [
+  "tortoise-round": [
    1792,
    768
   ],
-  "trainers-stripe": [
+  "track-jacket": [
    1920,
    768
   ],
-  "trousers-suit": [
+  "trainers-stripe": [
    0,
    896
   ],
-  "twin-buns": [
+  "trousers-suit": [
    128,
    896
   ],
-  "undercut": [
+  "twin-buns": [
    256,
    896
   ],
-  "van-dyke": [
+  "undercut": [
    384,
    896
   ],
-  "walrus": [
+  "van-dyke": [
    512,
    896
   ],
-  "watch": [
+  "walrus": [
    640,
    896
   ],
-  "watch-band": [
+  "watch": [
    768,
+   896
+  ],
+  "watch-band": [
+   896,
    896
   ]
  }

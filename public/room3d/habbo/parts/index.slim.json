@@ -2921,6 +2921,51 @@
         "stud"
       ]
     },
+    "suit-double": {
+      "id": "suit-double",
+      "name": "Double-breasted suit jacket",
+      "category": "outer",
+      "slots": [
+        "outer"
+      ],
+      "channels": {
+        "main": {
+          "default": "#22304f",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "lapel": {
+          "default": "#33456b",
+          "family": "cloth",
+          "label": "Lapels and collar"
+        },
+        "pin": {
+          "default": "#2d5fa8",
+          "family": "cloth",
+          "label": "Lapel pin"
+        }
+      },
+      "tris": {
+        "seated": 582,
+        "stand": 558
+      },
+      "tags": [
+        "buttoned",
+        "double-breasted",
+        "formal",
+        "jacket",
+        "suit"
+      ],
+      "options": {
+        "pin": [
+          "none",
+          "round"
+        ]
+      },
+      "patterns": [
+        "plain"
+      ]
+    },
     "suit-jacket": {
       "id": "suit-jacket",
       "name": "Suit jacket",

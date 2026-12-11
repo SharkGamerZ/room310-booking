@@ -44,6 +44,12 @@ number moved, and the avatar layer rebuilds only the people whose look hash chan
 `default-new`, else a plain look built from the index (crew cut, plain tee, plain trousers, low sneakers).
 In the room such a person is drawn as `guest` until their first save, exactly as before.
 
+Since round 1211b W8 stage 2 (2026-12-11) the guest *is* the default character: a 1994 Berlusconi caricature
+(navy double-breasted `suit-double` with a plain lapel pin, white shirt, blue tie, pocket square, tan, grin,
+`slick-back` hair). `characters/default-new.json` carries the same body, face, wear, tattoos and mug as
+`characters/room310/guest.json` (only id, name and the guest's `screen` differ); `tests/new-character.test.ts`
+fails when the two drift apart, so change both files together.
+
 ### The suit look (T20)
 
 `characters/default-new.json` is in `public/room3d/habbo/characters.json` under the slug `default-new`, so

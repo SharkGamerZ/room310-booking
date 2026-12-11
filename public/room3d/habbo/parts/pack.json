@@ -1,7 +1,7 @@
 {
  "version": 1,
  "set": "room310",
- "scope": "58 parts worn by 13 looks of set room310",
+ "scope": "63 parts worn by 13 looks of set room310",
  "parts": {
   "boxed": {
    "category": "beard",
@@ -244,12 +244,33 @@
     "legs@stand#fit=taha"
    ]
   },
+  "trousers-suit": {
+   "category": "bottom",
+   "files": {
+    "seated": {
+     "file": "bottom/trousers-suit.glb",
+     "offset": 147692,
+     "bytes": 6492,
+     "hash": "bd73ee76be9be460"
+    },
+    "stand": {
+     "file": "bottom/trousers-suit.stand.glb",
+     "offset": 36652,
+     "bytes": 4984,
+     "hash": "9d4b0f977042adc0"
+    }
+   },
+   "nodes": [
+    "legs@seated",
+    "legs@stand"
+   ]
+  },
   "stud": {
    "category": "earring",
    "files": {
     "seated": {
      "file": "earring/stud.glb",
-     "offset": 147692,
+     "offset": 154184,
      "bytes": 3576,
      "hash": "9691d2b4698cc1e2"
     }
@@ -265,7 +286,7 @@
    "files": {
     "seated": {
      "file": "eyewear/ciz-glasses.glb",
-     "offset": 151268,
+     "offset": 157760,
      "bytes": 9972,
      "hash": "ecbf89c641ceff09"
     }
@@ -279,7 +300,7 @@
    "files": {
     "seated": {
      "file": "eyewear/copper.glb",
-     "offset": 161240,
+     "offset": 167732,
      "bytes": 9976,
      "hash": "1e09553441baed66"
     }
@@ -293,7 +314,7 @@
    "files": {
     "seated": {
      "file": "eyewear/dark-saddle.glb",
-     "offset": 171216,
+     "offset": 177708,
      "bytes": 15044,
      "hash": "435af31a0f1d20ea"
     }
@@ -308,7 +329,7 @@
    "files": {
     "seated": {
      "file": "eyewear/grey-wire.glb",
-     "offset": 186260,
+     "offset": 192752,
      "bytes": 10040,
      "hash": "709254081faeaabc"
     }
@@ -322,7 +343,7 @@
    "files": {
     "seated": {
      "file": "eyewear/round-gold.glb",
-     "offset": 196300,
+     "offset": 202792,
      "bytes": 8064,
      "hash": "71dfa8291473881d"
     }
@@ -336,7 +357,7 @@
    "files": {
     "seated": {
      "file": "eyewear/silver.glb",
-     "offset": 204364,
+     "offset": 210856,
      "bytes": 10076,
      "hash": "a216a878908f7c25"
     }
@@ -350,7 +371,7 @@
    "files": {
     "seated": {
      "file": "eyewear/tortoise-round.glb",
-     "offset": 214440,
+     "offset": 220932,
      "bytes": 18516,
      "hash": "8f3b41451cb52ae8"
     }
@@ -365,7 +386,7 @@
    "files": {
     "seated": {
      "file": "hair/bald.glb",
-     "offset": 232956,
+     "offset": 239448,
      "bytes": 3280,
      "hash": "89bbc34fbd17d9c5"
     }
@@ -380,7 +401,7 @@
    "files": {
     "seated": {
      "file": "hair/crop-fade.glb",
-     "offset": 236236,
+     "offset": 242728,
      "bytes": 19264,
      "hash": "eab98d1c8708a962"
     }
@@ -395,7 +416,7 @@
    "files": {
     "seated": {
      "file": "hair/curls-medium.glb",
-     "offset": 255500,
+     "offset": 261992,
      "bytes": 49504,
      "hash": "959d181a08b360b9"
     }
@@ -411,7 +432,7 @@
    "files": {
     "seated": {
      "file": "hair/curls-short.glb",
-     "offset": 305004,
+     "offset": 311496,
      "bytes": 55648,
      "hash": "bff4c2ba16231255"
     }
@@ -427,7 +448,7 @@
    "files": {
     "seated": {
      "file": "hair/curly-mop.glb",
-     "offset": 360652,
+     "offset": 367144,
      "bytes": 35188,
      "hash": "eca58b8f706a1d5d"
     }
@@ -443,7 +464,7 @@
    "files": {
     "seated": {
      "file": "hair/long-layered-streaks.glb",
-     "offset": 395840,
+     "offset": 402332,
      "bytes": 57816,
      "hash": "405a2366c1f68525"
     }
@@ -459,7 +480,7 @@
    "files": {
     "seated": {
      "file": "hair/long-straight.glb",
-     "offset": 453656,
+     "offset": 460148,
      "bytes": 17260,
      "hash": "1cf38c49e186cbbc"
     }
@@ -473,7 +494,7 @@
    "files": {
     "seated": {
      "file": "hair/ponytail-low.glb",
-     "offset": 470916,
+     "offset": 477408,
      "bytes": 27992,
      "hash": "221363f9ce10bb75"
     }
@@ -487,7 +508,7 @@
    "files": {
     "seated": {
      "file": "hair/short-dark.glb",
-     "offset": 498908,
+     "offset": 505400,
      "bytes": 14668,
      "hash": "6270971512f282a8"
     }
@@ -503,7 +524,7 @@
    "files": {
     "seated": {
      "file": "hair/short-middle-part.glb",
-     "offset": 513576,
+     "offset": 520068,
      "bytes": 43916,
      "hash": "0a04b5ba3a6b0676"
     }
@@ -515,20 +536,19 @@
     "tag:hair-fringe"
    ]
   },
-  "short-round": {
+  "slick-back": {
    "category": "hair",
    "files": {
     "seated": {
-     "file": "hair/short-round.glb",
-     "offset": 557492,
-     "bytes": 17092,
-     "hash": "3e3c61e08e1dd59b"
+     "file": "hair/slick-back.glb",
+     "offset": 563984,
+     "bytes": 16232,
+     "hash": "6d7185e93babfd1b"
     }
    },
    "nodes": [
     "head",
-    "tag:hair-crown",
-    "tag:hair-fringe"
+    "tag:hair-crown"
    ]
   },
   "swept-back-bun": {
@@ -536,7 +556,7 @@
    "files": {
     "seated": {
      "file": "hair/swept-back-bun.glb",
-     "offset": 574584,
+     "offset": 580216,
      "bytes": 24328,
      "hash": "a5d920b7497bf650"
     }
@@ -552,7 +572,7 @@
    "files": {
     "seated": {
      "file": "head/soft.glb",
-     "offset": 598912,
+     "offset": 604544,
      "bytes": 8128,
      "hash": "1c658364db05eb6a"
     }
@@ -567,7 +587,7 @@
    "files": {
     "seated": {
      "file": "head/standard.glb",
-     "offset": 607040,
+     "offset": 612672,
      "bytes": 15328,
      "hash": "74725bf795ccb3aa"
     }
@@ -584,7 +604,7 @@
    "files": {
     "seated": {
      "file": "headband/bandana-tied.glb",
-     "offset": 622368,
+     "offset": 628000,
      "bytes": 12144,
      "hash": "e3b455cabd1d6e91"
     }
@@ -593,18 +613,32 @@
     "head"
    ]
   },
+  "tie-classic": {
+   "category": "neck",
+   "files": {
+    "seated": {
+     "file": "neck/tie-classic.glb",
+     "offset": 640144,
+     "bytes": 2876,
+     "hash": "28920dfba8a84761"
+    }
+   },
+   "nodes": [
+    "torso"
+   ]
+  },
   "blazer": {
    "category": "outer",
    "files": {
     "seated": {
      "file": "outer/blazer.glb",
-     "offset": 634512,
+     "offset": 643020,
      "bytes": 14320,
      "hash": "cf0fa519cbfed619"
     },
     "stand": {
      "file": "outer/blazer.stand.glb",
-     "offset": 36652,
+     "offset": 41636,
      "bytes": 11548,
      "hash": "102ac244e9da7839"
     }
@@ -618,18 +652,61 @@
     "torso"
    ]
   },
+  "suit-double": {
+   "category": "outer",
+   "files": {
+    "seated": {
+     "file": "outer/suit-double.glb",
+     "offset": 657340,
+     "bytes": 28788,
+     "hash": "d2ae91795c196355"
+    },
+    "stand": {
+     "file": "outer/suit-double.stand.glb",
+     "offset": 53184,
+     "bytes": 10740,
+     "hash": "a2b2cd98cfe560fe"
+    }
+   },
+   "nodes": [
+    "arm-l@desk#pin=none",
+    "arm-l@desk#pin=round",
+    "arm-l@hang#pin=none",
+    "arm-l@hang#pin=round",
+    "arm-r@desk#pin=none",
+    "arm-r@desk#pin=round",
+    "arm-r@hang#pin=none",
+    "arm-r@hang#pin=round",
+    "torso#pin=none",
+    "torso#pin=round"
+   ]
+  },
+  "pocket-square": {
+   "category": "pin",
+   "files": {
+    "seated": {
+     "file": "pin/pocket-square.glb",
+     "offset": 686128,
+     "bytes": 2136,
+     "hash": "aa70f9c7322d146d"
+    }
+   },
+   "nodes": [
+    "torso"
+   ]
+  },
   "boots-work": {
    "category": "shoes",
    "files": {
     "seated": {
      "file": "shoes/boots-work.glb",
-     "offset": 648832,
+     "offset": 688264,
      "bytes": 7376,
      "hash": "b9ad32137d8a4b92"
     },
     "stand": {
      "file": "shoes/boots-work.stand.glb",
-     "offset": 48200,
+     "offset": 63924,
      "bytes": 7836,
      "hash": "13f727660d4be9a3"
     }
@@ -646,13 +723,13 @@
    "files": {
     "seated": {
      "file": "shoes/shoes-dark.glb",
-     "offset": 656208,
+     "offset": 695640,
      "bytes": 7528,
      "hash": "97ab990c9c8de89f"
     },
     "stand": {
      "file": "shoes/shoes-dark.stand.glb",
-     "offset": 56036,
+     "offset": 71760,
      "bytes": 7864,
      "hash": "7c58d90b144205b1"
     }
@@ -664,18 +741,39 @@
     "legs@stand#fit=scaled"
    ]
   },
+  "shoes-dress": {
+   "category": "shoes",
+   "files": {
+    "seated": {
+     "file": "shoes/shoes-dress.glb",
+     "offset": 703168,
+     "bytes": 4364,
+     "hash": "d139bdfbf69aaed0"
+    },
+    "stand": {
+     "file": "shoes/shoes-dress.stand.glb",
+     "offset": 79624,
+     "bytes": 4656,
+     "hash": "850ee1e7f5fcf4c5"
+    }
+   },
+   "nodes": [
+    "legs@seated",
+    "legs@stand"
+   ]
+  },
   "sneakers-desensi": {
    "category": "shoes",
    "files": {
     "seated": {
      "file": "shoes/sneakers-desensi.glb",
-     "offset": 663736,
+     "offset": 707532,
      "bytes": 7380,
      "hash": "e711b0ffbda6acf1"
     },
     "stand": {
      "file": "shoes/sneakers-desensi.stand.glb",
-     "offset": 63900,
+     "offset": 84280,
      "bytes": 7844,
      "hash": "844cc949dde02648"
     }
@@ -692,13 +790,13 @@
    "files": {
     "seated": {
      "file": "shoes/sneakers-low.glb",
-     "offset": 671116,
+     "offset": 714912,
      "bytes": 4464,
      "hash": "0911bb0f34fee5b8"
     },
     "stand": {
      "file": "shoes/sneakers-low.stand.glb",
-     "offset": 71744,
+     "offset": 92124,
      "bytes": 4624,
      "hash": "848d8a2538c49a5a"
     }
@@ -713,13 +811,13 @@
    "files": {
     "seated": {
      "file": "shoes/sneakers-soft.glb",
-     "offset": 675580,
+     "offset": 719376,
      "bytes": 7368,
      "hash": "a2c8df249961ca3f"
     },
     "stand": {
      "file": "shoes/sneakers-soft.stand.glb",
-     "offset": 76368,
+     "offset": 96748,
      "bytes": 7852,
      "hash": "27d3474480b1b7eb"
     }
@@ -736,13 +834,13 @@
    "files": {
     "seated": {
      "file": "shoes/sneakers-taha.glb",
-     "offset": 682948,
+     "offset": 726744,
      "bytes": 7376,
      "hash": "2a963f9f91038227"
     },
     "stand": {
      "file": "shoes/sneakers-taha.stand.glb",
-     "offset": 84220,
+     "offset": 104600,
      "bytes": 7872,
      "hash": "8fefcd95cab9e36a"
     }
@@ -759,13 +857,13 @@
    "files": {
     "seated": {
      "file": "shoes/trainers-stripe.glb",
-     "offset": 690324,
+     "offset": 734120,
      "bytes": 5280,
      "hash": "ca0e5b9499ff6e9f"
     },
     "stand": {
      "file": "shoes/trainers-stripe.stand.glb",
-     "offset": 92092,
+     "offset": 112472,
      "bytes": 5544,
      "hash": "362095df4d64da46"
     }
@@ -780,13 +878,13 @@
    "files": {
     "seated": {
      "file": "top/hoodie-pullover.glb",
-     "offset": 695604,
+     "offset": 739400,
      "bytes": 20472,
      "hash": "660aaee9889b77d4"
     },
     "stand": {
      "file": "top/hoodie-pullover.stand.glb",
-     "offset": 97636,
+     "offset": 118016,
      "bytes": 11548,
      "hash": "1558694ed0d52672"
     }
@@ -805,13 +903,13 @@
    "files": {
     "seated": {
      "file": "top/polo.glb",
-     "offset": 716076,
+     "offset": 759872,
      "bytes": 32588,
      "hash": "ae8891ef28fb73d8"
     },
     "stand": {
      "file": "top/polo.stand.glb",
-     "offset": 109184,
+     "offset": 129564,
      "bytes": 29824,
      "hash": "8201912ebc6e7783"
     }
@@ -836,7 +934,7 @@
    "files": {
     "seated": {
      "file": "top/shirt-button.glb",
-     "offset": 748664,
+     "offset": 792460,
      "bytes": 4388,
      "hash": "29b0d5941bf5bbe2"
     }
@@ -850,13 +948,13 @@
    "files": {
     "seated": {
      "file": "top/shirt-colourblock.glb",
-     "offset": 753052,
+     "offset": 796848,
      "bytes": 33464,
      "hash": "fd61bb00f866d7d8"
     },
     "stand": {
      "file": "top/shirt-colourblock.stand.glb",
-     "offset": 139008,
+     "offset": 159388,
      "bytes": 16908,
      "hash": "6c1e65674fcc4d6d"
     }
@@ -874,18 +972,42 @@
     "torso#fit=scaled"
    ]
   },
+  "shirt-dress": {
+   "category": "top",
+   "files": {
+    "seated": {
+     "file": "top/shirt-dress.glb",
+     "offset": 830312,
+     "bytes": 13196,
+     "hash": "cd206370df7b6f34"
+    },
+    "stand": {
+     "file": "top/shirt-dress.stand.glb",
+     "offset": 176296,
+     "bytes": 6812,
+     "hash": "9abfdbfb88ea88f1"
+    }
+   },
+   "nodes": [
+    "arm-l@desk",
+    "arm-l@hang",
+    "arm-r@desk",
+    "arm-r@hang",
+    "torso"
+   ]
+  },
   "shirt-flannel": {
    "category": "top",
    "files": {
     "seated": {
      "file": "top/shirt-flannel.glb",
-     "offset": 786516,
+     "offset": 843508,
      "bytes": 33336,
      "hash": "416e4e2d1a23c83c"
     },
     "stand": {
      "file": "top/shirt-flannel.stand.glb",
-     "offset": 155916,
+     "offset": 183108,
      "bytes": 26048,
      "hash": "78aa1091d08482c7"
     }
@@ -910,13 +1032,13 @@
    "files": {
     "seated": {
      "file": "top/sweater-crew.glb",
-     "offset": 819852,
+     "offset": 876844,
      "bytes": 13152,
      "hash": "2b218472e4ccc517"
     },
     "stand": {
      "file": "top/sweater-crew.stand.glb",
-     "offset": 181964,
+     "offset": 209156,
      "bytes": 11548,
      "hash": "044bfab6998e6997"
     }
@@ -935,13 +1057,13 @@
    "files": {
     "seated": {
      "file": "top/sweater-ribbed.glb",
-     "offset": 833004,
+     "offset": 889996,
      "bytes": 31848,
      "hash": "ca0e6da1f92a0b45"
     },
     "stand": {
      "file": "top/sweater-ribbed.stand.glb",
-     "offset": 193512,
+     "offset": 220704,
      "bytes": 16992,
      "hash": "a58384508d9d3bb2"
     }
@@ -964,13 +1086,13 @@
    "files": {
     "seated": {
      "file": "top/tee-crew-heather.glb",
-     "offset": 864852,
+     "offset": 921844,
      "bytes": 15452,
      "hash": "1b6a58b5a0007a32"
     },
     "stand": {
      "file": "top/tee-crew-heather.stand.glb",
-     "offset": 210504,
+     "offset": 237696,
      "bytes": 19340,
      "hash": "dd88c7c153638fa1"
     }
@@ -990,13 +1112,13 @@
    "files": {
     "seated": {
      "file": "top/tee-crew-print-banana.glb",
-     "offset": 880304,
+     "offset": 937296,
      "bytes": 17568,
      "hash": "87927591d9a8df66"
     },
     "stand": {
      "file": "top/tee-crew-print-banana.stand.glb",
-     "offset": 229844,
+     "offset": 257036,
      "bytes": 10232,
      "hash": "6a3eca3e646e754f"
     }
@@ -1014,13 +1136,13 @@
    "files": {
     "seated": {
      "file": "top/tee-crew-print-marco.glb",
-     "offset": 897872,
+     "offset": 954864,
      "bytes": 20192,
      "hash": "b11930538bfd1aee"
     },
     "stand": {
      "file": "top/tee-crew-print-marco.stand.glb",
-     "offset": 240076,
+     "offset": 267268,
      "bytes": 20860,
      "hash": "ae845a70bf75f6fa"
     }
@@ -1035,42 +1157,18 @@
     "torso"
    ]
   },
-  "tee-long": {
-   "category": "top",
-   "files": {
-    "seated": {
-     "file": "top/tee-long.glb",
-     "offset": 918064,
-     "bytes": 11940,
-     "hash": "74a07d12705f0a01"
-    },
-    "stand": {
-     "file": "top/tee-long.stand.glb",
-     "offset": 260936,
-     "bytes": 6544,
-     "hash": "961a7698d22545b6"
-    }
-   },
-   "nodes": [
-    "arm-l@desk",
-    "arm-l@hang",
-    "arm-r@desk",
-    "arm-r@hang",
-    "torso"
-   ]
-  },
   "tee-scoop-fitted": {
    "category": "top",
    "files": {
     "seated": {
      "file": "top/tee-scoop-fitted.glb",
-     "offset": 930004,
+     "offset": 975056,
      "bytes": 68564,
      "hash": "0916126ea11356be"
     },
     "stand": {
      "file": "top/tee-scoop-fitted.stand.glb",
-     "offset": 267480,
+     "offset": 288128,
      "bytes": 38504,
      "hash": "6e52e7c72e637773"
     }
@@ -1101,13 +1199,13 @@
    "files": {
     "seated": {
      "file": "top/track-jacket.glb",
-     "offset": 998568,
+     "offset": 1043620,
      "bytes": 22332,
      "hash": "e83bfd8d688fbcff"
     },
     "stand": {
      "file": "top/track-jacket.stand.glb",
-     "offset": 305984,
+     "offset": 326632,
      "bytes": 22564,
      "hash": "dc0b6721455e0934"
     }
@@ -1126,13 +1224,13 @@
    "files": {
     "seated": {
      "file": "wrist/watch-band.glb",
-     "offset": 1020900,
+     "offset": 1065952,
      "bytes": 4072,
      "hash": "3ec5fa216286fd86"
     },
     "stand": {
      "file": "wrist/watch-band.stand.glb",
-     "offset": 328548,
+     "offset": 349196,
      "bytes": 3896,
      "hash": "4d6b6201c74cd4ff"
     }
@@ -1148,17 +1246,17 @@
  "seated": {
   "file": "pack.seated.bin",
   "encoding": "gzip",
-  "bytes": 1024972,
-  "gzip": 565678,
-  "hash": "3252f0d308ffb794"
+  "bytes": 1070024,
+  "gzip": 582618,
+  "hash": "47259688f3a6d198"
  },
  "stand": {
   "file": "pack.stand.bin",
   "encoding": "gzip",
-  "bytes": 332444,
-  "gzip": 98924,
-  "hash": "bc781a155f9a4d0b"
+  "bytes": 353092,
+  "gzip": 105945,
+  "hash": "3a25b215771b1e08"
  },
- "hash": "617d9e59b75a6a24",
- "libraryBytes": 2177212
+ "hash": "0e1da7fbb849ab69",
+ "libraryBytes": 2216740
 }

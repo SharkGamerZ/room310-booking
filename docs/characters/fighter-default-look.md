@@ -4,6 +4,11 @@ Owner decision 2026-12-10: a character made with "Add character" on the sign-in 
 cartoon Silvio Berlusconi: dark suit, white shirt, tie, swept-back dark hair with a receding
 hairline, big smile.
 
+Round 1211b W8 stage 2 (2026-12-11): the look is now the guest look as well, a 1994 "discesa in campo" version:
+navy double-breasted jacket (`suit-double`, option `pin: round`, a plain blue and white lapel pin), white shirt,
+blue tie, white pocket square, strong tan, grin, dark brown `slick-back` hair with a full hairline. `default-new.json`
+mirrors `characters/room310/guest.json` (see app-integration.md). The part list below is the T20 one.
+
 ## Status: done (T20, 2026-12-10)
 
 The parts exist and the switch-over is made:

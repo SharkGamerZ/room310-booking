@@ -65,3 +65,11 @@ Saverio, Vladimiro), so all their panels differ. The owner saw the review page a
 - standing/matteo/room-315: face-decal tone fix (pixel pass): the face no longer shows a darker rectangle in this view; the legacy baseline has the bug, accepted by the owner 2026-12-11 [x]
 - standing/pontarelli/room-315: face-decal tone fix (pixel pass): the face no longer shows a darker rectangle in this view; the legacy baseline has the bug, accepted by the owner 2026-12-11 [x]
 - standing/taha/room-315: face-decal tone fix (pixel pass): the face no longer shows a darker rectangle in this view; the legacy baseline has the bug, accepted by the owner 2026-12-11 [x]
+
+Round 1211b W8 stage 2 (2026-12-11), proposed, waiting for the owner's look at design-shots/round-1211b/W8/berlusconi.html.
+The guest becomes the default character, a 1994 Berlusconi caricature, so every guest panel differs from the legacy
+grey guest. Note: the two `guest/*` rows ticked above for hair round 2 already match these panels, so the gate passes
+before the owner has seen this look; do not merge this stage until these rows are ticked.
+
+- seated/guest/*: guest is the default character, Berlusconi 1994: navy double-breasted suit, lapel pin, tie, pocket square, tan, grin, slick-back hair (was the grey guest). See design-shots/round-1211b/W8/berlusconi.html [ ]
+- standing/guest/*: guest is the default character, Berlusconi 1994: navy double-breasted suit, lapel pin, tie, pocket square, tan, grin, slick-back hair (was the grey guest). See design-shots/round-1211b/W8/berlusconi.html [ ]

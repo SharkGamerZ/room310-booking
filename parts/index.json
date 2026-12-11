@@ -8906,6 +8906,209 @@
       "source_hash": "d57bf9a290433ff605eb21ef92c0e6eab317306f8274e8b2510b2cb5be148889",
       "bytes": 2684
     },
+    "suit-double": {
+      "id": "suit-double",
+      "name": "Double-breasted suit jacket",
+      "category": "outer",
+      "tags": [
+        "buttoned",
+        "double-breasted",
+        "formal",
+        "jacket",
+        "suit"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "outer"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#22304f",
+          "family": "cloth"
+        },
+        "lapel": {
+          "label": "Lapels and collar",
+          "default": "#33456b",
+          "family": "cloth"
+        },
+        "pin": {
+          "label": "Lapel pin",
+          "default": "#2d5fa8",
+          "family": "cloth"
+        }
+      },
+      "options": {
+        "pin": [
+          "none",
+          "round"
+        ]
+      },
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "outer/suit-double.glb",
+        "stand": "outer/suit-double.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk#pin=none": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-l@desk#pin=round": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-l@hang#pin=none": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "arm-l@hang#pin=round": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "arm-r@desk#pin=none": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-r@desk#pin=round": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-r@hang#pin=none": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "arm-r@hang#pin=round": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "torso#pin=none": {
+          "tris": 358,
+          "min": [
+            -0.172,
+            -0.022,
+            -0.107
+          ],
+          "max": [
+            0.172,
+            0.37936,
+            0.1145
+          ]
+        },
+        "torso#pin=round": {
+          "tris": 414,
+          "min": [
+            -0.172,
+            -0.022,
+            -0.107
+          ],
+          "max": [
+            0.172,
+            0.37936,
+            0.1175
+          ]
+        }
+      },
+      "materials": {
+        "ch:lapel": "#33456b",
+        "ch:main": "#22304f",
+        "ch:main:d1": "#06090f",
+        "ch:pin": "#2d5fa8",
+        "fx:pin-rim": "#f1efe8"
+      },
+      "tris": {
+        "seated": 582,
+        "stand": 558
+      },
+      "source_hash": "7767bf4e6b04285c0ca96ef450a66d4a1abe738b7a5f4d74fdfb005bbbac17ee",
+      "bytes": 39528
+    },
     "suit-jacket": {
       "id": "suit-jacket",
       "name": "Suit jacket",
