@@ -167,6 +167,10 @@ describe('pairing', () => {
     expect(line).toBeDefined();
     expect(line).toMatch(/HttpOnly/i);
     expect(line).toMatch(/Max-Age=34560000/i);
+    // Works inside the kiosk's cross-site iframe.
+    expect(line).toMatch(/SameSite=None/i);
+    expect(line).toMatch(/Partitioned/i);
+    expect(line).toMatch(/Secure/i);
     // Only the hash of the token is stored.
     const raw = line!.split(';')[0].split('=')[1];
     const rows = db.raw.prepare('SELECT token_hash FROM display_tokens').all();

@@ -139,14 +139,21 @@ async function recentFailures(db: D1Database, now: Date): Promise<number> {
   return row?.n ?? 0;
 }
 
+/**
+ * SameSite=None + Partitioned (CHIPS): the office kiosk shows /tv and /tv2d inside an iframe on another
+ * origin, where a Lax cookie is never sent, so the screen asked for the code again after every pairing.
+ * Partitioned keeps the cookie tied to the page that embeds it, so it works with third-party cookies off.
+ */
+const DISPLAY_COOKIE_OPTIONS = {
+  httpOnly: true,
+  secure: true,
+  sameSite: 'None',
+  partitioned: true,
+  path: '/'
+} as const;
+
 function setDisplayCookie(c: AppContext, token: string): void {
-  setCookie(c, DISPLAY_COOKIE, token, {
-    httpOnly: true,
-    secure: true,
-    sameSite: 'Lax',
-    path: '/',
-    maxAge: DISPLAY_MAX_AGE
-  });
+  setCookie(c, DISPLAY_COOKIE, token, { ...DISPLAY_COOKIE_OPTIONS, maxAge: DISPLAY_MAX_AGE });
 }
 
 /** True when the request carries a display token that is still valid. */
@@ -263,7 +270,7 @@ export function registerDisplayRoutes(
         db.prepare('DELETE FROM display_tokens WHERE token_hash = ?').bind(hash)
       ]);
     }
-    deleteCookie(c, DISPLAY_COOKIE, { path: '/' });
+    deleteCookie(c, DISPLAY_COOKIE, DISPLAY_COOKIE_OPTIONS);
     return c.json({ ok: true });
   });
 
