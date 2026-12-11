@@ -2,8 +2,8 @@
  * The /tv2d page controller: pair once with the display code, poll /api/tv/pi like the Pi client
  * (15 s by day, 15 min at night), and drive the Director and the Canvas scene.
  *
- * The page runs requestAnimationFrame only while something on screen animates; otherwise it sleeps on
- * a timer until the next change (the next minute of the clock, the next poll, the next visit).
+ * The page sleeps on a timer until the next change (the next walker or idle frame, the next minute of the
+ * clock, the next poll, the next visit). It never runs a requestAnimationFrame loop.
  */
 
 import { OfficeClock, parseAtOverride } from './clock';
@@ -36,7 +36,6 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
   let pollTimer = 0;
   let artTimer = 0;
   let frameTimer = 0;
-  let rafId = 0;
 
   const clock = new OfficeClock(() => performance.now());
   const pinned = parseAtOverride(new URLSearchParams(window.location.search).get('at'));
@@ -56,14 +55,12 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
     window.clearTimeout(pollTimer);
     window.clearTimeout(artTimer);
     window.clearTimeout(frameTimer);
-    window.cancelAnimationFrame(rafId);
-    pollTimer = artTimer = frameTimer = rafId = 0;
+    pollTimer = artTimer = frameTimer = 0;
   }
 
   function wake(): void {
     window.clearTimeout(frameTimer);
-    window.cancelAnimationFrame(rafId);
-    frameTimer = rafId = 0;
+    frameTimer = 0;
     loop();
   }
 
@@ -117,18 +114,17 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
   function loop(): void {
     if (destroyed) return;
     window.clearTimeout(frameTimer);
-    window.cancelAnimationFrame(rafId);
-    frameTimer = rafId = 0;
+    frameTimer = 0;
     if (!director) {
       frameTimer = window.setTimeout(loop, 100);
       return;
     }
     director.tick();
-    if (director.animating()) {
-      rafId = window.requestAnimationFrame(loop);
-    } else {
-      frameTimer = window.setTimeout(loop, Math.max(50, director.nextDue() * 1000));
-    }
+    // Everything on screen moves at 12 fps at most (walkers) or 6 fps (idle, ambient): a timer at the next
+    // due moment is enough. A requestAnimationFrame loop would wake the browser 60 times a second for
+    // nothing, which on the kiosk (software rendering) cost a whole core.
+    const wait = director.nextDue() * 1000;
+    frameTimer = window.setTimeout(loop, director.animating() ? Math.max(16, wait) : Math.max(50, wait));
   }
 
   async function loadScene(): Promise<void> {
