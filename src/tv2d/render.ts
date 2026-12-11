@@ -383,6 +383,9 @@ class Ambient {
   }
 }
 
+/** Font size (u) of the big clock. The clock tab stays short enough to end above the window of the room. */
+const CLOCK_SIZE = 78;
+
 /** The clock tab, the day table tab and the plain screens (render.py Ui). */
 class Ui {
   readonly scene: Scene;
@@ -568,36 +571,18 @@ class Ui {
   }
 
   clockTab(ctx: Ctx, view: View): void {
-    const m = this.u(14);
-    const tw = this.scene.measure(view.clock, 92).w;
+    const m = this.u(8);
+    const tw = this.scene.measure(view.clock, CLOCK_SIZE).w;
     const pad = this.u(24);
-    const ribbon = view.ribbon ? this.u(34) : 0;
-    const win = makeRect(0, 0, tw + 2 * pad, this.u(172) + ribbon);
+    const win = makeRect(0, 0, tw + 2 * pad, this.u(150));
     win.x = this.scene.m.width - m - win.w;
     win.y = m;
-    const body = this.tab(ctx, win, 'ROOM 310 CLOCK', 'clock');
-    this.blitText(ctx, 92, view.clock, TITLE, body.x + Math.trunc(body.w / 2), body.y - this.u(5), 'midtop', [236, 214, 196]);
+    // The state (CLOSED, WEEKEND, OPENS AT ...) replaces the title of the bar: the tab keeps one height, so it
+    // never grows down over the window of the room.
+    const body = this.tab(ctx, win, view.ribbon || 'ROOM 310 CLOCK', 'clock');
+    this.blitText(ctx, CLOCK_SIZE, view.clock, TITLE, body.x + Math.trunc(body.w / 2), body.y - this.u(4), 'midtop', [236, 214, 196]);
     const dateSize = this.scene.fitSize(view.longDate, 24, body.w - this.u(16));
-    this.blitText(ctx, dateSize, view.longDate, TAB_INK, body.x + Math.trunc(body.w / 2), body.y + body.h - this.u(13) - ribbon, 'midbottom');
-    if (view.ribbon) {
-      const strip = makeRect(body.x + this.u(8), body.y + body.h - this.u(36), body.w - this.u(16), this.u(24));
-      ctx.fillStyle = css(OUT);
-      ctx.fillRect(strip.x, strip.y, strip.w, strip.h);
-      ctx.fillStyle = css(TITLE);
-      ctx.fillRect(strip.x + 1, strip.y + 1, strip.w - 2, strip.h - 2);
-      this.spaced(
-        ctx,
-        view.ribbon,
-        15,
-        [255, 246, 232],
-        strip.x + Math.trunc(strip.w / 2),
-        strip.y + Math.trunc(strip.h / 2),
-        'center',
-        1.2,
-        null,
-        strip.w - this.u(12)
-      );
-    }
+    this.blitText(ctx, dateSize, view.longDate, TAB_INK, body.x + Math.trunc(body.w / 2), body.y + body.h - this.u(13), 'midbottom');
   }
 
   dayTab(ctx: Ctx, view: View): void {
