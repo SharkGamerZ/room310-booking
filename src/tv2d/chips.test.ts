@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { placeChips, type ChipPerson } from './chips';
-import { ART_BBOX, Layout, computeMetrics, type LayoutData } from './layout';
+import { ART_BBOX, Layout, alignX, computeMetrics, type LayoutData } from './layout';
 import { collides, contains, type Rect } from './rect';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -84,6 +84,26 @@ describe('seated name chips', () => {
         assertNoOverlap([1280, 1024], FULL_ROSTER.filter((entry) => chosen.includes(entry.seat)));
       }
       expect(tried).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('room alignment on the screen', () => {
+  it('is flush right on 4:3 and 5:4, centred-ish on 16:9, and mixed in between', () => {
+    expect(alignX(1280 / 1024)).toBe(1);
+    expect(alignX(4 / 3)).toBe(1);
+    expect(alignX(16 / 9)).toBeLessThan(0.7);
+    expect(alignX(16 / 9)).toBeGreaterThan(0.5);
+    expect(alignX(16 / 10)).toBeLessThan(1);
+    expect(alignX(16 / 10)).toBeGreaterThan(alignX(16 / 9));
+  });
+
+  it('keeps the room inside the screen at 1920x1080 and 1280x1024', () => {
+    for (const size of [[1920, 1080], [1280, 1024], [1024, 768]] as const) {
+      const m = computeMetrics(size[0], size[1], [layout.width, layout.height], ART_BBOX, layout.scale);
+      expect(m.box.x).toBeGreaterThanOrEqual(0);
+      expect(m.box.x + m.box.w).toBeLessThanOrEqual(size[0] + 1);
+      expect(m.box.y + m.box.h).toBeLessThanOrEqual(size[1] + 1);
     }
   });
 });

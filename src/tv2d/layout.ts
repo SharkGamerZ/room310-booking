@@ -229,6 +229,13 @@ export interface Metrics {
   box: Box;
 }
 
+/** Horizontal placement of the room: 1 = flush right, 0.5 = centred. */
+export function alignX(aspect: number): number {
+  const t = Math.min(1, Math.max(0, (aspect - 1.45) / (1.78 - 1.45)));
+  return 1 - t * (1 - CENTRE_AX);
+}
+const CENTRE_AX = 0.68;
+
 /**
  * The room on the screen. `bbox` is the room inside the art picture (everything that is not the stage
  * colour); `artScale` is the render scale of the art (2: twice the old 646 x 560 picture).
@@ -246,8 +253,9 @@ export function computeMetrics(
   k = Math.min(k, height / room.h, width / room.w);
   // An art pixel is 2 art units: at k = 1 the picture is shown without any scaling (pixel-perfect).
   if (k >= 0.94 && k <= 1.06 && room.h <= height && room.w <= width) k = 1;
-  // Right-aligned on a 4:3 or 5:4 screen (the room fills the width); more to the middle on a wide one.
-  const ax = width / height <= 1.45 ? 1 : 0.78;
+  // Right-aligned on a 4:3 or 5:4 screen (the room fills the width); centred on a 16:9 one, where the
+  // clock (top right) and the day table (bottom left) still clear the room's diamond. In between: a mix.
+  const ax = alignX(width / height);
   const ox = Math.round((width - room.w * k) * ax);
   const oy = 0;
   return {
