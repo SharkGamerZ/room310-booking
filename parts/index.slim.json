@@ -1,0 +1,3544 @@
+{
+  "version": 1,
+  "baseTris": {
+    "seated": 242,
+    "stand": 242
+  },
+  "parts": {
+    "anchor": {
+      "id": "anchor",
+      "name": "Anchor beard",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Beard"
+        }
+      },
+      "tris": {
+        "seated": 160,
+        "stand": 160
+      },
+      "occupies": [
+        "moustache"
+      ],
+      "tags": [
+        "anchor",
+        "beard",
+        "moustache"
+      ],
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
+    "backpack": {
+      "id": "backpack",
+      "name": "Backpack",
+      "category": "bag",
+      "slots": [
+        "back"
+      ],
+      "channels": {
+        "main": {
+          "default": "#c9702f",
+          "family": "cloth",
+          "label": "Bag"
+        },
+        "accent": {
+          "default": "#33353a",
+          "family": "cloth",
+          "label": "Pocket and straps"
+        }
+      },
+      "tris": {
+        "seated": 112,
+        "stand": 160
+      },
+      "tags": [
+        "backpack",
+        "bag"
+      ],
+      "seated": "floor"
+    },
+    "badge-round": {
+      "id": "badge-round",
+      "name": "Round pin",
+      "category": "pin",
+      "slots": [
+        "chest"
+      ],
+      "channels": {
+        "face": {
+          "default": "#d94f3d",
+          "family": "cloth",
+          "label": "Enamel"
+        },
+        "rim": {
+          "default": "#d9d9d2",
+          "family": "frame",
+          "label": "Rim"
+        }
+      },
+      "tris": {
+        "seated": 56,
+        "stand": 56
+      },
+      "tags": [
+        "badge",
+        "jewellery",
+        "pin"
+      ]
+    },
+    "bald": {
+      "id": "bald",
+      "name": "Bald",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "skin": {
+          "default": "#f2d3b8",
+          "family": "skin",
+          "label": "Crown shine"
+        }
+      },
+      "tris": {
+        "seated": 28,
+        "stand": 28
+      },
+      "tags": [
+        "bald",
+        "none"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "desensi"
+        ]
+      }
+    },
+    "bandana-tied": {
+      "id": "bandana-tied",
+      "name": "Tied bandana",
+      "category": "headband",
+      "slots": [
+        "headband"
+      ],
+      "channels": {
+        "main": {
+          "default": "#232327",
+          "family": "cloth",
+          "label": "Cloth"
+        }
+      },
+      "tris": {
+        "seated": 432,
+        "stand": 432
+      },
+      "tags": [
+        "band",
+        "bandana",
+        "legacy",
+        "tied"
+      ]
+    },
+    "beard-trim": {
+      "id": "beard-trim",
+      "name": "Trimmed beard",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Beard"
+        }
+      },
+      "tris": {
+        "seated": 216,
+        "stand": 216
+      },
+      "tags": [
+        "beard",
+        "trimmed"
+      ],
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
+    "belt-plain": {
+      "id": "belt-plain",
+      "name": "Plain belt",
+      "category": "belt",
+      "slots": [
+        "waist"
+      ],
+      "channels": {
+        "main": {
+          "default": "#4a3426",
+          "family": "cloth",
+          "label": "Strap"
+        },
+        "buckle": {
+          "default": "#cdb86a",
+          "family": "frame",
+          "label": "Buckle"
+        }
+      },
+      "tris": {
+        "seated": 76,
+        "stand": 76
+      },
+      "tags": [
+        "belt"
+      ]
+    },
+    "belt-thin": {
+      "id": "belt-thin",
+      "name": "Thin belt",
+      "category": "belt",
+      "slots": [
+        "waist"
+      ],
+      "channels": {
+        "main": {
+          "default": "#0f0d0c",
+          "family": "cloth",
+          "label": "Strap"
+        }
+      },
+      "tris": {
+        "seated": 60,
+        "stand": 60
+      },
+      "tags": [
+        "belt",
+        "formal",
+        "thin"
+      ]
+    },
+    "blazer": {
+      "id": "blazer",
+      "name": "Open blazer",
+      "category": "outer",
+      "slots": [
+        "outer"
+      ],
+      "channels": {
+        "main": {
+          "default": "#28282d",
+          "family": "cloth",
+          "label": "Blazer"
+        },
+        "button": {
+          "default": "#363e43",
+          "family": "cloth",
+          "label": "Button"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        },
+        "mug": {
+          "default": "#b4463d",
+          "family": "cloth",
+          "label": "Mug"
+        }
+      },
+      "tris": {
+        "seated": 520,
+        "stand": 344
+      },
+      "tags": [
+        "blazer",
+        "jacket",
+        "long-sleeve",
+        "open"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "boots-work": {
+      "id": "boots-work",
+      "name": "Work boots",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#211f1f",
+          "family": "cloth",
+          "label": "Upper"
+        },
+        "sole": {
+          "default": "#e2c24e",
+          "family": "cloth",
+          "label": "Sole"
+        }
+      },
+      "tris": {
+        "seated": 112,
+        "stand": 112
+      },
+      "tags": [
+        "boots",
+        "leather",
+        "work"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "ciz"
+        ]
+      }
+    },
+    "boxed": {
+      "id": "boxed",
+      "name": "Boxed beard",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#463427",
+          "family": "cloth",
+          "label": "Beard"
+        },
+        "stache": {
+          "default": "#463427",
+          "family": "hair",
+          "label": "Moustache stripe"
+        }
+      },
+      "tris": {
+        "seated": 516,
+        "stand": 516
+      },
+      "tags": [
+        "beard",
+        "boxed",
+        "moustache",
+        "short"
+      ]
+    },
+    "bracelet-bead": {
+      "id": "bracelet-bead",
+      "name": "Bead bracelet",
+      "category": "wrist",
+      "slots": [
+        "wrist-r"
+      ],
+      "channels": {
+        "band": {
+          "default": "#6b4b34",
+          "family": "cloth",
+          "label": "Band"
+        },
+        "bead": {
+          "default": "#e6c65a",
+          "family": "frame",
+          "label": "Bead"
+        }
+      },
+      "tris": {
+        "seated": 68,
+        "stand": 72
+      },
+      "tags": [
+        "accessory",
+        "bracelet",
+        "jewellery"
+      ]
+    },
+    "brow-bar": {
+      "id": "brow-bar",
+      "name": "Eyebrow bar",
+      "category": "piercing",
+      "slots": [
+        "brow-piercing"
+      ],
+      "channels": {
+        "metal": {
+          "default": "#d9d9d2",
+          "family": "frame",
+          "label": "Metal"
+        }
+      },
+      "tris": {
+        "seated": 28,
+        "stand": 28
+      },
+      "tags": [
+        "brow",
+        "jewellery",
+        "piercing"
+      ]
+    },
+    "buzz": {
+      "id": "buzz",
+      "name": "Buzz cut",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#221c1c",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 432,
+        "stand": 432
+      },
+      "tags": [
+        "buzz",
+        "short"
+      ]
+    },
+    "cap-baseball": {
+      "id": "cap-baseball",
+      "name": "Baseball cap",
+      "category": "hat",
+      "slots": [
+        "hat"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2f5d8a",
+          "family": "cloth",
+          "label": "Cap"
+        },
+        "accent": {
+          "default": "#e8e6de",
+          "family": "cloth",
+          "label": "Button and edge"
+        }
+      },
+      "tris": {
+        "seated": 176,
+        "stand": 176
+      },
+      "tags": [
+        "cap",
+        "casual"
+      ],
+      "hides": [
+        "hair-crown"
+      ]
+    },
+    "cargo-pants": {
+      "id": "cargo-pants",
+      "name": "Cargo pants",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2f2f34",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#3d3d43",
+          "family": "cloth",
+          "label": "Pockets and belt"
+        }
+      },
+      "tris": {
+        "seated": 272,
+        "stand": 184
+      },
+      "tags": [
+        "cargo",
+        "casual",
+        "trousers"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "chiara"
+        ]
+      },
+      "patterns": [
+        "plain"
+      ]
+    },
+    "cargo-pants-marco": {
+      "id": "cargo-pants-marco",
+      "name": "Cargo trousers",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6e6a62",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#5b5852",
+          "family": "cloth",
+          "label": "Pockets"
+        }
+      },
+      "tris": {
+        "seated": 200,
+        "stand": 112
+      },
+      "tags": [
+        "cargo",
+        "pockets",
+        "trousers"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "chain-pendant": {
+      "id": "chain-pendant",
+      "name": "Chain with pendant",
+      "category": "neck",
+      "slots": [
+        "neck-b"
+      ],
+      "channels": {
+        "metal": {
+          "default": "#e6c65a",
+          "family": "frame",
+          "label": "Chain"
+        },
+        "stone": {
+          "default": "#3d7a8a",
+          "family": "frame",
+          "label": "Pendant"
+        }
+      },
+      "tris": {
+        "seated": 64,
+        "stand": 64
+      },
+      "tags": [
+        "chain",
+        "jewellery",
+        "necklace"
+      ]
+    },
+    "chevron": {
+      "id": "chevron",
+      "name": "Chevron moustache",
+      "category": "moustache",
+      "slots": [
+        "moustache"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Moustache"
+        }
+      },
+      "tris": {
+        "seated": 108,
+        "stand": 108
+      },
+      "tags": [
+        "moustache"
+      ],
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
+    "chin-strap": {
+      "id": "chin-strap",
+      "name": "Chin strap",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Beard"
+        }
+      },
+      "tris": {
+        "seated": 348,
+        "stand": 348
+      },
+      "tags": [
+        "beard",
+        "chin-strap"
+      ],
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
+    "circle": {
+      "id": "circle",
+      "name": "Circle beard",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Beard"
+        }
+      },
+      "tris": {
+        "seated": 188,
+        "stand": 188
+      },
+      "occupies": [
+        "moustache"
+      ],
+      "tags": [
+        "beard",
+        "circle",
+        "moustache"
+      ],
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
+    "ciz-glasses": {
+      "id": "ciz-glasses",
+      "name": "Champagne rectangle glasses",
+      "category": "eyewear",
+      "slots": [
+        "eyewear"
+      ],
+      "channels": {
+        "frame": {
+          "default": "#a6967a",
+          "family": "frame",
+          "label": "Frame"
+        }
+      },
+      "tris": {
+        "seated": 376,
+        "stand": 376
+      },
+      "tags": [
+        "glasses",
+        "metal",
+        "rectangle"
+      ]
+    },
+    "ciz-studs": {
+      "id": "ciz-studs",
+      "name": "Pale face studs",
+      "category": "piercing",
+      "slots": [
+        "lip-piercing"
+      ],
+      "channels": {
+        "metal": {
+          "default": "#e8e6de",
+          "family": "frame",
+          "label": "Metal"
+        }
+      },
+      "tris": {
+        "seated": 56,
+        "stand": 56
+      },
+      "occupies": [
+        "brow-piercing"
+      ],
+      "tags": [
+        "brow",
+        "jewellery",
+        "lip",
+        "piercing"
+      ]
+    },
+    "copper": {
+      "id": "copper",
+      "name": "Copper glasses",
+      "category": "eyewear",
+      "slots": [
+        "eyewear"
+      ],
+      "channels": {
+        "frame": {
+          "default": "#7e5a40",
+          "family": "frame",
+          "label": "Frame"
+        }
+      },
+      "tris": {
+        "seated": 376,
+        "stand": 376
+      },
+      "tags": [
+        "glasses",
+        "panto",
+        "wire"
+      ]
+    },
+    "crew": {
+      "id": "crew",
+      "name": "Crew cut",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a20",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 412,
+        "stand": 412
+      },
+      "tags": [
+        "crew",
+        "short",
+        "upright"
+      ]
+    },
+    "crop-fade": {
+      "id": "crop-fade",
+      "name": "Short crop with fade",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#221c1e",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "fade": {
+          "default": "#8e684e",
+          "family": "cloth",
+          "label": "Upper fade"
+        },
+        "fade-dark": {
+          "default": "#584238",
+          "family": "cloth",
+          "label": "Lower fade"
+        }
+      },
+      "tris": {
+        "seated": 724,
+        "stand": 724
+      },
+      "tags": [
+        "crop",
+        "fade",
+        "short"
+      ]
+    },
+    "curls-medium": {
+      "id": "curls-medium",
+      "name": "Medium curls",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#7c5638",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 1354,
+        "stand": 1354
+      },
+      "tags": [
+        "curls",
+        "curly",
+        "medium"
+      ]
+    },
+    "curls-short": {
+      "id": "curls-short",
+      "name": "Short curls",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 1576,
+        "stand": 1576
+      },
+      "tags": [
+        "curls",
+        "curly",
+        "short"
+      ]
+    },
+    "curly-mop": {
+      "id": "curly-mop",
+      "name": "Curly mop",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#4d3427",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 932,
+        "stand": 932
+      },
+      "tags": [
+        "curls",
+        "curly",
+        "medium",
+        "mop"
+      ]
+    },
+    "dark-full": {
+      "id": "dark-full",
+      "name": "Dark full beard",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3b2d23",
+          "family": "hair",
+          "label": "Beard"
+        }
+      },
+      "tris": {
+        "seated": 674,
+        "stand": 674
+      },
+      "tags": [
+        "beard",
+        "full",
+        "moustache",
+        "short"
+      ]
+    },
+    "dark-saddle": {
+      "id": "dark-saddle",
+      "name": "Dark acetate glasses",
+      "category": "eyewear",
+      "slots": [
+        "eyewear"
+      ],
+      "channels": {
+        "frame": {
+          "default": "#382820",
+          "family": "frame",
+          "label": "Frame"
+        }
+      },
+      "tris": {
+        "seated": 328,
+        "stand": 328
+      },
+      "tags": [
+        "acetate",
+        "dark",
+        "glasses"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "desensi"
+        ]
+      }
+    },
+    "forearm-bands": {
+      "id": "forearm-bands",
+      "name": "Forearm bands",
+      "category": "tattoo",
+      "slots": [],
+      "channels": {},
+      "tris": {
+        "seated": 12,
+        "stand": 12
+      },
+      "tags": [
+        "forearm",
+        "lines",
+        "tattoo"
+      ],
+      "options": {
+        "side": [
+          "left",
+          "right"
+        ]
+      }
+    },
+    "forearm-ink": {
+      "id": "forearm-ink",
+      "name": "Forearm ink",
+      "category": "tattoo",
+      "slots": [],
+      "channels": {},
+      "tris": {
+        "seated": 88,
+        "stand": 28
+      },
+      "tags": [
+        "forearm",
+        "snake",
+        "tattoo",
+        "watch"
+      ],
+      "options": {
+        "side": [
+          "left",
+          "right"
+        ]
+      }
+    },
+    "full-heavy-moustache": {
+      "id": "full-heavy-moustache",
+      "name": "Full beard, heavy moustache",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#241a14",
+          "family": "hair",
+          "label": "Moustache"
+        },
+        "shell": {
+          "default": "#453428",
+          "family": "hair",
+          "label": "Beard"
+        },
+        "jaw": {
+          "default": "#2f221b",
+          "family": "hair",
+          "label": "Jawline edge"
+        }
+      },
+      "tris": {
+        "seated": 484,
+        "stand": 484
+      },
+      "tags": [
+        "beard",
+        "full",
+        "moustache",
+        "short"
+      ]
+    },
+    "glasses-round": {
+      "id": "glasses-round",
+      "name": "Round glasses",
+      "category": "eyewear",
+      "slots": [
+        "eyewear"
+      ],
+      "channels": {
+        "frame": {
+          "default": "#c9a24a",
+          "family": "frame",
+          "label": "Frame"
+        }
+      },
+      "tris": {
+        "seated": 248,
+        "stand": 248
+      },
+      "tags": [
+        "glasses",
+        "round",
+        "wire"
+      ]
+    },
+    "goatee": {
+      "id": "goatee",
+      "name": "Goatee",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Beard"
+        }
+      },
+      "tris": {
+        "seated": 188,
+        "stand": 188
+      },
+      "occupies": [
+        "moustache"
+      ],
+      "tags": [
+        "beard",
+        "goatee",
+        "moustache"
+      ],
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
+    "grey-wire": {
+      "id": "grey-wire",
+      "name": "Large wire glasses",
+      "category": "eyewear",
+      "slots": [
+        "eyewear"
+      ],
+      "channels": {
+        "frame": {
+          "default": "#a68559",
+          "family": "frame",
+          "label": "Frame"
+        }
+      },
+      "tris": {
+        "seated": 376,
+        "stand": 376
+      },
+      "tags": [
+        "glasses",
+        "large",
+        "wire"
+      ]
+    },
+    "handlebar": {
+      "id": "handlebar",
+      "name": "Handlebar moustache",
+      "category": "moustache",
+      "slots": [
+        "moustache"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Moustache"
+        }
+      },
+      "tris": {
+        "seated": 164,
+        "stand": 164
+      },
+      "tags": [
+        "moustache"
+      ],
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
+    "hoodie-pullover": {
+      "id": "hoodie-pullover",
+      "name": "Pullover hoodie",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#84accd",
+          "family": "cloth",
+          "label": "Hoodie"
+        },
+        "dark": {
+          "default": "#6b90b0",
+          "family": "cloth",
+          "label": "Hood fold and cord tips"
+        },
+        "cord": {
+          "default": "#e6e6de",
+          "family": "cloth",
+          "label": "Drawstrings"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        },
+        "mug": {
+          "default": "#cda344",
+          "family": "cloth",
+          "label": "Mug"
+        }
+      },
+      "tris": {
+        "seated": 750,
+        "stand": 574
+      },
+      "tags": [
+        "casual",
+        "hoodie",
+        "print",
+        "pullover"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "jacket-open": {
+      "id": "jacket-open",
+      "name": "Open jacket",
+      "category": "outer",
+      "slots": [
+        "outer"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3f5f46",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#e9e6dc",
+          "family": "cloth",
+          "label": "Hem and cuffs"
+        }
+      },
+      "tris": {
+        "seated": 332,
+        "stand": 308
+      },
+      "tags": [
+        "casual",
+        "jacket",
+        "open"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "jeans-straight": {
+      "id": "jeans-straight",
+      "name": "Straight jeans",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a5578",
+          "family": "cloth",
+          "label": "Denim"
+        },
+        "accent": {
+          "default": "#6f8fb5",
+          "family": "cloth",
+          "label": "Hem"
+        }
+      },
+      "tris": {
+        "seated": 232,
+        "stand": 144
+      },
+      "tags": [
+        "casual",
+        "jeans",
+        "trousers"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "lanyard": {
+      "id": "lanyard",
+      "name": "Lanyard with badge",
+      "category": "neck",
+      "slots": [
+        "neck-b"
+      ],
+      "channels": {
+        "main": {
+          "default": "#26272b",
+          "family": "cloth",
+          "label": "Strap"
+        },
+        "badge": {
+          "default": "#f4f2ea",
+          "family": "cloth",
+          "label": "Badge"
+        }
+      },
+      "tris": {
+        "seated": 64,
+        "stand": 64
+      },
+      "tags": [
+        "badge",
+        "lanyard",
+        "office"
+      ]
+    },
+    "lip-ring": {
+      "id": "lip-ring",
+      "name": "Lip ring",
+      "category": "piercing",
+      "slots": [
+        "lip-piercing"
+      ],
+      "channels": {
+        "metal": {
+          "default": "#d9d9d2",
+          "family": "frame",
+          "label": "Metal"
+        }
+      },
+      "tris": {
+        "seated": 28,
+        "stand": 28
+      },
+      "tags": [
+        "jewellery",
+        "lip",
+        "piercing"
+      ]
+    },
+    "long-full": {
+      "id": "long-full",
+      "name": "Full long beard",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Beard"
+        }
+      },
+      "tris": {
+        "seated": 410,
+        "stand": 410
+      },
+      "occupies": [
+        "moustache"
+      ],
+      "tags": [
+        "beard",
+        "full",
+        "moustache"
+      ],
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
+    "long-layered-streaks": {
+      "id": "long-layered-streaks",
+      "name": "Long layered streaks",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6e3424",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "accent": {
+          "default": "#7a3a2a",
+          "family": "hair",
+          "label": "Streaks"
+        },
+        "part": {
+          "default": "#4a2218",
+          "family": "hair",
+          "label": "Side part"
+        }
+      },
+      "tris": {
+        "seated": 1096,
+        "stand": 1096
+      },
+      "tags": [
+        "layered",
+        "long",
+        "side-part",
+        "streaks"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "chiara"
+        ]
+      }
+    },
+    "long-straight": {
+      "id": "long-straight",
+      "name": "Long straight hair",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6b4e33",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 632,
+        "stand": 632
+      },
+      "tags": [
+        "legacy",
+        "long",
+        "straight"
+      ]
+    },
+    "mohawk": {
+      "id": "mohawk",
+      "name": "Mohawk",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#211a17",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 588,
+        "stand": 588
+      },
+      "tags": [
+        "crest",
+        "mohawk",
+        "shaved"
+      ]
+    },
+    "moustache-classic": {
+      "id": "moustache-classic",
+      "name": "Classic moustache",
+      "category": "moustache",
+      "slots": [
+        "moustache"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Moustache"
+        }
+      },
+      "tris": {
+        "seated": 84,
+        "stand": 84
+      },
+      "tags": [
+        "moustache"
+      ]
+    },
+    "mutton-chops": {
+      "id": "mutton-chops",
+      "name": "Mutton chops",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Beard"
+        }
+      },
+      "tris": {
+        "seated": 298,
+        "stand": 298
+      },
+      "tags": [
+        "beard",
+        "mutton-chops"
+      ],
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
+    "nose-stud": {
+      "id": "nose-stud",
+      "name": "Nose stud",
+      "category": "piercing",
+      "slots": [
+        "nose"
+      ],
+      "channels": {
+        "metal": {
+          "default": "#d9d9d2",
+          "family": "frame",
+          "label": "Metal"
+        }
+      },
+      "tris": {
+        "seated": 28,
+        "stand": 28
+      },
+      "tags": [
+        "jewellery",
+        "nose",
+        "piercing"
+      ]
+    },
+    "pants-desensi": {
+      "id": "pants-desensi",
+      "name": "Plain pants (tall fit)",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#46658a",
+          "family": "cloth",
+          "label": "Cloth"
+        }
+      },
+      "tris": {
+        "seated": 176,
+        "stand": 88
+      },
+      "tags": [
+        "pants",
+        "plain",
+        "trousers"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "desensi"
+        ]
+      },
+      "patterns": [
+        "plain"
+      ]
+    },
+    "pants-plain": {
+      "id": "pants-plain",
+      "name": "Plain pants",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#c7c3b4",
+          "family": "cloth",
+          "label": "Cloth"
+        }
+      },
+      "tris": {
+        "seated": 176,
+        "stand": 88
+      },
+      "tags": [
+        "pants",
+        "plain",
+        "trousers"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "pants-plain-tall": {
+      "id": "pants-plain-tall",
+      "name": "Plain pants (tall fit)",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#29292e",
+          "family": "cloth",
+          "label": "Cloth"
+        }
+      },
+      "tris": {
+        "seated": 176,
+        "stand": 88
+      },
+      "tags": [
+        "pants",
+        "plain",
+        "trousers"
+      ],
+      "options": {
+        "fit": [
+          "ciz"
+        ]
+      },
+      "patterns": [
+        "plain"
+      ]
+    },
+    "pants-slim": {
+      "id": "pants-slim",
+      "name": "Slim plain trousers",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#44474d",
+          "family": "cloth",
+          "label": "Cloth"
+        }
+      },
+      "tris": {
+        "seated": 176,
+        "stand": 88
+      },
+      "tags": [
+        "pants",
+        "plain",
+        "trousers"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "pontarelli"
+        ]
+      },
+      "patterns": [
+        "plain"
+      ]
+    },
+    "pants-taha": {
+      "id": "pants-taha",
+      "name": "Plain pants (Taha fit)",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#b1afa9",
+          "family": "cloth",
+          "label": "Cloth"
+        }
+      },
+      "tris": {
+        "seated": 176,
+        "stand": 88
+      },
+      "tags": [
+        "pants",
+        "plain",
+        "trousers"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "taha"
+        ]
+      },
+      "patterns": [
+        "plain"
+      ]
+    },
+    "pencil": {
+      "id": "pencil",
+      "name": "Pencil moustache",
+      "category": "moustache",
+      "slots": [
+        "moustache"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Moustache"
+        }
+      },
+      "tris": {
+        "seated": 108,
+        "stand": 108
+      },
+      "tags": [
+        "moustache"
+      ],
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
+    "plain-full": {
+      "id": "plain-full",
+      "name": "Full plain beard",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#c2c0b9",
+          "family": "hair",
+          "label": "Beard"
+        },
+        "mid": {
+          "default": "#7c7a74",
+          "family": "hair",
+          "label": "Moustache"
+        },
+        "dark": {
+          "default": "#a19e97",
+          "family": "hair",
+          "label": "Flecks"
+        }
+      },
+      "tris": {
+        "seated": 556,
+        "stand": 556
+      },
+      "tags": [
+        "beard",
+        "full",
+        "grey",
+        "moustache",
+        "salt-and-pepper"
+      ]
+    },
+    "pocket-square": {
+      "id": "pocket-square",
+      "name": "Pocket square",
+      "category": "pin",
+      "slots": [
+        "chest"
+      ],
+      "channels": {
+        "main": {
+          "default": "#f4f1ea",
+          "family": "cloth",
+          "label": "Cloth"
+        }
+      },
+      "tris": {
+        "seated": 16,
+        "stand": 16
+      },
+      "tags": [
+        "formal",
+        "pocket",
+        "square"
+      ]
+    },
+    "polo": {
+      "id": "polo",
+      "name": "Polo shirt",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#b8ab8c",
+          "family": "cloth",
+          "label": "Polo"
+        },
+        "trim": {
+          "default": "#948a6f",
+          "family": "cloth",
+          "label": "Collar, placket, hem"
+        },
+        "buttons": {
+          "default": "#dfe0d9",
+          "family": "cloth",
+          "label": "Buttons"
+        },
+        "skin": {
+          "default": "#c08a63",
+          "family": "skin",
+          "label": "Skin"
+        },
+        "mug": {
+          "default": "#b4463d",
+          "family": "cloth",
+          "label": "Mug"
+        }
+      },
+      "tris": {
+        "seated": 636,
+        "stand": 516
+      },
+      "tags": [
+        "collared",
+        "polo",
+        "short-sleeve"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "taha"
+        ]
+      },
+      "patterns": [
+        "plain"
+      ]
+    },
+    "pompadour": {
+      "id": "pompadour",
+      "name": "Pompadour",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2c211b",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 532,
+        "stand": 532
+      },
+      "tags": [
+        "pompadour",
+        "swept",
+        "tall"
+      ]
+    },
+    "ponytail-low": {
+      "id": "ponytail-low",
+      "name": "Low ponytail",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#87847f",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "dark": {
+          "default": "#6c6a65",
+          "family": "hair",
+          "label": "Dark streak"
+        },
+        "white": {
+          "default": "#e2e0da",
+          "family": "hair",
+          "label": "Light streak"
+        },
+        "tie": {
+          "default": "#211f1f",
+          "family": "cloth",
+          "label": "Tie"
+        }
+      },
+      "tris": {
+        "seated": 972,
+        "stand": 972
+      },
+      "tags": [
+        "grey",
+        "long",
+        "low",
+        "ponytail",
+        "salt-and-pepper"
+      ]
+    },
+    "quiff": {
+      "id": "quiff",
+      "name": "Quiff",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#4a3426",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 464,
+        "stand": 464
+      },
+      "tags": [
+        "lift",
+        "quiff",
+        "short"
+      ]
+    },
+    "round-gold": {
+      "id": "round-gold",
+      "name": "Round gold glasses",
+      "category": "eyewear",
+      "slots": [
+        "eyewear"
+      ],
+      "channels": {
+        "frame": {
+          "default": "#a88b58",
+          "family": "frame",
+          "label": "Frame"
+        }
+      },
+      "tris": {
+        "seated": 272,
+        "stand": 272
+      },
+      "tags": [
+        "glasses",
+        "round",
+        "wire"
+      ]
+    },
+    "scarf-wrap": {
+      "id": "scarf-wrap",
+      "name": "Chunky scarf",
+      "category": "neck",
+      "slots": [
+        "neck-a"
+      ],
+      "channels": {
+        "main": {
+          "default": "#b5483a",
+          "family": "cloth",
+          "label": "Scarf"
+        },
+        "accent": {
+          "default": "#efe7d6",
+          "family": "cloth",
+          "label": "End stripe"
+        }
+      },
+      "tris": {
+        "seated": 100,
+        "stand": 100
+      },
+      "tags": [
+        "scarf",
+        "warm"
+      ],
+      "hides": [
+        "beard-chin"
+      ]
+    },
+    "shirt-button": {
+      "id": "shirt-button",
+      "name": "Printed button shirt",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#8a3340",
+          "family": "cloth",
+          "label": "Shirt ground"
+        },
+        "collar": {
+          "default": "#64262e",
+          "family": "cloth",
+          "label": "Collar band"
+        }
+      },
+      "tris": {
+        "seated": 68,
+        "stand": 68
+      },
+      "tags": [
+        "button",
+        "flannel",
+        "plaid",
+        "print",
+        "shirt"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "shirt-colourblock": {
+      "id": "shirt-colourblock",
+      "name": "Colourblock button shirt",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#dcdbd3",
+          "family": "cloth",
+          "label": "White cloth"
+        },
+        "accent": {
+          "default": "#263249",
+          "family": "cloth",
+          "label": "Navy cloth"
+        },
+        "belt": {
+          "default": "#211f1f",
+          "family": "cloth",
+          "label": "Waist belt"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 644,
+        "stand": 556
+      },
+      "tags": [
+        "button",
+        "colourblock",
+        "long-sleeve",
+        "shirt",
+        "stripes"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "ciz"
+        ]
+      },
+      "patterns": [
+        "plain"
+      ]
+    },
+    "shirt-dress": {
+      "id": "shirt-dress",
+      "name": "Dress shirt",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#f1eee6",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 448,
+        "stand": 272
+      },
+      "tags": [
+        "collar",
+        "dress",
+        "long-sleeve",
+        "shirt"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "shirt-flannel": {
+      "id": "shirt-flannel",
+      "name": "Flannel shirt",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#b07a2e",
+          "family": "cloth",
+          "label": "Ground and collar"
+        },
+        "light": {
+          "default": "#d2a45c",
+          "family": "cloth",
+          "label": "Light check line"
+        },
+        "check": {
+          "default": "#2c3a55",
+          "family": "cloth",
+          "label": "Check bands"
+        },
+        "crossing": {
+          "default": "#1e2a40",
+          "family": "cloth",
+          "label": "Band crossings"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 456,
+        "stand": 280
+      },
+      "tags": [
+        "buttons",
+        "check",
+        "flannel",
+        "plaid",
+        "shirt"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "desensi"
+        ]
+      },
+      "patterns": [
+        "plain"
+      ]
+    },
+    "shoes-dark": {
+      "id": "shoes-dark",
+      "name": "Dark shoes",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2e2b29",
+          "family": "cloth",
+          "label": "Upper"
+        },
+        "sole": {
+          "default": "#211f1f",
+          "family": "cloth",
+          "label": "Sole"
+        }
+      },
+      "tris": {
+        "seated": 112,
+        "stand": 112
+      },
+      "tags": [
+        "dark",
+        "plain",
+        "shoes"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "pontarelli"
+        ]
+      }
+    },
+    "shoes-dress": {
+      "id": "shoes-dress",
+      "name": "Dress shoes",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#14110f",
+          "family": "cloth",
+          "label": "Leather"
+        }
+      },
+      "tris": {
+        "seated": 112,
+        "stand": 112
+      },
+      "tags": [
+        "dress",
+        "formal",
+        "shoes"
+      ]
+    },
+    "short-crop": {
+      "id": "short-crop",
+      "name": "Short crop",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#221c1e",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "fade": {
+          "default": "#8e684e",
+          "family": "cloth",
+          "label": "Fade"
+        }
+      },
+      "tris": {
+        "seated": 724,
+        "stand": 724
+      },
+      "tags": [
+        "crop",
+        "fade",
+        "short"
+      ]
+    },
+    "short-dark": {
+      "id": "short-dark",
+      "name": "Short dark hair",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#241a14",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 394,
+        "stand": 394
+      },
+      "tags": [
+        "dark",
+        "short",
+        "wavy"
+      ]
+    },
+    "short-dense": {
+      "id": "short-dense",
+      "name": "Short dense beard",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#4a392c",
+          "family": "hair",
+          "label": "Beard"
+        }
+      },
+      "tris": {
+        "seated": 516,
+        "stand": 516
+      },
+      "tags": [
+        "beard",
+        "dense",
+        "moustache",
+        "short"
+      ]
+    },
+    "short-full": {
+      "id": "short-full",
+      "name": "Short full beard",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#5a3e29",
+          "family": "cloth",
+          "label": "Beard"
+        }
+      },
+      "tris": {
+        "seated": 276,
+        "stand": 276
+      },
+      "tags": [
+        "beard",
+        "full",
+        "short",
+        "stubble"
+      ]
+    },
+    "short-messy": {
+      "id": "short-messy",
+      "name": "Short messy",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 560,
+        "stand": 560
+      },
+      "tags": [
+        "messy",
+        "short"
+      ]
+    },
+    "short-middle-part": {
+      "id": "short-middle-part",
+      "name": "Short middle part",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2c201b",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "part": {
+          "default": "#211814",
+          "family": "hair",
+          "label": "Parting"
+        }
+      },
+      "tris": {
+        "seated": 694,
+        "stand": 694
+      },
+      "tags": [
+        "middle-part",
+        "short",
+        "split"
+      ],
+      "options": {
+        "style": [
+          "elia",
+          "ciz"
+        ]
+      }
+    },
+    "short-round": {
+      "id": "short-round",
+      "name": "Short round crop",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#7a8896",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 468,
+        "stand": 468
+      },
+      "tags": [
+        "crop",
+        "round",
+        "short"
+      ]
+    },
+    "side-part": {
+      "id": "side-part",
+      "name": "Side part",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3b2a20",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 468,
+        "stand": 468
+      },
+      "tags": [
+        "parted",
+        "short",
+        "swept"
+      ]
+    },
+    "silver": {
+      "id": "silver",
+      "name": "Silver glasses",
+      "category": "eyewear",
+      "slots": [
+        "eyewear"
+      ],
+      "channels": {
+        "frame": {
+          "default": "#9a9590",
+          "family": "frame",
+          "label": "Frame"
+        }
+      },
+      "tris": {
+        "seated": 376,
+        "stand": 376
+      },
+      "tags": [
+        "glasses",
+        "silver",
+        "wire"
+      ]
+    },
+    "slick-back": {
+      "id": "slick-back",
+      "name": "Slick back",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#211a18",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 632,
+        "stand": 632
+      },
+      "tags": [
+        "short",
+        "slicked",
+        "swept"
+      ]
+    },
+    "sneakers-desensi": {
+      "id": "sneakers-desensi",
+      "name": "Low sneakers (tall fit)",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#62442c",
+          "family": "cloth",
+          "label": "Upper"
+        },
+        "sole": {
+          "default": "#62442c",
+          "family": "cloth",
+          "label": "Sole"
+        }
+      },
+      "tris": {
+        "seated": 112,
+        "stand": 112
+      },
+      "tags": [
+        "casual",
+        "sneakers"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "desensi"
+        ]
+      }
+    },
+    "sneakers-low": {
+      "id": "sneakers-low",
+      "name": "Low sneakers",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#e3e3db",
+          "family": "cloth",
+          "label": "Upper"
+        },
+        "sole": {
+          "default": "#b0b1a9",
+          "family": "cloth",
+          "label": "Sole"
+        }
+      },
+      "tris": {
+        "seated": 112,
+        "stand": 112
+      },
+      "tags": [
+        "casual",
+        "sneakers"
+      ]
+    },
+    "sneakers-soft": {
+      "id": "sneakers-soft",
+      "name": "Soft sneakers",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#bec0bc",
+          "family": "cloth",
+          "label": "Upper"
+        },
+        "sole": {
+          "default": "#e3e3db",
+          "family": "cloth",
+          "label": "Sole"
+        }
+      },
+      "tris": {
+        "seated": 112,
+        "stand": 112
+      },
+      "tags": [
+        "casual",
+        "sneakers"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "chiara"
+        ]
+      }
+    },
+    "sneakers-taha": {
+      "id": "sneakers-taha",
+      "name": "Low shoes (Taha fit)",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#211f1f",
+          "family": "cloth",
+          "label": "Upper"
+        },
+        "sole": {
+          "default": "#211f1f",
+          "family": "cloth",
+          "label": "Sole"
+        }
+      },
+      "tris": {
+        "seated": 112,
+        "stand": 112
+      },
+      "tags": [
+        "boot",
+        "low",
+        "shoes"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "taha"
+        ]
+      }
+    },
+    "soft": {
+      "id": "soft",
+      "name": "Soft head",
+      "category": "head",
+      "slots": [],
+      "channels": {
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 242,
+        "stand": 242
+      },
+      "tags": [
+        "base",
+        "round-jaw"
+      ]
+    },
+    "soul-patch": {
+      "id": "soul-patch",
+      "name": "Soul patch",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Beard"
+        }
+      },
+      "tris": {
+        "seated": 40,
+        "stand": 40
+      },
+      "tags": [
+        "beard",
+        "soul-patch"
+      ],
+      "options": {
+        "length": [
+          "short",
+          "medium"
+        ]
+      }
+    },
+    "square": {
+      "id": "square",
+      "name": "Square head",
+      "category": "head",
+      "slots": [],
+      "channels": {
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 242,
+        "stand": 242
+      },
+      "tags": [
+        "base",
+        "square-jaw"
+      ]
+    },
+    "standard": {
+      "id": "standard",
+      "name": "Standard head",
+      "category": "head",
+      "slots": [],
+      "channels": {
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 242,
+        "stand": 242
+      },
+      "tags": [
+        "base"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "desensi"
+        ]
+      }
+    },
+    "stubble": {
+      "id": "stubble",
+      "name": "Stubble",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Beard"
+        },
+        "shade": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Shadow"
+        }
+      },
+      "tris": {
+        "seated": 412,
+        "stand": 412
+      },
+      "tags": [
+        "beard",
+        "moustache",
+        "stubble"
+      ],
+      "options": {
+        "length": [
+          "short"
+        ]
+      }
+    },
+    "stud": {
+      "id": "stud",
+      "name": "Gold stud",
+      "category": "earring",
+      "slots": [
+        "ear-l"
+      ],
+      "channels": {
+        "metal": {
+          "default": "#e9bb3a",
+          "family": "cloth",
+          "label": "Metal"
+        }
+      },
+      "tris": {
+        "seated": 24,
+        "stand": 24
+      },
+      "occupies": [
+        "ear-r"
+      ],
+      "tags": [
+        "earring",
+        "jewellery",
+        "stud"
+      ],
+      "options": {
+        "side": [
+          "both",
+          "left",
+          "right"
+        ]
+      }
+    },
+    "stud-pair": {
+      "id": "stud-pair",
+      "name": "Ear studs",
+      "category": "earring",
+      "slots": [
+        "ear-l"
+      ],
+      "channels": {
+        "metal": {
+          "default": "#e6c65a",
+          "family": "frame",
+          "label": "Metal"
+        }
+      },
+      "tris": {
+        "seated": 56,
+        "stand": 56
+      },
+      "occupies": [
+        "ear-r"
+      ],
+      "tags": [
+        "earring",
+        "jewellery",
+        "stud"
+      ]
+    },
+    "suit-jacket": {
+      "id": "suit-jacket",
+      "name": "Suit jacket",
+      "category": "outer",
+      "slots": [
+        "outer"
+      ],
+      "channels": {
+        "main": {
+          "default": "#27324a",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "lapel": {
+          "default": "#3a4866",
+          "family": "cloth",
+          "label": "Lapels and collar"
+        }
+      },
+      "tris": {
+        "seated": 386,
+        "stand": 362
+      },
+      "tags": [
+        "buttoned",
+        "formal",
+        "jacket",
+        "suit"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "sweatband": {
+      "id": "sweatband",
+      "name": "Sweatband",
+      "category": "headband",
+      "slots": [
+        "headband"
+      ],
+      "channels": {
+        "main": {
+          "default": "#d94f3d",
+          "family": "cloth",
+          "label": "Band"
+        },
+        "accent": {
+          "default": "#f1ece0",
+          "family": "cloth",
+          "label": "Knot"
+        }
+      },
+      "tris": {
+        "seated": 172,
+        "stand": 172
+      },
+      "tags": [
+        "band",
+        "sport"
+      ],
+      "hides": [
+        "hair-fringe"
+      ]
+    },
+    "sweater-crew": {
+      "id": "sweater-crew",
+      "name": "Crew-neck sweater",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2b2b30",
+          "family": "cloth",
+          "label": "Sweater"
+        },
+        "logo": {
+          "default": "#e6e6df",
+          "family": "cloth",
+          "label": "Chest logo"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        },
+        "mug": {
+          "default": "#e2e2da",
+          "family": "cloth",
+          "label": "Mug"
+        }
+      },
+      "tris": {
+        "seated": 448,
+        "stand": 272
+      },
+      "tags": [
+        "crew-neck",
+        "jumper",
+        "knit",
+        "long-sleeve",
+        "sweater"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "sweater-ribbed": {
+      "id": "sweater-ribbed",
+      "name": "Ribbed sweater",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#87927a",
+          "family": "cloth",
+          "label": "Sweater"
+        },
+        "trim": {
+          "default": "#707b64",
+          "family": "cloth",
+          "label": "Collar, ribs and cuffs"
+        },
+        "lanyard": {
+          "default": "#74403b",
+          "family": "cloth",
+          "label": "Lanyard strap"
+        },
+        "badge": {
+          "default": "#e0ded5",
+          "family": "cloth",
+          "label": "Badge"
+        },
+        "clip": {
+          "default": "#211f1f",
+          "family": "cloth",
+          "label": "Lanyard clip"
+        },
+        "skin": {
+          "default": "#d09e73",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 516,
+        "stand": 428
+      },
+      "tags": [
+        "crew-neck",
+        "jumper",
+        "knit",
+        "lanyard",
+        "long-sleeve",
+        "sweater"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "pontarelli"
+        ]
+      },
+      "patterns": [
+        "plain"
+      ]
+    },
+    "swept-back-bun": {
+      "id": "swept-back-bun",
+      "name": "Swept-back hair with a bun",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#30231d",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "dark": {
+          "default": "#241a16",
+          "family": "hair",
+          "label": "Combed strands"
+        },
+        "bun": {
+          "default": "#4e3523",
+          "family": "cloth",
+          "label": "Bun"
+        }
+      },
+      "tris": {
+        "seated": 632,
+        "stand": 632
+      },
+      "tags": [
+        "bun",
+        "medium",
+        "swept-back"
+      ]
+    },
+    "swept-back-receding": {
+      "id": "swept-back-receding",
+      "name": "Swept back, receding",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#1d1612",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 224,
+        "stand": 224
+      },
+      "tags": [
+        "receding",
+        "short",
+        "swept"
+      ]
+    },
+    "tee-crew": {
+      "id": "tee-crew",
+      "name": "Crew-neck tee",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#8e8f91",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 512,
+        "stand": 392
+      },
+      "tags": [
+        "short-sleeve",
+        "tee"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "tee-crew-heather": {
+      "id": "tee-crew-heather",
+      "name": "Heather crew-neck tee",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#8e8f91",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "sleeve": {
+          "default": "#797a7c",
+          "family": "cloth",
+          "label": "Sleeve hem"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        },
+        "mug": {
+          "default": "#b4463d",
+          "family": "cloth",
+          "label": "Mug"
+        }
+      },
+      "tris": {
+        "seated": 512,
+        "stand": 392
+      },
+      "tags": [
+        "heather",
+        "short-sleeve",
+        "tee"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "tee-crew-print-banana": {
+      "id": "tee-crew-print-banana",
+      "name": "Banana-print crew-neck tee",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#779dbe",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "sleeve": {
+          "default": "#6386a5",
+          "family": "cloth",
+          "label": "Sleeve hem"
+        },
+        "banana": {
+          "default": "#e2be2a",
+          "family": "cloth",
+          "label": "Banana"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 628,
+        "stand": 508
+      },
+      "tags": [
+        "print",
+        "short-sleeve",
+        "tee"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "tee-crew-print-marco": {
+      "id": "tee-crew-print-marco",
+      "name": "Printed crew-neck tee",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#b9b9b6",
+          "family": "cloth",
+          "label": "Tee"
+        },
+        "sleeve": {
+          "default": "#8c8c89",
+          "family": "cloth",
+          "label": "Sleeve hem and seated upper arm"
+        },
+        "cuff": {
+          "default": "#252528",
+          "family": "cloth",
+          "label": "Long black sleeves"
+        },
+        "collar": {
+          "default": "#9c9c98",
+          "family": "cloth",
+          "label": "Neck rib"
+        },
+        "bag": {
+          "default": "#1f1f22",
+          "family": "cloth",
+          "label": "Fanny pack and strap"
+        },
+        "bag-dark": {
+          "default": "#333338",
+          "family": "cloth",
+          "label": "Fanny pack zip line"
+        },
+        "neon": {
+          "default": "#bcd43e",
+          "family": "cloth",
+          "label": "Zip pull"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        },
+        "mug": {
+          "default": "#4776ae",
+          "family": "cloth",
+          "label": "Mug"
+        }
+      },
+      "tris": {
+        "seated": 632,
+        "stand": 512
+      },
+      "tags": [
+        "fanny-pack",
+        "print",
+        "short-sleeve",
+        "tee"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "tee-long": {
+      "id": "tee-long",
+      "name": "Long-sleeve top",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#93a6b6",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 408,
+        "stand": 232
+      },
+      "tags": [
+        "long-sleeve",
+        "plain",
+        "tee"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "tee-scoop-fitted": {
+      "id": "tee-scoop-fitted",
+      "name": "Fitted scoop tee",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#e6e6df",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "hem": {
+          "default": "#cdcec7",
+          "family": "cloth",
+          "label": "Sleeve hem"
+        },
+        "rib": {
+          "default": "#dfe0d9",
+          "family": "cloth",
+          "label": "Rib"
+        },
+        "cleft": {
+          "default": "#d4977a",
+          "family": "cloth",
+          "label": "Cleft"
+        },
+        "pendant": {
+          "default": "#e9bb3a",
+          "family": "cloth",
+          "label": "Pendant"
+        },
+        "mug": {
+          "default": "#e2e2da",
+          "family": "cloth",
+          "label": "Mug"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 736,
+        "stand": 616
+      },
+      "tags": [
+        "fitted",
+        "scoop",
+        "short-sleeve",
+        "tee"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "chiara"
+        ],
+        "stance": [
+          "seated",
+          "stand"
+        ]
+      },
+      "patterns": [
+        "plain"
+      ]
+    },
+    "tie-classic": {
+      "id": "tie-classic",
+      "name": "Classic tie",
+      "category": "neck",
+      "slots": [
+        "neck-a"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2d5fa8",
+          "family": "cloth",
+          "label": "Tie"
+        },
+        "knot": {
+          "default": "#254f8d",
+          "family": "cloth",
+          "label": "Knot"
+        }
+      },
+      "tris": {
+        "seated": 28,
+        "stand": 28
+      },
+      "tags": [
+        "formal",
+        "neck",
+        "tie"
+      ]
+    },
+    "tortoise-round": {
+      "id": "tortoise-round",
+      "name": "Tortoise round glasses",
+      "category": "eyewear",
+      "slots": [
+        "eyewear"
+      ],
+      "channels": {
+        "frame": {
+          "default": "#3e2a1e",
+          "family": "frame",
+          "label": "Frame"
+        }
+      },
+      "tris": {
+        "seated": 376,
+        "stand": 376
+      },
+      "tags": [
+        "acetate",
+        "glasses",
+        "round",
+        "tortoise"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "taha"
+        ]
+      }
+    },
+    "track-jacket": {
+      "id": "track-jacket",
+      "name": "Track jacket",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#dedfd8",
+          "family": "cloth",
+          "label": "Body and sleeves"
+        },
+        "accent": {
+          "default": "#7a9395",
+          "family": "cloth",
+          "label": "Lower body, collar, cuffs"
+        },
+        "trim": {
+          "default": "#486064",
+          "family": "cloth",
+          "label": "Ribs and collar edge"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        },
+        "mug": {
+          "default": "#cda344",
+          "family": "cloth",
+          "label": "Mug"
+        }
+      },
+      "tris": {
+        "seated": 720,
+        "stand": 648
+      },
+      "tags": [
+        "jacket",
+        "sporty",
+        "track",
+        "zip"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "trainers-stripe": {
+      "id": "trainers-stripe",
+      "name": "Striped trainers",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#202023",
+          "family": "cloth",
+          "label": "Upper"
+        },
+        "sole": {
+          "default": "#dcd6c3",
+          "family": "cloth",
+          "label": "Sole"
+        },
+        "stripe": {
+          "default": "#e0e0d8",
+          "family": "cloth",
+          "label": "Stripe"
+        }
+      },
+      "tris": {
+        "seated": 136,
+        "stand": 136
+      },
+      "tags": [
+        "casual",
+        "sneakers",
+        "trainers"
+      ]
+    },
+    "trousers-suit": {
+      "id": "trousers-suit",
+      "name": "Suit trousers",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#27324a",
+          "family": "cloth",
+          "label": "Cloth"
+        }
+      },
+      "tris": {
+        "seated": 200,
+        "stand": 144
+      },
+      "tags": [
+        "formal",
+        "suit",
+        "trousers"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "undercut": {
+      "id": "undercut",
+      "name": "Undercut",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#261d18",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Shaved sides"
+        }
+      },
+      "tris": {
+        "seated": 440,
+        "stand": 440
+      },
+      "tags": [
+        "short",
+        "swept",
+        "undercut"
+      ]
+    },
+    "van-dyke": {
+      "id": "van-dyke",
+      "name": "Van Dyke beard",
+      "category": "beard",
+      "slots": [
+        "beard"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Beard"
+        }
+      },
+      "tris": {
+        "seated": 132,
+        "stand": 132
+      },
+      "occupies": [
+        "moustache"
+      ],
+      "tags": [
+        "beard",
+        "moustache",
+        "van-dyke"
+      ],
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
+    "walrus": {
+      "id": "walrus",
+      "name": "Walrus moustache",
+      "category": "moustache",
+      "slots": [
+        "moustache"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Moustache"
+        }
+      },
+      "tris": {
+        "seated": 108,
+        "stand": 108
+      },
+      "tags": [
+        "moustache"
+      ],
+      "options": {
+        "length": [
+          "short",
+          "medium",
+          "long"
+        ]
+      }
+    },
+    "watch": {
+      "id": "watch",
+      "name": "Wrist watch",
+      "category": "wrist",
+      "slots": [
+        "wrist-l"
+      ],
+      "channels": {
+        "band": {
+          "default": "#1d1e21",
+          "family": "cloth",
+          "label": "Strap"
+        },
+        "face": {
+          "default": "#cfd2d6",
+          "family": "frame",
+          "label": "Dial"
+        }
+      },
+      "tris": {
+        "seated": 72,
+        "stand": 72
+      },
+      "tags": [
+        "accessory",
+        "watch"
+      ]
+    },
+    "watch-band": {
+      "id": "watch-band",
+      "name": "Watch band",
+      "category": "wrist",
+      "slots": [
+        "wrist-l"
+      ],
+      "channels": {
+        "band": {
+          "default": "#26262a",
+          "family": "cloth",
+          "label": "Strap"
+        }
+      },
+      "tris": {
+        "seated": 44,
+        "stand": 44
+      },
+      "tags": [
+        "accessory",
+        "band",
+        "watch"
+      ],
+      "options": {
+        "fit": [
+          "scaled",
+          "taha"
+        ]
+      }
+    }
+  }
+}

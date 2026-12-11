@@ -1,0 +1,48 @@
+node_modules
+dist/
+out/
+.wrangler/
+.dev.vars
+.DS_Store
+*.local
+.prod-codes
+backups/
+
+# Kimi designer screenshots
+design-shots/
+/scan
+/archive/
+__pycache__/
+
+# Secrets and login state (public repo audit, docs/PUBLISHING.md)
+.env
+.env.*
+!.env.example
+.dev.vars.*
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.netrc
+
+# Browser profiles written by the capture and render tools
+.photo-render-profile/
+.chrome-profile/
+chrome-profile/
+
+# Private notes, agent files and database dumps
+STATE.md
+.claude/
+.codex/
+*.sqlite
+*.sqlite3
+*.db
+
+# Photos of people never enter the repo (the character editor and the sheets are drawn, not photographed)
+*.heic
+*.heif
+*.jpg
+*.jpeg
+/people/
+/photos/

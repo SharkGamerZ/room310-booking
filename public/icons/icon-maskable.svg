@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" fill="#164A4E"/>
+  <clipPath id="f"><rect x="96" y="108" width="320" height="296" rx="30"/></clipPath>
+  <g clip-path="url(#f)">
+    <rect x="96" y="108" width="320" height="296" fill="#EFE5D4"/>
+    <path d="M96 150H416M96 192H416M96 234H416M96 276H416M96 318H416M96 360H416" stroke="#E3D6C1" stroke-width="2"/>
+    <rect x="96" y="108" width="18" height="296" fill="#7A2E2A"/>
+    <path d="M214 108h84l22 90H192z" fill="#FFFFFF" opacity=".35"/>
+    <rect x="128" y="216" width="124" height="80" rx="12" fill="#FFFDF9" stroke="#D9CFBF" stroke-width="3"/>
+    <rect x="276" y="216" width="124" height="80" rx="12" fill="#FFFDF9" stroke="#D9CFBF" stroke-width="3"/>
+    <rect x="128" y="136" width="44" height="64" rx="11" fill="#CDBB9F" stroke="#8E7859" stroke-width="3"/><rect x="128" y="312" width="44" height="64" rx="11" fill="#CDBB9F" stroke="#8E7859" stroke-width="3"/><rect x="185" y="136" width="44" height="64" rx="11" fill="#CDBB9F" stroke="#8E7859" stroke-width="3"/><rect x="185" y="312" width="44" height="64" rx="11" fill="#164A4E" stroke="#0B2E31" stroke-width="3"/><rect x="242" y="136" width="44" height="64" rx="11" fill="#CDBB9F" stroke="#8E7859" stroke-width="3"/><rect x="242" y="312" width="44" height="64" rx="11" fill="#CDBB9F" stroke="#8E7859" stroke-width="3"/><rect x="299" y="136" width="44" height="64" rx="11" fill="#CDBB9F" stroke="#8E7859" stroke-width="3"/><rect x="299" y="312" width="44" height="64" rx="11" fill="#CDBB9F" stroke="#8E7859" stroke-width="3"/><rect x="356" y="136" width="44" height="64" rx="11" fill="#CDBB9F" stroke="#8E7859" stroke-width="3"/><rect x="356" y="312" width="44" height="64" rx="11" fill="#CDBB9F" stroke="#8E7859" stroke-width="3"/><path d="M195 346 l9 10 l17 -20" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <rect x="96" y="108" width="320" height="296" rx="30" fill="none" stroke="#0B2E31" stroke-opacity=".35" stroke-width="3"/></svg>

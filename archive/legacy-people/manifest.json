@@ -1,0 +1,131 @@
+{
+  "theme": "habbo",
+  "note": "Baked per-person glbs archived by T20 (archive/legacy-people). Written by scripts/room3d/habbo/export.py.",
+  "people": {
+    "lorenzo": {
+      "heightM": 1.75
+    },
+    "matteo": {
+      "heightM": 1.75
+    },
+    "chiara": {
+      "heightM": 1.5
+    },
+    "ciz": {
+      "heightM": 1.88
+    },
+    "vladimiro": {
+      "heightM": 1.75
+    },
+    "elia": {
+      "heightM": 1.75
+    },
+    "marco": {
+      "heightM": 1.75
+    },
+    "andrea": {
+      "heightM": 1.75
+    },
+    "taha": {
+      "heightM": 1.78
+    },
+    "desensi": {
+      "heightM": 1.98
+    },
+    "pontarelli": {
+      "heightM": 1.8
+    },
+    "saverio": {
+      "heightM": 1.75
+    },
+    "guest": {
+      "heightM": 1.75
+    }
+  },
+  "standing": {
+    "lorenzo": {
+      "heightM": 1.75,
+      "tris": 2682
+    },
+    "matteo": {
+      "heightM": 1.75,
+      "tris": 2022
+    },
+    "chiara": {
+      "heightM": 1.5,
+      "tris": 2674
+    },
+    "ciz": {
+      "heightM": 1.88,
+      "tris": 2054
+    },
+    "vladimiro": {
+      "heightM": 1.75,
+      "tris": 2344
+    },
+    "elia": {
+      "heightM": 1.75,
+      "tris": 1548
+    },
+    "marco": {
+      "heightM": 1.75,
+      "tris": 2434
+    },
+    "andrea": {
+      "heightM": 1.75,
+      "tris": 1946
+    },
+    "taha": {
+      "heightM": 1.78,
+      "tris": 2618
+    },
+    "desensi": {
+      "heightM": 1.98,
+      "tris": 1752
+    },
+    "pontarelli": {
+      "heightM": 1.8,
+      "tris": 2398
+    },
+    "saverio": {
+      "heightM": 1.75,
+      "tris": 2474
+    },
+    "guest": {
+      "heightM": 1.75,
+      "tris": 1154
+    },
+    "lorenzo-mug": {
+      "heightM": 1.75,
+      "tris": 2682
+    },
+    "matteo-mug": {
+      "heightM": 1.75,
+      "tris": 2106
+    },
+    "chiara-mug": {
+      "heightM": 1.5,
+      "tris": 2674
+    },
+    "elia-mug": {
+      "heightM": 1.75,
+      "tris": 1632
+    },
+    "marco-mug": {
+      "heightM": 1.75,
+      "tris": 2434
+    },
+    "andrea-mug": {
+      "heightM": 1.75,
+      "tris": 2030
+    },
+    "desensi-point": {
+      "heightM": 1.98,
+      "tris": 1840
+    }
+  },
+  "tris": {
+    "people": 30988,
+    "standing": 43498
+  }
+}

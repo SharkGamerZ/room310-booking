@@ -1,0 +1,52 @@
+{
+  "frames": {
+    "seat": "desk anchor, +X sitter right, -Z into the desk, y = desk top",
+    "room": "room.glb frame"
+  },
+  "koi": {
+    "material": "detail-koi",
+    "cols": 4,
+    "rows": 2,
+    "fps": 4
+  },
+  "people": {
+    "andrea": [
+      {
+        "file": "andrea/kit.glb",
+        "frame": "seat"
+      }
+    ],
+    "chiara": [
+      {
+        "file": "chiara/laptop.glb",
+        "frame": "seat"
+      }
+    ],
+    "matteo": [
+      {
+        "file": "matteo/laptop.glb",
+        "frame": "seat"
+      }
+    ],
+    "marco": [
+      {
+        "file": "marco/desk.glb",
+        "frame": "seat"
+      },
+      {
+        "file": "marco/nightstand.glb",
+        "frame": "room",
+        "seats": [
+          3
+        ]
+      }
+    ]
+  },
+  "tris": {
+    "andrea/kit.glb": 562,
+    "chiara/laptop.glb": 62,
+    "matteo/laptop.glb": 170,
+    "marco/desk.glb": 68,
+    "marco/nightstand.glb": 74
+  }
+}

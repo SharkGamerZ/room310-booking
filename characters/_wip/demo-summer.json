@@ -1,0 +1,167 @@
+{
+  "$schema": "../schema/character-1.schema.json",
+  "version": 1,
+  "id": "demo-summer",
+  "name": "Demo Summer",
+  "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#c08a63"
+  },
+  "face": {
+    "eyes": {
+      "style": "round",
+      "color": "#2c201b"
+    },
+    "brows": {
+      "style": "straight",
+      "color": "#3a2a23"
+    },
+    "mouth": {
+      "style": "smile",
+      "color": "#9a4b3c"
+    },
+    "nose": "small",
+    "extras": []
+  },
+  "wear": {
+    "hair": {
+      "id": "short-messy",
+      "colors": {
+        "main": "#8a5a2b"
+      }
+    },
+    "beard": {
+      "id": "beard-trim",
+      "colors": {
+        "main": "#2a1d14"
+      },
+      "options": {
+        "length": "long"
+      }
+    },
+    "moustache": {
+      "id": "moustache-classic",
+      "colors": {
+        "main": "#3a2418"
+      }
+    },
+    "headband": {
+      "id": "sweatband",
+      "colors": {
+        "main": "#d94f3d",
+        "accent": "#f1ece0"
+      }
+    },
+    "eyewear": {
+      "id": "glasses-round",
+      "colors": {
+        "frame": "#c9a24a"
+      }
+    },
+    "ear-l": {
+      "id": "stud-pair",
+      "colors": {
+        "metal": "#e6c65a"
+      }
+    },
+    "nose": {
+      "id": "nose-stud",
+      "colors": {
+        "metal": "#d9d9d2"
+      }
+    },
+    "brow-piercing": {
+      "id": "brow-bar",
+      "colors": {
+        "metal": "#d9d9d2"
+      }
+    },
+    "lip-piercing": {
+      "id": "lip-ring",
+      "colors": {
+        "metal": "#d9d9d2"
+      }
+    },
+    "neck-b": {
+      "id": "lanyard",
+      "colors": {
+        "main": "#26272b",
+        "badge": "#f4f2ea"
+      }
+    },
+    "top": {
+      "id": "tee-crew",
+      "colors": {
+        "main": "#6fa6c9"
+      }
+    },
+    "bottom": {
+      "id": "jeans-straight",
+      "colors": {
+        "main": "#6b6f4a",
+        "accent": "#a6a97c"
+      }
+    },
+    "shoes": {
+      "id": "sneakers-low",
+      "colors": {
+        "main": "#e3e3db",
+        "sole": "#b0b1a9"
+      }
+    },
+    "wrist-l": {
+      "id": "watch",
+      "colors": {
+        "band": "#1d1e21",
+        "face": "#cfd2d6"
+      }
+    },
+    "wrist-r": {
+      "id": "bracelet-bead",
+      "colors": {
+        "band": "#6b4b34",
+        "bead": "#e6c65a"
+      }
+    },
+    "back": {
+      "id": "backpack",
+      "colors": {
+        "main": "#c9702f",
+        "accent": "#33353a"
+      }
+    },
+    "waist": {
+      "id": "belt-plain",
+      "colors": {
+        "main": "#4a3426",
+        "buckle": "#cdb86a"
+      }
+    },
+    "chest": {
+      "id": "badge-round",
+      "colors": {
+        "face": "#d94f3d",
+        "rim": "#d9d9d2"
+      }
+    }
+  },
+  "tattoos": [
+    {
+      "id": "forearm-bands",
+      "side": "left",
+      "color": "#25324a"
+    },
+    {
+      "id": "forearm-bands",
+      "side": "right",
+      "color": "#7a2d2d"
+    }
+  ],
+  "mug": {
+    "color": "#d9b13b"
+  },
+  "screen": "code"
+}

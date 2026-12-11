@@ -1,0 +1,42 @@
+{
+  "$schema": "../schema/character-1.schema.json",
+  "version": 1,
+  "id": "taha",
+  "name": "Taha",
+  "consent": true,
+  "body": {
+    "height": 1.78,
+    "build": "broad",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#c08a63"
+  },
+  "face": {
+    "eyes": { "style": "round", "color": "#191416" },
+    "brows": { "style": "straight", "color": "#221c1e" },
+    "mouth": { "style": "smile", "color": "#6e3a2e" },
+    "nose": "small",
+    "extras": []
+  },
+  "wear": {
+    "hair": { "id": "crop-fade", "colors": { "main": "#221c1e", "fade": "#8e684e", "fade-dark": "#584238" } },
+    "beard": { "id": "boxed", "colors": { "main": "#463427", "stache": "#463427" } },
+    "eyewear": { "id": "tortoise-round", "colors": { "frame": "#3e2a1e" }, "options": { "fit": "taha" } },
+    "top": {
+      "id": "polo",
+      "options": { "fit": "taha" },
+      "colors": {
+        "main": "#b8ab8c",
+        "trim": "#948a6f",
+        "buttons": "#dfe0d9",
+        "skin": "#c08a63",
+        "mug": "#b4463d"
+      }
+    },
+    "wrist-l": { "id": "watch-band", "options": { "fit": "taha" }, "colors": { "band": "#26262a" } },
+    "bottom": { "id": "pants-taha", "options": { "fit": "taha" }, "colors": { "main": "#b1afa9" } },
+    "shoes": { "id": "sneakers-taha", "options": { "fit": "taha" }, "colors": { "main": "#211f1f", "sole": "#211f1f" } }
+  },
+  "mug": { "color": "#b4463d" },
+  "screen": "paper"
+}

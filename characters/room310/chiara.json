@@ -1,0 +1,98 @@
+{
+  "$schema": "../schema/character-1.schema.json",
+  "version": 1,
+  "id": "chiara",
+  "name": "Chiara",
+  "aliases": [],
+  "consent": true,
+  "body": {
+    "height": 1.5,
+    "build": "curvy",
+    "legs": "average",
+    "head": "soft",
+    "skin": "#e8b592"
+  },
+  "face": {
+    "eyes": {
+      "style": "round",
+      "color": "#4e6b3a"
+    },
+    "brows": {
+      "style": "thin",
+      "color": "#6b4a36"
+    },
+    "mouth": {
+      "style": "full",
+      "color": "#c06e6c"
+    },
+    "nose": "small",
+    "extras": [
+      "blush",
+      "lashes-long"
+    ]
+  },
+  "wear": {
+    "hair": {
+      "id": "long-layered-streaks",
+      "colors": {
+        "main": "#6e3424",
+        "accent": "#7a3a2a",
+        "part": "#4a2218"
+      },
+      "options": {
+        "fit": "chiara"
+      }
+    },
+    "eyewear": {
+      "id": "grey-wire",
+      "colors": {
+        "frame": "#a68559"
+      }
+    },
+    "ear-l": {
+      "id": "stud",
+      "colors": {
+        "metal": "#e9bb3a"
+      }
+    },
+    "top": {
+      "id": "tee-scoop-fitted",
+      "colors": {
+        "main": "#e6e6df",
+        "hem": "#cdcec7",
+        "rib": "#dfe0d9",
+        "cleft": "#d4977a",
+        "pendant": "#e9bb3a",
+        "mug": "#e2e2da"
+      },
+      "options": {
+        "fit": "chiara"
+      }
+    },
+    "bottom": {
+      "id": "cargo-pants",
+      "colors": {
+        "main": "#2f2f34",
+        "accent": "#3d3d43"
+      },
+      "options": {
+        "fit": "chiara"
+      }
+    },
+    "shoes": {
+      "id": "sneakers-soft",
+      "colors": {
+        "main": "#bec0bc",
+        "sole": "#e3e3db"
+      },
+      "options": {
+        "fit": "chiara"
+      }
+    }
+  },
+  "tattoos": [],
+  "mug": {
+    "color": "#e2e2da"
+  },
+  "screen": "slides"
+}

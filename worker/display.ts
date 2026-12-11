@@ -1,0 +1,336 @@
+/**
+ * The office dashboard (/tv): a read-only display on a wall monitor.
+ *
+ * Pairing: the admin sets (or generates) a "display code" on the admin page. The
+ * display asks for it once (POST /api/tv/login) and gets a long-lived display
+ * token in an httpOnly cookie. The token opens exactly one thing,
+ * GET /api/tv/data (this week and next week of the room, no names of devices,
+ * no write route). The live version counter is the public GET /api/version.
+ *
+ * Revoking: setting a new code (or generating one) deletes every display token,
+ * so every paired display is signed out at its next request.
+ *
+ * Kept in its own file, like stats-routes.ts; index.ts passes in what it shares.
+ */
+import type { Context, Hono } from 'hono';
+import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
+import type { Bindings, D1Database } from './env';
+import { newId, nowIso, randomToken, sha256Hex } from './db';
+import { addDays, hourInRome, startOfWeek, todayInRome } from './rules';
+import { buildPiPayload } from './tv-pi';
+import type { TvData } from '../src/tv/summary';
+
+export const DISPLAY_COOKIE = 'room310_display';
+/** Long-lived on purpose: the display is paired once and runs for months. */
+export const DISPLAY_MAX_AGE = 400 * 24 * 60 * 60;
+export const DISPLAY_CODE_MIN = 6;
+export const DISPLAY_CODE_MAX = 32;
+/** Wrong codes allowed in the window below before /api/tv/login answers 429. */
+export const DISPLAY_MAX_ATTEMPTS = 8;
+export const DISPLAY_ATTEMPT_WINDOW_MS = 10 * 60 * 1000;
+/** last_seen_at is refreshed at most this often (it only informs the admin). */
+const SEEN_REFRESH_MS = 10 * 60 * 1000;
+
+/** No 0/O/1/l/i: the code is typed on a keyboard next to a wall monitor. */
+const CODE_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';
+
+type AppContext = Context<{ Bindings: Bindings }>;
+
+/** What index.ts hands over: the shared bits of the app, so there is no import cycle. */
+export interface DisplayDeps {
+  isAdmin: (c: AppContext) => Promise<boolean>;
+  /** The week payload of /api/week for a date range (people, bookings, away, closed). */
+  rangeView: (
+    db: D1Database,
+    start: string,
+    end: string
+  ) => Promise<Record<string, unknown>>;
+  /** The live data counter (what /api/version calls v). */
+  version: (db: D1Database) => Promise<number>;
+}
+
+/** Trim, lower-case, drop spaces and dashes: "ABCD-2345 " equals "abcd2345". */
+export function normaliseDisplayCode(raw: string): string {
+  return raw.trim().toLowerCase().replace(/[\s-]/g, '');
+}
+
+export function generateDisplayCode(random: (n: number) => Uint8Array = randomBytes): string {
+  const bytes = random(8);
+  let code = '';
+  for (const byte of bytes) code += CODE_ALPHABET[byte % CODE_ALPHABET.length];
+  return code;
+}
+
+function randomBytes(n: number): Uint8Array {
+  return crypto.getRandomValues(new Uint8Array(n));
+}
+
+export type CodeCheck = { ok: true; code: string } | { ok: false; message: string };
+
+/** A hand-typed code: 6 to 32 letters, digits or dashes. */
+export function validateDisplayCode(raw: unknown): CodeCheck {
+  if (typeof raw !== 'string') return { ok: false, message: 'Enter a display code.' };
+  const code = normaliseDisplayCode(raw);
+  if (code.length < DISPLAY_CODE_MIN || code.length > DISPLAY_CODE_MAX) {
+    return {
+      ok: false,
+      message: `The display code needs ${DISPLAY_CODE_MIN} to ${DISPLAY_CODE_MAX} letters or digits.`
+    };
+  }
+  if (!/^[a-z0-9]+$/.test(code)) {
+    return { ok: false, message: 'Use letters and digits only.' };
+  }
+  return { ok: true, code };
+}
+
+async function storedCode(db: D1Database): Promise<{ code: string; updatedAt: string } | null> {
+  const row = await db
+    .prepare("SELECT value, updated_at FROM display_settings WHERE key = 'code'")
+    .first<{ value: string; updated_at: string }>();
+  return row ? { code: row.value, updatedAt: row.updated_at } : null;
+}
+
+/** Replace the code and sign every display out, in one batch. */
+async function replaceCode(db: D1Database, code: string): Promise<void> {
+  await db.batch([
+    db
+      .prepare(
+        `INSERT INTO display_settings (key, value, updated_at) VALUES ('code', ?, ?)
+         ON CONFLICT (key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`
+      )
+      .bind(code, nowIso()),
+    db.prepare('DELETE FROM display_tokens')
+  ]);
+}
+
+async function recentFailures(db: D1Database, now: Date): Promise<number> {
+  const since = new Date(now.getTime() - DISPLAY_ATTEMPT_WINDOW_MS).toISOString();
+  const row = await db
+    .prepare('SELECT COUNT(*) AS n FROM display_attempts WHERE at >= ?')
+    .bind(since)
+    .first<{ n: number }>();
+  return row?.n ?? 0;
+}
+
+function setDisplayCookie(c: AppContext, token: string): void {
+  setCookie(c, DISPLAY_COOKIE, token, {
+    httpOnly: true,
+    secure: true,
+    sameSite: 'Lax',
+    path: '/',
+    maxAge: DISPLAY_MAX_AGE
+  });
+}
+
+/** True when the request carries a display token that is still valid. */
+async function displayAllowed(c: AppContext): Promise<boolean> {
+  const token = getCookie(c, DISPLAY_COOKIE);
+  if (!token) return false;
+  const db = c.env.DB;
+  const hash = await sha256Hex(token);
+  const row = await db
+    .prepare('SELECT id, last_seen_at FROM display_tokens WHERE token_hash = ?')
+    .bind(hash)
+    .first<{ id: string; last_seen_at: string | null }>();
+  if (!row) return false;
+  const stale =
+    row.last_seen_at === null ||
+    Date.now() - Date.parse(row.last_seen_at) > SEEN_REFRESH_MS;
+  if (stale) {
+    await db
+      .prepare('UPDATE display_tokens SET last_seen_at = ? WHERE id = ?')
+      .bind(nowIso(), row.id)
+      .run();
+  }
+  // Sliding expiry, like the person session.
+  setDisplayCookie(c, token);
+  return true;
+}
+
+export function registerDisplayRoutes(
+  app: Hono<{ Bindings: Bindings }>,
+  deps: DisplayDeps
+): void {
+  // ---- the display ---------------------------------------------------------
+
+  app.post('/api/tv/login', async (c) => {
+    const db = c.env.DB;
+    const now = new Date();
+    c.header('Cache-Control', 'no-store');
+
+    if ((await recentFailures(db, now)) >= DISPLAY_MAX_ATTEMPTS) {
+      return c.json(
+        { error: 'too_many', message: 'Too many wrong codes. Try again in ten minutes.' },
+        429 as 400
+      );
+    }
+
+    let raw: unknown = '';
+    try {
+      const body = (await c.req.json()) as Record<string, unknown>;
+      raw = body?.code;
+    } catch {
+      raw = '';
+    }
+    const typed = typeof raw === 'string' ? normaliseDisplayCode(raw) : '';
+    const current = await storedCode(db);
+    // Compare hashes, not the strings themselves; an unset code never matches.
+    const match =
+      current !== null &&
+      typed !== '' &&
+      (await sha256Hex(`room310-display:${typed}`)) ===
+        (await sha256Hex(`room310-display:${normaliseDisplayCode(current.code)}`));
+
+    if (!match) {
+      await db
+        .prepare('INSERT INTO display_attempts (at) VALUES (?)')
+        .bind(now.toISOString())
+        .run();
+      // Old failures are of no use: keep the table tiny.
+      await db
+        .prepare('DELETE FROM display_attempts WHERE at < ?')
+        .bind(new Date(now.getTime() - DISPLAY_ATTEMPT_WINDOW_MS).toISOString())
+        .run();
+      return c.json(
+        { error: 'display_code', message: 'That display code is not correct.' },
+        401
+      );
+    }
+
+    const token = randomToken();
+    await db
+      .prepare(
+        'INSERT INTO display_tokens (id, token_hash, created_at, last_seen_at) VALUES (?, ?, ?, ?)'
+      )
+      .bind(newId('dt'), await sha256Hex(token), nowIso(), nowIso())
+      .run();
+    setDisplayCookie(c, token);
+    return c.json({ ok: true });
+  });
+
+  app.post('/api/tv/logout', async (c) => {
+    const token = getCookie(c, DISPLAY_COOKIE);
+    if (token) {
+      await c.env.DB.prepare('DELETE FROM display_tokens WHERE token_hash = ?')
+        .bind(await sha256Hex(token))
+        .run();
+    }
+    deleteCookie(c, DISPLAY_COOKIE, { path: '/' });
+    return c.json({ ok: true });
+  });
+
+  /** This week and next week, read-only. The only data a display token opens. */
+  app.get('/api/tv/data', async (c) => {
+    c.header('Cache-Control', 'private, no-store');
+    if (!(await displayAllowed(c))) {
+      return c.json({ error: 'display_required', message: 'Enter the display code.' }, 401);
+    }
+    const now = new Date();
+    const today = todayInRome(now);
+    const start = startOfWeek(today);
+    const end = addDays(start, 13);
+    const view = await deps.rangeView(c.env.DB, start, end);
+    return c.json({
+      serverTime: now.toISOString(),
+      today,
+      nowHour: hourInRome(now),
+      rangeStart: start,
+      rangeEnd: end,
+      ...view
+    });
+  });
+
+  /**
+   * The same read-only data, boiled down for the Raspberry Pi console client (worker/tv-pi.ts):
+   * the office clock, open or closed, the next open day and today's roster, about a kilobyte.
+   */
+  app.get('/api/tv/pi', async (c) => {
+    c.header('Cache-Control', 'private, no-store');
+    if (!(await displayAllowed(c))) {
+      return c.json({ error: 'display_required', message: 'Enter the display code.' }, 401);
+    }
+    const db = c.env.DB;
+    const now = new Date();
+    const today = todayInRome(now);
+    const start = startOfWeek(today);
+    const view = (await deps.rangeView(db, start, addDays(start, 13))) as unknown as Pick<
+      TvData,
+      'people' | 'bookings' | 'away' | 'closed'
+    >;
+    const data: TvData = {
+      serverTime: now.toISOString(),
+      today,
+      nowHour: hourInRome(now),
+      rangeStart: start,
+      rangeEnd: addDays(start, 13),
+      ...view
+    };
+    let savedLooks = new Set<string>();
+    try {
+      const rows = await db.prepare('SELECT slug FROM character_looks').all<{ slug: string }>();
+      savedLooks = new Set((rows.results ?? []).map((row) => row.slug));
+    } catch {
+      // Older database without the looks table: nobody has a saved look.
+    }
+    return c.json(buildPiPayload({ now, version: await deps.version(db), data, savedLooks }));
+  });
+
+  // ---- the admin side ------------------------------------------------------
+
+  app.get('/api/admin/display', async (c) => {
+    if (!(await deps.isAdmin(c))) {
+      return c.json({ error: 'admin_required', message: 'Enter the admin code.' }, 401);
+    }
+    const db = c.env.DB;
+    const [current, tokens] = await Promise.all([
+      storedCode(db),
+      db
+        .prepare('SELECT COUNT(*) AS n, MAX(last_seen_at) AS seen FROM display_tokens')
+        .first<{ n: number; seen: string | null }>()
+    ]);
+    c.header('Cache-Control', 'no-store');
+    return c.json({
+      code: current?.code ?? null,
+      updatedAt: current?.updatedAt ?? null,
+      displays: tokens?.n ?? 0,
+      lastSeenAt: tokens?.seen ?? null
+    });
+  });
+
+  /** Body { code } sets a hand-typed code; no body (or empty) generates one. Signs every display out. */
+  app.post('/api/admin/display', async (c) => {
+    if (!(await deps.isAdmin(c))) {
+      return c.json({ error: 'admin_required', message: 'Enter the admin code.' }, 401);
+    }
+    let raw: unknown;
+    try {
+      const body = (await c.req.json()) as Record<string, unknown>;
+      raw = body?.code;
+    } catch {
+      raw = undefined;
+    }
+    let code: string;
+    if (raw === undefined || raw === null || raw === '') {
+      code = generateDisplayCode();
+    } else {
+      const check = validateDisplayCode(raw);
+      if (!check.ok) return c.json({ error: 'display_code', message: check.message }, 400);
+      code = check.code;
+    }
+    await replaceCode(c.env.DB, code);
+    c.header('Cache-Control', 'no-store');
+    return c.json({ code, displays: 0 });
+  });
+
+  /** Turns the display off: no code, no tokens. */
+  app.delete('/api/admin/display', async (c) => {
+    if (!(await deps.isAdmin(c))) {
+      return c.json({ error: 'admin_required', message: 'Enter the admin code.' }, 401);
+    }
+    await c.env.DB.batch([
+      c.env.DB.prepare("DELETE FROM display_settings WHERE key = 'code'"),
+      c.env.DB.prepare('DELETE FROM display_tokens')
+    ]);
+    return c.json({ ok: true });
+  });
+}

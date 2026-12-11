@@ -1,0 +1,33 @@
+{
+  "$schema": "../schema/character-1.schema.json",
+  "version": 1,
+  "id": "vladimiro",
+  "name": "Vladimiro",
+  "consent": true,
+  "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#dda882"
+  },
+  "face": {
+    "eyes": { "style": "round", "color": "#3a2a20" },
+    "brows": { "style": "straight", "color": "#7c5638" },
+    "mouth": { "style": "smile", "color": "#8f4a3a" },
+    "nose": "small",
+    "extras": []
+  },
+  "wear": {
+    "hair": { "id": "curls-medium", "colors": { "main": "#7c5638" } },
+    "beard": { "id": "short-full", "colors": { "main": "#5a3e29" } },
+    "top": {
+      "id": "sweater-crew",
+      "colors": { "main": "#2b2b30", "logo": "#e6e6df", "mug": "#e2e2da" }
+    },
+    "bottom": { "id": "pants-plain", "colors": { "main": "#bb9665" } },
+    "shoes": { "id": "sneakers-low", "colors": { "main": "#868a8d", "sole": "#e3e3db" } }
+  },
+  "mug": { "color": "#e2e2da" },
+  "screen": "plot"
+}

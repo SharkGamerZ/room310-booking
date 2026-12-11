@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Habbo character sheet panel</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #f2efe6;
+      }
+      body {
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+      img#sheet {
+        display: block;
+        image-rendering: pixelated;
+      }
+      #error {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 18px;
+        font: 15px/1.45 system-ui, sans-serif;
+        color: #5a2b22;
+        background: #f6e8e2;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module" src="./sheet.ts"></script>
+  </body>
+</html>

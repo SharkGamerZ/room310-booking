@@ -1,0 +1,79 @@
+# The first part of every category (task T4a)
+
+Status: built in T4a. Authoring guide: [PARTS-SDK.md](PARTS-SDK.md). Runtime: [ASSEMBLER.md](ASSEMBLER.md). Demo
+characters: `characters/_wip/demo.json` (every slot, jacket on) and `demo-summer.json` (no jacket, scarf or cap, so
+the tattoos, watch and bracelet show). Render them with the dev page:
+`/room3d-character.html?look=<json>&px=3&tile=300x540` (see ASSEMBLER.md).
+
+## The parts
+
+| id | category, slot | tris seated / standing | what it shows |
+|---|---|---|---|
+| `short-messy` | hair, `hair` | 540 / 540 | shell round the ears and the nape, `hair-crown` (a cap hides it), `hair-fringe` |
+| `beard-trim` | beard, `beard`, option `length` short, medium, long | 216 / 216 | jaw shell with a mouth window, sideburns, `beard-chin` pad that hangs lower with the length |
+| `moustache-classic` | moustache | 84 / 84 | centre pad and two wings; the painter adds the dark stripe on the face |
+| `cap-baseball` | hat, `hides: hair-crown` | 176 / 176 | crown, brim, button |
+| `sweatband` | headband, `hides: hair-fringe` | 172 / 172 | closed band that follows the rounded head, knot at the back |
+| `glasses-round` | eyewear | 248 / 248 | `glasses_wire_mesh` spec, six lines of code |
+| `stud-pair` | earring, `ear-l` (also takes `ear-r`) | 56 / 56 | one stud per ear |
+| `nose-stud`, `brow-bar`, `lip-ring` | piercing, `nose`, `brow-piercing`, `lip-piercing` | 28 each | small boxes at the anchors |
+| `scarf-wrap` | neck, `neck-a`, `hides: beard-chin` | 100 / 100 | deep wrap on the shoulders, end with two stripes |
+| `chain-pendant`, `lanyard` | neck, `neck-b` | 64 / 64 | straps and a pendant or a badge, 2.4 cm in front of the chest |
+| `jacket-open` | outer | 332 / 308 | torso shell with a front gap, long sleeves, hem and cuffs |
+| `jeans-straight` | bottom | 232 / 144 | thighs, shins, standing legs, light hem |
+| `watch`, `bracelet-bead` | wrist, `wrist-l`, `wrist-r` | 72 / 72 and 68 / 72 | band and dial or bead, on the arm nodes, seated and hanging |
+| `backpack` | bag, `back`, `seated: floor` | 112 / 160 | on the floor beside the chair when seated, on the back with two straps when standing |
+| `belt-plain` | belt, `waist` | 76 / 76 | band 2.4 cm out, buckle |
+| `badge-round` | pin, `chest` | 56 / 56 | enamel pin on the left chest |
+| `forearm-bands` | tattoo, option `side` left, right | 12 / 12 | skin sleeve of the bare forearm that carries the painted picture |
+
+All sit well under the category budgets (hair 700, beard 450, top 700, outer 600, bottom 300, shoes 200, eyewear 300,
+hat 300, small accessory 120, bag 250; headband 200, moustache 200, tattoo 60).
+
+## What the next tasks must know
+
+- **Corner bevels must be concentric with the head's own.** The head box has radius 9.5 head units on the vertical
+  edges and 8.5 on the top, `seg=2`. A shell around it uses `rv = 9.5 u + offset`, `rt = 8.5 u + offset` (offset in
+  cm, `u = ctx.shh`) with `seg=2`; a smaller or `seg=1` bevel lets bare skin show at the corners as pink diamonds.
+- **A bevel radius must stay under half the shorter box side** or Blender collapses the face to zero width and the
+  writer sees triangles with a repeated corner. `glbwriter.py` now drops such collapsed triangles (meshopt cannot
+  round-trip them), but the shape is still wrong, so keep radii inside the box.
+- **Closed bands** (headband, belt, scarf): `lib/bands.py: rrect_band(part, key, M, group, a, b, r, z0, z1, lip, n)`.
+  `lip=0` is the cheapest wall (2 triangles per point). Bands follow the rounded head or torso section, not a flat ring.
+- **Offsets from the body**: head shells 1.4 to 2.1 cm outside the skull; tee 0 to 1 cm; jacket shell 1.7 cm and
+  sleeves 1.5 cm outside the tee arms; belt, scarf and straps 2.4 to 2.6 cm (outside the 2.2 cm jacket band);
+  chain, lanyard and pin 2.3 to 2.4 cm in front of the chest. Neck items sit in front of the jacket on purpose.
+- **Tags that hide**: `hair-crown` (cap), `hair-fringe` (sweatband), `beard-chin` (scarf). Any hair part should tag its
+  top `hair-crown` and its fringe `hair-fringe`; any long beard its hanging part `beard-chin`.
+- **The head hides the neck.** The visible neck is 2.5 cm and the head overhangs it, so anything round the neck (a
+  scarf, a collar) must reach 10 cm down the chest to show from the room camera.
+- **Bags use the `legs` node.** It is the only rig node with separate seated and standing variants that neither
+  breathes nor turns, so `legs@seated` puts the bag on the floor and `legs@stand` puts it on the back. `seated: floor`
+  in META is the matching hint for the editor. Cost: the standing legs scale with the leg length, so a tall person
+  carries a proportionally taller bag.
+- **Tattoos are parts with geometry.** A tattoo part is a skin-coloured sleeve of the bare forearm (0.15 cm out) with UVs
+  into `extras.tattoo-l` or `extras.tattoo-r`; the picture is a painter in `paint.ts` (`TATTOOS`, keyed by the part id).
+  The assembler maps `tattoos[].side` to the part's `side` option and the loader asks for the `.stand.glb` of the
+  `tattoo` category. A new tattoo is one part file (copy `forearm-bands.py`) plus one painter. It needs a bare forearm:
+  under a long sleeve (the jacket) it is hidden, so the demo has a second file without the jacket.
+- **Option variants** work end to end (`beard-trim`, `forearm-bands`): `check_parts.py` now accepts `#name=value` in node
+  names (its regex rejected them) and the tri count of a pose includes the `tag:` sub-meshes.
+- **Hair at room size**: a 12 to 14 cm tall dark shell at the sides reads as a plate beside the face. Keep the side
+  shell above the ears (z 0.54 of the head) and let the nape reach lower (z 0.36) in a separate box.
+- `characters/_wip/` holds demo files only. They are valid repo characters (`validateLook` with `source: 'repo'`) but
+  C1's roster build and CI must not treat the folder as a set.
+- **Heads, faces and bodies** (task T5) are described in [FACE-AND-BODY.md](FACE-AND-BODY.md): the three head parts
+  (`standard`, `soft`, `square`, chosen by `body.head`, not worn), the painted face vocabulary and the 13 legacy faces, and the
+  body presets.
+
+## Beard ribbons (task N4b)
+
+`stubble`, `chin-strap`, `mutton-chops` and `long-full` lie on the head through `scripts/characters/lib/ribbon.py`:
+a ribbon is a thin skin described by columns along the head outline (`u`, cm from the middle of the face: 0 front
+centre, 9.3 start of the corner, 27.4 end of the corner, 34.8 the side) and a bottom and top height per column.
+`jaw_inset()` is the head's own jaw bevel (the same two-segment arc), so a ribbon with `fill=0` hugs the skin with no
+gap; `fill(u)` swells the lower part toward a vertical front (full beard); `snap=True` cuts the rows where the
+bevel bends. Edges end in a chamfer back into the head (`off` 0), so the pixel pass draws no step line. `dots()` lays
+small square patches on the same surface (the stubble stipple). Keep the file small: share vertices (done), use
+columns every 2 to 3 cm, one row per flat wall. `stubble` uses a second channel `shade` (family skin) with the new
+`:s1` tone (FORMAT.md section 3.2).

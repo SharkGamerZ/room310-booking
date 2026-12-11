@@ -1,0 +1,32 @@
+name: Character look request
+description: Ask for a new character look or a change to one
+labels: [character-look]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A look is a JSON file under `characters/<set>/`. The person it shows must agree to their name being used.
+  - type: input
+    id: slug
+    attributes:
+      label: Slug
+      description: Lowercase letters, digits and hyphens. A new look uses a new slug.
+      placeholder: matteo
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: The look
+      description: Body, face, hair, clothes, colours, accessories. The AI prompt in docs/characters/AI-PROMPT.md can help.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: The person agrees to the name used in the file, if it is a real name.
+          required: true
+        - label: I did not attach a photo or an image of a real face.
+          required: true

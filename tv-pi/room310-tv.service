@@ -1,0 +1,62 @@
+[Unit]
+Description=Room 310 office display (pygame on the console)
+Documentation=file:///opt/room310-tv/README.md
+After=network-online.target getty@tty1.service
+Wants=network-online.target
+# The service owns tty1: the login prompt must not run there.
+Conflicts=getty@tty1.service
+# Always come back, however often it crashes.
+StartLimitIntervalSec=0
+
+[Service]
+Type=notify
+NotifyAccess=main
+# The client pings every 30 s; a hang for 3 minutes restarts it.
+WatchdogSec=180
+Restart=always
+RestartSec=5
+
+User=room310-tv
+Group=room310-tv
+SupplementaryGroups=video render input tty
+# /etc/default/room310-tv may set ROOM310_URL, TVPI_POWER, TVPI_SIZE.
+EnvironmentFile=-/etc/default/room310-tv
+Environment=SDL_VIDEODRIVER=kmsdrm
+Environment=PYTHONPATH=/opt/room310-tv/app/current
+Environment=ROOM310_APP=/opt/room310-tv/app
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment=MESA_SHADER_CACHE_DISABLE=true
+Environment=ROOM310_STATE=/var/lib/room310-tv
+
+# Token and art cache live here and nowhere else are files written.
+StateDirectory=room310-tv
+StateDirectoryMode=0700
+WorkingDirectory=/var/lib/room310-tv
+# Before each start: after 3 failed starts of a freshly updated program in a row, ctl.py (root-owned, never
+# replaced by an update) switches back to the previous program. The "-" lets the start go on if ctl.py itself fails.
+ExecStartPre=-/usr/bin/python3 /opt/room310-tv/ctl.py before-start
+ExecStart=/opt/room310-tv/app/current/venv/bin/python -m tvpi run
+
+TTYPath=/dev/tty1
+StandardInput=tty-force
+TTYReset=yes
+TTYVHangup=yes
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=room310-tv
+LogRateLimitIntervalSec=30s
+LogRateLimitBurst=40
+
+Nice=5
+# The display needs about 60 MB; the rest is room for the rare pip run of a program update.
+MemoryMax=300M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+# The program updates itself into this one folder (owned by room310-tv); the rest of /opt stays root-only.
+ReadWritePaths=-/opt/room310-tv/app
+
+[Install]
+WantedBy=multi-user.target

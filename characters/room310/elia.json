@@ -1,0 +1,38 @@
+{
+  "$schema": "../schema/character-1.schema.json",
+  "version": 1,
+  "id": "elia",
+  "name": "Elia",
+  "consent": true,
+  "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#e8b592"
+  },
+  "face": {
+    "eyes": { "style": "round", "color": "#211814" },
+    "brows": { "style": "straight", "color": "#2c201b" },
+    "mouth": { "style": "smile", "color": "#9a4b3c" },
+    "nose": "small",
+    "extras": []
+  },
+  "wear": {
+    "hair": {
+      "id": "short-middle-part",
+      "colors": { "main": "#2c201b", "part": "#211814" },
+      "options": { "style": "elia" }
+    },
+    "outer": {
+      "id": "blazer",
+      "colors": { "main": "#28282d", "button": "#363e43", "skin": "#e8b592", "mug": "#b4463d" }
+    },
+    "top": { "id": "shirt-button", "colors": { "main": "#8a3340", "collar": "#64262e" } },
+    "bottom": { "id": "pants-plain", "colors": { "main": "#415a7a" } },
+    "shoes": { "id": "sneakers-low", "colors": { "main": "#e3e3db", "sole": "#b0b1a9" } }
+  },
+  "tattoos": [],
+  "mug": { "color": "#b4463d" },
+  "screen": "code"
+}

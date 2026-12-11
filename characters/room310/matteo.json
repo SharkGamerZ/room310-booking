@@ -1,0 +1,32 @@
+{
+  "$schema": "../schema/character-1.schema.json",
+  "version": 1,
+  "id": "matteo",
+  "name": "Matteo",
+  "consent": true,
+  "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#e8b592"
+  },
+  "face": {
+    "eyes": { "style": "round", "color": "#3b2a20" },
+    "brows": { "style": "straight", "color": "#4d3427" },
+    "mouth": { "style": "smile", "color": "#9a4b3c" },
+    "nose": "small",
+    "extras": []
+  },
+  "wear": {
+    "hair": { "id": "curly-mop", "colors": { "main": "#4d3427" } },
+    "top": {
+      "id": "track-jacket",
+      "colors": { "main": "#dedfd8", "accent": "#7a9395", "trim": "#486064", "mug": "#cda344" }
+    },
+    "bottom": { "id": "pants-plain", "colors": { "main": "#3a5a45" } },
+    "shoes": { "id": "sneakers-low", "colors": { "main": "#e3e3db", "sole": "#b0b1a9" } }
+  },
+  "mug": { "color": "#cda344" },
+  "screen": "code"
+}

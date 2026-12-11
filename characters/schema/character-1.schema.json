@@ -1,0 +1,451 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "character-1.schema.json",
+  "title": "Room 310 character, format version 1",
+  "description": "One person's look: body, face, worn parts and colours. Strict: unknown keys are errors. Part ids, colour channels and options are checked by validateLook against the part index, not by this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "name",
+    "body",
+    "face",
+    "wear"
+  ],
+  "definitions": {
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$",
+      "description": "Lowercase colour, like #3a5a45."
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,40}$",
+      "description": "Lowercase letters, digits and hyphens."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} .'\\u2019-]*$",
+      "description": "1 to 40 characters: letters, digits, spaces, dots, apostrophes, hyphens."
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id"
+      ],
+      "description": "A worn part. Only the id is required; missing colour channels use the part defaults.",
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id",
+          "description": "Part id from the part index."
+        },
+        "colors": {
+          "type": "object",
+          "description": "Colour channel name to colour. Channels are declared by the part.",
+          "additionalProperties": {
+            "$ref": "#/definitions/hex"
+          }
+        },
+        "options": {
+          "type": "object",
+          "description": "Option name to one of the values the part declares (for example beard length).",
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 40
+          }
+        },
+        "pattern": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id"
+          ],
+          "description": "Cloth pattern, only on parts that list patterns.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "enum": [
+                "plain",
+                "stripes-h",
+                "stripes-v",
+                "plaid",
+                "check",
+                "dots",
+                "colourblock"
+              ],
+              "description": "Pattern id."
+            },
+            "colors": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "The two pattern colours.",
+              "properties": {
+                "a": {
+                  "$ref": "#/definitions/hex"
+                },
+                "b": {
+                  "$ref": "#/definitions/hex"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Path to this schema, repo files only (dropped when saved in the app)."
+    },
+    "version": {
+      "const": 1,
+      "description": "Format version. This schema is version 1."
+    },
+    "id": {
+      "$ref": "#/definitions/id",
+      "description": "Roster key, equal to the file name without .json."
+    },
+    "name": {
+      "$ref": "#/definitions/name",
+      "description": "Display name on the name chip."
+    },
+    "aliases": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/definitions/name"
+      },
+      "description": "Other names that map to this character (Francesco for ciz)."
+    },
+    "github": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$",
+      "description": "GitHub username, repo files only (code owner for pull requests)."
+    },
+    "consent": {
+      "type": "boolean",
+      "description": "Repo files only. true when the person named in the file agreed to publish their name and look. Required in characters/room310/."
+    },
+    "body": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "height",
+        "build",
+        "legs",
+        "head",
+        "skin"
+      ],
+      "description": "Size and shape.",
+      "properties": {
+        "height": {
+          "type": "number",
+          "minimum": 1.4,
+          "maximum": 2.1,
+          "description": "Metres, at most two decimals (1.40 to 2.10)."
+        },
+        "build": {
+          "type": "string",
+          "enum": [
+            "slim",
+            "average",
+            "broad",
+            "curvy"
+          ],
+          "description": "Body build."
+        },
+        "legs": {
+          "type": "string",
+          "enum": [
+            "short",
+            "average",
+            "long"
+          ],
+          "description": "Leg length."
+        },
+        "head": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "soft",
+            "square"
+          ],
+          "description": "Head and jaw shape."
+        },
+        "skin": {
+          "$ref": "#/definitions/hex",
+          "description": "Skin colour."
+        }
+      }
+    },
+    "face": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eyes",
+        "brows",
+        "mouth",
+        "nose"
+      ],
+      "description": "The painted face.",
+      "properties": {
+        "eyes": {
+          "type": "object",
+          "description": "Eyes: style and iris colour.",
+          "additionalProperties": false,
+          "required": [
+            "style",
+            "color"
+          ],
+          "properties": {
+            "style": {
+              "type": "string",
+              "enum": [
+                "round",
+                "narrow",
+                "wide"
+              ],
+              "description": "Style."
+            },
+            "color": {
+              "$ref": "#/definitions/hex",
+              "description": "Colour."
+            }
+          }
+        },
+        "brows": {
+          "type": "object",
+          "description": "Eyebrows: style and colour.",
+          "additionalProperties": false,
+          "required": [
+            "style",
+            "color"
+          ],
+          "properties": {
+            "style": {
+              "type": "string",
+              "enum": [
+                "straight",
+                "thin",
+                "thick",
+                "none"
+              ],
+              "description": "Style."
+            },
+            "color": {
+              "$ref": "#/definitions/hex",
+              "description": "Colour."
+            }
+          }
+        },
+        "mouth": {
+          "type": "object",
+          "description": "Mouth: style and lip colour.",
+          "additionalProperties": false,
+          "required": [
+            "style",
+            "color"
+          ],
+          "properties": {
+            "style": {
+              "type": "string",
+              "enum": [
+                "smile",
+                "full",
+                "flat",
+                "grin",
+                "none"
+              ],
+              "description": "Style."
+            },
+            "color": {
+              "$ref": "#/definitions/hex",
+              "description": "Colour."
+            }
+          }
+        },
+        "nose": {
+          "type": "string",
+          "enum": [
+            "none",
+            "small",
+            "wide"
+          ],
+          "description": "Nose."
+        },
+        "extras": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "blush",
+              "freckles",
+              "lashes",
+              "lashes-long",
+              "beauty-mark"
+            ]
+          },
+          "description": "Small face details."
+        }
+      }
+    },
+    "wear": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Slot name to the worn part. One item per slot.",
+      "properties": {
+        "hair": {
+          "$ref": "#/definitions/item",
+          "description": "Hairstyle (one item)."
+        },
+        "beard": {
+          "$ref": "#/definitions/item",
+          "description": "Beard."
+        },
+        "moustache": {
+          "$ref": "#/definitions/item",
+          "description": "Moustache."
+        },
+        "hat": {
+          "$ref": "#/definitions/item",
+          "description": "Hat or cap."
+        },
+        "headband": {
+          "$ref": "#/definitions/item",
+          "description": "Headband or bandana."
+        },
+        "eyewear": {
+          "$ref": "#/definitions/item",
+          "description": "Glasses."
+        },
+        "ear-l": {
+          "$ref": "#/definitions/item",
+          "description": "Left ear: earring."
+        },
+        "ear-r": {
+          "$ref": "#/definitions/item",
+          "description": "Right ear: earring."
+        },
+        "nose": {
+          "$ref": "#/definitions/item",
+          "description": "Nose piercing."
+        },
+        "brow-piercing": {
+          "$ref": "#/definitions/item",
+          "description": "Eyebrow piercing."
+        },
+        "lip-piercing": {
+          "$ref": "#/definitions/item",
+          "description": "Lip piercing."
+        },
+        "neck-a": {
+          "$ref": "#/definitions/item",
+          "description": "Scarf, tie or bow tie."
+        },
+        "neck-b": {
+          "$ref": "#/definitions/item",
+          "description": "Necklace, chain, pendant or lanyard."
+        },
+        "top": {
+          "$ref": "#/definitions/item",
+          "description": "T-shirt, shirt, polo, sweater, hoodie. Required (or a one-piece that fills it)."
+        },
+        "outer": {
+          "$ref": "#/definitions/item",
+          "description": "Jacket or coat worn over the top."
+        },
+        "bottom": {
+          "$ref": "#/definitions/item",
+          "description": "Trousers, jeans, skirt, shorts. Required (or a one-piece that fills it)."
+        },
+        "shoes": {
+          "$ref": "#/definitions/item",
+          "description": "Shoes. Empty means bare feet."
+        },
+        "wrist-l": {
+          "$ref": "#/definitions/item",
+          "description": "Left wrist: watch or bracelet."
+        },
+        "wrist-r": {
+          "$ref": "#/definitions/item",
+          "description": "Right wrist: watch or bracelet."
+        },
+        "back": {
+          "$ref": "#/definitions/item",
+          "description": "Bag or backpack."
+        },
+        "waist": {
+          "$ref": "#/definitions/item",
+          "description": "Belt."
+        },
+        "chest": {
+          "$ref": "#/definitions/item",
+          "description": "Pin or badge."
+        }
+      }
+    },
+    "tattoos": {
+      "type": "array",
+      "maxItems": 4,
+      "description": "Tattoos painted on the skin.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "color"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/definitions/id",
+            "description": "Tattoo id from the part index."
+          },
+          "side": {
+            "type": "string",
+            "enum": [
+              "left",
+              "right"
+            ],
+            "description": "Which arm."
+          },
+          "color": {
+            "$ref": "#/definitions/hex",
+            "description": "Ink colour."
+          }
+        }
+      }
+    },
+    "mug": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "color"
+      ],
+      "description": "The mug held in the mug pose.",
+      "properties": {
+        "color": {
+          "$ref": "#/definitions/hex",
+          "description": "Mug colour."
+        }
+      }
+    },
+    "screen": {
+      "type": "string",
+      "enum": [
+        "code",
+        "terminal",
+        "slides",
+        "paper",
+        "plot",
+        "browser"
+      ],
+      "description": "What the person's monitor shows."
+    }
+  }
+}

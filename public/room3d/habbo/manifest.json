@@ -1,0 +1,48 @@
+{
+  "theme": "habbo",
+  "people": {
+    "lorenzo": {
+      "heightM": 1.75
+    },
+    "matteo": {
+      "heightM": 1.75
+    },
+    "chiara": {
+      "heightM": 1.5
+    },
+    "ciz": {
+      "heightM": 1.88
+    },
+    "vladimiro": {
+      "heightM": 1.75
+    },
+    "elia": {
+      "heightM": 1.75
+    },
+    "marco": {
+      "heightM": 1.75
+    },
+    "andrea": {
+      "heightM": 1.75
+    },
+    "taha": {
+      "heightM": 1.78
+    },
+    "desensi": {
+      "heightM": 1.98
+    },
+    "pontarelli": {
+      "heightM": 1.8
+    },
+    "saverio": {
+      "heightM": 1.75
+    },
+    "guest": {
+      "heightM": 1.75
+    }
+  },
+  "tris": {
+    "room": 17762,
+    "props": 936
+  }
+}

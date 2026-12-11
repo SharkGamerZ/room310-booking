@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/character-1.schema.json",
+  "version": 1,
+  "id": "lorenzo",
+  "name": "Lorenzo",
+  "consent": true,
+  "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#dda882"
+  },
+  "face": {
+    "eyes": { "style": "round", "color": "#2c201b" },
+    "brows": { "style": "straight", "color": "#3a2a23" },
+    "mouth": { "style": "smile", "color": "#9a4b3c" },
+    "nose": "small",
+    "extras": []
+  },
+  "wear": {
+    "hair": { "id": "curls-short", "colors": { "main": "#3a2a23" } },
+    "eyewear": { "id": "round-gold", "colors": { "frame": "#a88b58" } },
+    "top": { "id": "tee-crew-heather", "colors": { "main": "#8e8f91", "sleeve": "#797a7c", "mug": "#b4463d" } },
+    "bottom": { "id": "pants-plain", "colors": { "main": "#c7c3b4" } },
+    "shoes": { "id": "sneakers-low", "colors": { "main": "#e3e3db", "sole": "#b0b1a9" } }
+  },
+  "tattoos": [{ "id": "forearm-ink", "side": "left", "color": "#68606a" }],
+  "mug": { "color": "#b4463d" },
+  "screen": "code"
+}

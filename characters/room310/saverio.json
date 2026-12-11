@@ -1,0 +1,35 @@
+{
+  "$schema": "../schema/character-1.schema.json",
+  "version": 1,
+  "id": "saverio",
+  "name": "Saverio",
+  "consent": true,
+  "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#e8b592"
+  },
+  "face": {
+    "eyes": { "style": "round", "color": "#241a16" },
+    "brows": { "style": "straight", "color": "#30231d" },
+    "mouth": { "style": "smile", "color": "#7c4d39" },
+    "nose": "small",
+    "extras": []
+  },
+  "wear": {
+    "hair": { "id": "swept-back-bun", "colors": { "main": "#30231d", "dark": "#241a16", "bun": "#4e3523" } },
+    "beard": { "id": "short-dense", "colors": { "main": "#4a392c" } },
+    "eyewear": { "id": "copper", "colors": { "frame": "#7e5a40" } },
+    "top": {
+      "id": "tee-crew-print-banana",
+      "colors": { "main": "#779dbe", "sleeve": "#6386a5", "banana": "#e2be2a" }
+    },
+    "bottom": { "id": "pants-plain", "colors": { "main": "#c8ba9b" } },
+    "shoes": { "id": "sneakers-low", "colors": { "main": "#e3e3db", "sole": "#b0b1a9" } }
+  },
+  "tattoos": [],
+  "mug": { "color": "#e2e2da" },
+  "screen": "code"
+}

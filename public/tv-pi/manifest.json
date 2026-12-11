@@ -1,0 +1,166 @@
+{
+ "files": {
+  "bg-h07.png": {
+   "sha256": "23463005a6bbcf4c08ee55cee1b906902c0e9cc197c78b6ca6586d844c35b2a1",
+   "size": 30574
+  },
+  "bg-h08.png": {
+   "sha256": "618bf17b991b8bb6dff5f8f67c9ac277f06ca9aa530e0a8b0ed25a6a7bb8ae12",
+   "size": 31075
+  },
+  "bg-h09.png": {
+   "sha256": "7f33190f8ed1270513abb5afded78a0d2e9db25480dae86119db356d12514682",
+   "size": 30915
+  },
+  "bg-h10.png": {
+   "sha256": "996350e94b9e6d73ad8e03ec75fc0a409e9f028d75e65d2c4ecd9f2916a90909",
+   "size": 30933
+  },
+  "bg-h11.png": {
+   "sha256": "e0a92e9725190342f4d4b76d03a427893e5e80a44427ae0665c0833299bbe4e5",
+   "size": 30857
+  },
+  "bg-h12.png": {
+   "sha256": "9c5767bfa7ab332e73c3abdf4eff3a13789ba43ee6a99795ff064c351928c223",
+   "size": 30691
+  },
+  "bg-h13.png": {
+   "sha256": "6e4a9c8b2d3e5ca9c87bd674fa639202994047205fca7c4de7198a6aaf3c24ca",
+   "size": 30822
+  },
+  "bg-h14.png": {
+   "sha256": "fb0e3e38d251e48ca6edb318fea8ad5e6db97f8073b0b9102af1059ae600e1b5",
+   "size": 30857
+  },
+  "bg-h15.png": {
+   "sha256": "a9163e107899ad1596baf3879b5e7f9f2e9355954fc85fb082d58ce2138c0a67",
+   "size": 30871
+  },
+  "bg-h16.png": {
+   "sha256": "210aef56ed21c6e20610784c39c0bf77f8882c37521abca23bc911fb019e1ed2",
+   "size": 30694
+  },
+  "bg-h17.png": {
+   "sha256": "b38de01c0d0444a6c71763a9177c5236881513bb2c21c8983bfde46d2546c090",
+   "size": 30555
+  },
+  "bg-h18.png": {
+   "sha256": "1ae0f4bade8b0ee9c16fd7c40a99a027cb6da1390c6a699ede39a539ec604e5b",
+   "size": 30528
+  },
+  "bg-h19.png": {
+   "sha256": "b67a6cf5b0f85a66baf079edd9aeb8c1f90aa09c4f386bbf751d49adc16342c8",
+   "size": 30374
+  },
+  "layout.json": {
+   "sha256": "24a2e2adafe5622865cbdea82fe3ce3e76add660fe1852bb7f917f76a496cfc9",
+   "size": 71475
+  },
+  "occ.png": {
+   "sha256": "dcad1d2cb0a6aa76ae5b5b37e5f81c968b31522d7b83e506c1ce1b89203ea100",
+   "size": 16657
+  },
+  "seat-andrea.png": {
+   "sha256": "4304ee8999c52d5ec25a7e558aa2a11cc611cb1f96edfc83690d83b7a3162817",
+   "size": 71790
+  },
+  "seat-chiara.png": {
+   "sha256": "033178d683f1559b357d9bc0c89295d9e1dbaecf3ed4f9c2344df17ee807d1ba",
+   "size": 75822
+  },
+  "seat-ciz.png": {
+   "sha256": "bd539788b4909697c2f4d723d8ba320eb19a4cc0a8dcd6ba65be4f77f842e121",
+   "size": 45864
+  },
+  "seat-elia.png": {
+   "sha256": "bfb3a8fadc2836485b3fc5e7569084f80350bc204fa22d3cc9d74f52661e6761",
+   "size": 63086
+  },
+  "seat-guest.png": {
+   "sha256": "bd539788b4909697c2f4d723d8ba320eb19a4cc0a8dcd6ba65be4f77f842e121",
+   "size": 45864
+  },
+  "seat-lorenzo.png": {
+   "sha256": "8520e9e3bc20df517220c848ca378aa0c1cc4600886a5239f916072ba0db262e",
+   "size": 92239
+  },
+  "seat-marco.png": {
+   "sha256": "fd906d18dd2eb4fdb94ec630886f4db09929f98603328504626adca1533a9ace",
+   "size": 84279
+  },
+  "seat-matteo.png": {
+   "sha256": "2744f2aed93358b628edfd35c7df281f532e5c35571e943633549a65389e18ff",
+   "size": 107562
+  },
+  "seat-saverio.png": {
+   "sha256": "31fb1e26aa34ff99fe5662b11b42a3d62a58646832505f683378cb6d6ca32e41",
+   "size": 70088
+  },
+  "seat-taha.png": {
+   "sha256": "8b63b124b08e9c0a7a9406831f40ff98711a36fd1e8cdfc3620a929bc9a748f4",
+   "size": 64049
+  },
+  "seat-vladimiro.png": {
+   "sha256": "21f686dbb91c6a535347fe950588a9e20bec0203f133e435fd14ba3b46e43ff5",
+   "size": 85223
+  },
+  "tree.png": {
+   "sha256": "458ef1dea101d53274f7f8d7e1a877ad261476b6a8490114c2980c40510b2709",
+   "size": 15146
+  },
+  "walk-andrea.png": {
+   "sha256": "057479a57c1ce5ada02aa13be498b95d5dc7057973429ba80eaa9a107b441b2e",
+   "size": 39388
+  },
+  "walk-chiara.png": {
+   "sha256": "66e274d4d736345fd670aafb3365e223cc0e4d9e09e55caa01d04396323c29da",
+   "size": 42924
+  },
+  "walk-ciz.png": {
+   "sha256": "74611083e3ed9435d1547aa9fccf0d055ee33e5c2e18d52d6a91132e61e34f40",
+   "size": 48451
+  },
+  "walk-desensi.png": {
+   "sha256": "51c56ddaf774d6e2ad4ec0335b31252cd3c308e15616956b66eca9c0947331ca",
+   "size": 62146
+  },
+  "walk-elia.png": {
+   "sha256": "27fb896a499f2f7ff889ec1d28b2b559c24b10b79b156c6a8962fbe1bc05bcf1",
+   "size": 41635
+  },
+  "walk-guest.png": {
+   "sha256": "717efe4f918e7e407d77d0fca6c07e62420287d98633c3ae443858082f079aff",
+   "size": 28873
+  },
+  "walk-lorenzo.png": {
+   "sha256": "edd3f42f678a503cdd93ef0cc76bd53c3301e86c764d71439401869ee5bf9df8",
+   "size": 59830
+  },
+  "walk-marco.png": {
+   "sha256": "b25ab0f15b683f6853cf9da9319dd19363143d9675aa3596f6239e284297255d",
+   "size": 51764
+  },
+  "walk-matteo.png": {
+   "sha256": "5341afa17acfca4e00f831cc281c47094257c3cf9176e44661decce820ccb5db",
+   "size": 65481
+  },
+  "walk-pontarelli.png": {
+   "sha256": "057b3bfc333a1af3bf6e174c337561535293f372e1fa6fbf935ffe51d98ddfd5",
+   "size": 58704
+  },
+  "walk-saverio.png": {
+   "sha256": "efc098335f9f6edf80cfd7c75bd3690fbb9e0b23691bbed24a2506c35b9abb60",
+   "size": 42384
+  },
+  "walk-taha.png": {
+   "sha256": "1a02284a11441976017eceb83c18b9ea11ce70306c715ebed1fec274a0a76807",
+   "size": 40179
+  },
+  "walk-vladimiro.png": {
+   "sha256": "05272d1fa3a3dd4c073d99e63eb96f3ddb92de03e1fde82b0c31dc45dce5a0f4",
+   "size": 48335
+  }
+ },
+ "schema": 1,
+ "version": "1da6167b17e7"
+}

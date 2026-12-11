@@ -1,0 +1,25 @@
+{
+  "$schema": "./schema/character-1.schema.json",
+  "version": 1,
+  "id": "default-new",
+  "name": "New character",
+  "body": { "height": 1.65, "build": "average", "legs": "short", "head": "standard", "skin": "#d99a6c" },
+  "face": {
+    "eyes": { "style": "round", "color": "#1a1512" },
+    "brows": { "style": "thick", "color": "#1d1612" },
+    "mouth": { "style": "grin", "color": "#6e2a22" },
+    "nose": "small",
+    "extras": ["blush"]
+  },
+  "wear": {
+    "hair": { "id": "swept-back-receding", "colors": { "main": "#1d1612" } },
+    "top": { "id": "shirt-dress", "colors": { "main": "#f1eee6" } },
+    "outer": { "id": "suit-jacket", "colors": { "main": "#27324a", "lapel": "#3a4866" } },
+    "neck-a": { "id": "tie-classic", "colors": { "main": "#2d5fa8", "knot": "#254f8d" } },
+    "chest": { "id": "pocket-square", "colors": { "main": "#f4f1ea" } },
+    "bottom": { "id": "trousers-suit", "colors": { "main": "#27324a" } },
+    "shoes": { "id": "shoes-dress", "colors": { "main": "#14110f" } }
+  },
+  "tattoos": [],
+  "mug": { "color": "#d9b13b" }
+}

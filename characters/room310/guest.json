@@ -1,0 +1,30 @@
+{
+  "$schema": "../schema/character-1.schema.json",
+  "version": 1,
+  "id": "guest",
+  "name": "Guest",
+  "consent": true,
+  "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#e8b592"
+  },
+  "face": {
+    "eyes": { "style": "round", "color": "#3c444c" },
+    "brows": { "style": "none", "color": "#3c444c" },
+    "mouth": { "style": "none", "color": "#3c444c" },
+    "nose": "none",
+    "extras": []
+  },
+  "wear": {
+    "hair": { "id": "short-round", "colors": { "main": "#7a8896" } },
+    "top": { "id": "tee-long", "colors": { "main": "#93a6b6", "skin": "#e8b592" } },
+    "bottom": { "id": "pants-plain", "colors": { "main": "#616e7b" } },
+    "shoes": { "id": "sneakers-low", "colors": { "main": "#464f57", "sole": "#464f57" } }
+  },
+  "tattoos": [],
+  "mug": { "color": "#e2e2da" },
+  "screen": "browser"
+}

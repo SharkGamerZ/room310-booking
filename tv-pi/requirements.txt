@@ -1,0 +1,15 @@
+# The display program's one dependency, pinned and hash-checked (pip install --require-hashes).
+# pygame-ce ships the SDL2 it needs inside its wheel, including the kmsdrm video driver.
+# 2.5.6 is the last release with a Python 3.9 wheel (Rocky Linux 9 default). aarch64 (Raspberry Pi 3) and x86_64 (VM tests).
+# Changing this file makes the self-update build a new virtual environment before it switches to the new program.
+pygame-ce==2.5.6 \
+    --hash=sha256:7eefa45f2c31d0db8808a853678c24a58355e643c840f8c607ed355cc2de0153 \
+    --hash=sha256:d05a2d36c4bcbf37f0a129d65979c2baac2da67cbfa32d83b9587a1c014d00ba \
+    --hash=sha256:cdfecaf03c4d2342501b1ec5d1d03e0381ac21199cfa1c51bb39ee2e8a7409ba \
+    --hash=sha256:06afd21e9513064bd9f77f909bbcc4fa2af4083dea301dce81b17c9b7ec96651 \
+    --hash=sha256:133279f5724431fd0de74b29060b08e655d24d8b3c09481f226182ac0cb32927 \
+    --hash=sha256:6ed8163e389d5dfcf7817458792c4eaeb96a50393d63a9c4d3384eb2b8944123 \
+    --hash=sha256:92050fd16b62b20779b6ec2fb867bc8261e5499be967ed2aa7ff6a76b7735791 \
+    --hash=sha256:d811bba090fbb10d6a1c4d6917350da5a6a585630605833fa91499480b72bfcf \
+    --hash=sha256:19b9600a3e89cbcb12b5effebf3251e98a283f0ef80d894e9fc48fc9ecd5505a \
+    --hash=sha256:317cf4879678123feb26c39f74dcf55e721e8d0f72438dd6d501129dbc813fe3

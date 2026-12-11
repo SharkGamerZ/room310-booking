@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Room 310 · Pi art renderer</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #c7c9c3;
+        overflow: hidden;
+      }
+      .room-name {
+        display: none !important;
+      }
+      #room {
+        display: block;
+        width: 646px;
+        height: 560px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="room"></canvas>
+    <script type="module" src="./render.ts"></script>
+  </body>
+</html>

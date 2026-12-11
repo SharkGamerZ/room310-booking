@@ -1,0 +1,55 @@
+{
+  "$schema": "../schema/character-1.schema.json",
+  "version": 1,
+  "id": "pontarelli",
+  "name": "Pontarelli",
+  "consent": true,
+  "body": {
+    "height": 1.8,
+    "build": "slim",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#d09e73"
+  },
+  "face": {
+    "eyes": { "style": "round", "color": "#3a2c22" },
+    "brows": { "style": "straight", "color": "#87847f" },
+    "mouth": { "style": "smile", "color": "#8a5444" },
+    "nose": "small",
+    "extras": []
+  },
+  "wear": {
+    "hair": {
+      "id": "ponytail-low",
+      "colors": { "main": "#87847f", "dark": "#6c6a65", "white": "#e2e0da", "tie": "#211f1f" }
+    },
+    "beard": {
+      "id": "plain-full",
+      "colors": { "main": "#c2c0b9", "mid": "#7c7a74", "dark": "#a19e97" }
+    },
+    "top": {
+      "id": "sweater-ribbed",
+      "colors": {
+        "main": "#87927a",
+        "trim": "#707b64",
+        "lanyard": "#74403b",
+        "badge": "#e0ded5",
+        "clip": "#211f1f",
+        "skin": "#d09e73"
+      },
+      "options": { "fit": "pontarelli" }
+    },
+    "bottom": {
+      "id": "pants-slim",
+      "colors": { "main": "#44474d" },
+      "options": { "fit": "pontarelli" }
+    },
+    "shoes": {
+      "id": "shoes-dark",
+      "colors": { "main": "#2e2b29", "sole": "#211f1f" },
+      "options": { "fit": "pontarelli" }
+    }
+  },
+  "mug": { "color": "#4776ae" },
+  "screen": "plot"
+}

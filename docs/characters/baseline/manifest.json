@@ -1,0 +1,3274 @@
+{
+  "version": 1,
+  "background": "#f2efe6",
+  "note": "Idle off, palette snap off. class room = 2 px art pixel room crop, sheet = 3 px close-ups and body. Regenerate with node scripts/characters/baseline.mjs; verify with --check.",
+  "items": {
+    "seated/andrea/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4261,
+      "sha256": "16a7f0b62bfdaaf8ba137a803f5f145ad5a11361a08896c6fdd7c5a6c581a48f",
+      "glb": "archive/legacy-people/people/andrea.glb",
+      "glbSha256": "449d9b558688511f15021f257b66e6aee49960856d8cd95d6e82a4e57560681f"
+    },
+    "seated/andrea/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4811,
+      "sha256": "6fe9d848082226e313f940290528919f301d976931df307751c5055f632f25d2",
+      "glb": "archive/legacy-people/people/andrea.glb",
+      "glbSha256": "449d9b558688511f15021f257b66e6aee49960856d8cd95d6e82a4e57560681f"
+    },
+    "seated/andrea/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4137,
+      "sha256": "740e1d96e9d9e17ffcb4f127fdd525bdc7d3617f5f0d4029726fd2092ee620b1",
+      "glb": "archive/legacy-people/people/andrea.glb",
+      "glbSha256": "449d9b558688511f15021f257b66e6aee49960856d8cd95d6e82a4e57560681f"
+    },
+    "seated/andrea/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3775,
+      "sha256": "0cd32e9079bf9e97fbe349cb3798e9ab79bcbf90f3c1e918034d2ae6c57340af",
+      "glb": "archive/legacy-people/people/andrea.glb",
+      "glbSha256": "449d9b558688511f15021f257b66e6aee49960856d8cd95d6e82a4e57560681f"
+    },
+    "seated/andrea/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4511,
+      "sha256": "f66ed69cc28ecd342967bf4c691690081b480430a021eddc048e7c1df520f874",
+      "glb": "archive/legacy-people/people/andrea.glb",
+      "glbSha256": "449d9b558688511f15021f257b66e6aee49960856d8cd95d6e82a4e57560681f"
+    },
+    "seated/andrea/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4429,
+      "sha256": "91270850af18e9ea0ad3f467f95d335488a90ce537fe28f6259c220be903f6fc",
+      "glb": "archive/legacy-people/people/andrea.glb",
+      "glbSha256": "449d9b558688511f15021f257b66e6aee49960856d8cd95d6e82a4e57560681f"
+    },
+    "seated/andrea/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3933,
+      "sha256": "e0dab5eb92d6d7de086d9a08c9b9477b8fa2c9e469ad8e5e734844a8f9493873",
+      "glb": "archive/legacy-people/people/andrea.glb",
+      "glbSha256": "449d9b558688511f15021f257b66e6aee49960856d8cd95d6e82a4e57560681f"
+    },
+    "seated/andrea/room-135": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1327,
+      "sha256": "0040e5ec7e1b5d64bc127aed1852bba0f503a286610b6a3ac5cf0a81d6ed8b0c",
+      "glb": "archive/legacy-people/people/andrea.glb",
+      "glbSha256": "449d9b558688511f15021f257b66e6aee49960856d8cd95d6e82a4e57560681f"
+    },
+    "seated/andrea/room-225": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1324,
+      "sha256": "95e52f221769d25c927c2357351b76463d79b157e1ca2eb0716bad25db5ca5a5",
+      "glb": "archive/legacy-people/people/andrea.glb",
+      "glbSha256": "449d9b558688511f15021f257b66e6aee49960856d8cd95d6e82a4e57560681f"
+    },
+    "seated/andrea/room-315": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1535,
+      "sha256": "e780cc9d0b5bfceef0a09a321e2bedb65128000ae68deb66b99b43872e0219d3",
+      "glb": "archive/legacy-people/people/andrea.glb",
+      "glbSha256": "449d9b558688511f15021f257b66e6aee49960856d8cd95d6e82a4e57560681f"
+    },
+    "seated/andrea/room-45": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1518,
+      "sha256": "28f3c1e8b8268fcd73dcdac51eeb9363d924df32424ca7ac5489b2b97f1b6f42",
+      "glb": "archive/legacy-people/people/andrea.glb",
+      "glbSha256": "449d9b558688511f15021f257b66e6aee49960856d8cd95d6e82a4e57560681f"
+    },
+    "seated/chiara/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4400,
+      "sha256": "3e236e2d10b25cea544f14de597859c6d1c45ab2ec8543dd5aff1618062ed1b7",
+      "glb": "archive/legacy-people/people/chiara.glb",
+      "glbSha256": "7970a3f29b0d188c394b98f04a14ea1e3c0598aaf26c2811081d1f7f7531e2ae"
+    },
+    "seated/chiara/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5365,
+      "sha256": "c124244c19c5202ff54040833808ff465dc621e9b0e6f2cd5d382d918317f6e1",
+      "glb": "archive/legacy-people/people/chiara.glb",
+      "glbSha256": "7970a3f29b0d188c394b98f04a14ea1e3c0598aaf26c2811081d1f7f7531e2ae"
+    },
+    "seated/chiara/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4535,
+      "sha256": "f1b63da59738e11148c62862e69b7935d6f85b445165576382de39e6fc45f96e",
+      "glb": "archive/legacy-people/people/chiara.glb",
+      "glbSha256": "7970a3f29b0d188c394b98f04a14ea1e3c0598aaf26c2811081d1f7f7531e2ae"
+    },
+    "seated/chiara/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3863,
+      "sha256": "262cb98c62d2a0fa25e8f7a0faccfb014baeb503d84977a85684757751598f0f",
+      "glb": "archive/legacy-people/people/chiara.glb",
+      "glbSha256": "7970a3f29b0d188c394b98f04a14ea1e3c0598aaf26c2811081d1f7f7531e2ae"
+    },
+    "seated/chiara/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4856,
+      "sha256": "77edaedf40e858c5887d761bf25fe54dfd4bb871a92e4f6b33f7eca775330b16",
+      "glb": "archive/legacy-people/people/chiara.glb",
+      "glbSha256": "7970a3f29b0d188c394b98f04a14ea1e3c0598aaf26c2811081d1f7f7531e2ae"
+    },
+    "seated/chiara/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4656,
+      "sha256": "6f8f23c8dce159aa10a346d75d859fb8f9cc7603feb6f252a4b651d028cafc9b",
+      "glb": "archive/legacy-people/people/chiara.glb",
+      "glbSha256": "7970a3f29b0d188c394b98f04a14ea1e3c0598aaf26c2811081d1f7f7531e2ae"
+    },
+    "seated/chiara/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4239,
+      "sha256": "ee3e3f47f8409cebc9c2ee2f076ec70c072ccec61c59c14aaccb38934062919a",
+      "glb": "archive/legacy-people/people/chiara.glb",
+      "glbSha256": "7970a3f29b0d188c394b98f04a14ea1e3c0598aaf26c2811081d1f7f7531e2ae"
+    },
+    "seated/chiara/room-135": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1539,
+      "sha256": "e8e82471908ec6636f03424f34871afbcad33e3e9cce47a96763344f7af02b4d",
+      "glb": "archive/legacy-people/people/chiara.glb",
+      "glbSha256": "7970a3f29b0d188c394b98f04a14ea1e3c0598aaf26c2811081d1f7f7531e2ae"
+    },
+    "seated/chiara/room-225": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1579,
+      "sha256": "77f553a14f3c92f95023c01e7b7a5843176b06af4d298fc62f61560d3b9238b6",
+      "glb": "archive/legacy-people/people/chiara.glb",
+      "glbSha256": "7970a3f29b0d188c394b98f04a14ea1e3c0598aaf26c2811081d1f7f7531e2ae"
+    },
+    "seated/chiara/room-315": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1792,
+      "sha256": "a334f2d8cd738eba8342a3e5e3e401c81d54c3752b1f1aa06f2cd7efa14a7a4e",
+      "glb": "archive/legacy-people/people/chiara.glb",
+      "glbSha256": "7970a3f29b0d188c394b98f04a14ea1e3c0598aaf26c2811081d1f7f7531e2ae"
+    },
+    "seated/chiara/room-45": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1803,
+      "sha256": "1caaff2c60da84ee77aa606422cc9d5d0c255cd4a695c4849c0a84d4a561726b",
+      "glb": "archive/legacy-people/people/chiara.glb",
+      "glbSha256": "7970a3f29b0d188c394b98f04a14ea1e3c0598aaf26c2811081d1f7f7531e2ae"
+    },
+    "seated/ciz/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4323,
+      "sha256": "c5b855bd062eb7ed7f023405ccf1d433b2b35c30bb309063e83a09c70c61c842",
+      "glb": "archive/legacy-people/people/ciz.glb",
+      "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
+    },
+    "seated/ciz/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4773,
+      "sha256": "1b99ee5da46d9b6cceff2824a93d2acd9c14da97fa05bdac7ae0455402c8f396",
+      "glb": "archive/legacy-people/people/ciz.glb",
+      "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
+    },
+    "seated/ciz/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4027,
+      "sha256": "b709ef64828fa8c3335f0fa08093441c3d62b63d0f723358e8b6515e9a1b710a",
+      "glb": "archive/legacy-people/people/ciz.glb",
+      "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
+    },
+    "seated/ciz/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3937,
+      "sha256": "167395af31f61667e33c809672f0fe8cbbad7fb115f16e526f90d87901cd12db",
+      "glb": "archive/legacy-people/people/ciz.glb",
+      "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
+    },
+    "seated/ciz/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4590,
+      "sha256": "c3cb6f3f1d3c597aecd0c58ec32ce23dcb17bc2351660902ddf856e353f082ac",
+      "glb": "archive/legacy-people/people/ciz.glb",
+      "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
+    },
+    "seated/ciz/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4335,
+      "sha256": "833f04545522838075dbae952573ddef21dfaefa08484fadb1de575d5dbcd00d",
+      "glb": "archive/legacy-people/people/ciz.glb",
+      "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
+    },
+    "seated/ciz/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3872,
+      "sha256": "db4a934ac62d1488723d83d5849409a331b438c8d71142d01cc2afb3e7eb7b84",
+      "glb": "archive/legacy-people/people/ciz.glb",
+      "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
+    },
+    "seated/ciz/room-135": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1525,
+      "sha256": "7dd6da3dae488b84f72bd36c70366c8fe21f638966a12b89625b94e2d983f460",
+      "glb": "archive/legacy-people/people/ciz.glb",
+      "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
+    },
+    "seated/ciz/room-225": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1537,
+      "sha256": "d0993b70e0421585a7988f6d22b773664e1cb86c1bfbe3ae995642f85a88db82",
+      "glb": "archive/legacy-people/people/ciz.glb",
+      "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
+    },
+    "seated/ciz/room-315": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1783,
+      "sha256": "c4a680d028d6821e83983d1ea2d4ab6bcad88bc0235d25c6dc02b78773e0faed",
+      "glb": "archive/legacy-people/people/ciz.glb",
+      "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
+    },
+    "seated/ciz/room-45": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1671,
+      "sha256": "fd1e3e04977d2f9e851de9cd81d4cae4a0619e1d534ab86843c2c149670eeec6",
+      "glb": "archive/legacy-people/people/ciz.glb",
+      "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
+    },
+    "seated/desensi/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4103,
+      "sha256": "79f5a1b5c39bda7f507681810dfda6bed222e41b7e1fac813711b7393ef9770e",
+      "glb": "archive/legacy-people/people/desensi.glb",
+      "glbSha256": "7c6309d1d781cf5912b512691e8b763d32d35c54c848b0f8df36d911d9da6f39"
+    },
+    "seated/desensi/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5031,
+      "sha256": "05fda59b11ae7ba57c4a738ca4b59ba9589fc08ada1da67550faad243842c49a",
+      "glb": "archive/legacy-people/people/desensi.glb",
+      "glbSha256": "7c6309d1d781cf5912b512691e8b763d32d35c54c848b0f8df36d911d9da6f39"
+    },
+    "seated/desensi/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4089,
+      "sha256": "8cc719978244eb8d97161c3f36587dfa642d08fba1cdd44d643552558c5c8509",
+      "glb": "archive/legacy-people/people/desensi.glb",
+      "glbSha256": "7c6309d1d781cf5912b512691e8b763d32d35c54c848b0f8df36d911d9da6f39"
+    },
+    "seated/desensi/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3734,
+      "sha256": "56dc5f668a28fe50ef216468ad65cab168de62f93975cea11e721dd8fe2d6233",
+      "glb": "archive/legacy-people/people/desensi.glb",
+      "glbSha256": "7c6309d1d781cf5912b512691e8b763d32d35c54c848b0f8df36d911d9da6f39"
+    },
+    "seated/desensi/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5145,
+      "sha256": "c30f35d43d12f5c01cbd619bf4e3664f870294952c82d8b37db8a52b66be87a0",
+      "glb": "archive/legacy-people/people/desensi.glb",
+      "glbSha256": "7c6309d1d781cf5912b512691e8b763d32d35c54c848b0f8df36d911d9da6f39"
+    },
+    "seated/desensi/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5088,
+      "sha256": "5239a1534e873f723d1e2e515573120e971a717fd74d303d5693230e0c81796f",
+      "glb": "archive/legacy-people/people/desensi.glb",
+      "glbSha256": "7c6309d1d781cf5912b512691e8b763d32d35c54c848b0f8df36d911d9da6f39"
+    },
+    "seated/desensi/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3947,
+      "sha256": "89a46698b2800f4a20f54b23af17b0318fef83a199a5d0443631b8f11b585346",
+      "glb": "archive/legacy-people/people/desensi.glb",
+      "glbSha256": "7c6309d1d781cf5912b512691e8b763d32d35c54c848b0f8df36d911d9da6f39"
+    },
+    "seated/desensi/room-135": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1583,
+      "sha256": "ae73bedc921484af2c6aba1e66a652e68d11a0f3a6e3756d99c47f47d38ecc1a",
+      "glb": "archive/legacy-people/people/desensi.glb",
+      "glbSha256": "7c6309d1d781cf5912b512691e8b763d32d35c54c848b0f8df36d911d9da6f39"
+    },
+    "seated/desensi/room-225": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1586,
+      "sha256": "1e147d723752ca1336fc6b568bb2c27d3efa932e1857299a0296487667f40bb5",
+      "glb": "archive/legacy-people/people/desensi.glb",
+      "glbSha256": "7c6309d1d781cf5912b512691e8b763d32d35c54c848b0f8df36d911d9da6f39"
+    },
+    "seated/desensi/room-315": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1818,
+      "sha256": "5e62b4e2712bd9ec835a0f80b9a0ffc4341eb774acfecae36be6fe839b196156",
+      "glb": "archive/legacy-people/people/desensi.glb",
+      "glbSha256": "7c6309d1d781cf5912b512691e8b763d32d35c54c848b0f8df36d911d9da6f39"
+    },
+    "seated/desensi/room-45": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1815,
+      "sha256": "0db0673a29630c496a8a4fa8e551bb5fa95fbd7a55a861423121233f8f00ab30",
+      "glb": "archive/legacy-people/people/desensi.glb",
+      "glbSha256": "7c6309d1d781cf5912b512691e8b763d32d35c54c848b0f8df36d911d9da6f39"
+    },
+    "seated/elia/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4358,
+      "sha256": "c2db36c3a7e7460a9c42078622bf4e9676ff6b747bf2f953ee1ac0d3c8174734",
+      "glb": "archive/legacy-people/people/elia.glb",
+      "glbSha256": "c5ed96eafc4e914b54ffed75064e7af28574e5de8a51a5f07349fafeb420ebbb"
+    },
+    "seated/elia/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4808,
+      "sha256": "27d4ddde80e26d6b83d4eae8714ccb4ad8561c87dbca13b486fa5891fa32fd11",
+      "glb": "archive/legacy-people/people/elia.glb",
+      "glbSha256": "c5ed96eafc4e914b54ffed75064e7af28574e5de8a51a5f07349fafeb420ebbb"
+    },
+    "seated/elia/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 3905,
+      "sha256": "fd4e0cb20d49e9b16d374df19cef2fb83e3dd555570142275f95c1c45b397450",
+      "glb": "archive/legacy-people/people/elia.glb",
+      "glbSha256": "c5ed96eafc4e914b54ffed75064e7af28574e5de8a51a5f07349fafeb420ebbb"
+    },
+    "seated/elia/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4054,
+      "sha256": "4284487b63dbc63ece98f8d79828e590ed335676aa1ca972682e1abca9105a90",
+      "glb": "archive/legacy-people/people/elia.glb",
+      "glbSha256": "c5ed96eafc4e914b54ffed75064e7af28574e5de8a51a5f07349fafeb420ebbb"
+    },
+    "seated/elia/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4616,
+      "sha256": "23702e7ac07dbd0e5e959396fabca118803efdfc780fdb65671934a6d096b145",
+      "glb": "archive/legacy-people/people/elia.glb",
+      "glbSha256": "c5ed96eafc4e914b54ffed75064e7af28574e5de8a51a5f07349fafeb420ebbb"
+    },
+    "seated/elia/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4174,
+      "sha256": "3068b602e0fedc41c72ee8f21d1be79a618a58de9b0ffc21ee35369382619173",
+      "glb": "archive/legacy-people/people/elia.glb",
+      "glbSha256": "c5ed96eafc4e914b54ffed75064e7af28574e5de8a51a5f07349fafeb420ebbb"
+    },
+    "seated/elia/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3732,
+      "sha256": "1a3dd533bfc0b9c7df30a25ccd3779ae8a619bc4ef577cee051150b2fdc0e6f0",
+      "glb": "archive/legacy-people/people/elia.glb",
+      "glbSha256": "c5ed96eafc4e914b54ffed75064e7af28574e5de8a51a5f07349fafeb420ebbb"
+    },
+    "seated/elia/room-135": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1385,
+      "sha256": "a39e823c5d0090233c445b88d88cb19df5608a4b92eea8287e1aa973c6ac65fa",
+      "glb": "archive/legacy-people/people/elia.glb",
+      "glbSha256": "c5ed96eafc4e914b54ffed75064e7af28574e5de8a51a5f07349fafeb420ebbb"
+    },
+    "seated/elia/room-225": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1379,
+      "sha256": "e69abe1eb021449fde388da0f9dfa0ab3476f2fc7118257700b32e6610ebc255",
+      "glb": "archive/legacy-people/people/elia.glb",
+      "glbSha256": "c5ed96eafc4e914b54ffed75064e7af28574e5de8a51a5f07349fafeb420ebbb"
+    },
+    "seated/elia/room-315": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1630,
+      "sha256": "15c5e881e45bd5463c6cef0cecf60d2e771e6502d348da949e49b49a856a8f6c",
+      "glb": "archive/legacy-people/people/elia.glb",
+      "glbSha256": "c5ed96eafc4e914b54ffed75064e7af28574e5de8a51a5f07349fafeb420ebbb"
+    },
+    "seated/elia/room-45": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1584,
+      "sha256": "44ea5692e109aab9cd78b1fb40cdd64f77f54de22cddae51f3d96ba57ce718a2",
+      "glb": "archive/legacy-people/people/elia.glb",
+      "glbSha256": "c5ed96eafc4e914b54ffed75064e7af28574e5de8a51a5f07349fafeb420ebbb"
+    },
+    "seated/guest/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 3831,
+      "sha256": "32758b561b6c4deda7dd83c6e8e9a5962f419f8c2b779798fa007543afa2b339",
+      "glb": "archive/legacy-people/people/guest.glb",
+      "glbSha256": "b44640043e25e9885a0a2cc621a2d86b38489852a6747252b5935da77bbd5346"
+    },
+    "seated/guest/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 3954,
+      "sha256": "21d5219ef6ea2e16d102b2097d4ee49c35d7402f401cac251379d9dbc09616ac",
+      "glb": "archive/legacy-people/people/guest.glb",
+      "glbSha256": "b44640043e25e9885a0a2cc621a2d86b38489852a6747252b5935da77bbd5346"
+    },
+    "seated/guest/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 3537,
+      "sha256": "0ec7cf54ce482fc63991e1358a7092442daf7e680d22b603106949e3c7fe6736",
+      "glb": "archive/legacy-people/people/guest.glb",
+      "glbSha256": "b44640043e25e9885a0a2cc621a2d86b38489852a6747252b5935da77bbd5346"
+    },
+    "seated/guest/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3297,
+      "sha256": "baddd01ca1320bd16f9b2fce1c37c809351405a0c1c88a638c381d8632a5a59a",
+      "glb": "archive/legacy-people/people/guest.glb",
+      "glbSha256": "b44640043e25e9885a0a2cc621a2d86b38489852a6747252b5935da77bbd5346"
+    },
+    "seated/guest/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3590,
+      "sha256": "e1d5581316984f30b104096cf99ba3b596b2f0d02bc16f3333eb6d0059fccd55",
+      "glb": "archive/legacy-people/people/guest.glb",
+      "glbSha256": "b44640043e25e9885a0a2cc621a2d86b38489852a6747252b5935da77bbd5346"
+    },
+    "seated/guest/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3331,
+      "sha256": "1a5c93f59554ee7f89e2d344ad17d655a6b8ff908323292113f2c2975efeb1fb",
+      "glb": "archive/legacy-people/people/guest.glb",
+      "glbSha256": "b44640043e25e9885a0a2cc621a2d86b38489852a6747252b5935da77bbd5346"
+    },
+    "seated/guest/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3211,
+      "sha256": "aa1844271b405e54b8c8306b390097647d555fa0a01424475b34ea3d2d061b71",
+      "glb": "archive/legacy-people/people/guest.glb",
+      "glbSha256": "b44640043e25e9885a0a2cc621a2d86b38489852a6747252b5935da77bbd5346"
+    },
+    "seated/guest/room-135": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1205,
+      "sha256": "6e2ae935f4ec0586f808beeca3141ec0d23bf50d4812d91e2714301843761422",
+      "glb": "archive/legacy-people/people/guest.glb",
+      "glbSha256": "b44640043e25e9885a0a2cc621a2d86b38489852a6747252b5935da77bbd5346"
+    },
+    "seated/guest/room-225": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1195,
+      "sha256": "aed255cb059b213d4fec143b6d242ffc4106a9016b2216062fe69599a3b88d24",
+      "glb": "archive/legacy-people/people/guest.glb",
+      "glbSha256": "b44640043e25e9885a0a2cc621a2d86b38489852a6747252b5935da77bbd5346"
+    },
+    "seated/guest/room-315": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1414,
+      "sha256": "fc5bbf7ea0233479d020dce0cbbd31c876916c6171fe91d3fbfb2d50f5cbc8bf",
+      "glb": "archive/legacy-people/people/guest.glb",
+      "glbSha256": "b44640043e25e9885a0a2cc621a2d86b38489852a6747252b5935da77bbd5346"
+    },
+    "seated/guest/room-45": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1365,
+      "sha256": "e43f65bd153ba32cdf20c9bdfd1a6f656a9f1c53c58e7c36b5de75308a601277",
+      "glb": "archive/legacy-people/people/guest.glb",
+      "glbSha256": "b44640043e25e9885a0a2cc621a2d86b38489852a6747252b5935da77bbd5346"
+    },
+    "seated/lorenzo/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5678,
+      "sha256": "95f42830fadaa6147b5c57966e5862826ba9f914e33d4dc92c03ded11718d38f",
+      "glb": "archive/legacy-people/people/lorenzo.glb",
+      "glbSha256": "7dbca6c364283e1bcce0c993a818c50537929dcc0c00f4ac0b61c6c97295b635"
+    },
+    "seated/lorenzo/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4953,
+      "sha256": "e8bf7c39e03df515c346ad2b00fd7d0e89b2ff2502b6045fe80cac4349710bd8",
+      "glb": "archive/legacy-people/people/lorenzo.glb",
+      "glbSha256": "7dbca6c364283e1bcce0c993a818c50537929dcc0c00f4ac0b61c6c97295b635"
+    },
+    "seated/lorenzo/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4661,
+      "sha256": "4a73bcffd82c745febc29865fae0b56b2b3776689e44cf2331fa00965674a249",
+      "glb": "archive/legacy-people/people/lorenzo.glb",
+      "glbSha256": "7dbca6c364283e1bcce0c993a818c50537929dcc0c00f4ac0b61c6c97295b635"
+    },
+    "seated/lorenzo/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 6339,
+      "sha256": "39f3971891f700b12cf329d3d20ad6bd934b7fe713de3569fb5f843247e5e5b9",
+      "glb": "archive/legacy-people/people/lorenzo.glb",
+      "glbSha256": "7dbca6c364283e1bcce0c993a818c50537929dcc0c00f4ac0b61c6c97295b635"
+    },
+    "seated/lorenzo/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5003,
+      "sha256": "2ef8c58f0b3da13ed820df629c644b1a38c7fbf3cb9d23a79f8a77aed97c1898",
+      "glb": "archive/legacy-people/people/lorenzo.glb",
+      "glbSha256": "7dbca6c364283e1bcce0c993a818c50537929dcc0c00f4ac0b61c6c97295b635"
+    },
+    "seated/lorenzo/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5023,
+      "sha256": "96b44f9568d7d5f08ef5c2d44633bdcbf5d925800791d4a7bf5ee8192325f94d",
+      "glb": "archive/legacy-people/people/lorenzo.glb",
+      "glbSha256": "7dbca6c364283e1bcce0c993a818c50537929dcc0c00f4ac0b61c6c97295b635"
+    },
+    "seated/lorenzo/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4921,
+      "sha256": "6fd7b2255785017fb410f87d9cbce40274f7ad6a11bb17db87659d05a14bf25e",
+      "glb": "archive/legacy-people/people/lorenzo.glb",
+      "glbSha256": "7dbca6c364283e1bcce0c993a818c50537929dcc0c00f4ac0b61c6c97295b635"
+    },
+    "seated/lorenzo/room-135": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1704,
+      "sha256": "06f7754cd42c0a55ebe352f0d618a0e22dfa18063c4cf302905ada4c34f3aa2a",
+      "glb": "archive/legacy-people/people/lorenzo.glb",
+      "glbSha256": "7dbca6c364283e1bcce0c993a818c50537929dcc0c00f4ac0b61c6c97295b635"
+    },
+    "seated/lorenzo/room-225": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1651,
+      "sha256": "9391d00a4d803e1ecfa7b26136b81db21c09c7c79d1f3f7d12f01e05e54c4db9",
+      "glb": "archive/legacy-people/people/lorenzo.glb",
+      "glbSha256": "7dbca6c364283e1bcce0c993a818c50537929dcc0c00f4ac0b61c6c97295b635"
+    },
+    "seated/lorenzo/room-315": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1724,
+      "sha256": "562b533bb62b46516357a3fa4f22090b8231cc6698f74a00f702097e887626b9",
+      "glb": "archive/legacy-people/people/lorenzo.glb",
+      "glbSha256": "7dbca6c364283e1bcce0c993a818c50537929dcc0c00f4ac0b61c6c97295b635"
+    },
+    "seated/lorenzo/room-45": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1682,
+      "sha256": "309b19448a5d483a275ce95ff8e0b8c9b1805811bedf41ff54029b0c50ea3fd9",
+      "glb": "archive/legacy-people/people/lorenzo.glb",
+      "glbSha256": "7dbca6c364283e1bcce0c993a818c50537929dcc0c00f4ac0b61c6c97295b635"
+    },
+    "seated/marco/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4302,
+      "sha256": "a3c52f0a4f865d31a7a43320a0c1c4594890f5adbc74219bd38d36046909b77d",
+      "glb": "archive/legacy-people/people/marco.glb",
+      "glbSha256": "ec63b4a90b62245fe5c5d53c4b55fb75846f0f33c6ad1b3d6114d00165ed5f70"
+    },
+    "seated/marco/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5500,
+      "sha256": "37b0bfbe69d4c0a662676cbf87bc9858e694e822fa7bccd8da4e4eb23d7e5401",
+      "glb": "archive/legacy-people/people/marco.glb",
+      "glbSha256": "ec63b4a90b62245fe5c5d53c4b55fb75846f0f33c6ad1b3d6114d00165ed5f70"
+    },
+    "seated/marco/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4569,
+      "sha256": "86cf72fb278a382ddd0a32d23d5f5a1cf5df45c4f4ea146cdfe6c882088d0f5c",
+      "glb": "archive/legacy-people/people/marco.glb",
+      "glbSha256": "ec63b4a90b62245fe5c5d53c4b55fb75846f0f33c6ad1b3d6114d00165ed5f70"
+    },
+    "seated/marco/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3625,
+      "sha256": "02c75a4145be97ffafd256cab3bb109a4bb7cc8255c777f7051a9c3132ca160c",
+      "glb": "archive/legacy-people/people/marco.glb",
+      "glbSha256": "ec63b4a90b62245fe5c5d53c4b55fb75846f0f33c6ad1b3d6114d00165ed5f70"
+    },
+    "seated/marco/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4901,
+      "sha256": "f64dd1efde6767a74049c31e77039e5b93ce0d9cd5570cfe523847c5e77e0d7e",
+      "glb": "archive/legacy-people/people/marco.glb",
+      "glbSha256": "ec63b4a90b62245fe5c5d53c4b55fb75846f0f33c6ad1b3d6114d00165ed5f70"
+    },
+    "seated/marco/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4747,
+      "sha256": "f539583d2f45b1fcbef3faa3949d78dae9377b2a3532ad87fc6ba83cd1742fa0",
+      "glb": "archive/legacy-people/people/marco.glb",
+      "glbSha256": "ec63b4a90b62245fe5c5d53c4b55fb75846f0f33c6ad1b3d6114d00165ed5f70"
+    },
+    "seated/marco/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4130,
+      "sha256": "bc232b3c2fe1e2659e2019b5694c4364bd10159131489ff2a5f8dd0558569614",
+      "glb": "archive/legacy-people/people/marco.glb",
+      "glbSha256": "ec63b4a90b62245fe5c5d53c4b55fb75846f0f33c6ad1b3d6114d00165ed5f70"
+    },
+    "seated/marco/room-135": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1459,
+      "sha256": "198cc9c824630b4ca0fb38d80bdf39c9fba7a22ce15c7d59e19bf9a2be5b34d9",
+      "glb": "archive/legacy-people/people/marco.glb",
+      "glbSha256": "ec63b4a90b62245fe5c5d53c4b55fb75846f0f33c6ad1b3d6114d00165ed5f70"
+    },
+    "seated/marco/room-225": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1509,
+      "sha256": "c8ceb653e99399f7c0dfa9a0dcbc73dfb874087b2121daf682898e52df93fd19",
+      "glb": "archive/legacy-people/people/marco.glb",
+      "glbSha256": "ec63b4a90b62245fe5c5d53c4b55fb75846f0f33c6ad1b3d6114d00165ed5f70"
+    },
+    "seated/marco/room-315": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1771,
+      "sha256": "90368615d42a3e5393c39e64684d5a81b580cca3d28e311eb5bceea5bc9104a1",
+      "glb": "archive/legacy-people/people/marco.glb",
+      "glbSha256": "ec63b4a90b62245fe5c5d53c4b55fb75846f0f33c6ad1b3d6114d00165ed5f70"
+    },
+    "seated/marco/room-45": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1753,
+      "sha256": "4c598247b7e1bc72115334edf09c4730229a5eea224455dff514b620fbc333b8",
+      "glb": "archive/legacy-people/people/marco.glb",
+      "glbSha256": "ec63b4a90b62245fe5c5d53c4b55fb75846f0f33c6ad1b3d6114d00165ed5f70"
+    },
+    "seated/matteo/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5764,
+      "sha256": "64e7076b9af65eec1a5b0575edc29b0962c6b1f7aee713d987f4459daffe020b",
+      "glb": "archive/legacy-people/people/matteo.glb",
+      "glbSha256": "d8b2113ef895f20a59a0f3293258284db557a23b2d2ede1ebcdc3bc41e7eca32"
+    },
+    "seated/matteo/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5346,
+      "sha256": "7d9f32f60d15ab4dba2bc925ab88f3aa7dd34f149b9130fa499bc52d8feef09b",
+      "glb": "archive/legacy-people/people/matteo.glb",
+      "glbSha256": "d8b2113ef895f20a59a0f3293258284db557a23b2d2ede1ebcdc3bc41e7eca32"
+    },
+    "seated/matteo/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4654,
+      "sha256": "714be741ab68d448aaecaff7c283dc7227619ca895190bdaac5bb35f28587d0e",
+      "glb": "archive/legacy-people/people/matteo.glb",
+      "glbSha256": "d8b2113ef895f20a59a0f3293258284db557a23b2d2ede1ebcdc3bc41e7eca32"
+    },
+    "seated/matteo/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 6142,
+      "sha256": "d09ccadb6caed2f3dedd3ebe97bc8a7e247c30936dfd8a11c4312c35f315bc9b",
+      "glb": "archive/legacy-people/people/matteo.glb",
+      "glbSha256": "d8b2113ef895f20a59a0f3293258284db557a23b2d2ede1ebcdc3bc41e7eca32"
+    },
+    "seated/matteo/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5350,
+      "sha256": "5eab0b2da3b8bdec6e2499407778a5504ee0f991241e09ebdb3830a51b54a18b",
+      "glb": "archive/legacy-people/people/matteo.glb",
+      "glbSha256": "d8b2113ef895f20a59a0f3293258284db557a23b2d2ede1ebcdc3bc41e7eca32"
+    },
+    "seated/matteo/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5245,
+      "sha256": "ad61af9ac67878ff138fd938d8174371499e1e4a5e8d851433d36e2fb11c9725",
+      "glb": "archive/legacy-people/people/matteo.glb",
+      "glbSha256": "d8b2113ef895f20a59a0f3293258284db557a23b2d2ede1ebcdc3bc41e7eca32"
+    },
+    "seated/matteo/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4658,
+      "sha256": "c6457a350feea2b61b3ff5bea7b97f1193555e2298a91c31f75898bf9e3ebcd0",
+      "glb": "archive/legacy-people/people/matteo.glb",
+      "glbSha256": "d8b2113ef895f20a59a0f3293258284db557a23b2d2ede1ebcdc3bc41e7eca32"
+    },
+    "seated/matteo/room-135": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1738,
+      "sha256": "6d221067dbe103163a833c68b7d676051ac0004351055a72d7b174d023ed9fa0",
+      "glb": "archive/legacy-people/people/matteo.glb",
+      "glbSha256": "d8b2113ef895f20a59a0f3293258284db557a23b2d2ede1ebcdc3bc41e7eca32"
+    },
+    "seated/matteo/room-225": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1767,
+      "sha256": "12e7351775e5b13d39578f3a2906f1aad3545922f411f269fb21d0e6a3815a82",
+      "glb": "archive/legacy-people/people/matteo.glb",
+      "glbSha256": "d8b2113ef895f20a59a0f3293258284db557a23b2d2ede1ebcdc3bc41e7eca32"
+    },
+    "seated/matteo/room-315": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1821,
+      "sha256": "9d31a46947fa82c2dd7e9246260934deda78e86a93b692517595931f9f1d8766",
+      "glb": "archive/legacy-people/people/matteo.glb",
+      "glbSha256": "d8b2113ef895f20a59a0f3293258284db557a23b2d2ede1ebcdc3bc41e7eca32"
+    },
+    "seated/matteo/room-45": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1735,
+      "sha256": "cf61d8540bd13ad670e195d6a7aec43c244be4d008b9ea9c58c1913e05638414",
+      "glb": "archive/legacy-people/people/matteo.glb",
+      "glbSha256": "d8b2113ef895f20a59a0f3293258284db557a23b2d2ede1ebcdc3bc41e7eca32"
+    },
+    "seated/pontarelli/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5077,
+      "sha256": "88222debdc7afe5ff3f4f06a03c8d5ca72592343420bff454b46c42f94e4d06d",
+      "glb": "archive/legacy-people/people/pontarelli.glb",
+      "glbSha256": "9fbb1d8eeca96d71e021c895e80faa240e04267b413f8fec2d1a8e49400d24b5"
+    },
+    "seated/pontarelli/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5357,
+      "sha256": "25962a052b77335053dc51e8d94b99d4dbaf517667fb6b17465880eaaa8a8c49",
+      "glb": "archive/legacy-people/people/pontarelli.glb",
+      "glbSha256": "9fbb1d8eeca96d71e021c895e80faa240e04267b413f8fec2d1a8e49400d24b5"
+    },
+    "seated/pontarelli/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4846,
+      "sha256": "906fbc8327f3a3a7b0d112a1b9726ed759aa46cc2a11fc625af3695a8d2acb44",
+      "glb": "archive/legacy-people/people/pontarelli.glb",
+      "glbSha256": "9fbb1d8eeca96d71e021c895e80faa240e04267b413f8fec2d1a8e49400d24b5"
+    },
+    "seated/pontarelli/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4144,
+      "sha256": "d14a3787ac5075f857f9599f88520a469be8de3fbd0c5165c282ac6121102429",
+      "glb": "archive/legacy-people/people/pontarelli.glb",
+      "glbSha256": "9fbb1d8eeca96d71e021c895e80faa240e04267b413f8fec2d1a8e49400d24b5"
+    },
+    "seated/pontarelli/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4421,
+      "sha256": "e98c525b662276b139967f00cf74d0fe7ea5ba2e57f49859051553ea90314332",
+      "glb": "archive/legacy-people/people/pontarelli.glb",
+      "glbSha256": "9fbb1d8eeca96d71e021c895e80faa240e04267b413f8fec2d1a8e49400d24b5"
+    },
+    "seated/pontarelli/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4534,
+      "sha256": "0f72273c2e06dfa4dc177c5696726978c27996d179e199ad3a00dc58e346a539",
+      "glb": "archive/legacy-people/people/pontarelli.glb",
+      "glbSha256": "9fbb1d8eeca96d71e021c895e80faa240e04267b413f8fec2d1a8e49400d24b5"
+    },
+    "seated/pontarelli/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3950,
+      "sha256": "5b8f698c42d2f86de37ca07f4265a46906a3e00553e4df341157344cc50f0b3c",
+      "glb": "archive/legacy-people/people/pontarelli.glb",
+      "glbSha256": "9fbb1d8eeca96d71e021c895e80faa240e04267b413f8fec2d1a8e49400d24b5"
+    },
+    "seated/pontarelli/room-135": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1697,
+      "sha256": "ca36d639a97777b6a769fd0c34b2041605c63dbf2e63d195488e1f2529b9648b",
+      "glb": "archive/legacy-people/people/pontarelli.glb",
+      "glbSha256": "9fbb1d8eeca96d71e021c895e80faa240e04267b413f8fec2d1a8e49400d24b5"
+    },
+    "seated/pontarelli/room-225": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1728,
+      "sha256": "47466d41c88c5bbbcbf69f1ab3c0a1815e2c62f06b011206579dc77550937e8f",
+      "glb": "archive/legacy-people/people/pontarelli.glb",
+      "glbSha256": "9fbb1d8eeca96d71e021c895e80faa240e04267b413f8fec2d1a8e49400d24b5"
+    },
+    "seated/pontarelli/room-315": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1918,
+      "sha256": "51d1d3e8ac5f1a7e77119fe8485908f927a8173fef7df5ee5eabd6803ae1fe9a",
+      "glb": "archive/legacy-people/people/pontarelli.glb",
+      "glbSha256": "9fbb1d8eeca96d71e021c895e80faa240e04267b413f8fec2d1a8e49400d24b5"
+    },
+    "seated/pontarelli/room-45": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1852,
+      "sha256": "05b11d8c2dd6ceb7c70d81e8b363ca95aca91e3486032edb0dde8d0de4f8f362",
+      "glb": "archive/legacy-people/people/pontarelli.glb",
+      "glbSha256": "9fbb1d8eeca96d71e021c895e80faa240e04267b413f8fec2d1a8e49400d24b5"
+    },
+    "seated/saverio/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4201,
+      "sha256": "986be29da44a157a12524053f8ac72d3a2508a32abb759b94cac29adf2375fca",
+      "glb": "archive/legacy-people/people/saverio.glb",
+      "glbSha256": "e74acc9686c7282461abcae238dc11d76f4c55c79fcdd6a0142cb2e331dd51c7"
+    },
+    "seated/saverio/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5016,
+      "sha256": "7051cfb254b3cfda4b59dc93156ac175a5fd5b14d579bc5fccdb5c96128e5ddb",
+      "glb": "archive/legacy-people/people/saverio.glb",
+      "glbSha256": "e74acc9686c7282461abcae238dc11d76f4c55c79fcdd6a0142cb2e331dd51c7"
+    },
+    "seated/saverio/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4290,
+      "sha256": "12979ed792bbd5084864d43a9c1b39fb7a30c78f320292933429862d15fb3e13",
+      "glb": "archive/legacy-people/people/saverio.glb",
+      "glbSha256": "e74acc9686c7282461abcae238dc11d76f4c55c79fcdd6a0142cb2e331dd51c7"
+    },
+    "seated/saverio/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3873,
+      "sha256": "bc2b069f66dfdf4473509d7701975d2232f859248845c63c5a92ffd4e7a55705",
+      "glb": "archive/legacy-people/people/saverio.glb",
+      "glbSha256": "e74acc9686c7282461abcae238dc11d76f4c55c79fcdd6a0142cb2e331dd51c7"
+    },
+    "seated/saverio/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4900,
+      "sha256": "7b26548125c4e3d8644a9dbdf0b8ec95af10115f9b0b0008e3cdbee6f0b0c092",
+      "glb": "archive/legacy-people/people/saverio.glb",
+      "glbSha256": "e74acc9686c7282461abcae238dc11d76f4c55c79fcdd6a0142cb2e331dd51c7"
+    },
+    "seated/saverio/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4860,
+      "sha256": "c6a6ffecf064ec22abd5b9251a75505b1651c948e72b8fd67aaf809155abd0e2",
+      "glb": "archive/legacy-people/people/saverio.glb",
+      "glbSha256": "e74acc9686c7282461abcae238dc11d76f4c55c79fcdd6a0142cb2e331dd51c7"
+    },
+    "seated/saverio/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4274,
+      "sha256": "7742d64f3b9135338eac95f58d9cd89fcdc7523ed734df4a880aad440aaac35e",
+      "glb": "archive/legacy-people/people/saverio.glb",
+      "glbSha256": "e74acc9686c7282461abcae238dc11d76f4c55c79fcdd6a0142cb2e331dd51c7"
+    },
+    "seated/saverio/room-135": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1433,
+      "sha256": "93f23cffe23a02bc7b7618110b2a3f44894232c54bf2484fd6d77965c9c6e9ba",
+      "glb": "archive/legacy-people/people/saverio.glb",
+      "glbSha256": "e74acc9686c7282461abcae238dc11d76f4c55c79fcdd6a0142cb2e331dd51c7"
+    },
+    "seated/saverio/room-225": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1426,
+      "sha256": "68d1490cb6d075bfce71ea083871969e16c1009615fcaaa81b8924fb402dbc84",
+      "glb": "archive/legacy-people/people/saverio.glb",
+      "glbSha256": "e74acc9686c7282461abcae238dc11d76f4c55c79fcdd6a0142cb2e331dd51c7"
+    },
+    "seated/saverio/room-315": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1768,
+      "sha256": "e2f2377d2541c0ed095a6be6a136114af6924fec208a1f7ea929901b0405ce8d",
+      "glb": "archive/legacy-people/people/saverio.glb",
+      "glbSha256": "e74acc9686c7282461abcae238dc11d76f4c55c79fcdd6a0142cb2e331dd51c7"
+    },
+    "seated/saverio/room-45": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1741,
+      "sha256": "6849952cd8bf341485ef6586ebb7d3d7a52751de8da8c5c770d8900c3d3d7863",
+      "glb": "archive/legacy-people/people/saverio.glb",
+      "glbSha256": "e74acc9686c7282461abcae238dc11d76f4c55c79fcdd6a0142cb2e331dd51c7"
+    },
+    "seated/taha/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4202,
+      "sha256": "d606d50a0cd88cf289b983d4a1f0076155022ca6c149520f121d624e76f00dd4",
+      "glb": "archive/legacy-people/people/taha.glb",
+      "glbSha256": "14936a297b994cabc8565ea1580b8b8a6214286074ebfb14654ad228cf1aefe0"
+    },
+    "seated/taha/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4908,
+      "sha256": "60dee134183ee2fb7bfb2265ee323a0c0daef95df9b37571c6c3b68aa7036a27",
+      "glb": "archive/legacy-people/people/taha.glb",
+      "glbSha256": "14936a297b994cabc8565ea1580b8b8a6214286074ebfb14654ad228cf1aefe0"
+    },
+    "seated/taha/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4214,
+      "sha256": "7358a8c3f7d1b84d7c8e67a575dc9e0920e3922be5b82c44c2374f6df23f461f",
+      "glb": "archive/legacy-people/people/taha.glb",
+      "glbSha256": "14936a297b994cabc8565ea1580b8b8a6214286074ebfb14654ad228cf1aefe0"
+    },
+    "seated/taha/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3825,
+      "sha256": "720a251a65eec385bfbf95bb963a235b92b96b5584043fd4adb0db573f432386",
+      "glb": "archive/legacy-people/people/taha.glb",
+      "glbSha256": "14936a297b994cabc8565ea1580b8b8a6214286074ebfb14654ad228cf1aefe0"
+    },
+    "seated/taha/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4825,
+      "sha256": "dcd81e2c39deee493bbba378360b4f66ac635b9ee44de4d52e27b0be3f3395e1",
+      "glb": "archive/legacy-people/people/taha.glb",
+      "glbSha256": "14936a297b994cabc8565ea1580b8b8a6214286074ebfb14654ad228cf1aefe0"
+    },
+    "seated/taha/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4752,
+      "sha256": "cbfda9aac4695e2c8e895cf1dc966a510ab0cd2ed7eb33a30dcf440736b50cbf",
+      "glb": "archive/legacy-people/people/taha.glb",
+      "glbSha256": "14936a297b994cabc8565ea1580b8b8a6214286074ebfb14654ad228cf1aefe0"
+    },
+    "seated/taha/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4051,
+      "sha256": "4a8b7e8d0b43275082740d4061bf2212845312714043a5606e5aef482446a6aa",
+      "glb": "archive/legacy-people/people/taha.glb",
+      "glbSha256": "14936a297b994cabc8565ea1580b8b8a6214286074ebfb14654ad228cf1aefe0"
+    },
+    "seated/taha/room-135": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1486,
+      "sha256": "368dee49aaa2052d888fab7998b82e7c21bb99afcdeaef4eed46ca40a0b56858",
+      "glb": "archive/legacy-people/people/taha.glb",
+      "glbSha256": "14936a297b994cabc8565ea1580b8b8a6214286074ebfb14654ad228cf1aefe0"
+    },
+    "seated/taha/room-225": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1470,
+      "sha256": "ec2ed59639211d1ca830e5a94456b9e2784e2509e72662e100a57902345f6070",
+      "glb": "archive/legacy-people/people/taha.glb",
+      "glbSha256": "14936a297b994cabc8565ea1580b8b8a6214286074ebfb14654ad228cf1aefe0"
+    },
+    "seated/taha/room-315": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1675,
+      "sha256": "891768b9f97ef3a94bccd91db84de06cbbe2a64127e35f907b4d60910e602b3d",
+      "glb": "archive/legacy-people/people/taha.glb",
+      "glbSha256": "14936a297b994cabc8565ea1580b8b8a6214286074ebfb14654ad228cf1aefe0"
+    },
+    "seated/taha/room-45": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1611,
+      "sha256": "21417480cce4760a714983a98c04b6f74f3f857b6061af5d6e4ac5ba58639ea1",
+      "glb": "archive/legacy-people/people/taha.glb",
+      "glbSha256": "14936a297b994cabc8565ea1580b8b8a6214286074ebfb14654ad228cf1aefe0"
+    },
+    "seated/vladimiro/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5450,
+      "sha256": "e108622cdc6de3cedf040aebf4a9aae265446b379a699cc42f303b64413ab614",
+      "glb": "archive/legacy-people/people/vladimiro.glb",
+      "glbSha256": "5699c88256dec6b4c25b8eccf72ba9f5340e5e39d4277387999a96e9c37c2b8e"
+    },
+    "seated/vladimiro/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5009,
+      "sha256": "8c26e57cc0319a9db2e0f6bc97dc38af954f6886f2ddf5fca27ac1c68fb2aec0",
+      "glb": "archive/legacy-people/people/vladimiro.glb",
+      "glbSha256": "5699c88256dec6b4c25b8eccf72ba9f5340e5e39d4277387999a96e9c37c2b8e"
+    },
+    "seated/vladimiro/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4517,
+      "sha256": "8bd02cf078a3d562f71415336bf544125af46856dfd8abf7dc9a7c56d411f9e0",
+      "glb": "archive/legacy-people/people/vladimiro.glb",
+      "glbSha256": "5699c88256dec6b4c25b8eccf72ba9f5340e5e39d4277387999a96e9c37c2b8e"
+    },
+    "seated/vladimiro/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 6010,
+      "sha256": "d469880095e2e8ac0dc4faec7a6c5b48d3d4d2a26249a95d21f9fe2f53c85971",
+      "glb": "archive/legacy-people/people/vladimiro.glb",
+      "glbSha256": "5699c88256dec6b4c25b8eccf72ba9f5340e5e39d4277387999a96e9c37c2b8e"
+    },
+    "seated/vladimiro/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5068,
+      "sha256": "16693ea1c2615e6cc4d86a38acecdc0ae121c0d4017d470ea75796e301dc3b2d",
+      "glb": "archive/legacy-people/people/vladimiro.glb",
+      "glbSha256": "5699c88256dec6b4c25b8eccf72ba9f5340e5e39d4277387999a96e9c37c2b8e"
+    },
+    "seated/vladimiro/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4788,
+      "sha256": "e7c78447e204f0b84ac8d7310025615ab55cc8a045848fd111dc4a1242fac851",
+      "glb": "archive/legacy-people/people/vladimiro.glb",
+      "glbSha256": "5699c88256dec6b4c25b8eccf72ba9f5340e5e39d4277387999a96e9c37c2b8e"
+    },
+    "seated/vladimiro/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4745,
+      "sha256": "e9b748737f42728a70a0015bf5156186789815b51a676f2d7944b626cc1dfdfd",
+      "glb": "archive/legacy-people/people/vladimiro.glb",
+      "glbSha256": "5699c88256dec6b4c25b8eccf72ba9f5340e5e39d4277387999a96e9c37c2b8e"
+    },
+    "seated/vladimiro/room-135": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1611,
+      "sha256": "37ccca70eec4976b6eea16dfb975e910bcfcc651dbd99dc3bc843531707a6814",
+      "glb": "archive/legacy-people/people/vladimiro.glb",
+      "glbSha256": "5699c88256dec6b4c25b8eccf72ba9f5340e5e39d4277387999a96e9c37c2b8e"
+    },
+    "seated/vladimiro/room-225": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1593,
+      "sha256": "85a32ae6b9f7202ff36e6ffc6f3575389f5a28a8f1a2f37357e811b6ac72d132",
+      "glb": "archive/legacy-people/people/vladimiro.glb",
+      "glbSha256": "5699c88256dec6b4c25b8eccf72ba9f5340e5e39d4277387999a96e9c37c2b8e"
+    },
+    "seated/vladimiro/room-315": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1634,
+      "sha256": "cc155e37946618b4aec5fc37ffc0fd712b314381af694e8a0bcc916883e3e701",
+      "glb": "archive/legacy-people/people/vladimiro.glb",
+      "glbSha256": "5699c88256dec6b4c25b8eccf72ba9f5340e5e39d4277387999a96e9c37c2b8e"
+    },
+    "seated/vladimiro/room-45": {
+      "class": "room",
+      "width": 138,
+      "height": 180,
+      "bytes": 1582,
+      "sha256": "c642a6a90d34aa0ab405e9337e24e4fa7daf050862d73bb4551168db5aa67bfb",
+      "glb": "archive/legacy-people/people/vladimiro.glb",
+      "glbSha256": "5699c88256dec6b4c25b8eccf72ba9f5340e5e39d4277387999a96e9c37c2b8e"
+    },
+    "standing/andrea-mug/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4282,
+      "sha256": "a986e00643ddf56442a928088182d2283831c98a34b963e72d2858bea8f7a35b",
+      "glb": "archive/legacy-people/standing/andrea-mug.glb",
+      "glbSha256": "9fc05cc828a379a39820d1c4755f010066010a9b696781bff9b8e8c5468a6869"
+    },
+    "standing/andrea-mug/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4897,
+      "sha256": "e1fc60cff8d2a507150c024fb7f23e09a3043c44cbf01bb814179d9827ba2fbc",
+      "glb": "archive/legacy-people/standing/andrea-mug.glb",
+      "glbSha256": "9fc05cc828a379a39820d1c4755f010066010a9b696781bff9b8e8c5468a6869"
+    },
+    "standing/andrea-mug/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4272,
+      "sha256": "d06bfbfc49f8947e1b546996c6f814f0ba74edaa2dd5adfcd8e57016581e7cb4",
+      "glb": "archive/legacy-people/standing/andrea-mug.glb",
+      "glbSha256": "9fc05cc828a379a39820d1c4755f010066010a9b696781bff9b8e8c5468a6869"
+    },
+    "standing/andrea-mug/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3816,
+      "sha256": "aabc318fdfc0deb6e6e01ae4d700771d10466a93f6f6e4de9375aed20e4694e2",
+      "glb": "archive/legacy-people/standing/andrea-mug.glb",
+      "glbSha256": "9fc05cc828a379a39820d1c4755f010066010a9b696781bff9b8e8c5468a6869"
+    },
+    "standing/andrea-mug/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4597,
+      "sha256": "76d140868c6627242f2d5b9786127e2f83156b62d7e6a75db28d7a6dc4cc82fa",
+      "glb": "archive/legacy-people/standing/andrea-mug.glb",
+      "glbSha256": "9fc05cc828a379a39820d1c4755f010066010a9b696781bff9b8e8c5468a6869"
+    },
+    "standing/andrea-mug/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4385,
+      "sha256": "f9b22e853a6fe303d050386f9c1e353f4a6b832a53d11a4d2b26adcca0467d16",
+      "glb": "archive/legacy-people/standing/andrea-mug.glb",
+      "glbSha256": "9fc05cc828a379a39820d1c4755f010066010a9b696781bff9b8e8c5468a6869"
+    },
+    "standing/andrea-mug/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3986,
+      "sha256": "fca1d3d1d45217dbed201a055f61d1412e4b45b1ce66db75f81b7ee5b0636d8e",
+      "glb": "archive/legacy-people/standing/andrea-mug.glb",
+      "glbSha256": "9fc05cc828a379a39820d1c4755f010066010a9b696781bff9b8e8c5468a6869"
+    },
+    "standing/andrea-mug/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1516,
+      "sha256": "a462d1479488a28af2e65aaa712f0ea9cd7fb2f7dcb9bdc36f7737589290fdf8",
+      "glb": "archive/legacy-people/standing/andrea-mug.glb",
+      "glbSha256": "9fc05cc828a379a39820d1c4755f010066010a9b696781bff9b8e8c5468a6869"
+    },
+    "standing/andrea-mug/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1482,
+      "sha256": "dae6c171d8c370c3ccdc6037f41a86c8644e34bab3e432888b42d404b7a0aafe",
+      "glb": "archive/legacy-people/standing/andrea-mug.glb",
+      "glbSha256": "9fc05cc828a379a39820d1c4755f010066010a9b696781bff9b8e8c5468a6869"
+    },
+    "standing/andrea-mug/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1750,
+      "sha256": "a19b5b4c97839fc42751d7a1cb2eaa1fc8eee81a7782f6652f17ac1d0beb7738",
+      "glb": "archive/legacy-people/standing/andrea-mug.glb",
+      "glbSha256": "9fc05cc828a379a39820d1c4755f010066010a9b696781bff9b8e8c5468a6869"
+    },
+    "standing/andrea-mug/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1704,
+      "sha256": "c10ab898356b07008eb80728dd96fa506c2cfea01354bb91af9728781f82ffae",
+      "glb": "archive/legacy-people/standing/andrea-mug.glb",
+      "glbSha256": "9fc05cc828a379a39820d1c4755f010066010a9b696781bff9b8e8c5468a6869"
+    },
+    "standing/andrea/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4288,
+      "sha256": "18cd53c9cadea6ff99e29fe71fc70bb82784657389b22b31c7aa52c7b3e645ba",
+      "glb": "archive/legacy-people/standing/andrea.glb",
+      "glbSha256": "ccba03e9d7f4fe224828a16fb4333f74f612285f83b357a284a95eb8c91e97e4"
+    },
+    "standing/andrea/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4935,
+      "sha256": "1d397d5ab684e04ff39e1c9a7c0ef1a6b711a1c772c3c2876f23c695de3cec2e",
+      "glb": "archive/legacy-people/standing/andrea.glb",
+      "glbSha256": "ccba03e9d7f4fe224828a16fb4333f74f612285f83b357a284a95eb8c91e97e4"
+    },
+    "standing/andrea/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4112,
+      "sha256": "3c91af59a97a34606ae0be953d49fcd6a69725fb67b4be4696cdd3213bd0ea4d",
+      "glb": "archive/legacy-people/standing/andrea.glb",
+      "glbSha256": "ccba03e9d7f4fe224828a16fb4333f74f612285f83b357a284a95eb8c91e97e4"
+    },
+    "standing/andrea/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3796,
+      "sha256": "ebbf7b6ffdc7dd788f6201ff3902b91320dec2951b83f85114759d41c91851cb",
+      "glb": "archive/legacy-people/standing/andrea.glb",
+      "glbSha256": "ccba03e9d7f4fe224828a16fb4333f74f612285f83b357a284a95eb8c91e97e4"
+    },
+    "standing/andrea/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4563,
+      "sha256": "538bd16479e08fc917d5a2f2529c6d96ccc7078aec89470d1ef107e5e178f257",
+      "glb": "archive/legacy-people/standing/andrea.glb",
+      "glbSha256": "ccba03e9d7f4fe224828a16fb4333f74f612285f83b357a284a95eb8c91e97e4"
+    },
+    "standing/andrea/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4343,
+      "sha256": "1bd5d5bdbd8a36a9246435ec69fb8d7beecf1f5fd09ff2cc386556e84fa4ef7e",
+      "glb": "archive/legacy-people/standing/andrea.glb",
+      "glbSha256": "ccba03e9d7f4fe224828a16fb4333f74f612285f83b357a284a95eb8c91e97e4"
+    },
+    "standing/andrea/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3842,
+      "sha256": "ac7a2f549b3b2c67acf99eb9cb7a99a16053a9591fa9c6d1208f9b6970b73dab",
+      "glb": "archive/legacy-people/standing/andrea.glb",
+      "glbSha256": "ccba03e9d7f4fe224828a16fb4333f74f612285f83b357a284a95eb8c91e97e4"
+    },
+    "standing/andrea/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1461,
+      "sha256": "595ead71fe41b938ea91595669bc3cff055f75ad0d08b70ecf8b777581cfbcda",
+      "glb": "archive/legacy-people/standing/andrea.glb",
+      "glbSha256": "ccba03e9d7f4fe224828a16fb4333f74f612285f83b357a284a95eb8c91e97e4"
+    },
+    "standing/andrea/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1457,
+      "sha256": "c9ae59b84ad2a447a286fe5f7e79442c7bd2dc22600d7571d5e6d0b20808fa73",
+      "glb": "archive/legacy-people/standing/andrea.glb",
+      "glbSha256": "ccba03e9d7f4fe224828a16fb4333f74f612285f83b357a284a95eb8c91e97e4"
+    },
+    "standing/andrea/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1737,
+      "sha256": "e3dfbcfb4f264aabf5b495a19870aa585958bcffc897cf09bfa6d033e7bc3062",
+      "glb": "archive/legacy-people/standing/andrea.glb",
+      "glbSha256": "ccba03e9d7f4fe224828a16fb4333f74f612285f83b357a284a95eb8c91e97e4"
+    },
+    "standing/andrea/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1655,
+      "sha256": "15604adf0c767aa219ca74904fc6e502a9d8b75404acad7df9025a7aa44d9e98",
+      "glb": "archive/legacy-people/standing/andrea.glb",
+      "glbSha256": "ccba03e9d7f4fe224828a16fb4333f74f612285f83b357a284a95eb8c91e97e4"
+    },
+    "standing/chiara-mug/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4838,
+      "sha256": "d6e064033bd11bfee5643feaa473844cc4c52548d3b5b89980e5158c38962c27",
+      "glb": "archive/legacy-people/standing/chiara-mug.glb",
+      "glbSha256": "6fe85fa6b9a93c971c4eb5eb669c6b27a8f8cdf8864fbcc7b732fa36b0c009d0"
+    },
+    "standing/chiara-mug/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5779,
+      "sha256": "aeb559afd9d40c64a78972105a4dadae4708f10d9e7be000fe9d7e966a90c53e",
+      "glb": "archive/legacy-people/standing/chiara-mug.glb",
+      "glbSha256": "6fe85fa6b9a93c971c4eb5eb669c6b27a8f8cdf8864fbcc7b732fa36b0c009d0"
+    },
+    "standing/chiara-mug/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5084,
+      "sha256": "b2326f332b7a2f4d11b876cb2db2001986810bce397cfca58b6307d47afae688",
+      "glb": "archive/legacy-people/standing/chiara-mug.glb",
+      "glbSha256": "6fe85fa6b9a93c971c4eb5eb669c6b27a8f8cdf8864fbcc7b732fa36b0c009d0"
+    },
+    "standing/chiara-mug/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4096,
+      "sha256": "eb41f8ab5f09450297b182cb9fffe01b7bdaac1285803a8f0bc1a4adc644da8d",
+      "glb": "archive/legacy-people/standing/chiara-mug.glb",
+      "glbSha256": "6fe85fa6b9a93c971c4eb5eb669c6b27a8f8cdf8864fbcc7b732fa36b0c009d0"
+    },
+    "standing/chiara-mug/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4954,
+      "sha256": "7efd65ce9e430021a87c4f254a687360fadd441993a4b856fdea9687445974fa",
+      "glb": "archive/legacy-people/standing/chiara-mug.glb",
+      "glbSha256": "6fe85fa6b9a93c971c4eb5eb669c6b27a8f8cdf8864fbcc7b732fa36b0c009d0"
+    },
+    "standing/chiara-mug/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4829,
+      "sha256": "21fb96bfd86f36c967ab884b4d543ae42730da3931e6246ec1f5d0183fad2b4f",
+      "glb": "archive/legacy-people/standing/chiara-mug.glb",
+      "glbSha256": "6fe85fa6b9a93c971c4eb5eb669c6b27a8f8cdf8864fbcc7b732fa36b0c009d0"
+    },
+    "standing/chiara-mug/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4363,
+      "sha256": "83a519865401ef733d0b08b71a944a1a2159295ed2cd7b4055337ee55861b205",
+      "glb": "archive/legacy-people/standing/chiara-mug.glb",
+      "glbSha256": "6fe85fa6b9a93c971c4eb5eb669c6b27a8f8cdf8864fbcc7b732fa36b0c009d0"
+    },
+    "standing/chiara-mug/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1591,
+      "sha256": "5826b034efe0eab9d50dc758705be8e8dfef9266d72fc636af1a38a52c80a1d8",
+      "glb": "archive/legacy-people/standing/chiara-mug.glb",
+      "glbSha256": "6fe85fa6b9a93c971c4eb5eb669c6b27a8f8cdf8864fbcc7b732fa36b0c009d0"
+    },
+    "standing/chiara-mug/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1628,
+      "sha256": "c39f2a90a2f1306a7e368e7523712553c85db4345396e30423485ebc2973020e",
+      "glb": "archive/legacy-people/standing/chiara-mug.glb",
+      "glbSha256": "6fe85fa6b9a93c971c4eb5eb669c6b27a8f8cdf8864fbcc7b732fa36b0c009d0"
+    },
+    "standing/chiara-mug/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1864,
+      "sha256": "742148e86373e1758fc4a565874678b02d2421e7fe941d5e24a79d19847586d1",
+      "glb": "archive/legacy-people/standing/chiara-mug.glb",
+      "glbSha256": "6fe85fa6b9a93c971c4eb5eb669c6b27a8f8cdf8864fbcc7b732fa36b0c009d0"
+    },
+    "standing/chiara-mug/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1853,
+      "sha256": "7a642b31f3026b2fca7bd033e9e31fb50c997705eaf0f6fdf4292f72b42efad9",
+      "glb": "archive/legacy-people/standing/chiara-mug.glb",
+      "glbSha256": "6fe85fa6b9a93c971c4eb5eb669c6b27a8f8cdf8864fbcc7b732fa36b0c009d0"
+    },
+    "standing/chiara/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4857,
+      "sha256": "93593f964f04adfed180b50beedec8271f1d625264ff8a2e77709b0cd5fb45bb",
+      "glb": "archive/legacy-people/standing/chiara.glb",
+      "glbSha256": "01e3e5570ad90c6370877882d72e546ca52efdb18d5b2e6ebc6228f36c0404cc"
+    },
+    "standing/chiara/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5777,
+      "sha256": "59d740e743484417fbdb8865bc971b13aa3c02e988352801b538764a9bef924d",
+      "glb": "archive/legacy-people/standing/chiara.glb",
+      "glbSha256": "01e3e5570ad90c6370877882d72e546ca52efdb18d5b2e6ebc6228f36c0404cc"
+    },
+    "standing/chiara/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5012,
+      "sha256": "4b5a66bfd7a8f44d145409cc9a3f85df7951e7a8014e474b68e2c97e9566973f",
+      "glb": "archive/legacy-people/standing/chiara.glb",
+      "glbSha256": "01e3e5570ad90c6370877882d72e546ca52efdb18d5b2e6ebc6228f36c0404cc"
+    },
+    "standing/chiara/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3983,
+      "sha256": "67b332aae56731af9d2239c09ff97fae5db468ac4824426f0545b50d0e72f295",
+      "glb": "archive/legacy-people/standing/chiara.glb",
+      "glbSha256": "01e3e5570ad90c6370877882d72e546ca52efdb18d5b2e6ebc6228f36c0404cc"
+    },
+    "standing/chiara/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4875,
+      "sha256": "48ac0c349a87515672d21ee0014204cb4598c97748a2bd2552526a4289cb7e4b",
+      "glb": "archive/legacy-people/standing/chiara.glb",
+      "glbSha256": "01e3e5570ad90c6370877882d72e546ca52efdb18d5b2e6ebc6228f36c0404cc"
+    },
+    "standing/chiara/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4857,
+      "sha256": "3009b7c298dcfcab0a5e497bcf96477e0696409398441c3adf7266af321a5c6b",
+      "glb": "archive/legacy-people/standing/chiara.glb",
+      "glbSha256": "01e3e5570ad90c6370877882d72e546ca52efdb18d5b2e6ebc6228f36c0404cc"
+    },
+    "standing/chiara/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4269,
+      "sha256": "fe2baada762d24cd3144dc2ac79814532294addabb16136a6d709da0b8840f86",
+      "glb": "archive/legacy-people/standing/chiara.glb",
+      "glbSha256": "01e3e5570ad90c6370877882d72e546ca52efdb18d5b2e6ebc6228f36c0404cc"
+    },
+    "standing/chiara/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1569,
+      "sha256": "49361d160b3b397fa69b5fea0d6a9cd7dc67069e50b6575712b8e58196c6b67d",
+      "glb": "archive/legacy-people/standing/chiara.glb",
+      "glbSha256": "01e3e5570ad90c6370877882d72e546ca52efdb18d5b2e6ebc6228f36c0404cc"
+    },
+    "standing/chiara/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1573,
+      "sha256": "8087b52c8dd2f1d53167b0ab69dc7130dce4aa4c2a14943726cc27614022e428",
+      "glb": "archive/legacy-people/standing/chiara.glb",
+      "glbSha256": "01e3e5570ad90c6370877882d72e546ca52efdb18d5b2e6ebc6228f36c0404cc"
+    },
+    "standing/chiara/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1888,
+      "sha256": "bb74037c4b2b83d4585a286c7e4c424deb01e2eb5404226e1f238efd5a614fa3",
+      "glb": "archive/legacy-people/standing/chiara.glb",
+      "glbSha256": "01e3e5570ad90c6370877882d72e546ca52efdb18d5b2e6ebc6228f36c0404cc"
+    },
+    "standing/chiara/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1882,
+      "sha256": "205ac22ddd8158756d5d40ab0d11cdba1d77a75baa595c03c0305990d6e58d2d",
+      "glb": "archive/legacy-people/standing/chiara.glb",
+      "glbSha256": "01e3e5570ad90c6370877882d72e546ca52efdb18d5b2e6ebc6228f36c0404cc"
+    },
+    "standing/ciz/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4406,
+      "sha256": "bcf5bb37d7a0eda541f59945fbcc46dcbbf7efbf72fffbaa56396dc10b10cc30",
+      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
+    },
+    "standing/ciz/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4856,
+      "sha256": "63cece24253d8f4731e246b4a5fe9a9c6bc0b6a02a1b7e60ea6146aaa2539216",
+      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
+    },
+    "standing/ciz/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4016,
+      "sha256": "37b1fdcc13a7a4d281ce4b5155f716c652bc56034023fdeae710017749f5ab93",
+      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
+    },
+    "standing/ciz/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3988,
+      "sha256": "715c541a03dc44332be4c4fbe9eefd46dfddeb15001470767b04f030e5906c39",
+      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
+    },
+    "standing/ciz/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4592,
+      "sha256": "9561fab4405d3dafa058b6093effd5725813e239f99831edd26a8298676728ef",
+      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
+    },
+    "standing/ciz/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4212,
+      "sha256": "a93119c87d2e075f163cb733ba7b91a32a22b63804beb817c94b9a48358b3163",
+      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
+    },
+    "standing/ciz/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3789,
+      "sha256": "37f74ec78795f2cb7ae2a616f37a2d1ef57526a09ebbb19aef2077c316044d20",
+      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
+    },
+    "standing/ciz/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1621,
+      "sha256": "d517e882bd6ea3c42b1b875fa21a5ee09e0af6feb47389c1a42248828798323f",
+      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
+    },
+    "standing/ciz/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1632,
+      "sha256": "3205c0823e157693821b08ac5019ffb4c14beb16c11cfc9ac3f549e2c2ba9c9f",
+      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
+    },
+    "standing/ciz/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1866,
+      "sha256": "edc5c75f3dc8f619ec37167db29ea194cfc6245c9c6ca74c7c6776982f648143",
+      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
+    },
+    "standing/ciz/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1842,
+      "sha256": "d20ff76106cd905e299d6b4c980484f2b851aa5e40ecc973d4c4ffba3c25989b",
+      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
+    },
+    "standing/desensi-point/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5130,
+      "sha256": "6e2772902a091821a0161528f2e2db8e27fdbfdae31cddefc63847571d763832",
+      "glb": "archive/legacy-people/standing/desensi-point.glb",
+      "glbSha256": "26cd4ee97dcddcc731f539fd8d1fbb8743fb2819f35f6c25b84227661c7650f4"
+    },
+    "standing/desensi-point/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5897,
+      "sha256": "7f65c2a78f0b4d63801e4a337e562b1ede092b0083b451734a9a048e2ee9a13c",
+      "glb": "archive/legacy-people/standing/desensi-point.glb",
+      "glbSha256": "26cd4ee97dcddcc731f539fd8d1fbb8743fb2819f35f6c25b84227661c7650f4"
+    },
+    "standing/desensi-point/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4260,
+      "sha256": "6a1feb88ed3a42c44f60f63b6fe2136eb6fbdf45e25b4c4083b84eff67adb8f3",
+      "glb": "archive/legacy-people/standing/desensi-point.glb",
+      "glbSha256": "26cd4ee97dcddcc731f539fd8d1fbb8743fb2819f35f6c25b84227661c7650f4"
+    },
+    "standing/desensi-point/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4282,
+      "sha256": "9321c8f49d52d4989e326d7a4431d5b4ec06f93520ffa35826c73bcf62fc19dc",
+      "glb": "archive/legacy-people/standing/desensi-point.glb",
+      "glbSha256": "26cd4ee97dcddcc731f539fd8d1fbb8743fb2819f35f6c25b84227661c7650f4"
+    },
+    "standing/desensi-point/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5463,
+      "sha256": "a5ac0b9ed7b5abd9eb0c98968ed498a53e7a820d0952d5d647d873075b3bab2b",
+      "glb": "archive/legacy-people/standing/desensi-point.glb",
+      "glbSha256": "26cd4ee97dcddcc731f539fd8d1fbb8743fb2819f35f6c25b84227661c7650f4"
+    },
+    "standing/desensi-point/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4937,
+      "sha256": "606b2f0a7bd5af323b962944f3a84cc38d68970d66dae7e14e06130c4daf0d68",
+      "glb": "archive/legacy-people/standing/desensi-point.glb",
+      "glbSha256": "26cd4ee97dcddcc731f539fd8d1fbb8743fb2819f35f6c25b84227661c7650f4"
+    },
+    "standing/desensi-point/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3972,
+      "sha256": "0d02b0281cb0f497d0bc7a0c9cf2168c53630360b383625bbc77bb131947bbd1",
+      "glb": "archive/legacy-people/standing/desensi-point.glb",
+      "glbSha256": "26cd4ee97dcddcc731f539fd8d1fbb8743fb2819f35f6c25b84227661c7650f4"
+    },
+    "standing/desensi-point/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1755,
+      "sha256": "70c56aa8c9cf78d49d684a97c3a3fa19c8f2c65fb949ecc128a72c5fb844cbcb",
+      "glb": "archive/legacy-people/standing/desensi-point.glb",
+      "glbSha256": "26cd4ee97dcddcc731f539fd8d1fbb8743fb2819f35f6c25b84227661c7650f4"
+    },
+    "standing/desensi-point/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1602,
+      "sha256": "7f11c73728995d6f0c06c4795bb01bb13e5b333b4974f24f4017b5e3fc5d5213",
+      "glb": "archive/legacy-people/standing/desensi-point.glb",
+      "glbSha256": "26cd4ee97dcddcc731f539fd8d1fbb8743fb2819f35f6c25b84227661c7650f4"
+    },
+    "standing/desensi-point/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 2061,
+      "sha256": "743318bad926e618890bb606e84a72d72e993bf423869993bba038fbd8427309",
+      "glb": "archive/legacy-people/standing/desensi-point.glb",
+      "glbSha256": "26cd4ee97dcddcc731f539fd8d1fbb8743fb2819f35f6c25b84227661c7650f4"
+    },
+    "standing/desensi-point/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1830,
+      "sha256": "9e7b1f5e5d95499a2ef2f0be06455c4c8b7a4ca6c409435a40c629a9870a5f6d",
+      "glb": "archive/legacy-people/standing/desensi-point.glb",
+      "glbSha256": "26cd4ee97dcddcc731f539fd8d1fbb8743fb2819f35f6c25b84227661c7650f4"
+    },
+    "standing/desensi/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4397,
+      "sha256": "d171edada6284df0072f1b54f2dcf1584ed18fb30d6e58b493d57b159af4c5da",
+      "glb": "archive/legacy-people/standing/desensi.glb",
+      "glbSha256": "36b442a2bcdfa7ac8fb3444e1ac33a7d3a4d0620f13a6f2268b3bde717fe3621"
+    },
+    "standing/desensi/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5214,
+      "sha256": "037248723b138bb8ed6460d91427232e28a9a8ec4d89baa6c78dcf7e4c220c2c",
+      "glb": "archive/legacy-people/standing/desensi.glb",
+      "glbSha256": "36b442a2bcdfa7ac8fb3444e1ac33a7d3a4d0620f13a6f2268b3bde717fe3621"
+    },
+    "standing/desensi/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4022,
+      "sha256": "de2099110579fa394ba14e9d385f4d196ad803b96524f015841987be0265fb3c",
+      "glb": "archive/legacy-people/standing/desensi.glb",
+      "glbSha256": "36b442a2bcdfa7ac8fb3444e1ac33a7d3a4d0620f13a6f2268b3bde717fe3621"
+    },
+    "standing/desensi/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3721,
+      "sha256": "13bfd329356d0d6c62119872c2af11f78ac23a8aed645fb7533cb9915c980ea0",
+      "glb": "archive/legacy-people/standing/desensi.glb",
+      "glbSha256": "36b442a2bcdfa7ac8fb3444e1ac33a7d3a4d0620f13a6f2268b3bde717fe3621"
+    },
+    "standing/desensi/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4908,
+      "sha256": "fc5c23a34bdd3a61f8abd7f1aa8e4c0997b589756f17dde77504c83958c1ad39",
+      "glb": "archive/legacy-people/standing/desensi.glb",
+      "glbSha256": "36b442a2bcdfa7ac8fb3444e1ac33a7d3a4d0620f13a6f2268b3bde717fe3621"
+    },
+    "standing/desensi/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4530,
+      "sha256": "08521b9b4a444577ee9804278892f03a17cc85c79b2b801d339c65a83e8ff911",
+      "glb": "archive/legacy-people/standing/desensi.glb",
+      "glbSha256": "36b442a2bcdfa7ac8fb3444e1ac33a7d3a4d0620f13a6f2268b3bde717fe3621"
+    },
+    "standing/desensi/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3635,
+      "sha256": "1eaf4bb0ce8030abdaaaf03980d7f1f2c35d8b03f446d48b1640a4a81d389860",
+      "glb": "archive/legacy-people/standing/desensi.glb",
+      "glbSha256": "36b442a2bcdfa7ac8fb3444e1ac33a7d3a4d0620f13a6f2268b3bde717fe3621"
+    },
+    "standing/desensi/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1632,
+      "sha256": "a38c6838ba79712cd7d2e98dc86460880dea4ff22cc65dba6fb1557f938f489a",
+      "glb": "archive/legacy-people/standing/desensi.glb",
+      "glbSha256": "36b442a2bcdfa7ac8fb3444e1ac33a7d3a4d0620f13a6f2268b3bde717fe3621"
+    },
+    "standing/desensi/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1664,
+      "sha256": "0d2668057c31e8d330a4aac3717cc1edb69515a157099ff95a6ed27d999ae2ee",
+      "glb": "archive/legacy-people/standing/desensi.glb",
+      "glbSha256": "36b442a2bcdfa7ac8fb3444e1ac33a7d3a4d0620f13a6f2268b3bde717fe3621"
+    },
+    "standing/desensi/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1878,
+      "sha256": "398d8d5a5d53c339ea81110d14ebe3d313ededdf4802952cf12f5eb862d4676a",
+      "glb": "archive/legacy-people/standing/desensi.glb",
+      "glbSha256": "36b442a2bcdfa7ac8fb3444e1ac33a7d3a4d0620f13a6f2268b3bde717fe3621"
+    },
+    "standing/desensi/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1852,
+      "sha256": "24b8c14b7ae28c09a5650ac9ef3b2ea6223138d791d78ff9fae526ad40fc29af",
+      "glb": "archive/legacy-people/standing/desensi.glb",
+      "glbSha256": "36b442a2bcdfa7ac8fb3444e1ac33a7d3a4d0620f13a6f2268b3bde717fe3621"
+    },
+    "standing/elia-mug/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4434,
+      "sha256": "797c08047699928cce72cb8cd814faff206f6a3e6634d7e399ff72b5f6c08358",
+      "glb": "archive/legacy-people/standing/elia-mug.glb",
+      "glbSha256": "6df3c77fe787698891057f2fc3c44c4def76da9490384139da5052c2416bf207"
+    },
+    "standing/elia-mug/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4966,
+      "sha256": "ad44e6e9d83f78f9e9a25777d3be4c3b4c1cf1f681aadd5f644bd3f966034c57",
+      "glb": "archive/legacy-people/standing/elia-mug.glb",
+      "glbSha256": "6df3c77fe787698891057f2fc3c44c4def76da9490384139da5052c2416bf207"
+    },
+    "standing/elia-mug/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 3998,
+      "sha256": "e1ca959e6878db32387c9f7aaa344c29fefacd0ad976f585bd1318ba4dc364eb",
+      "glb": "archive/legacy-people/standing/elia-mug.glb",
+      "glbSha256": "6df3c77fe787698891057f2fc3c44c4def76da9490384139da5052c2416bf207"
+    },
+    "standing/elia-mug/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4069,
+      "sha256": "bac9351322858ba648af61f2b9daa9a57f97851606e2f732c119ebbb5bf2749b",
+      "glb": "archive/legacy-people/standing/elia-mug.glb",
+      "glbSha256": "6df3c77fe787698891057f2fc3c44c4def76da9490384139da5052c2416bf207"
+    },
+    "standing/elia-mug/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4547,
+      "sha256": "cdfc281aa95b8b9af1396c55f7c3fd1b77c7355498f0b18db4e9e24f995b2411",
+      "glb": "archive/legacy-people/standing/elia-mug.glb",
+      "glbSha256": "6df3c77fe787698891057f2fc3c44c4def76da9490384139da5052c2416bf207"
+    },
+    "standing/elia-mug/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4198,
+      "sha256": "a26a8a98659e0eb5d369e844094ab9ad9731129e4d911db9dad7726960ae9ccd",
+      "glb": "archive/legacy-people/standing/elia-mug.glb",
+      "glbSha256": "6df3c77fe787698891057f2fc3c44c4def76da9490384139da5052c2416bf207"
+    },
+    "standing/elia-mug/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3709,
+      "sha256": "d57685b6266ac2b05ff5eb1be91bfcea34b02f5a8962e115687e3e903226a45b",
+      "glb": "archive/legacy-people/standing/elia-mug.glb",
+      "glbSha256": "6df3c77fe787698891057f2fc3c44c4def76da9490384139da5052c2416bf207"
+    },
+    "standing/elia-mug/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1513,
+      "sha256": "c1f8df53bd651c0fa1debcb50c9baf4e777f3762098c81bdade8f383fb590704",
+      "glb": "archive/legacy-people/standing/elia-mug.glb",
+      "glbSha256": "6df3c77fe787698891057f2fc3c44c4def76da9490384139da5052c2416bf207"
+    },
+    "standing/elia-mug/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1534,
+      "sha256": "c672bdb65f115a28e01fb867752c27c345eecb853f83c0954d0546a9465a5626",
+      "glb": "archive/legacy-people/standing/elia-mug.glb",
+      "glbSha256": "6df3c77fe787698891057f2fc3c44c4def76da9490384139da5052c2416bf207"
+    },
+    "standing/elia-mug/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1774,
+      "sha256": "ea4fbb8dc65fd8017569f4c7aaf9d9febc365b26af1fa33f86cac09192ef4d2e",
+      "glb": "archive/legacy-people/standing/elia-mug.glb",
+      "glbSha256": "6df3c77fe787698891057f2fc3c44c4def76da9490384139da5052c2416bf207"
+    },
+    "standing/elia-mug/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1723,
+      "sha256": "b6d578f5058e81281c27d8f74a25db87eea9d72fd72ca3847506731e111e369b",
+      "glb": "archive/legacy-people/standing/elia-mug.glb",
+      "glbSha256": "6df3c77fe787698891057f2fc3c44c4def76da9490384139da5052c2416bf207"
+    },
+    "standing/elia/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4454,
+      "sha256": "98f8fe61548001868d908f06817214ce26ea532258d195e83eadc47aa125d802",
+      "glb": "archive/legacy-people/standing/elia.glb",
+      "glbSha256": "8bff392430d84dbb0e445a0c3c68315cc92b1b29f6568d8db16a4d26441ead26"
+    },
+    "standing/elia/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5013,
+      "sha256": "db4ccb134fa2d573811f928e97c855e4e912ad351f2ae00183a5f3ccb8bd762a",
+      "glb": "archive/legacy-people/standing/elia.glb",
+      "glbSha256": "8bff392430d84dbb0e445a0c3c68315cc92b1b29f6568d8db16a4d26441ead26"
+    },
+    "standing/elia/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 3886,
+      "sha256": "614e70f6ffa5e59d933ac17aa42159b60bd6b0d08f77b43a4100bf2a7b728f7c",
+      "glb": "archive/legacy-people/standing/elia.glb",
+      "glbSha256": "8bff392430d84dbb0e445a0c3c68315cc92b1b29f6568d8db16a4d26441ead26"
+    },
+    "standing/elia/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4069,
+      "sha256": "bac9351322858ba648af61f2b9daa9a57f97851606e2f732c119ebbb5bf2749b",
+      "glb": "archive/legacy-people/standing/elia.glb",
+      "glbSha256": "8bff392430d84dbb0e445a0c3c68315cc92b1b29f6568d8db16a4d26441ead26"
+    },
+    "standing/elia/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4547,
+      "sha256": "cdfc281aa95b8b9af1396c55f7c3fd1b77c7355498f0b18db4e9e24f995b2411",
+      "glb": "archive/legacy-people/standing/elia.glb",
+      "glbSha256": "8bff392430d84dbb0e445a0c3c68315cc92b1b29f6568d8db16a4d26441ead26"
+    },
+    "standing/elia/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4186,
+      "sha256": "f9c2fd2454adc32762f85c56e61909abbf997d802cb314507f127ef83052fdcc",
+      "glb": "archive/legacy-people/standing/elia.glb",
+      "glbSha256": "8bff392430d84dbb0e445a0c3c68315cc92b1b29f6568d8db16a4d26441ead26"
+    },
+    "standing/elia/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3638,
+      "sha256": "1b426334409d06af13c828e89750279dee51662f948816670492a1d6334b4963",
+      "glb": "archive/legacy-people/standing/elia.glb",
+      "glbSha256": "8bff392430d84dbb0e445a0c3c68315cc92b1b29f6568d8db16a4d26441ead26"
+    },
+    "standing/elia/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1466,
+      "sha256": "8fed050aeb7036c77eb3843c96a3078016245477ced6e9593d6b1eb6b6e1cc65",
+      "glb": "archive/legacy-people/standing/elia.glb",
+      "glbSha256": "8bff392430d84dbb0e445a0c3c68315cc92b1b29f6568d8db16a4d26441ead26"
+    },
+    "standing/elia/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1473,
+      "sha256": "963350dedd1e8b932aa033b2695685c503fe12889dc093c45df9a7467308ec3f",
+      "glb": "archive/legacy-people/standing/elia.glb",
+      "glbSha256": "8bff392430d84dbb0e445a0c3c68315cc92b1b29f6568d8db16a4d26441ead26"
+    },
+    "standing/elia/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1665,
+      "sha256": "81d2cf391f7c1528c7e42953035f21aeecab6703eaf3b418a158fb5e9de4e1bc",
+      "glb": "archive/legacy-people/standing/elia.glb",
+      "glbSha256": "8bff392430d84dbb0e445a0c3c68315cc92b1b29f6568d8db16a4d26441ead26"
+    },
+    "standing/elia/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1598,
+      "sha256": "aad527b2741a879024c439971e81fdec7e6193d67a08d6d05669c4f69f74f8c1",
+      "glb": "archive/legacy-people/standing/elia.glb",
+      "glbSha256": "8bff392430d84dbb0e445a0c3c68315cc92b1b29f6568d8db16a4d26441ead26"
+    },
+    "standing/guest/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 3895,
+      "sha256": "df6d815423a0c306df5be260f4e9fc858cfbadc0f6e67ae4b91ef7ed197d62b0",
+      "glb": "archive/legacy-people/standing/guest.glb",
+      "glbSha256": "0c10fe3b525d1163456ceb061c36df1ba92811e29b49c2c1efe49df1f6d06629"
+    },
+    "standing/guest/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4077,
+      "sha256": "c520ad4fcad21a50541f9ca3def73db153460d5def7b4e33662069054c95f02e",
+      "glb": "archive/legacy-people/standing/guest.glb",
+      "glbSha256": "0c10fe3b525d1163456ceb061c36df1ba92811e29b49c2c1efe49df1f6d06629"
+    },
+    "standing/guest/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 3491,
+      "sha256": "9ccbe6c13988dca6c2d672015b0c7a76070388463c9d8f0b0150f9a3cd966331",
+      "glb": "archive/legacy-people/standing/guest.glb",
+      "glbSha256": "0c10fe3b525d1163456ceb061c36df1ba92811e29b49c2c1efe49df1f6d06629"
+    },
+    "standing/guest/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3291,
+      "sha256": "fcc686fff7484b8096533e5d554154604eebe428496bc7cdb6a88e131a2dda40",
+      "glb": "archive/legacy-people/standing/guest.glb",
+      "glbSha256": "0c10fe3b525d1163456ceb061c36df1ba92811e29b49c2c1efe49df1f6d06629"
+    },
+    "standing/guest/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3508,
+      "sha256": "fac1b95308efc0896d88500b71b341f16fdd45280816aa90866c05af47cbc833",
+      "glb": "archive/legacy-people/standing/guest.glb",
+      "glbSha256": "0c10fe3b525d1163456ceb061c36df1ba92811e29b49c2c1efe49df1f6d06629"
+    },
+    "standing/guest/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3166,
+      "sha256": "791fa39cd51856d62ad3ab4da15cf6b68be973d1176ed73a8a0a14ef81353163",
+      "glb": "archive/legacy-people/standing/guest.glb",
+      "glbSha256": "0c10fe3b525d1163456ceb061c36df1ba92811e29b49c2c1efe49df1f6d06629"
+    },
+    "standing/guest/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3099,
+      "sha256": "92631580cfb8b5f2abbe7d2d079c6224a1fc961794c9f817516905cbce6d74fa",
+      "glb": "archive/legacy-people/standing/guest.glb",
+      "glbSha256": "0c10fe3b525d1163456ceb061c36df1ba92811e29b49c2c1efe49df1f6d06629"
+    },
+    "standing/guest/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1279,
+      "sha256": "652647df1481ac15c5ec3faab4b7a0992478f66025a4e41577f34b5aa457c3d8",
+      "glb": "archive/legacy-people/standing/guest.glb",
+      "glbSha256": "0c10fe3b525d1163456ceb061c36df1ba92811e29b49c2c1efe49df1f6d06629"
+    },
+    "standing/guest/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1293,
+      "sha256": "1b100175fceccfc1de9fd97ec0ddda8a716c2b250fd76c170e9811d722ada0f9",
+      "glb": "archive/legacy-people/standing/guest.glb",
+      "glbSha256": "0c10fe3b525d1163456ceb061c36df1ba92811e29b49c2c1efe49df1f6d06629"
+    },
+    "standing/guest/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1449,
+      "sha256": "66a865b7849b62ba838da68f5f2b96a63d4da09a7a7693edbcd1fbc1d36913a0",
+      "glb": "archive/legacy-people/standing/guest.glb",
+      "glbSha256": "0c10fe3b525d1163456ceb061c36df1ba92811e29b49c2c1efe49df1f6d06629"
+    },
+    "standing/guest/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1414,
+      "sha256": "614ebd3ddb81232d7a583c19da9e79f3f9cb1ac5b566d10b631103a70da32f68",
+      "glb": "archive/legacy-people/standing/guest.glb",
+      "glbSha256": "0c10fe3b525d1163456ceb061c36df1ba92811e29b49c2c1efe49df1f6d06629"
+    },
+    "standing/lorenzo-mug/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 6186,
+      "sha256": "d098ba2f977351075936b789594c69c50e65e6cde8edb6cce9c3c2eb8d75322e",
+      "glb": "archive/legacy-people/standing/lorenzo-mug.glb",
+      "glbSha256": "d76b0230010e92aef7b333a0e6844f7020e20defa4bcd1606b6a2a56eed5c499"
+    },
+    "standing/lorenzo-mug/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5577,
+      "sha256": "c9889b326e7b7337d206776b8255b56ee54019ef15065350c06979475ae077c1",
+      "glb": "archive/legacy-people/standing/lorenzo-mug.glb",
+      "glbSha256": "d76b0230010e92aef7b333a0e6844f7020e20defa4bcd1606b6a2a56eed5c499"
+    },
+    "standing/lorenzo-mug/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4952,
+      "sha256": "f98cd3b60aa4f2d8904888124314e0ceca53c77a75bb2c44499e58195b2815b8",
+      "glb": "archive/legacy-people/standing/lorenzo-mug.glb",
+      "glbSha256": "d76b0230010e92aef7b333a0e6844f7020e20defa4bcd1606b6a2a56eed5c499"
+    },
+    "standing/lorenzo-mug/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 6368,
+      "sha256": "2b2afe6a23e74242a359512e6b4c9a32d9fc2d54a6907849972c7e7eec85071f",
+      "glb": "archive/legacy-people/standing/lorenzo-mug.glb",
+      "glbSha256": "d76b0230010e92aef7b333a0e6844f7020e20defa4bcd1606b6a2a56eed5c499"
+    },
+    "standing/lorenzo-mug/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5097,
+      "sha256": "78d3791651d46005f67093e6b7880580c159783303f7c4153a5cc71cb2cafce7",
+      "glb": "archive/legacy-people/standing/lorenzo-mug.glb",
+      "glbSha256": "d76b0230010e92aef7b333a0e6844f7020e20defa4bcd1606b6a2a56eed5c499"
+    },
+    "standing/lorenzo-mug/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5054,
+      "sha256": "ac96b55690ddbb6256d834f90ee597db43e7442a6a2babe1c69b993556212618",
+      "glb": "archive/legacy-people/standing/lorenzo-mug.glb",
+      "glbSha256": "d76b0230010e92aef7b333a0e6844f7020e20defa4bcd1606b6a2a56eed5c499"
+    },
+    "standing/lorenzo-mug/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4859,
+      "sha256": "90a827d7882a5008bea67a00de8e3b221365eaf97c0949b05e87fe4b9eef98f0",
+      "glb": "archive/legacy-people/standing/lorenzo-mug.glb",
+      "glbSha256": "d76b0230010e92aef7b333a0e6844f7020e20defa4bcd1606b6a2a56eed5c499"
+    },
+    "standing/lorenzo-mug/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1848,
+      "sha256": "0880af72b2e69e26c405e1221143fe66f8d824d1cbaa3eb526dbeed2c7f69429",
+      "glb": "archive/legacy-people/standing/lorenzo-mug.glb",
+      "glbSha256": "d76b0230010e92aef7b333a0e6844f7020e20defa4bcd1606b6a2a56eed5c499"
+    },
+    "standing/lorenzo-mug/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1766,
+      "sha256": "8bb3b6c70540e0b88195e06b0e93772758e1937d6602ae23257a95a3121280bd",
+      "glb": "archive/legacy-people/standing/lorenzo-mug.glb",
+      "glbSha256": "d76b0230010e92aef7b333a0e6844f7020e20defa4bcd1606b6a2a56eed5c499"
+    },
+    "standing/lorenzo-mug/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1855,
+      "sha256": "df37e6e26564604816d23b57a2fb6ed073d0b0d44892c6462c5fcb8df81556ae",
+      "glb": "archive/legacy-people/standing/lorenzo-mug.glb",
+      "glbSha256": "d76b0230010e92aef7b333a0e6844f7020e20defa4bcd1606b6a2a56eed5c499"
+    },
+    "standing/lorenzo-mug/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1858,
+      "sha256": "54476d4f0bdbe5a16f320952de4debb864f68f463fe1611fc165d3a43660062d",
+      "glb": "archive/legacy-people/standing/lorenzo-mug.glb",
+      "glbSha256": "d76b0230010e92aef7b333a0e6844f7020e20defa4bcd1606b6a2a56eed5c499"
+    },
+    "standing/lorenzo/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5995,
+      "sha256": "21b8be6a55b65c4aced7c6994a232499ffa87407a39765e29c9fd3ad2bbe4e9e",
+      "glb": "archive/legacy-people/standing/lorenzo.glb",
+      "glbSha256": "37c196934403de918607d282eadd09adfec189cd15c2a833e72b7cd7491bf3bd"
+    },
+    "standing/lorenzo/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5406,
+      "sha256": "ed2ae88b5523f91f6a566dd8c8c2bd317f65635c0b03938a231e82577ea45094",
+      "glb": "archive/legacy-people/standing/lorenzo.glb",
+      "glbSha256": "37c196934403de918607d282eadd09adfec189cd15c2a833e72b7cd7491bf3bd"
+    },
+    "standing/lorenzo/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4740,
+      "sha256": "a3a3db1a48ba9deba26d3505a656a8ea20527d6a2f6c6ace31c053b1646f06d7",
+      "glb": "archive/legacy-people/standing/lorenzo.glb",
+      "glbSha256": "37c196934403de918607d282eadd09adfec189cd15c2a833e72b7cd7491bf3bd"
+    },
+    "standing/lorenzo/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 6356,
+      "sha256": "e91d4d6514e9382b442556f74b82254bce3ed8da6f3ed3a28a957d4cc857e1af",
+      "glb": "archive/legacy-people/standing/lorenzo.glb",
+      "glbSha256": "37c196934403de918607d282eadd09adfec189cd15c2a833e72b7cd7491bf3bd"
+    },
+    "standing/lorenzo/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5063,
+      "sha256": "7f43ddd8e802cd02f8031b16e69e63c0f08c158d8362a137db0af7e958942275",
+      "glb": "archive/legacy-people/standing/lorenzo.glb",
+      "glbSha256": "37c196934403de918607d282eadd09adfec189cd15c2a833e72b7cd7491bf3bd"
+    },
+    "standing/lorenzo/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5045,
+      "sha256": "4115604efdc3c1f41ddebafb786ac2ea41ac9f4b1e4133ee6e27c78b2fa652f7",
+      "glb": "archive/legacy-people/standing/lorenzo.glb",
+      "glbSha256": "37c196934403de918607d282eadd09adfec189cd15c2a833e72b7cd7491bf3bd"
+    },
+    "standing/lorenzo/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4740,
+      "sha256": "a668093312178f74f242ad4a6f0f9525946f4df7261f0fdaf45876ffba8d9dcc",
+      "glb": "archive/legacy-people/standing/lorenzo.glb",
+      "glbSha256": "37c196934403de918607d282eadd09adfec189cd15c2a833e72b7cd7491bf3bd"
+    },
+    "standing/lorenzo/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1814,
+      "sha256": "88f8dddde0f66223472cf793546eeb8245db42f81645453a2147eb643a2ea18a",
+      "glb": "archive/legacy-people/standing/lorenzo.glb",
+      "glbSha256": "37c196934403de918607d282eadd09adfec189cd15c2a833e72b7cd7491bf3bd"
+    },
+    "standing/lorenzo/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1766,
+      "sha256": "76571040adf1f2255d7ba16917ffe21a92ac50cfca687a9b70a808b7e92264b8",
+      "glb": "archive/legacy-people/standing/lorenzo.glb",
+      "glbSha256": "37c196934403de918607d282eadd09adfec189cd15c2a833e72b7cd7491bf3bd"
+    },
+    "standing/lorenzo/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1816,
+      "sha256": "bc65e8ae5a674ab5d09902992fa40e56a43487477938605835a98be25ab65626",
+      "glb": "archive/legacy-people/standing/lorenzo.glb",
+      "glbSha256": "37c196934403de918607d282eadd09adfec189cd15c2a833e72b7cd7491bf3bd"
+    },
+    "standing/lorenzo/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1894,
+      "sha256": "f47b295e61fe5710c6110a4ed8f00d79e8bb4f0d824b078440278f0a3e9d828f",
+      "glb": "archive/legacy-people/standing/lorenzo.glb",
+      "glbSha256": "37c196934403de918607d282eadd09adfec189cd15c2a833e72b7cd7491bf3bd"
+    },
+    "standing/marco-mug/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4641,
+      "sha256": "cdbe511e08b7862728bf77fc772a440a8eead48be98efbf8ba258f3e8e4dee2a",
+      "glb": "archive/legacy-people/standing/marco-mug.glb",
+      "glbSha256": "1c7953127bedd6237a286cf277729014c520cf12eb4c6999e3eaf1b1bdd3c0dd"
+    },
+    "standing/marco-mug/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5685,
+      "sha256": "5e397bb109873978de9817e4cf2ce93decd40ec2b89e03805f666067a65b877e",
+      "glb": "archive/legacy-people/standing/marco-mug.glb",
+      "glbSha256": "1c7953127bedd6237a286cf277729014c520cf12eb4c6999e3eaf1b1bdd3c0dd"
+    },
+    "standing/marco-mug/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4773,
+      "sha256": "03e1ee25c1e6e4fec877990ecfd8428c0c1d754b5cb26b734839811a8c316487",
+      "glb": "archive/legacy-people/standing/marco-mug.glb",
+      "glbSha256": "1c7953127bedd6237a286cf277729014c520cf12eb4c6999e3eaf1b1bdd3c0dd"
+    },
+    "standing/marco-mug/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3860,
+      "sha256": "c6895d88fe0e3e8d8df932009789146a3d236b9bb51c19579e74e68c37a61c1b",
+      "glb": "archive/legacy-people/standing/marco-mug.glb",
+      "glbSha256": "1c7953127bedd6237a286cf277729014c520cf12eb4c6999e3eaf1b1bdd3c0dd"
+    },
+    "standing/marco-mug/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5002,
+      "sha256": "a60308740c9eee55e720962439326edbde7637b6af762da677a30446c61af9fd",
+      "glb": "archive/legacy-people/standing/marco-mug.glb",
+      "glbSha256": "1c7953127bedd6237a286cf277729014c520cf12eb4c6999e3eaf1b1bdd3c0dd"
+    },
+    "standing/marco-mug/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4835,
+      "sha256": "24a015dc5aded0833c19f5d26f756da1f93af66edae5f122e84a5eb36351aabc",
+      "glb": "archive/legacy-people/standing/marco-mug.glb",
+      "glbSha256": "1c7953127bedd6237a286cf277729014c520cf12eb4c6999e3eaf1b1bdd3c0dd"
+    },
+    "standing/marco-mug/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4214,
+      "sha256": "56ab88a7243584af766308a242b34c8c9e2451d9458dc3484dc904b50a3bce28",
+      "glb": "archive/legacy-people/standing/marco-mug.glb",
+      "glbSha256": "1c7953127bedd6237a286cf277729014c520cf12eb4c6999e3eaf1b1bdd3c0dd"
+    },
+    "standing/marco-mug/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1520,
+      "sha256": "e99c3e02cc372a57711297288018571e5417964f6ee58a967b85151c5d512d98",
+      "glb": "archive/legacy-people/standing/marco-mug.glb",
+      "glbSha256": "1c7953127bedd6237a286cf277729014c520cf12eb4c6999e3eaf1b1bdd3c0dd"
+    },
+    "standing/marco-mug/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1686,
+      "sha256": "a7ec96b84fd70f59f432eee1dfa434d5f0686f0dc88947208252b18dbfb2249f",
+      "glb": "archive/legacy-people/standing/marco-mug.glb",
+      "glbSha256": "1c7953127bedd6237a286cf277729014c520cf12eb4c6999e3eaf1b1bdd3c0dd"
+    },
+    "standing/marco-mug/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1891,
+      "sha256": "5a305c2c3733a5b49fb607b28c45543b16a184e770ea5f6a12942ff9fda5bea3",
+      "glb": "archive/legacy-people/standing/marco-mug.glb",
+      "glbSha256": "1c7953127bedd6237a286cf277729014c520cf12eb4c6999e3eaf1b1bdd3c0dd"
+    },
+    "standing/marco-mug/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1913,
+      "sha256": "cbc8f2770b946fd842ebee04f2b7096611447d74cf8ccbc181f41850ba86d29d",
+      "glb": "archive/legacy-people/standing/marco-mug.glb",
+      "glbSha256": "1c7953127bedd6237a286cf277729014c520cf12eb4c6999e3eaf1b1bdd3c0dd"
+    },
+    "standing/marco/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4509,
+      "sha256": "99d5c329efe292c726e40becbde802f2ebe10549edfc6d8ec05b304cc143c843",
+      "glb": "archive/legacy-people/standing/marco.glb",
+      "glbSha256": "8601813e7ef1b5f937d2a1030065d01efb9072dbbcf527994fd598de8958610e"
+    },
+    "standing/marco/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5640,
+      "sha256": "2d5036eb2bfad68e48cf72d00ecac74f2ef272f6a243801fdd8210e3b4c14866",
+      "glb": "archive/legacy-people/standing/marco.glb",
+      "glbSha256": "8601813e7ef1b5f937d2a1030065d01efb9072dbbcf527994fd598de8958610e"
+    },
+    "standing/marco/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4624,
+      "sha256": "165d77b61b13c0e508092fe2ec43c3eaf7b5c588fc484a8ac9120f7a1abf6091",
+      "glb": "archive/legacy-people/standing/marco.glb",
+      "glbSha256": "8601813e7ef1b5f937d2a1030065d01efb9072dbbcf527994fd598de8958610e"
+    },
+    "standing/marco/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3739,
+      "sha256": "145acf71ef8836e8972506d0bce89fdc2360790e6bf244a12e8c58ccb009dd70",
+      "glb": "archive/legacy-people/standing/marco.glb",
+      "glbSha256": "8601813e7ef1b5f937d2a1030065d01efb9072dbbcf527994fd598de8958610e"
+    },
+    "standing/marco/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4923,
+      "sha256": "c6dfe7b1ebe5d5d2916e1b31206def10b4226d2f9c979c0cc018b4cbacecb90e",
+      "glb": "archive/legacy-people/standing/marco.glb",
+      "glbSha256": "8601813e7ef1b5f937d2a1030065d01efb9072dbbcf527994fd598de8958610e"
+    },
+    "standing/marco/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4762,
+      "sha256": "a30e34604580e155c5320be7bb8316908b46def563ef2e82637ff2482ba34966",
+      "glb": "archive/legacy-people/standing/marco.glb",
+      "glbSha256": "8601813e7ef1b5f937d2a1030065d01efb9072dbbcf527994fd598de8958610e"
+    },
+    "standing/marco/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4091,
+      "sha256": "208b456e96801a742befd0cfb4dcac2da5dbf3b62dba07139b81c08d4f43e132",
+      "glb": "archive/legacy-people/standing/marco.glb",
+      "glbSha256": "8601813e7ef1b5f937d2a1030065d01efb9072dbbcf527994fd598de8958610e"
+    },
+    "standing/marco/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1605,
+      "sha256": "08788d7eb6c796cc9e5453846fc9ac211b2545ceff172ef4524bfb0aa3e7f459",
+      "glb": "archive/legacy-people/standing/marco.glb",
+      "glbSha256": "8601813e7ef1b5f937d2a1030065d01efb9072dbbcf527994fd598de8958610e"
+    },
+    "standing/marco/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1546,
+      "sha256": "5daa83c1f0b2c48245edd2d36302d9c420153ee2ad4de4310da295cf1a0ed0c5",
+      "glb": "archive/legacy-people/standing/marco.glb",
+      "glbSha256": "8601813e7ef1b5f937d2a1030065d01efb9072dbbcf527994fd598de8958610e"
+    },
+    "standing/marco/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1856,
+      "sha256": "9c06f72326015b335cbf9d0cd17974939eb6d20355a0b2be911c778366713a60",
+      "glb": "archive/legacy-people/standing/marco.glb",
+      "glbSha256": "8601813e7ef1b5f937d2a1030065d01efb9072dbbcf527994fd598de8958610e"
+    },
+    "standing/marco/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1814,
+      "sha256": "de327dff4571cc684092a9add0964018c9f80e1845ca1b9c2a20d177fc561d89",
+      "glb": "archive/legacy-people/standing/marco.glb",
+      "glbSha256": "8601813e7ef1b5f937d2a1030065d01efb9072dbbcf527994fd598de8958610e"
+    },
+    "standing/matteo-mug/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 6176,
+      "sha256": "b9c4e12bcc05b47b6b606d5c1e26a538b9069b324696c0ed05238ff61d3ae850",
+      "glb": "archive/legacy-people/standing/matteo-mug.glb",
+      "glbSha256": "59d89e80b618bfe677921fb93eebd1f48f0912031f7e2b507335cbdb4657c22a"
+    },
+    "standing/matteo-mug/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5939,
+      "sha256": "3744e9b968b1fc7b4ce9941c7b38e590dc4b871008d348ea9da3a139ef229a70",
+      "glb": "archive/legacy-people/standing/matteo-mug.glb",
+      "glbSha256": "59d89e80b618bfe677921fb93eebd1f48f0912031f7e2b507335cbdb4657c22a"
+    },
+    "standing/matteo-mug/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4818,
+      "sha256": "1fb1d56f9d1effae987836840fbae9b461a3e423136b2f53ff3d7610dca23cd6",
+      "glb": "archive/legacy-people/standing/matteo-mug.glb",
+      "glbSha256": "59d89e80b618bfe677921fb93eebd1f48f0912031f7e2b507335cbdb4657c22a"
+    },
+    "standing/matteo-mug/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 6030,
+      "sha256": "7a203e00ceee9b6745885eb7155e7d57e6d8cf6b3b432e14c99cc1567d05cf10",
+      "glb": "archive/legacy-people/standing/matteo-mug.glb",
+      "glbSha256": "59d89e80b618bfe677921fb93eebd1f48f0912031f7e2b507335cbdb4657c22a"
+    },
+    "standing/matteo-mug/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5432,
+      "sha256": "33af5c2b8ccf15e0dbf32ddff55317cd631b330f505b0515044ffc1857067007",
+      "glb": "archive/legacy-people/standing/matteo-mug.glb",
+      "glbSha256": "59d89e80b618bfe677921fb93eebd1f48f0912031f7e2b507335cbdb4657c22a"
+    },
+    "standing/matteo-mug/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5106,
+      "sha256": "e9bc57935e5839f4ffc3b848f633998027c0d549f2d921bcc79d9ccdaa29098f",
+      "glb": "archive/legacy-people/standing/matteo-mug.glb",
+      "glbSha256": "59d89e80b618bfe677921fb93eebd1f48f0912031f7e2b507335cbdb4657c22a"
+    },
+    "standing/matteo-mug/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4516,
+      "sha256": "b9298211f224242bccec264dabd3761835743840f63ab934b31a4abd05165bff",
+      "glb": "archive/legacy-people/standing/matteo-mug.glb",
+      "glbSha256": "59d89e80b618bfe677921fb93eebd1f48f0912031f7e2b507335cbdb4657c22a"
+    },
+    "standing/matteo-mug/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1814,
+      "sha256": "63fd6e810cb50314353d595f3b1575ca1748678162eba0691523cd3012b277ad",
+      "glb": "archive/legacy-people/standing/matteo-mug.glb",
+      "glbSha256": "59d89e80b618bfe677921fb93eebd1f48f0912031f7e2b507335cbdb4657c22a"
+    },
+    "standing/matteo-mug/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 2008,
+      "sha256": "5237b11fd89e3b1a7525692e5146ed91df7fc45abc88f4e46ffa910d5988d564",
+      "glb": "archive/legacy-people/standing/matteo-mug.glb",
+      "glbSha256": "59d89e80b618bfe677921fb93eebd1f48f0912031f7e2b507335cbdb4657c22a"
+    },
+    "standing/matteo-mug/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1949,
+      "sha256": "b6e6ea792efe7d6cfcc1247510f8bb0276185d754bc2b06ffb2b7e02290b83a6",
+      "glb": "archive/legacy-people/standing/matteo-mug.glb",
+      "glbSha256": "59d89e80b618bfe677921fb93eebd1f48f0912031f7e2b507335cbdb4657c22a"
+    },
+    "standing/matteo-mug/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1978,
+      "sha256": "3ff87159d8c8b40191684b62fda353bd27ee295e86697bdfeeca9a618506fae6",
+      "glb": "archive/legacy-people/standing/matteo-mug.glb",
+      "glbSha256": "59d89e80b618bfe677921fb93eebd1f48f0912031f7e2b507335cbdb4657c22a"
+    },
+    "standing/matteo/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 6153,
+      "sha256": "81fd4db34de89516bdaaa9efddbe569c998848a932320bf39a3b586d668be691",
+      "glb": "archive/legacy-people/standing/matteo.glb",
+      "glbSha256": "32fadd0e7387b65c5fc100641444a6a975f296e80d01c76a039ed83a99fe6e0d"
+    },
+    "standing/matteo/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5809,
+      "sha256": "3a90f9f125292af96be09798d2a3344072f038adbbf9bcdbccce8377b6fff709",
+      "glb": "archive/legacy-people/standing/matteo.glb",
+      "glbSha256": "32fadd0e7387b65c5fc100641444a6a975f296e80d01c76a039ed83a99fe6e0d"
+    },
+    "standing/matteo/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4666,
+      "sha256": "066b4ea0ae3f512636c5a669d97a4ab0171e34a468638878cc0a6e1dcf71c3aa",
+      "glb": "archive/legacy-people/standing/matteo.glb",
+      "glbSha256": "32fadd0e7387b65c5fc100641444a6a975f296e80d01c76a039ed83a99fe6e0d"
+    },
+    "standing/matteo/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5855,
+      "sha256": "40ba9385dc5c9df793cffb417e4f65a5bd117c1ed1a8ca29bdb5437bd1291e90",
+      "glb": "archive/legacy-people/standing/matteo.glb",
+      "glbSha256": "32fadd0e7387b65c5fc100641444a6a975f296e80d01c76a039ed83a99fe6e0d"
+    },
+    "standing/matteo/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5281,
+      "sha256": "ccc91be325b98a685ea710f6637de03d6aa9429a0c961f63e5475b4e1d7abda5",
+      "glb": "archive/legacy-people/standing/matteo.glb",
+      "glbSha256": "32fadd0e7387b65c5fc100641444a6a975f296e80d01c76a039ed83a99fe6e0d"
+    },
+    "standing/matteo/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5009,
+      "sha256": "00965d12ff794e68bc8f09a1142039bdc96d024d37006a3bfbdc1aac616e68f4",
+      "glb": "archive/legacy-people/standing/matteo.glb",
+      "glbSha256": "32fadd0e7387b65c5fc100641444a6a975f296e80d01c76a039ed83a99fe6e0d"
+    },
+    "standing/matteo/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4408,
+      "sha256": "cc61faca8a9cdf56a1851e5cca3a7fb3ccd548b16f1f4f96c8d2183108d9e9c0",
+      "glb": "archive/legacy-people/standing/matteo.glb",
+      "glbSha256": "32fadd0e7387b65c5fc100641444a6a975f296e80d01c76a039ed83a99fe6e0d"
+    },
+    "standing/matteo/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1881,
+      "sha256": "3eb6da312818373a1008c84a8c5a539d1e48b94b1db9c7647647638e9712c4a6",
+      "glb": "archive/legacy-people/standing/matteo.glb",
+      "glbSha256": "32fadd0e7387b65c5fc100641444a6a975f296e80d01c76a039ed83a99fe6e0d"
+    },
+    "standing/matteo/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1880,
+      "sha256": "9c9cb8fb7f2996370ade026698eb7cc7813c34d924b248db2270fe9d25d2e7ea",
+      "glb": "archive/legacy-people/standing/matteo.glb",
+      "glbSha256": "32fadd0e7387b65c5fc100641444a6a975f296e80d01c76a039ed83a99fe6e0d"
+    },
+    "standing/matteo/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1957,
+      "sha256": "31e3c9b21e11788092f6466c8b0a38d7d995aca0ff2ddc40b04950954adc59bc",
+      "glb": "archive/legacy-people/standing/matteo.glb",
+      "glbSha256": "32fadd0e7387b65c5fc100641444a6a975f296e80d01c76a039ed83a99fe6e0d"
+    },
+    "standing/matteo/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1876,
+      "sha256": "9ba91a4f780d3042970db2c3f77e478b724f490fd2636bb44e7c517a984d10c3",
+      "glb": "archive/legacy-people/standing/matteo.glb",
+      "glbSha256": "32fadd0e7387b65c5fc100641444a6a975f296e80d01c76a039ed83a99fe6e0d"
+    },
+    "standing/pontarelli/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5211,
+      "sha256": "4bfe6a285b76d22e02bc03d2a3be5c87887e45a89d8b4ef52c1c70d0366b6d46",
+      "glb": "archive/legacy-people/standing/pontarelli.glb",
+      "glbSha256": "371539ee204b94aa01979f89b725da48b77af6fef6b19a22e4cd1590f4a395ce"
+    },
+    "standing/pontarelli/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5653,
+      "sha256": "37e619f2477ae8587ee2f581d4a4065a95489c6aded89931328354a252954a84",
+      "glb": "archive/legacy-people/standing/pontarelli.glb",
+      "glbSha256": "371539ee204b94aa01979f89b725da48b77af6fef6b19a22e4cd1590f4a395ce"
+    },
+    "standing/pontarelli/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4833,
+      "sha256": "60e824f1df9d35d52897754a22c320e0fd10b0e7a0b9db0111831b1d77a36c4b",
+      "glb": "archive/legacy-people/standing/pontarelli.glb",
+      "glbSha256": "371539ee204b94aa01979f89b725da48b77af6fef6b19a22e4cd1590f4a395ce"
+    },
+    "standing/pontarelli/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4281,
+      "sha256": "cbb275126cee007a422614b603b991f3659ac84d9247414a0c10e0d1f7bd21c8",
+      "glb": "archive/legacy-people/standing/pontarelli.glb",
+      "glbSha256": "371539ee204b94aa01979f89b725da48b77af6fef6b19a22e4cd1590f4a395ce"
+    },
+    "standing/pontarelli/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4552,
+      "sha256": "1b720ce307b2e4d7b6ef84a3a81f3323a12812e9a9ea20fc1bcd3310d4031151",
+      "glb": "archive/legacy-people/standing/pontarelli.glb",
+      "glbSha256": "371539ee204b94aa01979f89b725da48b77af6fef6b19a22e4cd1590f4a395ce"
+    },
+    "standing/pontarelli/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4437,
+      "sha256": "0953ece1c42937b338cb670ea8b61fbd9ae8acbd08a64f8144cef396064f3cd6",
+      "glb": "archive/legacy-people/standing/pontarelli.glb",
+      "glbSha256": "371539ee204b94aa01979f89b725da48b77af6fef6b19a22e4cd1590f4a395ce"
+    },
+    "standing/pontarelli/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3972,
+      "sha256": "bb749e67a5601994e2e78caaeb462d45c98e6c670b71257b6c91dfcf6c79eef2",
+      "glb": "archive/legacy-people/standing/pontarelli.glb",
+      "glbSha256": "371539ee204b94aa01979f89b725da48b77af6fef6b19a22e4cd1590f4a395ce"
+    },
+    "standing/pontarelli/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1806,
+      "sha256": "820e8fff07b630d13b17c5bca80d295a64deb0d5750f72972c6d9e8eb801381e",
+      "glb": "archive/legacy-people/standing/pontarelli.glb",
+      "glbSha256": "371539ee204b94aa01979f89b725da48b77af6fef6b19a22e4cd1590f4a395ce"
+    },
+    "standing/pontarelli/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1853,
+      "sha256": "84cfb5795eca9f11c520aefc5609c281eb56737fe43ddbaca2a47938f820695c",
+      "glb": "archive/legacy-people/standing/pontarelli.glb",
+      "glbSha256": "371539ee204b94aa01979f89b725da48b77af6fef6b19a22e4cd1590f4a395ce"
+    },
+    "standing/pontarelli/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 2005,
+      "sha256": "5edac6c130e5919086bbd3a81651d023d6cc93e6b1a4c8fad7a203bb815db2ba",
+      "glb": "archive/legacy-people/standing/pontarelli.glb",
+      "glbSha256": "371539ee204b94aa01979f89b725da48b77af6fef6b19a22e4cd1590f4a395ce"
+    },
+    "standing/pontarelli/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1935,
+      "sha256": "054200b71cdde5c59e39cd7065df1479f69f0c6f86efd88c5feefae710d88d0b",
+      "glb": "archive/legacy-people/standing/pontarelli.glb",
+      "glbSha256": "371539ee204b94aa01979f89b725da48b77af6fef6b19a22e4cd1590f4a395ce"
+    },
+    "standing/saverio/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4329,
+      "sha256": "dd042e3d113e7dda71c215676a609fd9209c7ae4cd6bfd9094570a017f137146",
+      "glb": "archive/legacy-people/standing/saverio.glb",
+      "glbSha256": "a5fded2dd558b4bb322695e66406f319fe99d5d561c8bf916134b397a903f6a4"
+    },
+    "standing/saverio/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5153,
+      "sha256": "46fd8ace08ac61ec905a2efbba91d4014e92a368890424280b5359cb75e47adf",
+      "glb": "archive/legacy-people/standing/saverio.glb",
+      "glbSha256": "a5fded2dd558b4bb322695e66406f319fe99d5d561c8bf916134b397a903f6a4"
+    },
+    "standing/saverio/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4363,
+      "sha256": "e4d03a69aa15917f1f52163b0f02b84a29268907696b1eddc686260fbb89ce3a",
+      "glb": "archive/legacy-people/standing/saverio.glb",
+      "glbSha256": "a5fded2dd558b4bb322695e66406f319fe99d5d561c8bf916134b397a903f6a4"
+    },
+    "standing/saverio/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3801,
+      "sha256": "fccc4bea0e4e9dc28def4b20342c983e995c0f0ad3840e9d47531f344e8a0969",
+      "glb": "archive/legacy-people/standing/saverio.glb",
+      "glbSha256": "a5fded2dd558b4bb322695e66406f319fe99d5d561c8bf916134b397a903f6a4"
+    },
+    "standing/saverio/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4890,
+      "sha256": "36362c58bbf1af72b718e9daf641eff5e789a5581f54bd9ed0d70fa15da213b6",
+      "glb": "archive/legacy-people/standing/saverio.glb",
+      "glbSha256": "a5fded2dd558b4bb322695e66406f319fe99d5d561c8bf916134b397a903f6a4"
+    },
+    "standing/saverio/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4906,
+      "sha256": "7b439a77a5f6b67c0af355e1831c241a48ee4b51c315d3ed50a95a976c187338",
+      "glb": "archive/legacy-people/standing/saverio.glb",
+      "glbSha256": "a5fded2dd558b4bb322695e66406f319fe99d5d561c8bf916134b397a903f6a4"
+    },
+    "standing/saverio/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4238,
+      "sha256": "2af9430f74a245cff6da8e4f40cc20d5e61163be89d5b88710e5113f1e582155",
+      "glb": "archive/legacy-people/standing/saverio.glb",
+      "glbSha256": "a5fded2dd558b4bb322695e66406f319fe99d5d561c8bf916134b397a903f6a4"
+    },
+    "standing/saverio/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1561,
+      "sha256": "0abe82795ccc11d3fc8a55ec11fbc394eecce227828b2812a746b28ac01a7220",
+      "glb": "archive/legacy-people/standing/saverio.glb",
+      "glbSha256": "a5fded2dd558b4bb322695e66406f319fe99d5d561c8bf916134b397a903f6a4"
+    },
+    "standing/saverio/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1592,
+      "sha256": "898fadb154f99b5e1a2025f227ae6fe382cfd375c45239ae51a10e64aae6f0bb",
+      "glb": "archive/legacy-people/standing/saverio.glb",
+      "glbSha256": "a5fded2dd558b4bb322695e66406f319fe99d5d561c8bf916134b397a903f6a4"
+    },
+    "standing/saverio/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1917,
+      "sha256": "b49b2822131a76520c815926c2e220a99eee4093c1c8f891e101cfabc88afabc",
+      "glb": "archive/legacy-people/standing/saverio.glb",
+      "glbSha256": "a5fded2dd558b4bb322695e66406f319fe99d5d561c8bf916134b397a903f6a4"
+    },
+    "standing/saverio/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1886,
+      "sha256": "898ba4a90b8ffbe201ad05b247fb5b17bb57813369ea0b318c1e44d2b7830f26",
+      "glb": "archive/legacy-people/standing/saverio.glb",
+      "glbSha256": "a5fded2dd558b4bb322695e66406f319fe99d5d561c8bf916134b397a903f6a4"
+    },
+    "standing/taha/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4387,
+      "sha256": "741badf89e0059a82ea7abc978e09c767b7350ac7ce2bd725b6e666569f57ba9",
+      "glb": "archive/legacy-people/standing/taha.glb",
+      "glbSha256": "0665d4b54cab5e19e4d5080d1958c1f6be5f7ac3b5b34742174eafe59b583f18"
+    },
+    "standing/taha/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5055,
+      "sha256": "cfcbcce682f4b5bf5bd1ff305fedabee4635a2bd4b8e7b0395b0ed2846f371ae",
+      "glb": "archive/legacy-people/standing/taha.glb",
+      "glbSha256": "0665d4b54cab5e19e4d5080d1958c1f6be5f7ac3b5b34742174eafe59b583f18"
+    },
+    "standing/taha/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4208,
+      "sha256": "0ffc2f791393c733c2db72d90dc92e6ad80c06a189deb2026a930546977aec1d",
+      "glb": "archive/legacy-people/standing/taha.glb",
+      "glbSha256": "0665d4b54cab5e19e4d5080d1958c1f6be5f7ac3b5b34742174eafe59b583f18"
+    },
+    "standing/taha/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3707,
+      "sha256": "01e1bd57556af624149f46ef5accd738d3e8835201149cfa0b5a174ebbc48117",
+      "glb": "archive/legacy-people/standing/taha.glb",
+      "glbSha256": "0665d4b54cab5e19e4d5080d1958c1f6be5f7ac3b5b34742174eafe59b583f18"
+    },
+    "standing/taha/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4764,
+      "sha256": "cdbcb73580295447a5996549155a74092632443810b3c4fbc2c308f88915aa55",
+      "glb": "archive/legacy-people/standing/taha.glb",
+      "glbSha256": "0665d4b54cab5e19e4d5080d1958c1f6be5f7ac3b5b34742174eafe59b583f18"
+    },
+    "standing/taha/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4650,
+      "sha256": "317b7dbf2feb41fa807a4437b3d8c41c3076650ddb97bb6e155bd5c31bfdf68a",
+      "glb": "archive/legacy-people/standing/taha.glb",
+      "glbSha256": "0665d4b54cab5e19e4d5080d1958c1f6be5f7ac3b5b34742174eafe59b583f18"
+    },
+    "standing/taha/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 3895,
+      "sha256": "dadfb3e3f89f2a9e4e37761bf0ef8e0e813fbc3c6f067da10ea0c547121e93e8",
+      "glb": "archive/legacy-people/standing/taha.glb",
+      "glbSha256": "0665d4b54cab5e19e4d5080d1958c1f6be5f7ac3b5b34742174eafe59b583f18"
+    },
+    "standing/taha/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1608,
+      "sha256": "3ba2311d8574d7730942f9f407a3807eeb0120fc5eb192bb0449d615089c0608",
+      "glb": "archive/legacy-people/standing/taha.glb",
+      "glbSha256": "0665d4b54cab5e19e4d5080d1958c1f6be5f7ac3b5b34742174eafe59b583f18"
+    },
+    "standing/taha/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1618,
+      "sha256": "539e8ada93aeb36cfee3e6de2b17c1a5a0ac37dff5adf264865bf9958fcbfdea",
+      "glb": "archive/legacy-people/standing/taha.glb",
+      "glbSha256": "0665d4b54cab5e19e4d5080d1958c1f6be5f7ac3b5b34742174eafe59b583f18"
+    },
+    "standing/taha/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1697,
+      "sha256": "de2dbec14a6942d22656e0d3915d6cb6478cf699f2fca3ee07db38ca92de651d",
+      "glb": "archive/legacy-people/standing/taha.glb",
+      "glbSha256": "0665d4b54cab5e19e4d5080d1958c1f6be5f7ac3b5b34742174eafe59b583f18"
+    },
+    "standing/taha/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1778,
+      "sha256": "79da2e0ee9e8d2bb0c062a0625623c3c7f0463f5f4112eb9157c0113fa5d1a8a",
+      "glb": "archive/legacy-people/standing/taha.glb",
+      "glbSha256": "0665d4b54cab5e19e4d5080d1958c1f6be5f7ac3b5b34742174eafe59b583f18"
+    },
+    "standing/vladimiro/body-back": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5579,
+      "sha256": "66a84f9f9cd6c2a9514a8b9775a7a1fb0c240ffdf8b0a783d45d4570e8e0cf2a",
+      "glb": "archive/legacy-people/standing/vladimiro.glb",
+      "glbSha256": "5f53e3c1d7bdf64020d58399608f64860a27da8797e83f73be7b08748ba85fe2"
+    },
+    "standing/vladimiro/body-front": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 5147,
+      "sha256": "f76e2195cb75f9dbdc3aa49ecffb406bb2f09c5f0812dca74bff6a20e043b759",
+      "glb": "archive/legacy-people/standing/vladimiro.glb",
+      "glbSha256": "5f53e3c1d7bdf64020d58399608f64860a27da8797e83f73be7b08748ba85fe2"
+    },
+    "standing/vladimiro/body-side-left": {
+      "class": "sheet",
+      "width": 342,
+      "height": 600,
+      "bytes": 4513,
+      "sha256": "b3e0fd4de89337854ad93815d230111da8a0d3c21838901d6261e5f0dc873f85",
+      "glb": "archive/legacy-people/standing/vladimiro.glb",
+      "glbSha256": "5f53e3c1d7bdf64020d58399608f64860a27da8797e83f73be7b08748ba85fe2"
+    },
+    "standing/vladimiro/face-back": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 6020,
+      "sha256": "55025c4bc3b5759879676be23ab38c61df248722f5e9169abb4388b64826b564",
+      "glb": "archive/legacy-people/standing/vladimiro.glb",
+      "glbSha256": "5f53e3c1d7bdf64020d58399608f64860a27da8797e83f73be7b08748ba85fe2"
+    },
+    "standing/vladimiro/face-front": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 5000,
+      "sha256": "897d6b9ae1b3e0fd53e109fd842cf69d01881b4967632da842bb3bd7e9ecb1b8",
+      "glb": "archive/legacy-people/standing/vladimiro.glb",
+      "glbSha256": "5f53e3c1d7bdf64020d58399608f64860a27da8797e83f73be7b08748ba85fe2"
+    },
+    "standing/vladimiro/face-front-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4651,
+      "sha256": "a4b9d534a17822659bcd8dabd4b3e343571cca459ec5dd1f710a6b5b6235fd76",
+      "glb": "archive/legacy-people/standing/vladimiro.glb",
+      "glbSha256": "5f53e3c1d7bdf64020d58399608f64860a27da8797e83f73be7b08748ba85fe2"
+    },
+    "standing/vladimiro/face-side-left": {
+      "class": "sheet",
+      "width": 402,
+      "height": 441,
+      "bytes": 4610,
+      "sha256": "85e22ce97ae42db3bb67c17f43d03566f8e28d4453375cd92ee99a256b7e6009",
+      "glb": "archive/legacy-people/standing/vladimiro.glb",
+      "glbSha256": "5f53e3c1d7bdf64020d58399608f64860a27da8797e83f73be7b08748ba85fe2"
+    },
+    "standing/vladimiro/room-135": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1699,
+      "sha256": "e47061727eb23df308082f9ac406a7bfeb49014aa161fa8088a81d2d7b4a974c",
+      "glb": "archive/legacy-people/standing/vladimiro.glb",
+      "glbSha256": "5f53e3c1d7bdf64020d58399608f64860a27da8797e83f73be7b08748ba85fe2"
+    },
+    "standing/vladimiro/room-225": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1711,
+      "sha256": "5d2e97b0a29ab1ab327d5216c4b1923433b68697cd569bd016cb91ac066af215",
+      "glb": "archive/legacy-people/standing/vladimiro.glb",
+      "glbSha256": "5f53e3c1d7bdf64020d58399608f64860a27da8797e83f73be7b08748ba85fe2"
+    },
+    "standing/vladimiro/room-315": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1632,
+      "sha256": "96935623ad62a2531d3934faf2560a00fc05005c4b7f03cc20c62378a90b754d",
+      "glb": "archive/legacy-people/standing/vladimiro.glb",
+      "glbSha256": "5f53e3c1d7bdf64020d58399608f64860a27da8797e83f73be7b08748ba85fe2"
+    },
+    "standing/vladimiro/room-45": {
+      "class": "room",
+      "width": 172,
+      "height": 264,
+      "bytes": 1587,
+      "sha256": "f9ff980f8bf58f481afebf15ec4fbf9f6dc29f904cc186cdbf83be6aa05cb2e8",
+      "glb": "archive/legacy-people/standing/vladimiro.glb",
+      "glbSha256": "5f53e3c1d7bdf64020d58399608f64860a27da8797e83f73be7b08748ba85fe2"
+    }
+  }
+}

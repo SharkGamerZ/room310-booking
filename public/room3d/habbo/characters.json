@@ -1,0 +1,1116 @@
+{
+ "version": 1,
+ "set": "room310",
+ "characters": {
+  "andrea": {
+   "version": 1,
+   "id": "andrea",
+   "name": "Andrea",
+   "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#dda882"
+   },
+   "face": {
+    "eyes": {
+     "style": "round",
+     "color": "#5a4630"
+    },
+    "brows": {
+     "style": "straight",
+     "color": "#241a14"
+    },
+    "mouth": {
+     "style": "smile",
+     "color": "#8f4a3a"
+    },
+    "nose": "small",
+    "extras": []
+   },
+   "wear": {
+    "hair": {
+     "id": "short-dark",
+     "colors": {
+      "main": "#241a14"
+     }
+    },
+    "beard": {
+     "id": "full-heavy-moustache",
+     "colors": {
+      "main": "#241a14",
+      "shell": "#453428",
+      "jaw": "#2f221b"
+     }
+    },
+    "ear-l": {
+     "id": "stud",
+     "colors": {
+      "metal": "#e9bb3a"
+     },
+     "options": {
+      "side": "left"
+     }
+    },
+    "top": {
+     "id": "hoodie-pullover",
+     "colors": {
+      "main": "#84accd",
+      "dark": "#6b90b0",
+      "cord": "#e6e6de",
+      "mug": "#cda344"
+     }
+    },
+    "bottom": {
+     "id": "pants-plain",
+     "colors": {
+      "main": "#a5b6c8"
+     }
+    },
+    "shoes": {
+     "id": "trainers-stripe",
+     "colors": {
+      "main": "#202023",
+      "sole": "#dcd6c3",
+      "stripe": "#e0e0d8"
+     }
+    }
+   },
+   "tattoos": [],
+   "mug": {
+    "color": "#cda344"
+   },
+   "screen": "code"
+  },
+  "chiara": {
+   "version": 1,
+   "id": "chiara",
+   "name": "Chiara",
+   "aliases": [],
+   "body": {
+    "height": 1.5,
+    "build": "curvy",
+    "legs": "average",
+    "head": "soft",
+    "skin": "#e8b592"
+   },
+   "face": {
+    "eyes": {
+     "style": "round",
+     "color": "#4e6b3a"
+    },
+    "brows": {
+     "style": "thin",
+     "color": "#6b4a36"
+    },
+    "mouth": {
+     "style": "full",
+     "color": "#c06e6c"
+    },
+    "nose": "small",
+    "extras": [
+     "blush",
+     "lashes-long"
+    ]
+   },
+   "wear": {
+    "hair": {
+     "id": "long-layered-streaks",
+     "colors": {
+      "main": "#6e3424",
+      "accent": "#7a3a2a",
+      "part": "#4a2218"
+     },
+     "options": {
+      "fit": "chiara"
+     }
+    },
+    "eyewear": {
+     "id": "grey-wire",
+     "colors": {
+      "frame": "#a68559"
+     }
+    },
+    "ear-l": {
+     "id": "stud",
+     "colors": {
+      "metal": "#e9bb3a"
+     }
+    },
+    "top": {
+     "id": "tee-scoop-fitted",
+     "colors": {
+      "main": "#e6e6df",
+      "hem": "#cdcec7",
+      "rib": "#dfe0d9",
+      "cleft": "#d4977a",
+      "pendant": "#e9bb3a",
+      "mug": "#e2e2da"
+     },
+     "options": {
+      "fit": "chiara"
+     }
+    },
+    "bottom": {
+     "id": "cargo-pants",
+     "colors": {
+      "main": "#2f2f34",
+      "accent": "#3d3d43"
+     },
+     "options": {
+      "fit": "chiara"
+     }
+    },
+    "shoes": {
+     "id": "sneakers-soft",
+     "colors": {
+      "main": "#bec0bc",
+      "sole": "#e3e3db"
+     },
+     "options": {
+      "fit": "chiara"
+     }
+    }
+   },
+   "tattoos": [],
+   "mug": {
+    "color": "#e2e2da"
+   },
+   "screen": "slides"
+  },
+  "ciz": {
+   "version": 1,
+   "id": "ciz",
+   "name": "Ciz",
+   "body": {
+    "height": 1.88,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#e8b592"
+   },
+   "face": {
+    "eyes": {
+     "style": "round",
+     "color": "#211a1c"
+    },
+    "brows": {
+     "style": "straight",
+     "color": "#2c2326"
+    },
+    "mouth": {
+     "style": "smile",
+     "color": "#8a4a40"
+    },
+    "nose": "small",
+    "extras": []
+   },
+   "wear": {
+    "hair": {
+     "id": "short-middle-part",
+     "colors": {
+      "main": "#2c2326",
+      "part": "#211a1c"
+     },
+     "options": {
+      "style": "ciz"
+     }
+    },
+    "eyewear": {
+     "id": "ciz-glasses",
+     "colors": {
+      "frame": "#a6967a"
+     }
+    },
+    "ear-l": {
+     "id": "stud",
+     "colors": {
+      "metal": "#e9bb3a"
+     },
+     "options": {
+      "side": "both"
+     }
+    },
+    "top": {
+     "id": "shirt-colourblock",
+     "colors": {
+      "main": "#dcdbd3",
+      "accent": "#263249",
+      "belt": "#211f1f",
+      "skin": "#e8b592"
+     },
+     "options": {
+      "fit": "ciz"
+     }
+    },
+    "bottom": {
+     "id": "pants-plain-tall",
+     "colors": {
+      "main": "#29292e"
+     },
+     "options": {
+      "fit": "ciz"
+     }
+    },
+    "shoes": {
+     "id": "boots-work",
+     "colors": {
+      "main": "#211f1f",
+      "sole": "#e2c24e"
+     },
+     "options": {
+      "fit": "ciz"
+     }
+    }
+   },
+   "tattoos": [],
+   "mug": {
+    "color": "#4776ae"
+   },
+   "screen": "paper"
+  },
+  "desensi": {
+   "version": 1,
+   "id": "desensi",
+   "name": "De Sensi",
+   "body": {
+    "height": 1.98,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#e8b592"
+   },
+   "face": {
+    "eyes": {
+     "style": "round",
+     "color": "#3b2d23"
+    },
+    "brows": {
+     "style": "straight",
+     "color": "#4a392c"
+    },
+    "mouth": {
+     "style": "smile",
+     "color": "#7c4d39"
+    },
+    "nose": "small",
+    "extras": []
+   },
+   "wear": {
+    "hair": {
+     "id": "bald",
+     "options": {
+      "fit": "desensi"
+     }
+    },
+    "beard": {
+     "id": "dark-full",
+     "colors": {
+      "main": "#3b2d23"
+     }
+    },
+    "eyewear": {
+     "id": "dark-saddle",
+     "colors": {
+      "frame": "#382820"
+     },
+     "options": {
+      "fit": "desensi"
+     }
+    },
+    "top": {
+     "id": "shirt-flannel",
+     "colors": {
+      "main": "#b07a2e",
+      "light": "#d2a45c",
+      "check": "#2c3a55",
+      "crossing": "#1e2a40"
+     },
+     "options": {
+      "fit": "desensi"
+     }
+    },
+    "bottom": {
+     "id": "pants-desensi",
+     "colors": {
+      "main": "#46658a"
+     },
+     "options": {
+      "fit": "desensi"
+     }
+    },
+    "shoes": {
+     "id": "sneakers-desensi",
+     "colors": {
+      "main": "#62442c",
+      "sole": "#62442c"
+     },
+     "options": {
+      "fit": "desensi"
+     }
+    }
+   },
+   "mug": {
+    "color": "#b4463d"
+   },
+   "screen": "slides"
+  },
+  "elia": {
+   "version": 1,
+   "id": "elia",
+   "name": "Elia",
+   "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#e8b592"
+   },
+   "face": {
+    "eyes": {
+     "style": "round",
+     "color": "#211814"
+    },
+    "brows": {
+     "style": "straight",
+     "color": "#2c201b"
+    },
+    "mouth": {
+     "style": "smile",
+     "color": "#9a4b3c"
+    },
+    "nose": "small",
+    "extras": []
+   },
+   "wear": {
+    "hair": {
+     "id": "short-middle-part",
+     "colors": {
+      "main": "#2c201b",
+      "part": "#211814"
+     },
+     "options": {
+      "style": "elia"
+     }
+    },
+    "outer": {
+     "id": "blazer",
+     "colors": {
+      "main": "#28282d",
+      "button": "#363e43",
+      "skin": "#e8b592",
+      "mug": "#b4463d"
+     }
+    },
+    "top": {
+     "id": "shirt-button",
+     "colors": {
+      "main": "#8a3340",
+      "collar": "#64262e"
+     }
+    },
+    "bottom": {
+     "id": "pants-plain",
+     "colors": {
+      "main": "#415a7a"
+     }
+    },
+    "shoes": {
+     "id": "sneakers-low",
+     "colors": {
+      "main": "#e3e3db",
+      "sole": "#b0b1a9"
+     }
+    }
+   },
+   "tattoos": [],
+   "mug": {
+    "color": "#b4463d"
+   },
+   "screen": "code"
+  },
+  "guest": {
+   "version": 1,
+   "id": "guest",
+   "name": "Guest",
+   "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#e8b592"
+   },
+   "face": {
+    "eyes": {
+     "style": "round",
+     "color": "#3c444c"
+    },
+    "brows": {
+     "style": "none",
+     "color": "#3c444c"
+    },
+    "mouth": {
+     "style": "none",
+     "color": "#3c444c"
+    },
+    "nose": "none",
+    "extras": []
+   },
+   "wear": {
+    "hair": {
+     "id": "short-round",
+     "colors": {
+      "main": "#7a8896"
+     }
+    },
+    "top": {
+     "id": "tee-long",
+     "colors": {
+      "main": "#93a6b6",
+      "skin": "#e8b592"
+     }
+    },
+    "bottom": {
+     "id": "pants-plain",
+     "colors": {
+      "main": "#616e7b"
+     }
+    },
+    "shoes": {
+     "id": "sneakers-low",
+     "colors": {
+      "main": "#464f57",
+      "sole": "#464f57"
+     }
+    }
+   },
+   "tattoos": [],
+   "mug": {
+    "color": "#e2e2da"
+   },
+   "screen": "browser"
+  },
+  "lorenzo": {
+   "version": 1,
+   "id": "lorenzo",
+   "name": "Lorenzo",
+   "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#dda882"
+   },
+   "face": {
+    "eyes": {
+     "style": "round",
+     "color": "#2c201b"
+    },
+    "brows": {
+     "style": "straight",
+     "color": "#3a2a23"
+    },
+    "mouth": {
+     "style": "smile",
+     "color": "#9a4b3c"
+    },
+    "nose": "small",
+    "extras": []
+   },
+   "wear": {
+    "hair": {
+     "id": "curls-short",
+     "colors": {
+      "main": "#3a2a23"
+     }
+    },
+    "eyewear": {
+     "id": "round-gold",
+     "colors": {
+      "frame": "#a88b58"
+     }
+    },
+    "top": {
+     "id": "tee-crew-heather",
+     "colors": {
+      "main": "#8e8f91",
+      "sleeve": "#797a7c",
+      "mug": "#b4463d"
+     }
+    },
+    "bottom": {
+     "id": "pants-plain",
+     "colors": {
+      "main": "#c7c3b4"
+     }
+    },
+    "shoes": {
+     "id": "sneakers-low",
+     "colors": {
+      "main": "#e3e3db",
+      "sole": "#b0b1a9"
+     }
+    }
+   },
+   "tattoos": [
+    {
+     "id": "forearm-ink",
+     "side": "left",
+     "color": "#68606a"
+    }
+   ],
+   "mug": {
+    "color": "#b4463d"
+   },
+   "screen": "code"
+  },
+  "marco": {
+   "version": 1,
+   "id": "marco",
+   "name": "Marco",
+   "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#e8b592"
+   },
+   "face": {
+    "eyes": {
+     "style": "round",
+     "color": "#483323"
+    },
+    "brows": {
+     "style": "straight",
+     "color": "#6b4e33"
+    },
+    "mouth": {
+     "style": "smile",
+     "color": "#8f4a3a"
+    },
+    "nose": "small",
+    "extras": []
+   },
+   "wear": {
+    "hair": {
+     "id": "long-straight",
+     "colors": {
+      "main": "#6b4e33"
+     }
+    },
+    "headband": {
+     "id": "bandana-tied",
+     "colors": {
+      "main": "#232327"
+     }
+    },
+    "eyewear": {
+     "id": "silver",
+     "colors": {
+      "frame": "#9a9590"
+     }
+    },
+    "top": {
+     "id": "tee-crew-print-marco",
+     "colors": {
+      "main": "#b9b9b6",
+      "sleeve": "#8c8c89",
+      "cuff": "#252528",
+      "collar": "#9c9c98",
+      "bag": "#1f1f22",
+      "bag-dark": "#333338",
+      "neon": "#bcd43e",
+      "mug": "#4776ae"
+     }
+    },
+    "bottom": {
+     "id": "cargo-pants-marco",
+     "colors": {
+      "main": "#6e6a62",
+      "accent": "#5b5852"
+     }
+    },
+    "shoes": {
+     "id": "sneakers-low",
+     "colors": {
+      "main": "#222224",
+      "sole": "#211f1f"
+     }
+    }
+   },
+   "mug": {
+    "color": "#4776ae"
+   },
+   "screen": "terminal"
+  },
+  "matteo": {
+   "version": 1,
+   "id": "matteo",
+   "name": "Matteo",
+   "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#e8b592"
+   },
+   "face": {
+    "eyes": {
+     "style": "round",
+     "color": "#3b2a20"
+    },
+    "brows": {
+     "style": "straight",
+     "color": "#4d3427"
+    },
+    "mouth": {
+     "style": "smile",
+     "color": "#9a4b3c"
+    },
+    "nose": "small",
+    "extras": []
+   },
+   "wear": {
+    "hair": {
+     "id": "curly-mop",
+     "colors": {
+      "main": "#4d3427"
+     }
+    },
+    "top": {
+     "id": "track-jacket",
+     "colors": {
+      "main": "#dedfd8",
+      "accent": "#7a9395",
+      "trim": "#486064",
+      "mug": "#cda344"
+     }
+    },
+    "bottom": {
+     "id": "pants-plain",
+     "colors": {
+      "main": "#3a5a45"
+     }
+    },
+    "shoes": {
+     "id": "sneakers-low",
+     "colors": {
+      "main": "#e3e3db",
+      "sole": "#b0b1a9"
+     }
+    }
+   },
+   "mug": {
+    "color": "#cda344"
+   },
+   "screen": "code"
+  },
+  "pontarelli": {
+   "version": 1,
+   "id": "pontarelli",
+   "name": "Pontarelli",
+   "body": {
+    "height": 1.8,
+    "build": "slim",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#d09e73"
+   },
+   "face": {
+    "eyes": {
+     "style": "round",
+     "color": "#3a2c22"
+    },
+    "brows": {
+     "style": "straight",
+     "color": "#87847f"
+    },
+    "mouth": {
+     "style": "smile",
+     "color": "#8a5444"
+    },
+    "nose": "small",
+    "extras": []
+   },
+   "wear": {
+    "hair": {
+     "id": "ponytail-low",
+     "colors": {
+      "main": "#87847f",
+      "dark": "#6c6a65",
+      "white": "#e2e0da",
+      "tie": "#211f1f"
+     }
+    },
+    "beard": {
+     "id": "plain-full",
+     "colors": {
+      "main": "#c2c0b9",
+      "mid": "#7c7a74",
+      "dark": "#a19e97"
+     }
+    },
+    "top": {
+     "id": "sweater-ribbed",
+     "colors": {
+      "main": "#87927a",
+      "trim": "#707b64",
+      "lanyard": "#74403b",
+      "badge": "#e0ded5",
+      "clip": "#211f1f",
+      "skin": "#d09e73"
+     },
+     "options": {
+      "fit": "pontarelli"
+     }
+    },
+    "bottom": {
+     "id": "pants-slim",
+     "colors": {
+      "main": "#44474d"
+     },
+     "options": {
+      "fit": "pontarelli"
+     }
+    },
+    "shoes": {
+     "id": "shoes-dark",
+     "colors": {
+      "main": "#2e2b29",
+      "sole": "#211f1f"
+     },
+     "options": {
+      "fit": "pontarelli"
+     }
+    }
+   },
+   "mug": {
+    "color": "#4776ae"
+   },
+   "screen": "plot"
+  },
+  "saverio": {
+   "version": 1,
+   "id": "saverio",
+   "name": "Saverio",
+   "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#e8b592"
+   },
+   "face": {
+    "eyes": {
+     "style": "round",
+     "color": "#241a16"
+    },
+    "brows": {
+     "style": "straight",
+     "color": "#30231d"
+    },
+    "mouth": {
+     "style": "smile",
+     "color": "#7c4d39"
+    },
+    "nose": "small",
+    "extras": []
+   },
+   "wear": {
+    "hair": {
+     "id": "swept-back-bun",
+     "colors": {
+      "main": "#30231d",
+      "dark": "#241a16",
+      "bun": "#4e3523"
+     }
+    },
+    "beard": {
+     "id": "short-dense",
+     "colors": {
+      "main": "#4a392c"
+     }
+    },
+    "eyewear": {
+     "id": "copper",
+     "colors": {
+      "frame": "#7e5a40"
+     }
+    },
+    "top": {
+     "id": "tee-crew-print-banana",
+     "colors": {
+      "main": "#779dbe",
+      "sleeve": "#6386a5",
+      "banana": "#e2be2a"
+     }
+    },
+    "bottom": {
+     "id": "pants-plain",
+     "colors": {
+      "main": "#c8ba9b"
+     }
+    },
+    "shoes": {
+     "id": "sneakers-low",
+     "colors": {
+      "main": "#e3e3db",
+      "sole": "#b0b1a9"
+     }
+    }
+   },
+   "tattoos": [],
+   "mug": {
+    "color": "#e2e2da"
+   },
+   "screen": "code"
+  },
+  "taha": {
+   "version": 1,
+   "id": "taha",
+   "name": "Taha",
+   "body": {
+    "height": 1.78,
+    "build": "broad",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#c08a63"
+   },
+   "face": {
+    "eyes": {
+     "style": "round",
+     "color": "#191416"
+    },
+    "brows": {
+     "style": "straight",
+     "color": "#221c1e"
+    },
+    "mouth": {
+     "style": "smile",
+     "color": "#6e3a2e"
+    },
+    "nose": "small",
+    "extras": []
+   },
+   "wear": {
+    "hair": {
+     "id": "crop-fade",
+     "colors": {
+      "main": "#221c1e",
+      "fade": "#8e684e",
+      "fade-dark": "#584238"
+     }
+    },
+    "beard": {
+     "id": "boxed",
+     "colors": {
+      "main": "#463427",
+      "stache": "#463427"
+     }
+    },
+    "eyewear": {
+     "id": "tortoise-round",
+     "colors": {
+      "frame": "#3e2a1e"
+     },
+     "options": {
+      "fit": "taha"
+     }
+    },
+    "top": {
+     "id": "polo",
+     "options": {
+      "fit": "taha"
+     },
+     "colors": {
+      "main": "#b8ab8c",
+      "trim": "#948a6f",
+      "buttons": "#dfe0d9",
+      "skin": "#c08a63",
+      "mug": "#b4463d"
+     }
+    },
+    "wrist-l": {
+     "id": "watch-band",
+     "options": {
+      "fit": "taha"
+     },
+     "colors": {
+      "band": "#26262a"
+     }
+    },
+    "bottom": {
+     "id": "pants-taha",
+     "options": {
+      "fit": "taha"
+     },
+     "colors": {
+      "main": "#b1afa9"
+     }
+    },
+    "shoes": {
+     "id": "sneakers-taha",
+     "options": {
+      "fit": "taha"
+     },
+     "colors": {
+      "main": "#211f1f",
+      "sole": "#211f1f"
+     }
+    }
+   },
+   "mug": {
+    "color": "#b4463d"
+   },
+   "screen": "paper"
+  },
+  "vladimiro": {
+   "version": 1,
+   "id": "vladimiro",
+   "name": "Vladimiro",
+   "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#dda882"
+   },
+   "face": {
+    "eyes": {
+     "style": "round",
+     "color": "#3a2a20"
+    },
+    "brows": {
+     "style": "straight",
+     "color": "#7c5638"
+    },
+    "mouth": {
+     "style": "smile",
+     "color": "#8f4a3a"
+    },
+    "nose": "small",
+    "extras": []
+   },
+   "wear": {
+    "hair": {
+     "id": "curls-medium",
+     "colors": {
+      "main": "#7c5638"
+     }
+    },
+    "beard": {
+     "id": "short-full",
+     "colors": {
+      "main": "#5a3e29"
+     }
+    },
+    "top": {
+     "id": "sweater-crew",
+     "colors": {
+      "main": "#2b2b30",
+      "logo": "#e6e6df",
+      "mug": "#e2e2da"
+     }
+    },
+    "bottom": {
+     "id": "pants-plain",
+     "colors": {
+      "main": "#bb9665"
+     }
+    },
+    "shoes": {
+     "id": "sneakers-low",
+     "colors": {
+      "main": "#868a8d",
+      "sole": "#e3e3db"
+     }
+    }
+   },
+   "mug": {
+    "color": "#e2e2da"
+   },
+   "screen": "plot"
+  },
+  "default-new": {
+   "version": 1,
+   "id": "default-new",
+   "name": "New character",
+   "body": {
+    "height": 1.65,
+    "build": "average",
+    "legs": "short",
+    "head": "standard",
+    "skin": "#d99a6c"
+   },
+   "face": {
+    "eyes": {
+     "style": "round",
+     "color": "#1a1512"
+    },
+    "brows": {
+     "style": "thick",
+     "color": "#1d1612"
+    },
+    "mouth": {
+     "style": "grin",
+     "color": "#6e2a22"
+    },
+    "nose": "small",
+    "extras": [
+     "blush"
+    ]
+   },
+   "wear": {
+    "hair": {
+     "id": "swept-back-receding",
+     "colors": {
+      "main": "#1d1612"
+     }
+    },
+    "top": {
+     "id": "shirt-dress",
+     "colors": {
+      "main": "#f1eee6"
+     }
+    },
+    "outer": {
+     "id": "suit-jacket",
+     "colors": {
+      "main": "#27324a",
+      "lapel": "#3a4866"
+     }
+    },
+    "neck-a": {
+     "id": "tie-classic",
+     "colors": {
+      "main": "#2d5fa8",
+      "knot": "#254f8d"
+     }
+    },
+    "chest": {
+     "id": "pocket-square",
+     "colors": {
+      "main": "#f4f1ea"
+     }
+    },
+    "bottom": {
+     "id": "trousers-suit",
+     "colors": {
+      "main": "#27324a"
+     }
+    },
+    "shoes": {
+     "id": "shoes-dress",
+     "colors": {
+      "main": "#14110f"
+     }
+    }
+   },
+   "tattoos": [],
+   "mug": {
+    "color": "#d9b13b"
+   }
+  }
+ }
+}

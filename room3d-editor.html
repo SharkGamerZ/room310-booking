@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Room 310 · character editor (dev)</title>
+    <script>
+      (function () {
+        var query = new URLSearchParams(location.search);
+        var theme = query.get('theme');
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <style>
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      body {
+        background: var(--page);
+        color: var(--ink);
+        font-family: var(--font-sans);
+      }
+      #dev {
+        min-height: 100dvh;
+      }
+      .dev-note {
+        max-width: 520px;
+        margin: 12vh auto 0;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--raised);
+      }
+      .dev-note h1 {
+        margin: 0 0 8px;
+        font: 650 22px/28px var(--font-serif);
+      }
+      .dev-note p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 20px;
+      }
+      .dev-note button {
+        min-height: 44px;
+        padding: 0 16px;
+        border: 1px solid var(--accent);
+        border-radius: 12px;
+        background: var(--accent);
+        color: var(--on-accent);
+        font: 600 14px/18px var(--font-sans);
+        cursor: pointer;
+      }
+      .dev-error {
+        color: var(--danger);
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="dev"></div>
+    <script type="module">
+      import '/src/app.css';
+      import { mount, unmount } from 'svelte';
+      import CharacterEditor from '/src/components/character/CharacterEditor.svelte';
+
+      const host = document.getElementById('dev');
+      const params = new URLSearchParams(location.search);
+      let component = null;
+      let saved = null;
+
+      function note(title, text, action) {
+        host.innerHTML = '';
+        const box = document.createElement('div');
+        box.className = 'dev-note';
+        const h1 = document.createElement('h1');
+        h1.textContent = title;
+        const p = document.createElement('p');
+        p.textContent = text;
+        p.className = text.startsWith('Error') ? 'dev-error' : '';
+        box.append(h1, p);
+        if (action) {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = action.label;
+          button.addEventListener('click', action.run);
+          box.append(button);
+        }
+        host.append(box);
+      }
+
+      function stripRepoFields(look) {
+        const copy = JSON.parse(JSON.stringify(look));
+        delete copy.$schema;
+        delete copy.github;
+        return copy;
+      }
+
+      async function loadJson(url) {
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok) throw new Error(`${response.status} ${url}`);
+        return response.json();
+      }
+
+      async function open(repoDefault, index) {
+        component = mount(CharacterEditor, {
+          target: host,
+          props: {
+            index,
+            repoDefault,
+            saved,
+            stale: params.get('stale') === '1',
+            setName: 'room310',
+            saveMine: async (look, options) => {
+              await new Promise((resolve) => setTimeout(resolve, 250));
+              if (params.get('conflict') === '1' && !options?.overwrite && !saved) {
+                const theirs = stripRepoFields(repoDefault);
+                theirs.wear.hair = { id: 'short-messy', colors: { main: '#8a5a2b' } };
+                return {
+                  ok: false,
+                  kind: 'conflict',
+                  conflict: { rev: 2, look: theirs },
+                  message: 'Your look was changed somewhere else.'
+                };
+              }
+              saved = JSON.parse(JSON.stringify(look));
+              return { ok: true, slug: 'demo', look: JSON.parse(JSON.stringify(look)), rev: 2 };
+            },
+            resetMine: async () => {
+              await new Promise((resolve) => setTimeout(resolve, 200));
+              saved = null;
+              return { ok: true, slug: 'demo', look: JSON.parse(JSON.stringify(repoDefault)) };
+            },
+            adoptConflict: () => undefined,
+            onClose: () => close(repoDefault, index),
+            preview: null,
+            colorPicker: null
+          }
+        });
+        window.__sheetReady = true;
+      }
+
+      function close(repoDefault, index) {
+        if (component) unmount(component);
+        component = null;
+        host.innerHTML = '';
+        note('Editor closed', 'The dev page mounts the editor without the app menu.', {
+          label: 'Open the editor',
+          run: () => void open(repoDefault, index)
+        });
+      }
+
+      window.addEventListener('keydown', (event) => {
+        if (event.key !== 't' || event.target instanceof HTMLInputElement) return;
+        document.documentElement.dataset.theme =
+          document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      });
+
+      try {
+        const index = await loadJson('/room3d/habbo/parts/index.slim.json');
+        let repoDefault;
+        try {
+          const file = await loadJson('/room3d/habbo/characters.json');
+          repoDefault = stripRepoFields(file.characters.demo ?? Object.values(file.characters)[0]);
+        } catch {
+          repoDefault = stripRepoFields(await loadJson('/characters/_wip/demo.json'));
+        }
+        await open(repoDefault, index);
+      } catch (error) {
+        window.__sheetError = true;
+        note('The dev page could not load', `Error: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    </script>
+  </body>
+</html>

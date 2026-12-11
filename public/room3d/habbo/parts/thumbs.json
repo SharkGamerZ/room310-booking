@@ -1,0 +1,462 @@
+{
+ "version": 1,
+ "size": 128,
+ "columns": 16,
+ "width": 2048,
+ "height": 1024,
+ "hash": "52178bd86b",
+ "thumbs": {
+  "anchor": [
+   0,
+   0
+  ],
+  "backpack": [
+   128,
+   0
+  ],
+  "badge-round": [
+   256,
+   0
+  ],
+  "bald": [
+   384,
+   0
+  ],
+  "bandana-tied": [
+   512,
+   0
+  ],
+  "beard-trim": [
+   640,
+   0
+  ],
+  "belt-plain": [
+   768,
+   0
+  ],
+  "belt-thin": [
+   896,
+   0
+  ],
+  "blazer": [
+   1024,
+   0
+  ],
+  "boots-work": [
+   1152,
+   0
+  ],
+  "boxed": [
+   1280,
+   0
+  ],
+  "bracelet-bead": [
+   1408,
+   0
+  ],
+  "brow-bar": [
+   1536,
+   0
+  ],
+  "buzz": [
+   1664,
+   0
+  ],
+  "cap-baseball": [
+   1792,
+   0
+  ],
+  "cargo-pants": [
+   1920,
+   0
+  ],
+  "cargo-pants-marco": [
+   0,
+   128
+  ],
+  "chain-pendant": [
+   128,
+   128
+  ],
+  "chevron": [
+   256,
+   128
+  ],
+  "chin-strap": [
+   384,
+   128
+  ],
+  "circle": [
+   512,
+   128
+  ],
+  "ciz-glasses": [
+   640,
+   128
+  ],
+  "ciz-studs": [
+   768,
+   128
+  ],
+  "copper": [
+   896,
+   128
+  ],
+  "crew": [
+   1024,
+   128
+  ],
+  "crop-fade": [
+   1152,
+   128
+  ],
+  "curls-medium": [
+   1280,
+   128
+  ],
+  "curls-short": [
+   1408,
+   128
+  ],
+  "curly-mop": [
+   1536,
+   128
+  ],
+  "dark-full": [
+   1664,
+   128
+  ],
+  "dark-saddle": [
+   1792,
+   128
+  ],
+  "forearm-bands": [
+   1920,
+   128
+  ],
+  "forearm-ink": [
+   0,
+   256
+  ],
+  "full-heavy-moustache": [
+   128,
+   256
+  ],
+  "glasses-round": [
+   256,
+   256
+  ],
+  "goatee": [
+   384,
+   256
+  ],
+  "grey-wire": [
+   512,
+   256
+  ],
+  "handlebar": [
+   640,
+   256
+  ],
+  "hoodie-pullover": [
+   768,
+   256
+  ],
+  "jacket-open": [
+   896,
+   256
+  ],
+  "jeans-straight": [
+   1024,
+   256
+  ],
+  "lanyard": [
+   1152,
+   256
+  ],
+  "lip-ring": [
+   1280,
+   256
+  ],
+  "long-full": [
+   1408,
+   256
+  ],
+  "long-layered-streaks": [
+   1536,
+   256
+  ],
+  "long-straight": [
+   1664,
+   256
+  ],
+  "mohawk": [
+   1792,
+   256
+  ],
+  "moustache-classic": [
+   1920,
+   256
+  ],
+  "mutton-chops": [
+   0,
+   384
+  ],
+  "nose-stud": [
+   128,
+   384
+  ],
+  "pants-desensi": [
+   256,
+   384
+  ],
+  "pants-plain": [
+   384,
+   384
+  ],
+  "pants-plain-tall": [
+   512,
+   384
+  ],
+  "pants-slim": [
+   640,
+   384
+  ],
+  "pants-taha": [
+   768,
+   384
+  ],
+  "pencil": [
+   896,
+   384
+  ],
+  "plain-full": [
+   1024,
+   384
+  ],
+  "pocket-square": [
+   1152,
+   384
+  ],
+  "polo": [
+   1280,
+   384
+  ],
+  "pompadour": [
+   1408,
+   384
+  ],
+  "ponytail-low": [
+   1536,
+   384
+  ],
+  "quiff": [
+   1664,
+   384
+  ],
+  "round-gold": [
+   1792,
+   384
+  ],
+  "scarf-wrap": [
+   1920,
+   384
+  ],
+  "shirt-button": [
+   0,
+   512
+  ],
+  "shirt-colourblock": [
+   128,
+   512
+  ],
+  "shirt-dress": [
+   256,
+   512
+  ],
+  "shirt-flannel": [
+   384,
+   512
+  ],
+  "shoes-dark": [
+   512,
+   512
+  ],
+  "shoes-dress": [
+   640,
+   512
+  ],
+  "short-crop": [
+   768,
+   512
+  ],
+  "short-dark": [
+   896,
+   512
+  ],
+  "short-dense": [
+   1024,
+   512
+  ],
+  "short-full": [
+   1152,
+   512
+  ],
+  "short-messy": [
+   1280,
+   512
+  ],
+  "short-middle-part": [
+   1408,
+   512
+  ],
+  "short-round": [
+   1536,
+   512
+  ],
+  "side-part": [
+   1664,
+   512
+  ],
+  "silver": [
+   1792,
+   512
+  ],
+  "slick-back": [
+   1920,
+   512
+  ],
+  "sneakers-desensi": [
+   0,
+   640
+  ],
+  "sneakers-low": [
+   128,
+   640
+  ],
+  "sneakers-soft": [
+   256,
+   640
+  ],
+  "sneakers-taha": [
+   384,
+   640
+  ],
+  "soft": [
+   512,
+   640
+  ],
+  "soul-patch": [
+   640,
+   640
+  ],
+  "square": [
+   768,
+   640
+  ],
+  "standard": [
+   896,
+   640
+  ],
+  "stubble": [
+   1024,
+   640
+  ],
+  "stud": [
+   1152,
+   640
+  ],
+  "stud-pair": [
+   1280,
+   640
+  ],
+  "suit-jacket": [
+   1408,
+   640
+  ],
+  "sweatband": [
+   1536,
+   640
+  ],
+  "sweater-crew": [
+   1664,
+   640
+  ],
+  "sweater-ribbed": [
+   1792,
+   640
+  ],
+  "swept-back-bun": [
+   1920,
+   640
+  ],
+  "swept-back-receding": [
+   0,
+   768
+  ],
+  "tee-crew": [
+   128,
+   768
+  ],
+  "tee-crew-heather": [
+   256,
+   768
+  ],
+  "tee-crew-print-banana": [
+   384,
+   768
+  ],
+  "tee-crew-print-marco": [
+   512,
+   768
+  ],
+  "tee-long": [
+   640,
+   768
+  ],
+  "tee-scoop-fitted": [
+   768,
+   768
+  ],
+  "tie-classic": [
+   896,
+   768
+  ],
+  "tortoise-round": [
+   1024,
+   768
+  ],
+  "track-jacket": [
+   1152,
+   768
+  ],
+  "trainers-stripe": [
+   1280,
+   768
+  ],
+  "trousers-suit": [
+   1408,
+   768
+  ],
+  "undercut": [
+   1536,
+   768
+  ],
+  "van-dyke": [
+   1664,
+   768
+  ],
+  "walrus": [
+   1792,
+   768
+  ],
+  "watch": [
+   1920,
+   768
+  ],
+  "watch-band": [
+   0,
+   896
+  ]
+ }
+}

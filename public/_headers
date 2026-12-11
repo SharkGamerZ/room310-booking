@@ -1,0 +1,22 @@
+# Cache rules for the static assets (Cloudflare Workers assets read this file).
+#
+# Cloudflare's default for static assets is "public, max-age=0, must-revalidate" with an ETag, which is exactly
+# right for index.html, sw.js, version.json, the manifest and every room3d file that is not content hashed:
+# the browser revalidates (a cheap 304) and never serves a stale build. So only the immutable files need a rule.
+#
+# Do not add a catch-all rule: headers from every matching rule are joined, so a "/*" rule would be merged into
+# the immutable values below.
+
+# Vite output: every file name carries a content hash.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Content-hashed room files (the roster pack and characters.json of the character customization work).
+# Convention: such a file lives in a "hashed" folder and its name contains its content hash, e.g.
+# /room3d/habbo/hashed/pack.3fa9c1d2.glb. Anything outside "hashed" keeps the default revalidation.
+/room3d/hashed/*
+  Cache-Control: public, max-age=31536000, immutable
+/room3d/habbo/hashed/*
+  Cache-Control: public, max-age=31536000, immutable
+/room3d/diorama/hashed/*
+  Cache-Control: public, max-age=31536000, immutable

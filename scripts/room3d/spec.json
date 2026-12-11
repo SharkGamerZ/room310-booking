@@ -1,0 +1,450 @@
+{
+  "width": 600,
+  "depth": 380,
+  "height": 290,
+  "walls": [
+    {
+      "side": "n",
+      "colour": "white",
+      "openings": [
+        {
+          "kind": "window",
+          "from": 245,
+          "to": 363,
+          "bottom": 80,
+          "top": 240
+        }
+      ]
+    },
+    {
+      "side": "e",
+      "colour": "white",
+      "openings": []
+    },
+    {
+      "side": "s",
+      "colour": "white",
+      "openings": [
+        {
+          "kind": "door",
+          "from": 243,
+          "to": 358,
+          "bottom": 0,
+          "top": 205
+        }
+      ]
+    },
+    {
+      "side": "w",
+      "colour": "red",
+      "openings": []
+    }
+  ],
+  "boxes": [
+    {
+      "id": "desk-A",
+      "kind": "desk",
+      "x": 5,
+      "y": 110,
+      "z": 0,
+      "w": 160,
+      "d": 80,
+      "h": 75,
+      "facing": "n"
+    },
+    {
+      "id": "desk-B",
+      "kind": "desk",
+      "x": 5,
+      "y": 190,
+      "z": 0,
+      "w": 160,
+      "d": 80,
+      "h": 75,
+      "facing": "s"
+    },
+    {
+      "id": "desk-C",
+      "kind": "desk",
+      "x": 362,
+      "y": 110,
+      "z": 0,
+      "w": 80,
+      "d": 160,
+      "h": 75
+    },
+    {
+      "id": "desk-D",
+      "kind": "desk",
+      "x": 442,
+      "y": 110,
+      "z": 0,
+      "w": 158,
+      "d": 80,
+      "h": 75,
+      "facing": "n"
+    },
+    {
+      "id": "desk-E",
+      "kind": "desk",
+      "x": 442,
+      "y": 190,
+      "z": 0,
+      "w": 158,
+      "d": 80,
+      "h": 75,
+      "facing": "s"
+    },
+    {
+      "id": "plumjuice",
+      "kind": "plumjuice",
+      "x": 165,
+      "y": 85,
+      "z": 0,
+      "w": 60,
+      "d": 60,
+      "h": 110
+    },
+    {
+      "id": "tree-desk",
+      "kind": "side-desk",
+      "x": 165,
+      "y": 150,
+      "z": 0,
+      "w": 60,
+      "d": 50,
+      "h": 75
+    },
+    {
+      "id": "tree",
+      "kind": "tree",
+      "x": 198,
+      "y": 176,
+      "z": 75,
+      "w": 18,
+      "d": 18,
+      "h": 90
+    },
+    {
+      "id": "printer-desk",
+      "kind": "side-desk",
+      "x": 165,
+      "y": 205,
+      "z": 0,
+      "w": 60,
+      "d": 40,
+      "h": 75
+    },
+    {
+      "id": "printer",
+      "kind": "printer",
+      "x": 165,
+      "y": 205,
+      "z": 75,
+      "w": 60,
+      "d": 40,
+      "h": 50,
+      "facing": "e"
+    },
+    {
+      "id": "side-desk",
+      "kind": "side-desk",
+      "x": 165,
+      "y": 245,
+      "z": 0,
+      "w": 60,
+      "d": 30,
+      "h": 75
+    },
+    {
+      "id": "drawers-top",
+      "kind": "drawers",
+      "x": 312,
+      "y": 110,
+      "z": 0,
+      "w": 50,
+      "d": 45,
+      "h": 65,
+      "facing": "w"
+    },
+    {
+      "id": "grecale",
+      "kind": "fpga",
+      "x": 312,
+      "y": 155,
+      "z": 0,
+      "w": 50,
+      "d": 35,
+      "h": 60,
+      "facing": "w"
+    },
+    {
+      "id": "maestrale",
+      "kind": "fpga",
+      "x": 312,
+      "y": 190,
+      "z": 0,
+      "w": 50,
+      "d": 35,
+      "h": 60,
+      "facing": "w"
+    },
+    {
+      "id": "drawers-bottom",
+      "kind": "drawers",
+      "x": 312,
+      "y": 225,
+      "z": 0,
+      "w": 50,
+      "d": 45,
+      "h": 65,
+      "facing": "w"
+    },
+    {
+      "id": "whiteboard",
+      "kind": "whiteboard",
+      "x": 20,
+      "y": 0,
+      "z": 95,
+      "w": 157,
+      "d": 2,
+      "h": 100,
+      "facing": "s"
+    },
+    {
+      "id": "cupboard-left",
+      "kind": "cupboard",
+      "x": 0,
+      "y": 370,
+      "z": 0,
+      "w": 243,
+      "d": 10,
+      "h": 240,
+      "facing": "n"
+    },
+    {
+      "id": "cupboard-right",
+      "kind": "cupboard",
+      "x": 358,
+      "y": 370,
+      "z": 0,
+      "w": 242,
+      "d": 10,
+      "h": 240,
+      "facing": "n"
+    },
+    {
+      "id": "coat-rack",
+      "kind": "coat-rack",
+      "x": 4,
+      "y": 348,
+      "z": 0,
+      "w": 20,
+      "d": 20,
+      "h": 175
+    },
+    {
+      "id": "box",
+      "kind": "box",
+      "x": 5,
+      "y": 5,
+      "z": 0,
+      "w": 30,
+      "d": 30,
+      "h": 60
+    },
+    {
+      "id": "door-recess",
+      "kind": "door-recess",
+      "x": 243,
+      "y": 380,
+      "z": 0,
+      "w": 115,
+      "d": 80,
+      "h": 0,
+      "facing": "n"
+    },
+    {
+      "id": "chair-1",
+      "kind": "chair",
+      "x": 22.5,
+      "y": 43.5,
+      "z": 0,
+      "w": 45,
+      "d": 45,
+      "h": 45,
+      "facing": "s"
+    },
+    {
+      "id": "chair-2",
+      "kind": "chair",
+      "x": 102.5,
+      "y": 43.5,
+      "z": 0,
+      "w": 45,
+      "d": 45,
+      "h": 45,
+      "facing": "s"
+    },
+    {
+      "id": "chair-3",
+      "kind": "chair",
+      "x": 379.5,
+      "y": 43.5,
+      "z": 0,
+      "w": 45,
+      "d": 45,
+      "h": 45,
+      "facing": "s"
+    },
+    {
+      "id": "chair-4",
+      "kind": "chair",
+      "x": 462.5,
+      "y": 43.5,
+      "z": 0,
+      "w": 45,
+      "d": 45,
+      "h": 45,
+      "facing": "s"
+    },
+    {
+      "id": "chair-5",
+      "kind": "chair",
+      "x": 537.5,
+      "y": 43.5,
+      "z": 0,
+      "w": 45,
+      "d": 45,
+      "h": 45,
+      "facing": "s"
+    },
+    {
+      "id": "chair-6",
+      "kind": "chair",
+      "x": 22.5,
+      "y": 292.5,
+      "z": 0,
+      "w": 45,
+      "d": 45,
+      "h": 45,
+      "facing": "n"
+    },
+    {
+      "id": "chair-7",
+      "kind": "chair",
+      "x": 102.5,
+      "y": 292.5,
+      "z": 0,
+      "w": 45,
+      "d": 45,
+      "h": 45,
+      "facing": "n"
+    },
+    {
+      "id": "chair-8",
+      "kind": "chair",
+      "x": 379.5,
+      "y": 292.5,
+      "z": 0,
+      "w": 45,
+      "d": 45,
+      "h": 45,
+      "facing": "n"
+    },
+    {
+      "id": "chair-9",
+      "kind": "chair",
+      "x": 462.5,
+      "y": 292.5,
+      "z": 0,
+      "w": 45,
+      "d": 45,
+      "h": 45,
+      "facing": "n"
+    },
+    {
+      "id": "chair-10",
+      "kind": "chair",
+      "x": 537.5,
+      "y": 292.5,
+      "z": 0,
+      "w": 45,
+      "d": 45,
+      "h": 45,
+      "facing": "n"
+    }
+  ],
+  "seats": [
+    {
+      "number": 1,
+      "x": 45,
+      "y": 66,
+      "facing": "s",
+      "desk": "A"
+    },
+    {
+      "number": 2,
+      "x": 125,
+      "y": 66,
+      "facing": "s",
+      "desk": "A"
+    },
+    {
+      "number": 3,
+      "x": 402,
+      "y": 66,
+      "facing": "s",
+      "desk": "C"
+    },
+    {
+      "number": 4,
+      "x": 485,
+      "y": 66,
+      "facing": "s",
+      "desk": "D"
+    },
+    {
+      "number": 5,
+      "x": 560,
+      "y": 66,
+      "facing": "s",
+      "desk": "D"
+    },
+    {
+      "number": 6,
+      "x": 45,
+      "y": 315,
+      "facing": "n",
+      "desk": "B"
+    },
+    {
+      "number": 7,
+      "x": 125,
+      "y": 315,
+      "facing": "n",
+      "desk": "B"
+    },
+    {
+      "number": 8,
+      "x": 402,
+      "y": 315,
+      "facing": "n",
+      "desk": "C"
+    },
+    {
+      "number": 9,
+      "x": 485,
+      "y": 315,
+      "facing": "n",
+      "desk": "E"
+    },
+    {
+      "number": 10,
+      "x": 560,
+      "y": 315,
+      "facing": "n",
+      "desk": "E"
+    }
+  ]
+}

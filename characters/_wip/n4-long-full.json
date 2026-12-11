@@ -1,0 +1,64 @@
+{
+  "$schema": "../schema/character-1.schema.json",
+  "version": 1,
+  "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#e8b592"
+  },
+  "face": {
+    "eyes": {
+      "style": "round",
+      "color": "#2c201b"
+    },
+    "brows": {
+      "style": "straight",
+      "color": "#3a2a23"
+    },
+    "mouth": {
+      "style": "smile",
+      "color": "#9a4b3c"
+    },
+    "nose": "small",
+    "extras": []
+  },
+  "wear": {
+    "hair": {
+      "id": "short-messy",
+      "colors": {
+        "main": "#4a3022"
+      }
+    },
+    "top": {
+      "id": "tee-crew",
+      "colors": {
+        "main": "#8e8f91"
+      }
+    },
+    "bottom": {
+      "id": "jeans-straight",
+      "colors": {
+        "main": "#3a5578",
+        "accent": "#6f8fb5"
+      }
+    },
+    "beard": {
+      "id": "long-full",
+      "colors": {
+        "main": "#3a2418"
+      },
+      "options": {
+        "length": "medium"
+      }
+    }
+  },
+  "tattoos": [],
+  "mug": {
+    "color": "#d9b13b"
+  },
+  "screen": "code",
+  "id": "n4-long-full",
+  "name": "N4 long-full"
+}

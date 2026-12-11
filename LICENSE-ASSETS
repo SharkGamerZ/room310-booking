@@ -1,0 +1,33 @@
+Room 310 assets: CC0 1.0 Universal (public domain dedication)
+
+To the extent possible under law, the Room 310 contributors have waived all
+copyright and related or neighboring rights to the files listed below. You can
+copy, modify, distribute and use them, even for commercial purposes, without
+asking permission and without credit.
+
+Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+Summary:         https://creativecommons.org/publicdomain/zero/1.0/
+
+What is covered
+---------------
+
+  parts/                          part sources (.py), part indexes
+  characters/                     character files (.json), the schema, the template
+  public/room3d/habbo/parts/      built part files (.glb), packs and indexes
+  public/room3d/habbo/characters.json
+                                  the shipped copy of the character files
+  docs/characters/baseline/       reference renders of the characters
+  docs/characters/                the format, SDK and library documents
+
+A part pull request is accepted only when `META` says `licence='CC0-1.0'`. By
+opening a pull request you agree that your part or character file is published
+under CC0 1.0.
+
+What is not covered
+-------------------
+
+Everything else is source code under the MIT licence (see LICENSE). Marks,
+names and likenesses are not licensed by this file: a character file that uses
+a real person's name is published with that person's consent (the `consent`
+field in the file), and that consent is about the name and the drawn look only.
+Please do not add real logos or trademarks to parts.

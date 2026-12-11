@@ -1,0 +1,39 @@
+{
+  "$schema": "../schema/character-1.schema.json",
+  "version": 1,
+  "id": "desensi",
+  "name": "De Sensi",
+  "consent": true,
+  "body": {
+    "height": 1.98,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#e8b592"
+  },
+  "face": {
+    "eyes": { "style": "round", "color": "#3b2d23" },
+    "brows": { "style": "straight", "color": "#4a392c" },
+    "mouth": { "style": "smile", "color": "#7c4d39" },
+    "nose": "small",
+    "extras": []
+  },
+  "wear": {
+    "hair": { "id": "bald", "options": { "fit": "desensi" } },
+    "beard": { "id": "dark-full", "colors": { "main": "#3b2d23" } },
+    "eyewear": { "id": "dark-saddle", "colors": { "frame": "#382820" }, "options": { "fit": "desensi" } },
+    "top": {
+      "id": "shirt-flannel",
+      "colors": { "main": "#b07a2e", "light": "#d2a45c", "check": "#2c3a55", "crossing": "#1e2a40" },
+      "options": { "fit": "desensi" }
+    },
+    "bottom": { "id": "pants-desensi", "colors": { "main": "#46658a" }, "options": { "fit": "desensi" } },
+    "shoes": {
+      "id": "sneakers-desensi",
+      "colors": { "main": "#62442c", "sole": "#62442c" },
+      "options": { "fit": "desensi" }
+    }
+  },
+  "mug": { "color": "#b4463d" },
+  "screen": "slides"
+}

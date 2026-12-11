@@ -1,0 +1,146 @@
+{
+ "15": {
+  "w": 2000,
+  "h": 1502,
+  "model": "none",
+  "params": [],
+  "rms_px": 2.97,
+  "rms_none_px": 2.97,
+  "div1_k1": 0.0173,
+  "div1_rms_px": 2.97,
+  "n_lines": 8,
+  "n_points": 323,
+  "canvas": [
+   2000,
+   1502
+  ],
+  "scale": 1.0,
+  "edge_stretch": 1.0
+ },
+ "11": {
+  "w": 2000,
+  "h": 1502,
+  "model": "none",
+  "params": [],
+  "rms_px": 2.14,
+  "rms_none_px": 2.14,
+  "div1_k1": 0.0402,
+  "div1_rms_px": 2.13,
+  "n_lines": 9,
+  "n_points": 240,
+  "canvas": [
+   2000,
+   1502
+  ],
+  "scale": 1.0,
+  "edge_stretch": 1.0
+ },
+ "07": {
+  "w": 2000,
+  "h": 1500,
+  "model": "none",
+  "params": [],
+  "rms_px": 5.88,
+  "rms_none_px": 5.88,
+  "div1_k1": 0.0,
+  "div1_rms_px": 0.0,
+  "n_lines": 3,
+  "n_points": 105,
+  "canvas": [
+   2000,
+   1500
+  ],
+  "scale": 1.0,
+  "edge_stretch": 1.0
+ },
+ "08": {
+  "w": 2000,
+  "h": 1500,
+  "model": "none",
+  "params": [],
+  "rms_px": 9.66,
+  "rms_none_px": 9.66,
+  "div1_k1": 0.0,
+  "div1_rms_px": 0.0,
+  "n_lines": 3,
+  "n_points": 119,
+  "canvas": [
+   2000,
+   1500
+  ],
+  "scale": 1.0,
+  "edge_stretch": 1.0
+ },
+ "09": {
+  "w": 2000,
+  "h": 1500,
+  "model": "none",
+  "params": [],
+  "rms_px": 7.52,
+  "rms_none_px": 7.52,
+  "div1_k1": 0.0,
+  "div1_rms_px": 0.0,
+  "n_lines": 2,
+  "n_points": 126,
+  "canvas": [
+   2000,
+   1500
+  ],
+  "scale": 1.0,
+  "edge_stretch": 1.0
+ },
+ "10": {
+  "w": 1500,
+  "h": 2000,
+  "model": "none",
+  "params": [],
+  "rms_px": 1.26,
+  "rms_none_px": 1.26,
+  "div1_k1": -0.0244,
+  "div1_rms_px": 1.25,
+  "n_lines": 2,
+  "n_points": 72,
+  "canvas": [
+   1500,
+   2000
+  ],
+  "scale": 1.0,
+  "edge_stretch": 1.0
+ },
+ "12": {
+  "w": 1500,
+  "h": 2000,
+  "model": "none",
+  "params": [],
+  "rms_px": 1.12,
+  "rms_none_px": 1.12,
+  "div1_k1": -0.0101,
+  "div1_rms_px": 1.11,
+  "n_lines": 1,
+  "n_points": 93,
+  "canvas": [
+   1500,
+   2000
+  ],
+  "scale": 1.0,
+  "edge_stretch": 1.0
+ },
+ "16": {
+  "w": 2000,
+  "h": 1500,
+  "model": "none",
+  "params": [],
+  "rms_px": 5.49,
+  "rms_none_px": 5.49,
+  "div1_k1": 0.0,
+  "div1_rms_px": 0.0,
+  "n_lines": 2,
+  "n_points": 147,
+  "canvas": [
+   2000,
+   1500
+  ],
+  "scale": 1.0,
+  "edge_stretch": 1.0
+ }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "../schema/character-1.schema.json",
+  "version": 1,
+  "id": "marco",
+  "name": "Marco",
+  "consent": true,
+  "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#e8b592"
+  },
+  "face": {
+    "eyes": { "style": "round", "color": "#483323" },
+    "brows": { "style": "straight", "color": "#6b4e33" },
+    "mouth": { "style": "smile", "color": "#8f4a3a" },
+    "nose": "small",
+    "extras": []
+  },
+  "wear": {
+    "hair": { "id": "long-straight", "colors": { "main": "#6b4e33" } },
+    "headband": { "id": "bandana-tied", "colors": { "main": "#232327" } },
+    "eyewear": { "id": "silver", "colors": { "frame": "#9a9590" } },
+    "top": {
+      "id": "tee-crew-print-marco",
+      "colors": {
+        "main": "#b9b9b6",
+        "sleeve": "#8c8c89",
+        "cuff": "#252528",
+        "collar": "#9c9c98",
+        "bag": "#1f1f22",
+        "bag-dark": "#333338",
+        "neon": "#bcd43e",
+        "mug": "#4776ae"
+      }
+    },
+    "bottom": { "id": "cargo-pants-marco", "colors": { "main": "#6e6a62", "accent": "#5b5852" } },
+    "shoes": { "id": "sneakers-low", "colors": { "main": "#222224", "sole": "#211f1f" } }
+  },
+  "mug": { "color": "#4776ae" },
+  "screen": "terminal"
+}

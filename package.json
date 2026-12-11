@@ -1,0 +1,49 @@
+{
+  "name": "room310-booking",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Seat booking for university office room 310",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "npm run build && wrangler d1 migrations apply room310 --local && wrangler dev",
+    "build": "vite build",
+    "preview": "npm run build && wrangler dev",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p .",
+    "db:local": "wrangler d1 migrations apply room310 --local",
+    "deploy": "node scripts/deploy.mjs",
+    "verify-live": "node scripts/verify-live.mjs",
+    "character": "node scripts/characters/render-sheet.mjs",
+    "characters:check": "node scripts/characters/render-sheet.mjs --all --no-render",
+    "characters:diff": "node scripts/characters/migration-gate.mjs",
+    "part:build": "flock scan/.blender.lock nice -n 19 blender -b --threads 2 --factory-startup --python scripts/characters/build_parts.py --",
+    "parts:build": "npm run part:build --",
+    "part:pack": "node scripts/characters/pack.mjs",
+    "part:check": "python3 -I scripts/characters/check_parts.py --all",
+    "parts:check": "npm run part:check",
+    "tv-pi:art": "node scripts/tv-pi/build-art.mjs",
+    "tv-pi:client": "node scripts/tv-pi/build-client.mjs",
+    "tv-pi:golden": "tsx scripts/tv-pi/golden-visits.ts",
+    "tv-pi:test": "SDL_VIDEODRIVER=dummy python3 -m unittest discover tv-pi",
+    "part:preview": "node scripts/room3d/decompress-glb.mjs public/room3d/habbo/parts design-shots/.scratch/parts-plain && flock scan/.blender.lock nice -n 19 blender -b --threads 2 --factory-startup --python scripts/characters/preview_parts.py -- design-shots/.scratch/parts-plain"
+  },
+  "dependencies": {
+    "hono": "^4.13.23",
+    "svelte": "^5.60.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/three": "0.187.0",
+    "ajv": "^8.20.0",
+    "meshoptimizer": "1.1.1",
+    "tsx": "4.23.15",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.170.0"
+  }
+}

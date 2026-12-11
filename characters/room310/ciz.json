@@ -1,0 +1,40 @@
+{
+  "$schema": "../schema/character-1.schema.json",
+  "version": 1,
+  "id": "ciz",
+  "name": "Ciz",
+  "consent": true,
+  "body": {
+    "height": 1.88,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#e8b592"
+  },
+  "face": {
+    "eyes": { "style": "round", "color": "#211a1c" },
+    "brows": { "style": "straight", "color": "#2c2326" },
+    "mouth": { "style": "smile", "color": "#8a4a40" },
+    "nose": "small",
+    "extras": []
+  },
+  "wear": {
+    "hair": {
+      "id": "short-middle-part",
+      "colors": { "main": "#2c2326", "part": "#211a1c" },
+      "options": { "style": "ciz" }
+    },
+    "eyewear": { "id": "ciz-glasses", "colors": { "frame": "#a6967a" } },
+    "ear-l": { "id": "stud", "colors": { "metal": "#e9bb3a" }, "options": { "side": "both" } },
+    "top": {
+      "id": "shirt-colourblock",
+      "colors": { "main": "#dcdbd3", "accent": "#263249", "belt": "#211f1f", "skin": "#e8b592" },
+      "options": { "fit": "ciz" }
+    },
+    "bottom": { "id": "pants-plain-tall", "colors": { "main": "#29292e" }, "options": { "fit": "ciz" } },
+    "shoes": { "id": "boots-work", "colors": { "main": "#211f1f", "sole": "#e2c24e" }, "options": { "fit": "ciz" } }
+  },
+  "tattoos": [],
+  "mug": { "color": "#4776ae" },
+  "screen": "paper"
+}

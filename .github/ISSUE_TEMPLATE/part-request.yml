@@ -1,0 +1,40 @@
+name: Part request
+description: Ask for a new wearable part (hair, top, shoes, glasses, ...)
+labels: [character-part]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the part, not a real person. Do not attach photos of people.
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      description: One of the categories in docs/characters/FORMAT.md, for example hair, top, shoes, eyewear.
+      placeholder: hair
+    validations:
+      required: true
+  - type: input
+    id: id
+    attributes:
+      label: Suggested id
+      description: Lowercase letters, digits and hyphens; unique across the library.
+      placeholder: short-crop
+    validations:
+      required: true
+  - type: textarea
+    id: look
+    attributes:
+      label: What it looks like
+      description: Shape, length, colours, which body parts it covers.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: I did not attach a photo or an image of a real face.
+          required: true
+        - label: This is not a copy of a real logo or trademark.
+          required: true

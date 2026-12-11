@@ -1,0 +1,41 @@
+{
+  "$schema": "../schema/character-1.schema.json",
+  "version": 1,
+  "id": "andrea",
+  "name": "Andrea",
+  "consent": true,
+  "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#dda882"
+  },
+  "face": {
+    "eyes": { "style": "round", "color": "#5a4630" },
+    "brows": { "style": "straight", "color": "#241a14" },
+    "mouth": { "style": "smile", "color": "#8f4a3a" },
+    "nose": "small",
+    "extras": []
+  },
+  "wear": {
+    "hair": { "id": "short-dark", "colors": { "main": "#241a14" } },
+    "beard": {
+      "id": "full-heavy-moustache",
+      "colors": { "main": "#241a14", "shell": "#453428", "jaw": "#2f221b" }
+    },
+    "ear-l": { "id": "stud", "colors": { "metal": "#e9bb3a" }, "options": { "side": "left" } },
+    "top": {
+      "id": "hoodie-pullover",
+      "colors": { "main": "#84accd", "dark": "#6b90b0", "cord": "#e6e6de", "mug": "#cda344" }
+    },
+    "bottom": { "id": "pants-plain", "colors": { "main": "#a5b6c8" } },
+    "shoes": {
+      "id": "trainers-stripe",
+      "colors": { "main": "#202023", "sole": "#dcd6c3", "stripe": "#e0e0d8" }
+    }
+  },
+  "tattoos": [],
+  "mug": { "color": "#cda344" },
+  "screen": "code"
+}
