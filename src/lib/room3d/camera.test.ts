@@ -8,6 +8,8 @@ import {
   FIT_MARGIN,
   fitZoom,
   HABBO_ELEVATION,
+  PHONE_STAGE_BAND_PX,
+  PHONE_STAGE_MARGIN,
   roomContentOffset,
   roomZoom,
   snapCameraTarget,
@@ -126,6 +128,39 @@ describe('room camera', () => {
     expect(extent.height * zoom * canvasH).toBeLessThanOrEqual(canvasH * 0.98 + 1e-6);
     expect(zoom).toBeGreaterThan(fitZoom(spec, canvasW, canvasH) * 1.03);
     expect(roomContentOffset(canvasW, canvasH)).toBe(0);
+  });
+
+  it('phone stage fills the width and keeps the room above the bottom band', () => {
+    // Portrait stage of a 390x844 phone: 390 x 638 px.
+    for (const [canvasW, canvasH] of [[390, 638], [375, 466], [360, 560]]) {
+      const zoom = roomZoom(spec, canvasW, canvasH, HABBO_ELEVATION, CONTROL_RESERVE_PX, PHONE_STAGE_BAND_PX);
+      const extent = contentExtent(spec, HABBO_ELEVATION);
+      const contentW = extent.width * zoom * canvasH;
+      const contentH = extent.height * zoom * canvasH;
+      const offset = roomContentOffset(canvasW, canvasH, CONTROL_RESERVE_PX, PHONE_STAGE_BAND_PX);
+      const bottom = canvasH / 2 + contentH / 2 - offset;
+      // Wider than the stage by at most the margin (only empty wall tips and floor corners are cropped)...
+      expect(contentW).toBeLessThanOrEqual(canvasW * PHONE_STAGE_MARGIN + 1e-6);
+      // ...and bigger than the old phone fit, unless the height is the limit.
+      expect(zoom).toBeGreaterThanOrEqual(Math.min(
+        roomZoom(spec, canvasW, canvasH, HABBO_ELEVATION),
+        (canvasH - PHONE_STAGE_BAND_PX) / (canvasH * extent.height)
+      ) - 1e-9);
+      // The lowest pixel of the room stays above the band for the turn buttons.
+      expect(bottom).toBeLessThanOrEqual(canvasH - PHONE_STAGE_BAND_PX + 1e-6);
+      expect(offset).toBe(PHONE_STAGE_BAND_PX / 2);
+    }
+  });
+
+  it('phone stage with a short canvas is limited by the height, never cropped at the top or bottom', () => {
+    const canvasW = 390;
+    const canvasH = 300; // seat sheet open: the stage above it is short
+    const zoom = roomZoom(spec, canvasW, canvasH, HABBO_ELEVATION, CONTROL_RESERVE_PX, PHONE_STAGE_BAND_PX);
+    const extent = contentExtent(spec, HABBO_ELEVATION);
+    const contentH = extent.height * zoom * canvasH;
+    const offset = roomContentOffset(canvasW, canvasH, CONTROL_RESERVE_PX, PHONE_STAGE_BAND_PX);
+    expect(canvasH / 2 - contentH / 2 - offset).toBeGreaterThanOrEqual(-1e-6);
+    expect(canvasH / 2 + contentH / 2 - offset).toBeLessThanOrEqual(canvasH - PHONE_STAGE_BAND_PX + 1e-6);
   });
 
   it('leaves room for both theme elevations', () => {

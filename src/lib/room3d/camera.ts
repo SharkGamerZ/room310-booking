@@ -47,6 +47,17 @@ export const CONTROL_RESERVE_PX = 58;
 /** Below this canvas width the phone layout fits the whole room instead. */
 const DESKTOP_MIN_WIDTH = 600;
 
+/**
+ * Phone stage framing (the 3D room fills the phone stage edge to edge, the
+ * controls sit in a band at its bottom). The room is a diamond on screen, so
+ * only about 0.4 m of empty floor tip and wall column per side can be cropped:
+ * 1.06 of the canvas width fills the stage without cutting off a seat.
+ */
+export const PHONE_STAGE_MARGIN = 1.06;
+
+/** Bottom band of the phone stage kept free for the turn buttons (44 px + 12 px air). */
+export const PHONE_STAGE_BAND_PX = 56;
+
 /** The two walls behind the room for a view: full height, the others are cut. */
 export function backWalls(k: ViewIndex): [WallSide, WallSide] {
   switch (k) {
@@ -152,7 +163,8 @@ export function roomZoom(
   canvasW: number,
   canvasH: number,
   elevation = ELEVATION,
-  controlReservePx = CONTROL_RESERVE_PX
+  controlReservePx = CONTROL_RESERVE_PX,
+  phoneBandPx = 0
 ): number {
   const width = Math.max(1, canvasW);
   const height = Math.max(1, canvasH);
@@ -160,6 +172,17 @@ export function roomZoom(
   const extent = contentExtent(spec, elevation);
 
   if (width < DESKTOP_MIN_WIDTH) {
+    if (phoneBandPx > 0) {
+      // Immersive phone stage: as wide as the stage allows, lifted clear of the bottom band.
+      const usable = Math.max(1, height - phoneBandPx);
+      return Math.max(
+        0.0001,
+        Math.min(
+          (PHONE_STAGE_MARGIN * aspect) / extent.width,
+          (usable * PHONE_FIT_MARGIN) / (height * extent.height)
+        )
+      );
+    }
     return Math.max(
       0.0001,
       Math.min(aspect / extent.width, 1 / extent.height) * PHONE_FIT_MARGIN
@@ -180,10 +203,12 @@ export function roomZoom(
 export function roomContentOffset(
   canvasW: number,
   canvasH: number,
-  controlReservePx = CONTROL_RESERVE_PX
+  controlReservePx = CONTROL_RESERVE_PX,
+  phoneBandPx = 0
 ): number {
   if (canvasW < DESKTOP_MIN_WIDTH) {
-    return 0;
+    // Centre the room in the part of the stage above the bottom band.
+    return phoneBandPx > 0 ? phoneBandPx / 2 : 0;
   }
   const top = ((1 - FIT_MARGIN) / 2) * canvasH;
   const bottom = canvasH - controlReservePx;

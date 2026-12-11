@@ -62,6 +62,8 @@ export interface RoomRendererOptions {
   maxFps?: number;
   /** Bottom band kept free of the room, px (default: the app's control reserve; 0 without controls). */
   controlReservePx?: number;
+  /** Phone stage: height of the bottom band kept free for controls, px (0 = the old phone framing). */
+  phoneBandPx?: number;
 }
 
 export interface RoomRenderer {
@@ -199,6 +201,7 @@ export function createRoomRenderer(
   const frameCapMs = options.maxFps && options.maxFps > 0 ? 1000 / options.maxFps : 0;
   const maxPixelRatio = Math.max(1, options.maxPixelRatio ?? 3);
   const controlReserve = options.controlReservePx ?? CONTROL_RESERVE_PX;
+  const phoneBand = options.phoneBandPx ?? 0;
   let lastDrawAt = 0;
   /** False while the canvas is scrolled out of view. */
   let inView = true;
@@ -368,8 +371,8 @@ export function createRoomRenderer(
 
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(width, height, false);
-    baseZoom = roomZoom(spec, width, height, elevation, controlReserve);
-    frameOffset = roomContentOffset(width, height, controlReserve) / (baseZoom * height);
+    baseZoom = roomZoom(spec, width, height, elevation, controlReserve, phoneBand);
+    frameOffset = roomContentOffset(width, height, controlReserve, phoneBand) / (baseZoom * height);
     updateProjection();
     pixelPass?.resize(width, height, artPx);
     requestFrame();

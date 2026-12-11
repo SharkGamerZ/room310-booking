@@ -808,34 +808,99 @@ h2 {
   display: block;
 }
 
+/* Phone: the room fills the whole stage edge to edge; the turn buttons sit in the free band at its bottom. */
 @media (max-width: 599px) {
-  .room-view {
+  .room-view.is-phone {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 0;
+    background: #c7c9c3;
+  }
+
+  .room-view.is-phone:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .room-view.is-phone .room-stage {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    border: 0;
     border-radius: 0;
   }
 
-  .room-turn-controls {
-    position: static;
-    flex: 0 0 auto;
-    justify-content: flex-end;
-    gap: 6px;
-    padding: 7px 10px 8px;
-    background: var(--surface);
-    border-top: 1px solid var(--line);
+  .room-view.is-phone .room-canvas {
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .room-stage {
+  .room-turn-controls.phone {
+    right: auto;
+    bottom: 6px;
+    left: 50%;
+    gap: 0;
+    padding: 2px;
+    background: var(--raised);
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    box-shadow: var(--shadow-card);
+    transform: translateX(-50%);
+  }
+
+  .room-turn-controls.phone .room-turn {
+    width: 48px;
+    height: 44px;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    box-shadow: none;
+  }
+
+  .room-views {
     display: flex;
-    height: auto;
-    flex-direction: column;
-    border-right: 0;
-    border-left: 0;
-    border-radius: 0;
+    align-items: center;
   }
 
-  .room-canvas {
-    aspect-ratio: 1.15;
-    flex: 0 0 auto;
-    height: auto;
+  .room-view-dot {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .room-view-dot span {
+    width: 10px;
+    height: 10px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    transition: background-color var(--dur-color) var(--ease-standard), transform var(--dur-color) var(--ease-standard);
+  }
+
+  .room-view-dot[aria-pressed='true'] {
+    color: var(--accent);
+  }
+
+  .room-view-dot[aria-pressed='true'] span {
+    background: currentColor;
+    transform: scale(1.2);
+  }
+
+  .room-view-dot:disabled {
+    opacity: 0.5;
+  }
+
+  .room-view.is-phone .room-loading {
+    background: transparent;
   }
 
   .room-fallback-notice {
