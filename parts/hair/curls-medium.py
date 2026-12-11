@@ -10,7 +10,9 @@ the hair.
 
 import math
 
-from lib.hair import hair_dome, rrect_azimuth
+from lib.hair import rrect_azimuth
+from lib.hairclump import cloud
+from lib.hairshell import Skull
 from lib.legacy_tess import fixed_diagonal
 
 META = dict(
@@ -66,8 +68,12 @@ def build(ctx):
     c = ctx.channel('main')
     u = shh
     z_top = h1 + 1.8 * u
-    hair_dome(crown, 'h', M, c, ctx.geo, top=1.8,
-              rings=(0.0, 0.26, 0.50, 0.72, 0.88, 0.97), edge=EDGE, sides=14)
+    # round 1211b: the smooth cap under the curls read as a box; a clumped cloud (bumps between the curls, a wavy
+    # hairline) fills the gaps instead, and the curls below stand rounder (z scale x1.25)
+    S = Skull(ctx)
+    cloud(head, crown, "h", c, M, S, lambda a: S.table(EDGE, abs(a)), ax=hw / 2 + 5.8, ay=hd / 2 + 5.4,
+          z_top=h1 + 8.0 * u, zc=h0 + 0.76 * hh, n=16, rows=(0.0, 0.2, 0.42, 0.62, 0.8, 0.93, 1.0), amp=2.2,
+          wave=1.0, wall=True)
 
     clumps = [(hw * fx, hd * fy, h0 + hh * fz, r, sx, sy, sz, rot)
               for fx, fy, fz, r, sx, sy, sz, rot in CROWN + FRINGE + SIDES]
@@ -125,6 +131,10 @@ def build(ctx):
     fringe_end = crown_count + len(FRINGE)
     for i, (x, y, z, r, sx, sy, sz, rot) in enumerate(clumps):
         target = crown if i < crown_count else (fringe if i < fringe_end else head)
-        target.lump('curl%d' % i, (x, y, z), r * u, c, M=M,
-                    scale=(sx, sy, sz), rot=math.radians(rot))
+        # pushed out onto the cloud, which stands further off the head than the old cap
+        # (the crown curls rise with the dome, the fringe comes forward, the side and nape rows step out a little;
+        # pushed further they stand off as knobs)
+        out = 1.0 if i < crown_count else (1.1 if i < fringe_end else 1.04)
+        target.lump('curl%d' % i, (x * out, y * out, h0 + (z - h0) * (1.12 if i < fringe_end else 1.04)), r * u, c, M=M,
+                    scale=(sx, sy, min(1.0, sz * 1.25)), rot=math.radians(rot))
     fixed_diagonal(ctx)

@@ -7,7 +7,8 @@ a silhouette no other style has. The cap and the buns are `hair-crown` (a cap hi
 always shown. Channel `main` is the hair, `tie` the bands.
 """
 
-from lib.hairshell import Skull, band, dome
+from lib.hairclump import coil, ridges, round_dome, strand_curtain
+from lib.hairshell import Skull
 
 META = dict(
     id='twin-buns', name='Twin buns', category='hair', tags=['bun', 'buns', 'updo'],
@@ -31,11 +32,17 @@ def build(ctx):
     crown = ctx.part('head', tag='hair-crown')
     shell = ctx.part('head')
 
-    dome(crown, 'cap', hair, M, S, lambda a: S.table(EDGE, abs(a)), h1 + 0.8 * u, gap=1.0, taper=2.6, rings=RINGS)
-    band(shell, 'sides', hair, M, S, lambda a: S.table(LOW, abs(a)), lambda a: S.table(EDGE, abs(a)) - 0.2 * u, gap=0.9)
+    # round 1211b: a round cap (superellipse section) with strands combed up to the crown, not the head's box
+    z_top = h1 + 2.6 * u
+    round_dome(crown, 'cap', hair, M, S, lambda a: S.table(EDGE, abs(a)), z_top, gap=2.4, p=2.6, rings=RINGS,
+               bulge=ridges(20, 1.3, S.h0 + 0.6 * S.hh, z_top))
+    strand_curtain(shell, 'sides', hair, M, S, lambda a: S.table(LOW, a), lambda a: S.table(EDGE, a) - 0.2 * u,
+                   2.4, 2.6, d0=60.0, na=18, rows=3, ridge=1.4, tooth=1.6, p=2.6)
     for sx in (-1, 1):
         x = sx * 11.0 * u
         z = h1 + 1.0 * u
         crown.cyl('tie%d' % sx, (x, -1.0 * u, z - 0.6), 4.6 * u, 2.0 * u, tie, M=M, seg=8)
-        crown.lump('bun%d' % sx, (x, -1.0 * u, z + 4.4 * u), 6.0 * u, hair, M=M, scale=(1.0, 1.0, 0.92))
-        crown.lump('knot%d' % sx, (x + sx * 1.2 * u, -1.0 * u, z + 8.6 * u), 1.9 * u, dark, M=M)
+        # round 1211b: each bun is wound as a spiral (hairclump.coil), so it reads as twisted hair, not a ball
+        coil(crown, 'bun%d' % sx, hair, M, (x, -1.0 * u, z + 2.2 * u), 5.4 * u, 7.2 * u, turns=1.6, stations=11,
+             sides=6, thick=3.6 * u, axis_tilt=(sx * 0.6 * u, 0.0))
+        crown.lump('knot%d' % sx, (x + sx * 0.6 * u, -1.0 * u, z + 9.0 * u), 1.7 * u, dark, M=M)

@@ -17,6 +17,7 @@ import math
 from mathutils import Matrix, Vector
 
 from lib.hair import hair_dome
+from lib.hairclump import coil
 from lib.legacy_tess import fixed_diagonal
 
 META = dict(
@@ -145,7 +146,9 @@ def build(ctx):
     bz = h0 + hh * 0.965
     by = -hd / 2 - 4.6 * u
     head.lump('bunroot', (0.0, -hd / 2 - 1.2 * u, bz - 1.4 * u), 4.4 * u, dark, M=M, scale=(1.0, 0.85, 0.90))
-    head.lump('bun', (0.0, by, bz), 7.4 * u, bun, M=M, scale=(1.0, 0.84, 0.94))
+    # round 1211b: the bun is wound as a spiral (hairclump.coil), so it reads as twisted hair, not as a ball
+    coil(head, 'bun', bun, M, (0.0, by + 0.6 * u, bz - 4.6 * u), 4.2 * u, 7.6 * u, turns=1.3, stations=13,
+         sides=7, thick=4.4 * u, axis_tilt=(0.0, -0.6 * u))
     tie = ctx.fx('tie', TIE)
     for k in range(8):
         th = 2.0 * math.pi * k / 8.0

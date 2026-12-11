@@ -7,8 +7,10 @@ from the skull at the hem. Unlike `long-straight` it has its own crown, so it ne
 `hair-crown` (a cap hides it); the curtain is always shown. Channel `main` is the hair, its dark tone the part.
 """
 
-from lib.hairlong import curtain
-from lib.hairshell import Skull, dome
+import math
+
+from lib.hairclump import ridges, round_dome, strand_curtain
+from lib.hairshell import Skull
 
 META = dict(
     id='long-sleek', name='Long sleek', category='hair', tags=['long', 'straight', 'sleek', 'parted'],
@@ -30,22 +32,34 @@ def build(ctx):
     part_c = ctx.channel('main', 'd1')
     crown = ctx.part('head', tag='hair-crown')
     shell = ctx.part('head')
-    z_top = h1 + 1.5 * u
+    z_top = h1 + 4.6 * u
+    gap = 3.0
+    z_round = h1 - 6.0 * u
 
-    dome(crown, 'cap', hair, M, S, lambda a: S.table(EDGE, abs(a)), z_top, gap=1.5, taper=3.0, rings=RINGS)
-    # the centre part: a thin darker strip from the front edge back over the crown
+    # a round crown (superellipse section, not the head's box) with strands combed from the hairline to the part;
+    # the ridges sit off the centre line, where the part runs
+    round_dome(crown, 'cap', hair, M, S, lambda a: S.table(EDGE, abs(a)), z_top, gap=gap, rings=RINGS,
+               z_round=z_round, bulge=ridges(20, 1.6, S.h0 + 0.6 * S.hh, z_top, phase=1))
+    # the centre part: a thin darker strip from the front hairline back over the crown, laid on the dome
+    b0 = S.section(z_round)[1] + gap
+
+    def dome_z(y):
+        return z_round + (z_top - z_round) * math.sqrt(max(0.0, 1.0 - (y / b0) ** 2))
+
     verts, faces = [], []
-    ys = (S.hd / 2 - 0.5, 6.0 * u, 0.0, -6.0 * u)
+    ys = (b0 - 0.2, 0.8 * b0, 0.55 * b0, 0.25 * b0, 0.0, -0.3 * b0)
     for k, y in enumerate(ys):
-        z = (S.table(EDGE, 0.0) if k == 0 else (z_top + 0.15 if abs(y) <= 6.5 * u else S.top_z(y) + 1.6))
-        for dx, dz in ((-0.5, 0.0), (0.0, 0.35), (0.5, 0.0)):
-            verts.append((dx, y + (1.5 if k == 0 else 0.0), z + dz))
+        z = S.table(EDGE, 0.0) + 1.0 if k == 0 else dome_z(y) + 0.25
+        for dx, dz in ((-0.6, 0.0), (0.0, 0.3), (0.6, 0.0)):
+            verts.append((dx, y + (0.6 if k == 0 else 0.0), z + dz))
     for k in range(len(ys) - 1):
         for col in range(2):
             faces.append((k * 3 + col, (k + 1) * 3 + col, (k + 1) * 3 + col + 1, k * 3 + col + 1))
     crown.mesh('part', verts, faces, part_c, M=M)
 
     top = lambda a: S.table(EDGE, a) - 0.2 * u
-    curtain(shell, 'curtain', hair, M, S, lambda a: S.table(HEM, a), top, 1.5, 3.4, na=24, rows=7)
-    curtain(shell, 'hem-edge', part_c, M, S, lambda a: S.table(HEM, a) - 0.3, lambda a: S.table(HEM, a) + 0.5, 3.4, 3.5,
-            na=24, rows=2)
+    # long locks with pointed ends; the dark underlayer shows between the points
+    strand_curtain(shell, 'curtain', hair, M, S, lambda a: S.table(HEM, a), top, gap, 5.2, na=22, rows=6,
+                   ridge=2.4, tooth=4.0, p=2.4)
+    strand_curtain(shell, 'under', part_c, M, S, lambda a: S.table(HEM, a) - 0.6, lambda a: S.table(HEM, a) + 12.0,
+                   2.6, 4.4, na=22, rows=2, ridge=0.0, tooth=0.0, p=2.4)

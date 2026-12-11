@@ -7,8 +7,8 @@ cap is `hair-crown`, the curtain is always shown (a cap sits on top of it). Chan
 tone the inside of the hem.
 """
 
-from lib.hairlong import curtain
-from lib.hairshell import Skull, dome
+from lib.hairclump import ridges, round_dome, strand_curtain, toothed
+from lib.hairshell import Skull
 
 META = dict(
     id='bob', name='Bob', category='hair', tags=['medium', 'bob', 'fringe'],
@@ -31,10 +31,15 @@ def build(ctx):
     crown = ctx.part('head', tag='hair-crown')
     shell = ctx.part('head')
 
-    dome(crown, 'cap', hair, M, S, lambda a: S.table(EDGE, abs(a)), h1 + 1.6 * u, gap=1.5, taper=3.0, rings=RINGS)
-    # the curtain: one skin from the hem up under the cap, flaring outward towards the hem
+    z_top = h1 + 5.0 * u
+    # a round crown (superellipse section, not the head's box) with combed strands meeting at the top and a
+    # pointed fringe
+    edge = toothed(lambda a: S.table(EDGE, abs(a)), 20, 5.0)
+    round_dome(crown, 'cap', hair, M, S, edge, z_top, gap=3.0, rings=RINGS,
+               bulge=ridges(20, 1.8, S.h0 + 0.6 * S.hh, z_top))
+    # the curtain hangs as locks with pointed ends; the dark underlayer shows between the points
     top = lambda a: S.table(EDGE, a) - 0.2 * u
-    curtain(shell, 'curtain', hair, M, S, lambda a: S.table(HEM, a), top, 1.5, 3.4)
-    # a darker strip along the hem reads as the thickness of the cut
-    curtain(shell, 'hem-edge', inner, M, S, lambda a: S.table(HEM, a) - 0.3, lambda a: S.table(HEM, a) + 0.5, 3.4, 3.5,
-            rows=2)
+    strand_curtain(shell, 'curtain', hair, M, S, lambda a: S.table(HEM, a), top, 3.0, 5.0, na=22, rows=5,
+                   ridge=2.2, tooth=3.0, p=2.4)
+    strand_curtain(shell, 'under', inner, M, S, lambda a: S.table(HEM, a) - 0.4, lambda a: S.table(HEM, a) + 9.0,
+                   2.6, 4.2, na=22, rows=2, ridge=0.0, tooth=0.0, p=2.4)
