@@ -95,6 +95,7 @@ class App:
         updater: Optional[Updater] = None,
         animate: bool = True,
         show_fps: bool = False,
+        profile=None,
     ):
         self.api, self.tokens, self.art = api, tokens, art
         self.open_display, self.close_display, self.flip = open_display, close_display, flip
@@ -102,6 +103,7 @@ class App:
         self.pinned = pinned
         self.animate = animate  # false (--no-anim): the still room, only the visitors walk
         self.show_fps = show_fps
+        self.profile = profile  # --profile: counts frames, pixels and CPU; None otherwise
         self.mono = monotonic
         self.results: "queue.Queue[tuple]" = queue.Queue()
         self.updater = updater if not pinned else None
@@ -147,6 +149,8 @@ class App:
         self.shown: Dict[int, dict] = {}
         self.queue: List[dict] = []
         self.last_paint = 0.0
+        self.next_idle_check = float("inf")  # when the idle loops may repaint (at most IDLE_FPS)
+        self.next_ambient_check = float("inf")  # when the snow and tree lights may repaint (at most AMBIENT_FPS)
         self.frame_times: List[float] = []
         self.next_fps_log = 0.0
         self._fps_font = None
@@ -527,7 +531,7 @@ class App:
             self._plain_ui.message(self.screen, title, lines)
         else:
             self.ui.message(self.screen, title, lines)
-        self.flip([])
+        self.present([])
         self.drawn_state = state
 
     def draw_room(self, date: str, seconds: float, hour: int, phase: str) -> None:
@@ -573,7 +577,10 @@ class App:
             self.sync_target(desired, phase, now)
             self.view_hour = light
             self.scene.build_base(make(list(self.shown.values())))
-            self.scene.tick_people(now - self.anim_epoch, self.layout.screen_frames, self.layout.screen_step)
+            t = now - self.anim_epoch
+            self.scene.tick_people(t, self.layout.screen_frames, self.layout.screen_step)
+            if self.animate:
+                self.scene.ambient.settle(t)
             self.view_key = key
             self.drawn_state = state
             if phase != "open":
@@ -583,9 +590,24 @@ class App:
             poses, _ = self.collect_poses(now)
             self.scene.paint_full(self.screen, poses)
             self.present([])
+            self.schedule_animation(now)
         if phase == "open":
             self.update_visits(date, seconds, table_hour, list(self.shown.values()))
         self.step_animation()
+
+    def schedule_animation(self, now: float) -> None:
+        """When the idle loops and the snow/lights may repaint next: at their own change, but never
+        faster than their budget. Nothing is scheduled when --no-anim keeps the room still."""
+        if self.scene is None or not self.animate or self.layout is None:
+            self.next_idle_check = self.next_ambient_check = float("inf")
+            return
+        from .config import AMBIENT_FPS, IDLE_FPS
+
+        t = now - self.anim_epoch
+        idle = self.scene.next_idle_due(t)
+        self.next_idle_check = now + max(idle, 1.0 / IDLE_FPS) if idle is not None else float("inf")
+        ambient = self.scene.ambient.next_due(t)
+        self.next_ambient_check = now + max(ambient, 1.0 / AMBIENT_FPS) if ambient is not None else float("inf")
 
     # ---- people arriving and leaving ----------------------------------------------------------
     def sync_target(self, desired: List[dict], phase: str, now: float) -> None:
@@ -735,47 +757,54 @@ class App:
 
     def step_animation(self) -> None:
         """Everything that moves, once: the walks that are due, people at their desks, snow and lights,
-        walkers. Only the rectangles that changed are redrawn and flipped."""
+        walkers. Idle loops and the ambient life are capped at 6 fps, walkers at 12 fps; a source that
+        has not changed is not redrawn, so a still room pushes nothing."""
         if self.scene is None or self.screen is None or self.drawn_state in ("none", "unpaired", "noart", "boot", "off"):
             return
+        from .config import AMBIENT_FPS, IDLE_FPS
+
         now = self.mono()
         t = now - self.anim_epoch
-        due_walk = any(now >= w["next_frame"] for w in self.walkers)
         dirty: List = list(self.process_queue(now))
+        due_walk = any(now >= w["next_frame"] for w in self.walkers)
         poses: List = []
         walkers_changed = False
-        if due_walk or self.walker_sig is not None or self.arrived:
+        if due_walk or self.arrived:
             poses, walkers_changed = self.collect_poses(now)
             if self.arrived:
                 self.arrived = []
                 dirty += self.scene.set_people(list(self.shown.values()))
         if self.animate and self.layout is not None:
-            dirty += self.scene.tick_people(t, self.layout.screen_frames, self.layout.screen_step)
-            dirty += self.scene.ambient.tick(t)
+            if now >= self.next_idle_check:
+                dirty += self.scene.tick_people(t, self.layout.screen_frames, self.layout.screen_step)
+                idle = self.scene.next_idle_due(t)
+                self.next_idle_check = now + max(idle, 1.0 / IDLE_FPS) if idle is not None else float("inf")
+            if now >= self.next_ambient_check:
+                dirty += self.scene.ambient.tick(t)
+                ambient = self.scene.ambient.next_due(t)
+                self.next_ambient_check = now + max(ambient, 1.0 / AMBIENT_FPS) if ambient is not None else float("inf")
         if not dirty and not walkers_changed:
             return
         if not poses and self.walkers:
             poses, _ = self.collect_poses(now)
-        rects = self.scene.paint(self.screen, dirty, poses)
-        self.present(rects)
+        rects = self.scene.paint(self.screen, dirty, poses, walkers_changed)
+        if rects:
+            self.present(rects)
 
     def animation_due(self, now: float) -> List[float]:
-        """When the next step of the animation is due (monotonic times); never faster than ANIM_FPS."""
+        """When the next real change is due (monotonic times): a walk, a walker frame, an idle patch, a
+        snow step or a light twinkle. There is no polling floor, so a still room sleeps until then."""
         if self.scene is None or self.drawn_state in ("none", "unpaired", "noart", "boot", "off"):
             return []
         wanted = [item["due"] for item in self.queue]
         for walker in self.walkers:
             wanted.append(walker["next_frame"])
         if self.animate and self.layout is not None:
-            t = now - self.anim_epoch
-            idle = self.scene.next_idle_due(t)
-            if idle is not None:
-                wanted.append(now + idle)
-            ambient = self.scene.ambient.next_due(t)
-            if ambient is not None:
-                wanted.append(now + ambient)
-        floor = self.last_paint + 1.0 / config.ANIM_FPS
-        return [max(due, floor) if due > now else max(now, floor) for due in wanted]
+            if self.next_idle_check != float("inf"):
+                wanted.append(self.next_idle_check)
+            if self.next_ambient_check != float("inf"):
+                wanted.append(self.next_ambient_check)
+        return [max(due, now + 0.001) for due in wanted]
 
     # ---- showing a frame ----------------------------------------------------------------------
     def present(self, rects: List) -> None:
@@ -789,6 +818,8 @@ class App:
             overlay = self.draw_fps_overlay()
             if overlay is not None and rects:
                 rects = list(rects) + [overlay]
+        if self.profile is not None and self.screen is not None:
+            self.profile.frame(rects, self.screen.get_size())
         self.flip(rects)
 
     def fps(self) -> float:
@@ -827,6 +858,18 @@ def rss_mb() -> float:
     except (OSError, ValueError):
         pass
     return 0.0
+
+
+def peak_rss_mb() -> float:
+    """Peak resident memory of this process, MB (the high-water mark of /proc)."""
+    try:
+        with open("/proc/self/status", encoding="ascii") as handle:
+            for line in handle:
+                if line.startswith("VmHWM:"):
+                    return int(line.split()[1]) / 1024.0
+    except (OSError, ValueError):
+        pass
+    return rss_mb()
 
 
 class _PlainUi:

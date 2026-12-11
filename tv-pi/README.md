@@ -43,7 +43,8 @@ to download (40 files), and finer detail at every size.
 ### Life in the room
 
 Everything moves with pre-rendered pictures; there is no 3D on the Pi. `python3 -m tvpi run --no-anim` keeps the room still
-(visitors still walk); `--fps` draws the frame rate and memory in the corner and logs them every 10 s.
+(visitors still walk); `--fps` draws the frame rate and memory in the corner and logs them every 10 s;
+`--profile 60` runs a measured minute and prints frames/s, pixels pushed, CPU seconds and RSS.
 
 - People at their desks: breathing, typing hands, a glance to the left or right. The art holds a few body and monitor patches per
   person and seat (`idle-*` layers, rendered by `repose` in `scripts/tv-pi/render.ts`). Each person has their own seeded rhythm
@@ -54,23 +55,35 @@ Everything moves with pre-rendered pictures; there is no 3D on the Pi. `python3 
 - December: snow past the window and twinkling tree lights, the same formulas as `src/lib/room3d/life.ts`
   (`tests/tv-pi-parity.test.ts` compares them with `tv-pi/tests/golden-life.json`).
 - Nights, weekends, closed days: no people, only the lit tree, the snow and the clock.
-- Budget: never faster than 18 frames a second, only the rectangles that changed are redrawn and flipped, and nothing runs
-  between frames (the loop sleeps until the next change).
+- Budget: the idle loops (breathing, typing, glances, monitors) and the snow/tree lights repaint at most 6 times a
+  second, walkers at most 12; nothing runs between frames. Only the merged rectangles that changed are redrawn and
+  pushed (`pygame.display.update(rects)`); the whole screen is pushed only on the once-a-minute light crossfade and
+  when the layout or the data changes. A room where nothing changed pushes no frame at all.
 
 ## How it stays light
 
-- Nothing runs between events: it sleeps on a queue. It redraws once a minute (clock), when the data changes, and for the
-  small animations (idle loops, snow, tree lights) at most 18 times a second, only the rectangles that changed.
-  Walkers move at 15 fps.
-- Art is 8-bit palette pictures. The light of the hour is a palette change, not a re-colouring.
+- Nothing runs between events: it sleeps on a queue until the next real change. It redraws once a minute (the clock
+  and the daylight crossfade), when the data changes, and for the small animations: idle loops and the snow/tree
+  lights at most 6 times a second, walkers at most 12. A frame with no change is not drawn and not pushed.
+- Only the merged dirty rectangles are redrawn and sent with `pygame.display.update(rects)`. The whole 1280x1024
+  frame is pushed only on the minute crossfade and on a layout/data change. The client uses an ordinary SDL window
+  surface, not the `pygame.SCALED` renderer, so SDL can update rectangles instead of re-uploading the whole texture.
+- The light of the hour is pre-computed once a minute: the two neighbouring hour pictures are blended into the
+  reused `base` surface, never per frame. Backgrounds and composites are converted to the display format once;
+  the art sheets stay 8-bit palette pictures so a tint is a palette change, and the wallpaper (four colours) is an
+  8-bit palette surface. Only the current and next hour backgrounds are kept.
+- Art is 8-bit palette pictures. The light of the hour is a palette change, not a re-colouring. Only the current
+  seated/visitor sheets are kept (an LRU of 14) and the idle-frame cache has a hard cap, so the memory does not
+  grow over a day.
 - Network: `/api/version` every 15 s in office hours, every 15 minutes at night and on weekends. The day is fetched
   only when the counter moved (and every 5 minutes to fix the clock).
 - Disk writes: the token, the art cache and a tiny `update.json` in `/var/lib/room310-tv`, and the program folder
   `/opt/room310-tv/app` when an update arrives. Logs stay in RAM when you install with `--volatile-journal`.
-- Laptop measurement (pygame-ce, dummy driver, 1280x1024, 10 people at their desks): 16 frames/s, 5 % of the screen redrawn per
-  frame on average, about 3 % of one core, 108 MB peak RSS; with five arrivals walking at once about 4 % of one core
-  and 125 MB peak; the night screen 7.6 frames/s, 71 MB. The Pi will be several times slower per frame, and the Mesa/kmsdrm cost is not in these
-  numbers. Measure on the Pi with `python3 tv-pi/tools/measure.py` (see below).
+- Laptop measurement (pygame-ce, dummy driver, 1280x1024, 10 people at their desks, two visitors, December snow;
+  `python3 -m tvpi run --profile 60`): 6.6 frames/s, 0.33 full frames/s pushed (about 0.4 Mpx/s), 3 % of one core,
+  102 MB peak RSS. Before the dirty-rect work the same run was 16 frames/s and 1.45 Mpx/s. The Pi will be several
+  times slower per pixel, and the Mesa/kmsdrm cost is not in these numbers. Measure on the Pi with
+  `python3 tv-pi/tools/measure.py` (see below).
 
 ## Install on the Pi (once)
 
@@ -191,8 +204,9 @@ minutes outside office hours. `TVPI_POWER` is no longer read by the program.
    kernel arguments of its u-boot/extlinux entry; Raspberry Pi OS: `cmdline.txt` on the boot partition), then reboot.
 4. Measure memory and CPU on the Pi: `ps -o rss,pcpu -p $(systemctl show -p MainPID --value room310-tv)` while idle
    and while a visit runs (the journal lists each visit at INFO). With the repo on the Pi, `tv-pi/tools/measure.py`
-   samples a whole run (see its docstring).
-5. If the 3D-less look is too heavy for the Pi, the cheapest cuts are 1024x768 (not 1280x1024) and fewer fps (`WALK_FPS` in `tvpi/config.py`).
+   samples a whole run (see its docstring), or run `python3 -m tvpi run --profile 60`.
+5. If the 3D-less look is too heavy for the Pi, the cheapest cuts are 1024x768 (not 1280x1024) and fewer fps
+   (`IDLE_FPS`, `AMBIENT_FPS`, `WALK_FPS` in `tvpi/config.py`).
 
 ## Day to day
 

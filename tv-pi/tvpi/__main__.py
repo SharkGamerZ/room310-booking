@@ -61,7 +61,8 @@ def make_display(size: Optional[str]):
 
 
 def cmd_run(args: argparse.Namespace) -> int:
-    from .app import App, install_signal_handlers
+    from .app import App, install_signal_handlers, peak_rss_mb, rss_mb
+    from .profile import Profile
 
     api = Api(args.url)
     tokens = TokenStore(args.token or config.token_path())
@@ -88,6 +89,12 @@ def cmd_run(args: argparse.Namespace) -> int:
               animate=not args.no_anim, show_fps=args.fps)
     install_signal_handlers(app)
 
+    profiler = None
+    if args.profile is not None:
+        profiler = Profile(args.profile)
+        app.profile = profiler
+        app.exit_at = time.monotonic() + args.profile
+
     if args.snapshot or args.visit:
         import pygame
 
@@ -112,6 +119,8 @@ def cmd_run(args: argparse.Namespace) -> int:
         app.run()
     except KeyboardInterrupt:
         app.shutdown()
+    if profiler is not None:
+        print(profiler.summary(rss_mb(), peak_rss_mb()))
     return 0  # also after "new program installed": systemd starts the new code (Restart=always)
 
 
@@ -204,6 +213,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     run.add_argument("--visit", help="start a visit: desensi, pontarelli:6, desensi@5 (seat after a colon, seconds after @)")
     run.add_argument("--no-anim", action="store_true", help="the still room: no idle loops, snow, lights or arrival walks (visitors still walk)")
     run.add_argument("--fps", action="store_true", help="debug: frames per second and memory in the corner and in the log")
+    run.add_argument("--profile", type=float, metavar="SECONDS", help="run for this long, then print average fps, pixels pushed, CPU seconds and RSS")
     run.add_argument("--no-update", action="store_true", help="do not check the site for a new program version")
     run.add_argument("--exit-after", type=float, help="stop after this many seconds (tests)")
     run.set_defaults(func=cmd_run)

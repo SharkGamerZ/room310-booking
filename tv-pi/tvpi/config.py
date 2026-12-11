@@ -47,8 +47,11 @@ UPDATE_RETRY_SECONDS = 600
 UPDATE_RETRIES = 6
 # A new release that runs this long without crashing counts as good.
 CONFIRM_SECONDS = 60
-# Animation frames per second while a visitor walks.
-WALK_FPS = 15
-# The room never redraws faster than this while anything moves (the Orange Pi budget is 15 to 20).
-ANIM_FPS = 18
+# Animation frame budgets: idle loops and the snow/tree lights never repaint faster than 6 fps, a
+# walking visitor at most 12 fps. The loop sleeps until the next real change, so nothing runs between.
+IDLE_FPS = 6
+AMBIENT_FPS = 6
+WALK_FPS = 12
+# The hardest cap of all: no animation (idle, snow, lights, walkers) goes above this.
+ANIM_FPS = 12
 HTTP_TIMEOUT = 8

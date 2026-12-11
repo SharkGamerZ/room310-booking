@@ -188,7 +188,7 @@ class Sheet:
     the hour only changes the palette, so a sheet costs a few hundred KB however many frames it holds.
     When the art is scaled, frames are cut out, scaled and kept in a small cache."""
 
-    MAX_COPIES = 60
+    MAX_COPIES = 48
 
     def __init__(self, path: str, k: float):
         self.image = pygame.image.load(path)
@@ -303,6 +303,13 @@ class Ambient:
         self.active = bool(december and self.scene.animated and self.lights)
         self.snow_step = self.twinkle_step = -1
 
+    def settle(self, t: float) -> None:
+        """After a full paint: what is on screen now, so the next tick does not repaint it at once."""
+        if not self.active:
+            return
+        self.snow_step = anim.snow_step(t)
+        self.twinkle_step = anim.twinkle_step(t)
+
     def rects(self) -> List[pygame.Rect]:
         return [self.snow_rect, self.tree_rect] if self.active else []
 
@@ -377,12 +384,15 @@ class Scene:
         self._occ: Optional[pygame.Surface] = None
         self.placed: List[Placed] = []
         self.base = pygame.Surface(size)
-        self.back = pygame.Surface(size)
         self.base_hour = -1
         self.hour = 12.0  # the light of the picture, hours with the minutes as a fraction
+        self._december = False
+        self._dim: Optional[Tuple[int, int, int]] = None
         self._last_rects: List[pygame.Rect] = []
         self._canvas: Optional[pygame.Surface] = None
         self._composites: Dict[tuple, pygame.Surface] = {}
+        self._chips: Dict[str, pygame.Surface] = {}
+        self._frame_diffs: Dict[tuple, Optional[pygame.Rect]] = {}
         self._tabs: List[Tuple[pygame.Rect, pygame.Surface]] = []
         self._room_mask_screen = self._art_mask_on_screen()
         self.ui = Ui(self)
@@ -402,7 +412,11 @@ class Scene:
         return box, stage
 
     def _art_mask_on_screen(self) -> pygame.mask.Mask:
-        return self._room_art_mask if self.m.k == 1.0 else self._room_art_mask.scale((self.m.art_w, self.m.art_h))
+        if self.m.k == 1.0:
+            return self._room_art_mask
+        scaled = self._room_art_mask.scale((self.m.art_w, self.m.art_h))
+        self._room_art_mask = scaled  # the art-sized mask is not needed any more
+        return scaled
 
     # ---- loading --------------------------------------------------------------------------
     def _scaled(self, image: pygame.Surface) -> pygame.Surface:
@@ -426,11 +440,15 @@ class Scene:
             self._bg[hour] = found
         return found
 
+    MAX_SHEETS = 14  # ten seated people, the tree and two visitors; older sheets are dropped
+
     def sheet(self, name: str, hour: float) -> Sheet:
-        found = self._sheets.get(name)
+        found = self._sheets.pop(name, None)
         if found is None:
             found = Sheet(os.path.join(self.art_dir, name), self.m.k)
-            self._sheets[name] = found
+            while len(self._sheets) >= self.MAX_SHEETS:
+                self._sheets.pop(next(iter(self._sheets)))
+        self._sheets[name] = found  # last used: the least recently used is dropped first
         found.tint(0, self.layout.tint_at(hour))
         return found
 
@@ -459,8 +477,7 @@ class Scene:
         if rect is None:
             return None
         # The patch is cut from the December room at that very hour: no tint.
-        sheet = self._sheets.get(december["atlas"]) or Sheet(os.path.join(self.art_dir, december["atlas"]), self.m.k)
-        self._sheets[december["atlas"]] = sheet
+        sheet = self.sheet(december["atlas"], -1)
         sheet.tint(-1, (1.0, 1.0, 1.0))
         return sheet.frame(rect), tuple(december["at"])  # type: ignore[return-value]
 
@@ -477,24 +494,49 @@ class Scene:
         return self.m.art_x + art_x * self.m.k, self.m.art_y + art_y * self.m.k
 
     def canvas(self) -> pygame.Surface:
-        """The wallpaper and the hard shadow under the room, drawn once."""
+        """The wallpaper and the hard shadow under the room, drawn once as an 8-bit palette surface
+        (four colours: wall, wall line and their two shadow shades) so it costs 1.3 MB, not 5."""
         if self._canvas is None:
             w, h = self.size
-            canvas = pygame.Surface((w, h))
+            shadow_wall = self._multiply(WALL, 120)
+            shadow_line = self._multiply(WALL_LINES, 120)
+            canvas = pygame.Surface((w, h), depth=8)
+            canvas.set_palette([WALL, WALL_LINES, shadow_wall, shadow_line])
             canvas.fill(WALL)
             step = max(8, round(24 * self.m.u))
+            line_layer = pygame.Surface((w, h))
+            line_layer.fill((0, 0, 0))
             for ix in range(-h // step, w // step + h // step + 2):
                 x0 = ix * step
                 pygame.draw.line(canvas, WALL_LINES, (x0, 0), (x0 + h, h), 1)
                 pygame.draw.line(canvas, WALL_LINES, (x0 + h, 0), (x0, h), 1)
-            shadow = pygame.Surface((w, h), pygame.SRCALPHA)
+                pygame.draw.line(line_layer, (255, 255, 255), (x0, 0), (x0 + h, h), 1)
+                pygame.draw.line(line_layer, (255, 255, 255), (x0 + h, 0), (x0, h), 1)
+            # The shadow is the room's mask moved a few pixels; it darkens the wall and the lines alike.
+            shifted = pygame.Surface((w, h))
+            shifted.fill((0, 0, 0))
             self._room_mask_screen.to_surface(
-                shadow, setcolor=(0, 0, 0, 120), unsetcolor=(0, 0, 0, 0),
+                shifted, setcolor=(255, 255, 255), unsetcolor=(0, 0, 0),
                 dest=(self.m.art_x + round(7 * self.m.u), self.m.art_y + round(9 * self.m.u)),
             )
-            canvas.blit(shadow, (0, 0))
+            shadow = pygame.mask.from_threshold(shifted, (255, 255, 255), (1, 1, 1, 255))
+            lines = pygame.mask.from_threshold(line_layer, (255, 255, 255), (1, 1, 1, 255))
+            key = (255, 0, 255)
+            layer = pygame.Surface((w, h), depth=8)
+            for mask, colour in ((shadow, shadow_wall), (shadow.overlap_mask(lines, (0, 0)), shadow_line)):
+                layer.set_palette([key, colour])
+                layer.fill(key)
+                layer.set_colorkey(key)
+                mask.to_surface(layer, setcolor=colour, unsetcolor=key)
+                canvas.blit(layer, (0, 0))
             self._canvas = canvas
         return self._canvas
+
+    @staticmethod
+    def _multiply(colour: Tuple[int, int, int], alpha: int) -> Tuple[int, int, int]:
+        """`colour` with black laid over it at this alpha, as SDL blends it (truncating)."""
+        keep = 255 - alpha
+        return (colour[0] * keep // 255, colour[1] * keep // 255, colour[2] * keep // 255)
 
     def _blend(self, back: pygame.Surface, low: pygame.Surface, high: Optional[pygame.Surface], mix: float, at: Tuple[int, int]) -> None:
         """Draw `low`, then `high` over it by `mix` (0..1): the light sliding from one hour to the next."""
@@ -504,33 +546,39 @@ class Scene:
             back.blit(high, at)
             high.set_alpha(255)
 
-    def build_back(self, hour: float, december: bool, dim: Optional[Tuple[int, int, int]]) -> None:
-        """The bare room at a fractional hour: the two nearest hour pictures, mixed."""
-        self.hour = hour
+    def _compose_room(self, target: pygame.Surface, rect: pygame.Rect, hour: float, december: bool, dim: Optional[Tuple[int, int, int]]) -> None:
+        """The bare room (wallpaper, the two nearest hour pictures mixed once, the tree, a closed screen's dim)
+        into `rect` of `target`. The blend happens once a minute when the base is rebuilt, never per frame."""
+        rect = rect.clip(target.get_rect())
+        if rect.width <= 0 or rect.height <= 0:
+            return
+        target.set_clip(rect)
+        target.blit(self.canvas(), rect.topleft, rect)
         hours = self.layout.hours
         low = max(hours[0], min(hours[-1], int(math.floor(hour))))
         high = low + 1 if low + 1 in hours else None
         mix = min(1.0, max(0.0, hour - low))
-        back = self.back
-        back.blit(self.canvas(), (0, 0))
-        self._blend(back, self.background(low), self.background(high) if high is not None and mix > 0.004 else None, mix, (self.m.art_x, self.m.art_y))
+        self._blend(target, self.background(low), self.background(high) if high is not None and mix > 0.004 else None, mix, (self.m.art_x, self.m.art_y))
         if december:
             near = self.tree_patch(low)
             if near:
                 other = self.tree_patch(high) if high is not None and mix > 0.004 else None
                 x, y = self.to_panel(*near[1])
-                self._blend(back, near[0], other[0] if other else None, mix, (round(x), round(y)))
+                self._blend(target, near[0], other[0] if other else None, mix, (round(x), round(y)))
         if dim is not None:
-            back.fill(dim, special_flags=pygame.BLEND_RGB_MULT)
+            target.fill(dim, rect, special_flags=pygame.BLEND_RGB_MULT)
+        target.set_clip(None)
 
     def build_base(self, view: View) -> None:
         """The whole picture for this view: the bare room at the hour's light, the seated people and their
-        name chips, then the two tabs."""
+        name chips, then the two tabs. `base` is the cached blended background for this minute."""
         hour = view.light if view.light else float(view.hour)
-        self.build_back(hour, view.december, view.dim)
+        self.hour = hour
+        self._december = view.december
+        self._dim = view.dim
         base = self.base
-        base.blit(self.back, (0, 0))
-        self._composites.clear()
+        self._compose_room(base, base.get_rect(), hour, view.december, view.dim)
+        self._composites.clear()  # the palette tint moved with the hour: rebuild the people from it
         self.placed = []
         self._place(view.present)
         bounds = pygame.Rect(0, 0, *base.get_size())
@@ -550,6 +598,8 @@ class Scene:
         self.ambient.configure(view.december)
 
     # ---- the seated people ----------------------------------------------------------------------
+    MAX_COMPOSITES = 96  # a seated sprite as it looks in one idle frame; the oldest are dropped
+
     def _composite(self, placed: Placed) -> pygame.Surface:
         """The person's sprite as it looks with its current idle frames, at screen size."""
         key = (placed.art, placed.seat, placed.body, placed.screen)
@@ -575,8 +625,8 @@ class Scene:
             surface.blit(sheet.image, (lx, ly), tuple(frame))
         if self.m.k != 1.0:
             surface = crisp(surface, (max(1, round(w * self.m.k)), max(1, round(h * self.m.k))))
-        if len(self._composites) > 400:
-            self._composites.clear()
+        while len(self._composites) >= self.MAX_COMPOSITES:
+            self._composites.pop(next(iter(self._composites)))
         self._composites[key] = surface
         return surface
 
@@ -667,8 +717,8 @@ class Scene:
         if rect.width <= 0 or rect.height <= 0:
             return
         base = self.base
+        self._compose_room(base, rect, self.hour, self._december, self._dim)
         base.set_clip(rect)
-        base.blit(self.back, rect.topleft, rect)
         for placed in self.placed:
             if placed.rect.colliderect(rect):
                 base.blit(placed.surface, placed.rect.topleft)
@@ -680,8 +730,98 @@ class Scene:
                 base.blit(snapshot, area.topleft)
         base.set_clip(None)
 
+    def idle_patch_rect(self, placed: Placed, layer: str) -> Optional[pygame.Rect]:
+        """The screen rectangle of one idle patch of a seated person (body or monitor), or None."""
+        person = self.layout.people.get(placed.art) or self.layout.people.get("guest")
+        if person is None:
+            return None
+        info = person["seats"].get(str(placed.seat))
+        if info is None:
+            return None
+        part = info.get("idle", {}).get(layer)
+        if not part:
+            return None
+        x, y = self.to_panel(part["at"][0], part["at"][1])
+        w, h = part["size"]
+        return pygame.Rect(round(x), round(y), max(1, round(w * self.m.k)), max(1, round(h * self.m.k))).inflate(2, 2)
+
+    MAX_FRAME_DIFFS = 512
+
+    def _frame_diff(self, atlas: str, first: Sequence[int], second: Sequence[int]) -> Optional[pygame.Rect]:
+        """The rectangle where two idle frames really differ, in frame pixels (cached, computed once).
+
+        The patches are the same size; a typing burst or a glance changes a small part of them, so
+        redrawing only that part keeps the pixels pushed per frame low."""
+        key = (atlas, tuple(first), tuple(second)) if tuple(first) <= tuple(second) else (atlas, tuple(second), tuple(first))
+        found = self._frame_diffs.get(key)
+        if found is not None or key in self._frame_diffs:
+            return found
+        sheet = self._sheets.get(atlas)
+        if sheet is None:
+            return None
+        try:
+            a = pygame.image.tobytes(sheet.image.subsurface(tuple(first)), "P")
+            b = pygame.image.tobytes(sheet.image.subsurface(tuple(second)), "P")
+        except (ValueError, pygame.error):
+            return None
+        width, height = first[2], first[3]
+        if len(a) != len(b) or len(a) != width * height:
+            return None
+        left, top, right, bottom = width, height, -1, -1
+        for y in range(height):
+            row = y * width
+            if a[row:row + width] == b[row:row + width]:
+                continue
+            top = min(top, y)
+            bottom = max(bottom, y)
+            for x in range(width):
+                if a[row + x] != b[row + x]:
+                    left = min(left, x)
+                    right = max(right, x)
+        if right < 0:
+            result = pygame.Rect(0, 0, 0, 0)
+        else:
+            result = pygame.Rect(left, top, right - left + 1, bottom - top + 1)
+        if len(self._frame_diffs) >= self.MAX_FRAME_DIFFS:
+            self._frame_diffs.pop(next(iter(self._frame_diffs)))
+        self._frame_diffs[key] = result
+        return result
+
+    def idle_change_rect(self, placed: Placed, layer: str, before: str, after: str) -> Optional[pygame.Rect]:
+        """The area one idle layer change touched: the differing part of its two frames (or of the frame
+        and the base sprite it replaces), cached; the whole patch only when that cannot be computed."""
+        person = self.layout.people.get(placed.art) or self.layout.people.get("guest")
+        if person is None:
+            return None
+        info = person["seats"].get(str(placed.seat))
+        if info is None:
+            return None
+        part = info.get("idle", {}).get(layer)
+        if not part:
+            return None
+        if before == after:
+            return None
+        frames = part["frames"]
+        width, height = part["size"]
+        # The layer is drawn at part["at"] over the base sprite placed at info["at"]; the base pixels it
+        # replaces therefore sit at info["rect"] + (part["at"] - info["at"]) in the same sheet.
+        left, top = part["at"][0] - info["at"][0], part["at"][1] - info["at"][1]
+        base = (info["rect"][0] + left, info["rect"][1] + top, width, height)
+        first = base if before in ("rest", "0") else frames.get(before)
+        second = base if after in ("rest", "0") else frames.get(after)
+        if first is None or second is None:
+            return self.idle_patch_rect(placed, layer)
+        if first[2] != second[2] or first[3] != second[3]:
+            return self.idle_patch_rect(placed, layer)
+        diff = self._frame_diff(person["atlas"], first, second)
+        if diff is None or diff.width <= 0 or diff.height <= 0:
+            return self.idle_patch_rect(placed, layer)
+        x, y = self.to_panel(part["at"][0] + diff.x, part["at"][1] + diff.y)
+        return pygame.Rect(round(x), round(y), max(1, round(diff.width * self.m.k)), max(1, round(diff.height * self.m.k))).inflate(2, 2)
+
     def tick_people(self, t: float, screen_frames: int, screen_step: float) -> List[pygame.Rect]:
-        """Move everyone to the idle frame of time `t`; returns the rectangles that changed (redrawn in `base`)."""
+        """Move everyone to the idle frame of time `t`; returns the small patches that changed (already
+        redrawn in `base`)."""
         poses = set(self.layout.idle_poses)
         dirty: List[pygame.Rect] = []
         for placed in self.placed:
@@ -692,9 +832,17 @@ class Scene:
                 body = "rest"
             screen = placed.track.screen_at(t, screen_frames, screen_step) if "screen" in self.layout.idle_layers(placed.art, placed.seat) else 0
             if body != placed.body or screen != placed.screen:
+                changed = []
+                if body != placed.body:
+                    changed.append(("body", placed.body, body))
+                if screen != placed.screen:
+                    changed.append(("screen", str(placed.screen), str(screen)))
                 placed.body, placed.screen = body, screen
                 placed.surface = self._composite(placed)
-                dirty.append(placed.rect.copy())
+                for layer, old, new in changed:
+                    patch = self.idle_change_rect(placed, layer, old, new)
+                    if patch is not None:
+                        dirty.append(patch)
         for rect in _merge(dirty):
             self.redraw_people(rect)
         return dirty
@@ -705,7 +853,10 @@ class Scene:
         return min(waits) if waits else None
 
     def chip_surface(self, name: str) -> pygame.Surface:
-        """A name chip: dark label, thin cream outline, the name in white."""
+        """A name chip: dark label, thin cream outline, the name in white (built once, kept)."""
+        found = self._chips.get(name)
+        if found is not None:
+            return found
         u = self.m.u
         label = self.text.get(self.fonts.get(20), name, ON_ACCENT)
         pad_x, pad_y = round(10 * u), round(3 * u)
@@ -714,7 +865,15 @@ class Scene:
         pygame.draw.rect(box, CHIP, box.get_rect(), border_radius=radius)
         pygame.draw.rect(box, SURFACE, box.get_rect(), width=max(1, round(1.5 * u)), border_radius=radius)
         box.blit(label, (pad_x, pad_y))
+        self._chips[name] = box
         return box
+
+    def chip_rect(self, name: str, cx: int, bottom: int, bounds: Optional[pygame.Rect] = None) -> pygame.Rect:
+        """Where a chip goes: centred on `cx`, lower edge at `bottom`, kept inside `bounds`."""
+        rect = self.chip_surface(name).get_rect()
+        rect.midbottom = (cx, bottom)
+        rect.clamp_ip(bounds if bounds is not None else pygame.Rect(0, 0, *self.size))
+        return rect
 
     def chip(
         self,
@@ -726,9 +885,7 @@ class Scene:
     ) -> pygame.Rect:
         """Draw a chip centred on `cx` with its lower edge at `bottom`, kept inside `bounds`."""
         box = self.chip_surface(name)
-        rect = box.get_rect()
-        rect.midbottom = (cx, bottom)
-        rect.clamp_ip(bounds if bounds is not None else pygame.Rect(0, 0, *target.get_size()))
+        rect = self.chip_rect(name, cx, bottom, bounds)
         target.blit(box, rect.topleft)
         return rect
 
@@ -752,13 +909,16 @@ class Scene:
         self._last_rects = []
         self.paint(screen, [], walkers)
 
-    def paint(self, screen: pygame.Surface, dirty: Sequence[pygame.Rect], walkers: Sequence[Tuple[str, str, Pose]]) -> List[pygame.Rect]:
+    def paint(self, screen: pygame.Surface, dirty: Sequence[pygame.Rect], walkers: Sequence[Tuple[str, str, Pose]], walkers_moved: bool = True) -> List[pygame.Rect]:
         """Redraw the `dirty` rectangles (and the places the visitors were and are) from `base`, put the
-        snow, the tree lights and the visitors over them. Returns the rectangles to flip."""
+        snow, the tree lights and the visitors over them. Returns the rectangles to flip. `walkers_moved`
+        false means the visitors stand still: only `dirty` is pushed, not their unchanged rectangles."""
         panel = self.m.panel
         area = pygame.Rect(0, 0, *panel.size)
         drawn: List[Tuple[pygame.Rect, pygame.Surface, Pose, str]] = []
-        regions = list(dirty) + list(self._last_rects)
+        all_rects: List[pygame.Rect] = []
+        drawn_regions: List[pygame.Rect] = []
+        regions = list(dirty) + (list(self._last_rects) if walkers_moved else [])
         for key, name, pose in walkers:
             if pose.state == "gone" or pose.scale <= 0.02:
                 continue
@@ -777,8 +937,16 @@ class Scene:
                 off = (off[0] * pose.scale, off[1] * pose.scale)
             px, py = self.to_panel(fx + off[0], fy + off[1])
             rect = pygame.Rect(round(px), round(py), *surface.get_size())
+            padded = rect.inflate(round(8 * self.m.u), round(6 * self.m.u))
+            all_rects.append(padded)
+            if pose.scale >= 0.9 and pose.state != "gone":
+                chip_rect = self.chip_rect(name, panel.x + rect.centerx, panel.y + rect.top + round(4 * self.m.u), bounds=panel)
+                all_rects.append(chip_rect.move(-panel.x, -panel.y))
+            if not walkers_moved and not any(padded.colliderect(region) for region in dirty):
+                continue  # already on screen, and no dirty rectangle touches it: do not touch the pixels
             drawn.append((rect, surface, pose, name))
-            regions.append(rect.inflate(round(60 * self.m.u), round(40 * self.m.u)))
+            drawn_regions.append(padded)
+            regions.append(padded)
 
         clipped = _merge([r.clip(area) for r in regions if r.clip(area).width > 0])
         for rect in clipped:
@@ -790,15 +958,16 @@ class Scene:
         for rect, surface, pose, name in drawn:
             screen.blit(surface, (panel.x + rect.x, panel.y + rect.y))
             self._occlude(screen, rect, pose)
-        walker_rects = [rect.inflate(round(60 * self.m.u), round(40 * self.m.u)).clip(area) for rect, _, _, _ in drawn]
+        drawn_chips: List[pygame.Rect] = []
         for rect, surface, pose, name in drawn:
             if pose.scale >= 0.9 and pose.state != "gone":
                 chip_rect = self.chip(screen, name, panel.x + rect.centerx, panel.y + rect.top + round(4 * self.m.u), bounds=panel)
-                walker_rects.append(chip_rect.move(-panel.x, -panel.y))
+                drawn_chips.append(chip_rect.move(-panel.x, -panel.y))
 
-        self._last_rects = _merge([r for r in walker_rects if r.width > 0])
-        self._restore_overlays(screen, clipped + self._last_rects)
-        return [r.move(panel.x, panel.y).clip(screen.get_rect()) for r in _merge(clipped + self._last_rects)]
+        self._last_rects = _merge([r for r in all_rects if r.width > 0])
+        pushed = clipped + (self._last_rects if walkers_moved else [])
+        self._restore_overlays(screen, pushed + drawn_regions + drawn_chips)
+        return [r.move(panel.x, panel.y).clip(screen.get_rect()) for r in _merge(pushed)]
 
     def _occlude(self, screen: pygame.Surface, rect: pygame.Rect, pose: Pose) -> None:
         """Put back what stands nearer the camera than the visitor: desks, monitors, seated people."""
