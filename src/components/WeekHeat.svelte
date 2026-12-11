@@ -161,7 +161,7 @@
       {#each days as date}
         <div class="hm-day" class:is-today={date === today} class:is-closed={closed.has(date)} class:is-past={date < today}>
           <span>{weekdayShort(date)} {dayNumber(date)}</span>
-          {#if closed.has(date)}<em class="why" title={closed.get(date)}>{closed.get(date)}</em>{/if}
+          {#if closed.has(date)}<strong class="shut" title={closed.get(date)}>Closed</strong><em class="why" title={closed.get(date)}>{closed.get(date)}</em>{/if}
         </div>
       {/each}
       {#each PLAN_HOURS as h, row}
@@ -224,6 +224,12 @@
     -webkit-line-clamp: 2;
     line-clamp: 2;
     overflow: hidden;
+  }
+  .v-sheet .hm-day strong.shut {
+    display: block;
+    font: 700 11px/13px var(--font-sans);
+    letter-spacing: 0.02em;
+    color: var(--ink);
   }
   .v-sheet .hm-grid {
     grid-template-columns: 44px repeat(5, minmax(0, 1fr));

@@ -304,9 +304,10 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
+  /* Not in right now: less colour, same lightness, so the initials keep their contrast. */
   .s-out .av,
   .s-earlier .av {
-    opacity: 0.62;
+    filter: grayscale(0.6);
   }
   .week {
     margin-top: 2px;

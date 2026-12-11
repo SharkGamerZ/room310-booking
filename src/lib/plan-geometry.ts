@@ -46,6 +46,10 @@ export const PLAN_ROOM_W = room.width;
 const ROOM_W = PLAN_ROOM_W;
 const BOTTOM = TOP + room.height;
 
+/** Phone only: how far a seat tile grows towards the wall, in plan units. */
+const PHONE_GROW = 8;
+const ROOM_DEPTH = room.height;
+
 export const TILE_W = 70;
 export const TILE_H = 92;
 const TOP_ROW_Y = 54;
@@ -161,7 +165,15 @@ function build(mode: PlanMode): PlanGeometry {
     cupboards: CUPBOARDS.map(r),
     desks: DESK_RECTS.map(r),
     objects: OBJECTS.map(r),
-    seats: planSeats.map((seat) => ({ n: seat.n, ...r(seat) })),
+    seats: planSeats.map((seat) => {
+      const tile = { n: seat.n, ...r(seat) };
+      if (wide) return tile;
+      // Phone: a name has to fit the tile width, and the gap to the wall is wider than the gap to the desk,
+      // so the tile grows towards the wall (the desk side stays where it is).
+      return tile.x + tile.w / 2 < ROOM_DEPTH / 2
+        ? { ...tile, x: tile.x - PHONE_GROW, w: tile.w + PHONE_GROW }
+        : { ...tile, w: tile.w + PHONE_GROW };
+    }),
     plank: wide
       ? { x: 0, y: TOP, w: ROOM_W, h: 19, path: `M0 18.5H${ROOM_W}` }
       : { x: 0, y: 0, w: 19, h: ROOM_W, path: `M18.5 0V${ROOM_W}` }

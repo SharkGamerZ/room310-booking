@@ -178,15 +178,15 @@
     len?: number;
   }
 
-  /** A line may be condensed by this factor (glyphs and spacing) before it is cut or wrapped. */
-  const SQUEEZE = 1.15;
+  /** A line may be condensed by this factor (glyphs and spacing) before it is cut or wrapped (less on the phone: small text distorts sooner). */
+  let squeeze = $derived(mode === 'wide' ? 1.15 : 1.06);
 
   /** One line: the largest size that fits; then up to 15% condensing; an ellipsis only as the very last resort. */
   function fitLine(text: string, weight: number, size: number, min: number, avail: number): Fit {
     for (let s = size; s >= min; s -= 0.5) {
       if (measure(text, weight, s) <= avail) return { t: text, s };
     }
-    if (measure(text, weight, min) <= avail * SQUEEZE) return { t: text, s: min, len: avail };
+    if (measure(text, weight, min) <= avail * squeeze) return { t: text, s: min, len: avail };
     for (let k = text.length - 1; k >= 3; k -= 1) {
       const short = `${text.slice(0, k)}…`;
       if (measure(short, weight, min) <= avail) return { t: short, s: min };
@@ -198,8 +198,9 @@
    * A name for a small tile: one line when it fits at the minimum size, else two lines
    * (at a space, or a single long word cut in the middle with a hyphen). Never below `min` px.
    */
-  function fitName(text: string, weight: number, size: number, min: number, avail: number): Fit[] {
-    if (measure(text, weight, min) <= avail * SQUEEZE) return [fitLine(text, weight, size, min, avail)];
+  function fitName(text: string, weight: number, size: number, min: number, avail: number, minOne = min): Fit[] {
+    // One line may go a little smaller than two lines do: a whole name on one line reads better than a split one.
+    if (measure(text, weight, minOne) <= avail * squeeze) return [fitLine(text, weight, size, minOne, avail)];
     const cuts: Array<[string, string]> = [];
     const words = text.split(/\s+/).filter(Boolean);
     if (words.length > 1) {
@@ -240,7 +241,8 @@
     // Names never go below 11 px: a longer name takes two lines (or is cut with a hyphen).
     const min = 11;
     const sub = Math.min(S.sub, W < 60 ? 11 : S.sub);
-    const avail = W - (wide ? 12 : 5);
+    // The phone tile has a 3 px person outline: keep the text clear of it.
+    const avail = W - (wide ? 12 : 7);
     const lines: Seg[][] = [[{ t: String(seat.seat), cls: 'sn', s: S.num }]];
     if (seat.kind === 'free') {
       lines.push([{ t: 'Free', cls: 'sl', s: S.lab }]);
@@ -249,14 +251,14 @@
       lines.push([{ ...fitLine(seat.owner ?? '', 500, sub, min, avail), cls: 'ss' }]);
       lines.push([{ t: 'away', cls: 'ss', s: sub }]);
     } else {
-      for (const part of fitName(seat.name ?? '', 650, S.lab, min, avail)) lines.push([{ ...part, cls: 'sl' }]);
+      for (const part of fitName(seat.name ?? '', 650, S.lab, min, avail, wide ? min : 10.5)) lines.push([{ ...part, cls: 'sl' }]);
     }
     let factor = 1.16;
     const lineHeight = (line: Seg[]) => Math.max(...line.map((seg) => seg.s)) * factor;
     let total = lines.reduce((sum, line) => sum + lineHeight(line), 0) + 2;
     if (total > H - 8 && lines.length > 2 && seat.kind !== 'away') {
       // A two-line name on a short tile: the number shrinks to the name size and the lines sit closer.
-      factor = 1.05;
+      factor = wide ? 1.05 : 1;
       lines[0][0].s = Math.min(lines[0][0].s, 12);
       total = lines.reduce((sum, line) => sum + lineHeight(line), 0);
     }
@@ -287,7 +289,8 @@
         total = lines.reduce((sum, line) => sum + lineHeight(line), 0);
       }
     }
-    let y = rect.y + u((H - total) / 2);
+    // The number's digits leave air above them: a tight three-line tile sits 1.5 px higher so the last line clears the outline.
+    let y = rect.y + u((H - total) / 2 - (!wide && factor === 1 ? 1.5 : 0));
     const cx = rect.x + rect.w / 2;
     return lines.map((line, index) => {
       const h = lineHeight(line);

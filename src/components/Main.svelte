@@ -1019,6 +1019,7 @@
 
   let previewCell = $state<{ date: string; hour: number } | null>(null);
   let previewWho = $derived(previewCell ? whoFor(previewCell.date, previewCell.hour) : []);
+  let previewClosed = $derived(previewCell ? (closedMap.get(previewCell.date) ?? null) : null);
 
   function openWeek(): void {
     weekSheet = true;
@@ -1151,6 +1152,8 @@
 
 
   let menuItems = $derived([
+    // The link opens exactly this day, hour and seat, so it lives with the other actions on the view, not in the You tab.
+    { label: phone && typeof navigator !== 'undefined' && typeof navigator.share === 'function' ? 'Share this view' : 'Copy link to this view', run: () => void shareView() },
     ...(myWeekBookings.length > 0 ? [{ label: 'Add to calendar', run: exportCalendar }] : []),
     ...(net.installPrompt ? [{ label: 'Install the app', run: () => void installApp() }] : []),
     ...(!phone ? [{ label: 'Keyboard shortcuts', run: () => (showHelp = true) }] : []),
@@ -1216,6 +1219,7 @@
       nowHour={week.nowHour}
       {compact}
       closed={closedLabel !== null}
+      {closedLabel}
       onOpenSeat={(seat) => selectSeat(seat)}
       onFindSeat={findSeat}
     />
@@ -1242,7 +1246,6 @@
     }}
     onRepeat={() => void bookRepeat()}
     onCalendar={exportCalendar}
-    onShare={() => void shareView()}
     name={session.person.name}
     ownColor={myColor}
     autoColor={colorSlot(session.person.name)}
@@ -1696,7 +1699,9 @@
             {@const cell = previewCell}
             <p>
               <b>{dayHourText(cell.date, cell.hour)}</b> ·
-              {#if previewWho.length}
+              {#if previewClosed !== null}
+                closed: {previewClosed}
+              {:else if previewWho.length}
                 {previewWho.length} in: {#each previewWho as person, i}<span class:you={person.me}>{person.me ? 'You' : person.name}</span>{i < previewWho.length - 1 ? ', ' : ''}{/each}
               {:else}nobody in{/if}
             </p>
@@ -2419,8 +2424,10 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    height: 52px;
-    padding: 4px 6px 4px 14px;
+    box-sizing: content-box;
+    height: 44px;
+    /* notch and rounded corners: the header keeps clear of the sensor strip and, turned sideways, of the notch */
+    padding: calc(4px + env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) 4px max(14px, env(safe-area-inset-left));
   }
   .top .wm {
     font-size: 17px;
@@ -2514,7 +2521,7 @@
     background: var(--surface);
     border-radius: 20px 20px 0 0;
     box-shadow: var(--shadow-dock);
-    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    padding: 8px max(12px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   }
   .dock.under {
     /* the seat sheet covers the dock; keep its top edge from peeking out */
@@ -2552,7 +2559,7 @@
     right: 0;
     bottom: 0;
     z-index: 6;
-    max-height: calc(100% - 52px);
+    max-height: calc(100% - 52px - env(safe-area-inset-top));
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--surface);
@@ -2561,7 +2568,7 @@
     transform: translateY(105%);
     visibility: hidden;
     transition: transform var(--dur-sheet) var(--ease-sheet-in), visibility 0s var(--dur-sheet);
-    padding: 6px 14px calc(14px + env(safe-area-inset-bottom));
+    padding: 6px max(14px, env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
   }
   .sheet.open {
     transform: none;
@@ -2577,7 +2584,7 @@
     margin: 0 auto 6px;
   }
   .week-sheet {
-    top: 10px;
+    top: calc(10px + env(safe-area-inset-top));
     max-height: none;
     display: flex;
     flex-direction: column;
