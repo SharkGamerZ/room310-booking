@@ -9,10 +9,10 @@ the tattoos, watch and bracelet show). Render them with the dev page:
 
 | id | category, slot | tris seated / standing | what it shows |
 |---|---|---|---|
-| `short-messy` | hair, `hair` | 540 / 540 | shell round the ears and the nape, `hair-crown` (a cap hides it), `hair-fringe` |
+| `short-messy` | hair, `hair` | 540 / 540 | shell round the ears and the nape, `hair-crown` (only the bandana hides it now), `hair-fringe` |
 | `beard-trim` | beard, `beard`, option `length` short, medium, long | 216 / 216 | jaw shell with a mouth window, sideburns, `beard-chin` pad that hangs lower with the length |
 | `moustache-classic` | moustache | 84 / 84 | centre pad and two wings; the painter adds the dark stripe on the face |
-| `cap-baseball` | hat, `hides: hair-crown` | 176 / 176 | crown, brim, button |
+| `cap-baseball` | hat, `conflicts` (tall hair) | 176 / 176 | crown, brim, button |
 | `sweatband` | headband, `hides: hair-fringe` | 172 / 172 | closed band that follows the rounded head, knot at the back |
 | `glasses-round` | eyewear | 248 / 248 | `glasses_wire_mesh` spec, six lines of code |
 | `stud-pair` | earring, `ear-l` (also takes `ear-r`) | 56 / 56 | one stud per ear |
@@ -43,8 +43,15 @@ hat 300, small accessory 120, bag 250; headband 200, moustache 200, tattoo 60).
 - **Offsets from the body**: head shells 1.4 to 2.1 cm outside the skull; tee 0 to 1 cm; jacket shell 1.7 cm and
   sleeves 1.5 cm outside the tee arms; belt, scarf and straps 2.4 to 2.6 cm (outside the 2.2 cm jacket band);
   chain, lanyard and pin 2.3 to 2.4 cm in front of the chest. Neck items sit in front of the jacket on purpose.
-- **Tags that hide**: `hair-crown` (cap), `hair-fringe` (sweatband), `beard-chin` (scarf). Any hair part should tag its
+- **Tags that hide**: `hair-crown` (bandana), `hair-fringe` (sweatband, bandana), `beard-chin` (scarf). Any hair part should tag its
   top `hair-crown` and its fringe `hair-fringe`; any long beard its hanging part `beard-chin`.
+- **Hair under hats (round 1212, W20).** Hats do not hide the hair crown: a hat that did left a strip of nape hair under a bald
+  looking dome. The hair dome stands about 2 cm (up to 3.4 cm with puff) off the skull, so a hat shell is built 4.4 cm off
+  it with boxy corners (`head_box(..., extra=-3.5)`) and the hair sits inside. Hair that is still too tall or too wide is
+  listed in the hat's `conflicts` from `lib/hairfit.py` (ids and `tag:` entries, so a new hair with the tag `bun`, `spiky`,
+  `crest`, `tall` or `puffs` is blocked without touching the hats). The editor swaps a conflicting worn part out and says so,
+  the randomizer never pairs them, `validateLook` reports `conflict` on a saved look, and the room still renders it.
+  A new hair or hat: run `node scripts/characters/render-hair-hat-grid.mjs` and `hair-hat-sheets.py` and look at the cells.
 - **The head hides the neck.** The visible neck is 2.5 cm and the head overhangs it, so anything round the neck (a
   scarf, a collar) must reach 10 cm down the chest to show from the room camera.
 - **Bags use the `legs` node.** It is the only rig node with separate seated and standing variants that neither

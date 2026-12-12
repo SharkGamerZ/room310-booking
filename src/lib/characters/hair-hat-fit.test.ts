@@ -1,0 +1,78 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { HABBO_DIR } from './assemble.fixture';
+import { conflictingWorn } from './editor-state';
+import type { Look, SlimIndex } from './types';
+import { validateLook } from './validate';
+
+/**
+ * Hair x hat and hair x headband fit (round 1212, stream W20). Hats and headbands no longer hide the hair crown: the
+ * hair sits inside the hat. Hair that does not fit is listed in the hat's `conflicts` (scripts/characters/lib/hairfit.py).
+ * The contact sheets are in design-shots/round-1212/W20.
+ */
+
+const ROOT = fileURLToPath(new URL('../../..', import.meta.url));
+const index = JSON.parse(readFileSync(path.join(HABBO_DIR, 'parts', 'index.slim.json'), 'utf8')) as SlimIndex;
+
+function looksIn(dir: string): [string, Look][] {
+  return readdirSync(path.join(ROOT, dir))
+    .filter((file) => file.endsWith('.json'))
+    .map((file) => [`${dir}/${file}`, JSON.parse(readFileSync(path.join(ROOT, dir, file), 'utf8')) as Look]);
+}
+
+describe('hair and head wear fit', () => {
+  it('no hat or headband hides the hair crown any more', () => {
+    const hiding = Object.values(index.parts).filter(
+      (part) => (part.category === 'hat' || part.category === 'headband') && (part.hides ?? []).includes('hair-crown')
+    );
+    expect(hiding.map((part) => part.id)).toEqual(['bandana-tied']);
+  });
+
+  it('the three known bad pairs are blocked or no longer exist', () => {
+    const wear = (hair: string, head: string) => ({ wear: { hair: { id: hair }, [index.parts[head].slots[0]]: { id: head } } }) as unknown as Look;
+    // beehive under the beanie and the high ponytail under the crown are blocked
+    expect(conflictingWorn(wear('fun-beehive', 'fun-beanie'), index.parts['fun-beanie'], index).length).toBe(1);
+    expect(conflictingWorn(wear('high-ponytail', 'fun-crown'), index.parts['fun-crown'], index).length).toBe(1);
+    // short-round under the bucket hat is fixed by geometry: the hair sits inside the hat, so it is not blocked
+    expect(conflictingWorn(wear('short-round', 'fun-bucket-hat'), index.parts['fun-bucket-hat'], index).length).toBe(0);
+  });
+
+  it('every conflict entry names a real part or a tag that a part carries', () => {
+    const tags = new Set(Object.values(index.parts).flatMap((part) => part.tags ?? []));
+    for (const part of Object.values(index.parts)) {
+      for (const entry of part.conflicts ?? []) {
+        if (entry.startsWith('tag:')) expect(tags.has(entry.slice(4)), `${part.id}: ${entry}`).toBe(true);
+        else expect(index.parts[entry], `${part.id}: ${entry}`).toBeDefined();
+      }
+    }
+  });
+
+  it('no built-in look, default look or demo look wears a blocked pair', () => {
+    const looks = [...looksIn('characters/room310'), ...looksIn('characters/_wip'), ...looksIn('characters').filter(([file]) => !file.includes('_template'))];
+    expect(looks.length).toBeGreaterThan(13);
+    for (const [file, look] of looks) {
+      for (const item of Object.values(look.wear ?? {})) {
+        const part = item ? index.parts[item.id] : undefined;
+        if (!part) continue;
+        const clash = conflictingWorn(look, part, index).map((other) => `${part.id}+${other.id}`);
+        expect(clash, file).toEqual([]);
+      }
+    }
+  });
+
+  it('a saved look that wears a blocked pair still validates the rest and reports one conflict', () => {
+    const look = JSON.parse(readFileSync(path.join(ROOT, 'characters/room310/marco.json'), 'utf8')) as Look;
+    look.wear.hair = { id: 'afro' };
+    look.wear.hat = { id: 'fun-beanie' };
+    delete look.wear.headband;
+    const result = validateLook(look, index, { source: 'repo' });
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      const issues = result.errors.filter((issue) => issue.code === 'conflict');
+      expect(issues.length).toBe(1);
+      expect(result.errors.length).toBe(1);
+    }
+  });
+});

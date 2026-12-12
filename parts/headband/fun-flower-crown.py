@@ -1,6 +1,6 @@
 """Flower crown: a thin leafy ring round the forehead with big flowers, each with a bright centre.
 
-The ring sits 2.4 cm off the skull above the brows (the fringe stays under it), the flowers are 6.4 cm squares that
+The ring sits 4.4 cm off the skull above the brows (round 1212, W20: the hair stays under it; at 2.4 cm the back of the wreath sank into the hair), the flowers are 6.4 cm squares that
 face out in six places round the head. Does not hide hair. Channel `leaf` is the ring, `bloom` and `bloom2` the
 petals (alternating), `heart` the centres.
 """
@@ -9,10 +9,11 @@ import math
 
 from lib.bands import rrect_band
 from lib.hair import rrect_azimuth
+from lib.hairfit import BAND
 
 META = dict(
     id='fun-flower-crown', name='Flower crown', category='headband', tags=['flowers', 'crown', 'festival', 'fun'],
-    author='room310', licence='CC0-1.0', layer=2,
+    author='room310', licence='CC0-1.0', layer=2, conflicts=BAND,
     channels={'leaf': dict(label='Leaves', default='#3f8a4a', family='cloth'),
               'bloom': dict(label='Flowers A', default='#f27aa8', family='cloth'),
               'bloom2': dict(label='Flowers B', default='#f6f0dc', family='cloth'),
@@ -24,9 +25,9 @@ def build(ctx):
     hw, hd, h1, shh = ctx.hw, ctx.hd, ctx.h1, ctx.shh
     M = ctx.M_head
     head = ctx.part('head')
-    g = 2.6
+    g = 4.4
     z0, z1 = h1 - 15.0, h1 - 11.0
-    a, b, r = hw / 2 + g, hd / 2 + g, 9.5 * shh + g
+    a, b, r = hw / 2 + g, hd / 2 + g, 9.5 * shh + g - 2.0
     rrect_band(head, 'ring', M, ctx.channel('leaf'), a, b, r, z0, z1, lip=0, n=16)
     zc = (z0 + z1) / 2
     for k, az in enumerate((55, 90, 125, 235, 270, 305)):

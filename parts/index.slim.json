@@ -178,6 +178,18 @@
       "hides": [
         "hair-crown",
         "hair-fringe"
+      ],
+      "conflicts": [
+        "afro",
+        "curls-medium",
+        "curls-short",
+        "curly-mop",
+        "curly-long",
+        "fun-clown-puff",
+        "high-ponytail",
+        "ponytail-low",
+        "short-dark",
+        "swept-back-bun"
       ]
     },
     "beard-trim": {
@@ -682,8 +694,18 @@
         "cap",
         "casual"
       ],
-      "hides": [
-        "hair-crown"
+      "conflicts": [
+        "afro",
+        "curls-medium",
+        "quiff",
+        "fun-side-shave",
+        "fun-liberty-spikes",
+        "high-ponytail",
+        "tag:bun",
+        "tag:spiky",
+        "tag:crest",
+        "tag:tall",
+        "tag:puffs"
       ]
     },
     "cardigan": {
@@ -1726,8 +1748,19 @@
         "fun",
         "winter"
       ],
-      "hides": [
-        "hair-crown"
+      "conflicts": [
+        "afro",
+        "curls-medium",
+        "quiff",
+        "fun-side-shave",
+        "fun-liberty-spikes",
+        "high-ponytail",
+        "tag:bun",
+        "tag:spiky",
+        "tag:crest",
+        "tag:tall",
+        "tag:puffs",
+        "undercut"
       ]
     },
     "fun-beehive": {
@@ -1780,16 +1813,27 @@
         }
       },
       "tris": {
-        "seated": 104,
-        "stand": 104
+        "seated": 124,
+        "stand": 124
       },
       "tags": [
         "artist",
         "beret",
         "fun"
       ],
-      "hides": [
-        "hair-crown"
+      "conflicts": [
+        "afro",
+        "curls-medium",
+        "quiff",
+        "fun-side-shave",
+        "fun-liberty-spikes",
+        "high-ponytail",
+        "tag:bun",
+        "tag:spiky",
+        "tag:crest",
+        "tag:tall",
+        "tag:puffs",
+        "undercut"
       ]
     },
     "fun-bow-tie": {
@@ -1849,8 +1893,18 @@
         "fun",
         "sun"
       ],
-      "hides": [
-        "hair-crown"
+      "conflicts": [
+        "afro",
+        "curls-medium",
+        "quiff",
+        "fun-side-shave",
+        "fun-liberty-spikes",
+        "high-ponytail",
+        "tag:bun",
+        "tag:spiky",
+        "tag:crest",
+        "tag:tall",
+        "tag:puffs"
       ]
     },
     "fun-bun-bows": {
@@ -1955,6 +2009,10 @@
         "ears",
         "fun",
         "headband"
+      ],
+      "conflicts": [
+        "afro",
+        "curls-medium"
       ]
     },
     "fun-chain-chunky": {
@@ -2040,8 +2098,18 @@
         "western",
         "wide-brim"
       ],
-      "hides": [
-        "hair-crown"
+      "conflicts": [
+        "afro",
+        "curls-medium",
+        "quiff",
+        "fun-side-shave",
+        "fun-liberty-spikes",
+        "high-ponytail",
+        "tag:bun",
+        "tag:spiky",
+        "tag:crest",
+        "tag:tall",
+        "tag:puffs"
       ]
     },
     "fun-crown": {
@@ -2071,6 +2139,14 @@
         "crown",
         "fun",
         "royal"
+      ],
+      "conflicts": [
+        "afro",
+        "curls-medium",
+        "curly-mop",
+        "high-ponytail",
+        "tag:bun",
+        "tag:tall"
       ]
     },
     "fun-flower-crown": {
@@ -2111,6 +2187,10 @@
         "festival",
         "flowers",
         "fun"
+      ],
+      "conflicts": [
+        "afro",
+        "curls-medium"
       ]
     },
     "fun-hawaiian-shirt": {
@@ -2183,6 +2263,10 @@
         "fun",
         "headphones",
         "music"
+      ],
+      "conflicts": [
+        "afro",
+        "curls-medium"
       ]
     },
     "fun-heart-shades": {
@@ -2385,6 +2469,11 @@
         "fun",
         "party",
         "tall-hat"
+      ],
+      "conflicts": [
+        "afro",
+        "curls-medium",
+        "tag:tall"
       ]
     },
     "fun-poncho": {
@@ -2682,8 +2771,18 @@
         "tall-hat",
         "top-hat"
       ],
-      "hides": [
-        "hair-crown"
+      "conflicts": [
+        "afro",
+        "curls-medium",
+        "quiff",
+        "fun-side-shave",
+        "fun-liberty-spikes",
+        "high-ponytail",
+        "tag:bun",
+        "tag:spiky",
+        "tag:crest",
+        "tag:tall",
+        "tag:puffs"
       ]
     },
     "fun-topknot-sticks": {
@@ -5768,6 +5867,10 @@
       ],
       "hides": [
         "hair-fringe"
+      ],
+      "conflicts": [
+        "afro",
+        "curls-medium"
       ]
     },
     "sweater-cable": {

@@ -1,14 +1,16 @@
 """Top hat: a tall straight crown, a flat brim and a bright hat band.
 
 The crown is 25 cm wide and 14 cm tall on the flat of the skull, the brim 38 cm across, the band a different
-colour. Hides the hair crown. Channel `main` is the felt, `band` the band.
+colour. Round 1212 (W20): the hat no longer hides the hair, which sits inside the crown and shows round the brim; tall or
+bulky hair does not fit and is listed in `conflicts`. Channel `main` is the felt, `band` the band.
 """
 
 from lib.funkit import brim
+from lib.hairfit import TALL_HAIR
 
 META = dict(
     id='fun-top-hat', name='Top hat', category='hat', tags=['top-hat', 'formal', 'tall-hat', 'fun'],
-    author='room310', licence='CC0-1.0', layer=2, hides=['hair-crown'],
+    author='room310', licence='CC0-1.0', layer=2, conflicts=TALL_HAIR,
     channels={'main': dict(label='Felt', default='#1e1e24', family='cloth'),
               'band': dict(label='Band', default='#d4a62a', family='cloth')},
 )

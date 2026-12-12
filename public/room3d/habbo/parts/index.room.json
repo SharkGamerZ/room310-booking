@@ -61,6 +61,18 @@
       "hides": [
         "hair-crown",
         "hair-fringe"
+      ],
+      "conflicts": [
+        "afro",
+        "curls-medium",
+        "curls-short",
+        "curly-mop",
+        "curly-long",
+        "fun-clown-puff",
+        "high-ponytail",
+        "ponytail-low",
+        "short-dark",
+        "swept-back-bun"
       ]
     },
     "blazer": {

@@ -8,10 +8,11 @@ from lib.bands import rrect_band
 from lib.funkit import cone
 
 import math
+from lib.hairfit import SUNK_BY_BULK
 
 META = dict(
     id='fun-crown', name='Gold crown', category='hat', tags=['crown', 'royal', 'fun'],
-    author='room310', licence='CC0-1.0', layer=2,
+    author='room310', licence='CC0-1.0', layer=2, conflicts=SUNK_BY_BULK,
     channels={'metal': dict(label='Metal', default='#e8b930', family='frame'),
               'gem': dict(label='Gems', default='#d6284a', family='cloth')},
 )

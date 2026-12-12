@@ -101,18 +101,26 @@ describe('layering', () => {
     return { ...look, wear: { top: look.wear.top, bottom: look.wear.bottom, shoes: look.wear.shoes, ...wear } };
   };
 
-  it('a cap hides the crown of the hair but not the shell or the fringe', async () => {
+  it('a cap sits over the hair: the crown, the shell and the fringe all stay (round 1212)', async () => {
     const hair = wipLook('demo.json').wear.hair;
-    const bare = await assembleCharacter(base({ hair }), 'seated', library);
     const capped = await assembleCharacter(base({ hair, hat: wipLook('demo.json').wear.hat }), 'seated', library);
-    expect(meshNames(bare.root, 'head')).toContain('short-messy:hair-crown');
     const hatNames = meshNames(capped.root, 'head');
-    expect(hatNames).not.toContain('short-messy:hair-crown');
+    expect(hatNames).toContain('short-messy:hair-crown');
     expect(hatNames).toContain('short-messy:hair-fringe');
     expect(hatNames).toContain('short-messy');
     expect(hatNames).toContain('cap-baseball');
-    bare.dispose();
     capped.dispose();
+  });
+
+  it('a bandana hides the crown and the fringe of the hair but not the shell', async () => {
+    const hair = wipLook('demo.json').wear.hair;
+    const tied = await assembleCharacter(base({ hair, headband: { id: 'bandana-tied' } }), 'seated', library);
+    const names = meshNames(tied.root, 'head');
+    expect(names).not.toContain('short-messy:hair-crown');
+    expect(names).not.toContain('short-messy:hair-fringe');
+    expect(names).toContain('short-messy');
+    expect(names).toContain('bandana-tied');
+    tied.dispose();
   });
 
   it('a scarf hides the chin pad of the beard, a beard alone keeps it', async () => {
