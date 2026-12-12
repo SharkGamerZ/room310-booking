@@ -37,6 +37,8 @@ const CHROME = process.env.CHROME_BIN ?? '/opt/thorium-browser-avx2/thorium';
 const BASE = `http://127.0.0.1:${PORT}`;
 const OUT = path.resolve(process.env.E2E_OUT ?? 'out/e2e-editor');
 const SCRATCH = path.resolve('design-shots/.scratch');
+/** The outer layer of the default look for new people (characters/default-new.json), e.g. the suit jacket. */
+const DEFAULT_OUTER = JSON.parse(readFileSync('characters/default-new.json', 'utf8')).wear?.outer?.id ?? null;
 mkdirSync(OUT, { recursive: true });
 mkdirSync(SCRATCH, { recursive: true });
 
@@ -578,7 +580,7 @@ async function main() {
   await d.click('.act button.go');
   await d.wait("document.querySelector('.editor .part')", 40000, 'editor after Add character');
   const joined = await pageJson(d, '/api/me/look');
-  check('"Add character" saved the suit look at once, before any edit (rev 1, written by the server)', joined.rev === 1 && joined.override?.wear?.outer?.id === 'suit-jacket', `rev ${joined.rev}, slug ${joined.slug}`);
+  check('"Add character" saved the suit look at once, before any edit (rev 1, written by the server)', joined.rev === 1 && joined.override?.wear?.outer?.id === DEFAULT_OUTER, `rev ${joined.rev}, slug ${joined.slug}`);
   check('"Add character" opens the editor straight away', true);
   await d.wait("document.querySelector('.editor canvas')", 20000, 'preview canvas');
   await sleep(3000);
@@ -587,7 +589,7 @@ async function main() {
   const created = await editHairAndSave(d, { partIndex: 1, swatchIndex: 2, shot: 'editor-colours-390' });
   const myNew = await pageJson(d, '/api/me/look');
   check('a new character saves a first look (starter look is valid on the server)', !!myNew.override, `slug ${myNew.slug}, hair "${created.part}"`);
-  check('the new character started from the suit look (jacket, tie, dress shoes kept after the hair edit)', myNew.override?.wear?.outer?.id === 'suit-jacket' && myNew.override?.wear?.['neck-a']?.id === 'tie-classic' && myNew.override?.wear?.shoes?.id === 'shoes-dress', JSON.stringify(Object.fromEntries(Object.entries(myNew.override?.wear ?? {}).map(([k, v]) => [k, v.id]))));
+  check('the new character started from the suit look (jacket, tie, dress shoes kept after the hair edit)', myNew.override?.wear?.outer?.id === DEFAULT_OUTER && myNew.override?.wear?.['neck-a']?.id === 'tie-classic' && myNew.override?.wear?.shoes?.id === 'shoes-dress', JSON.stringify(Object.fromEntries(Object.entries(myNew.override?.wear ?? {}).map(([k, v]) => [k, v.id]))));
   await d.shot('editor-saved-390');
 
   // phone width of an existing person's editor, for the record

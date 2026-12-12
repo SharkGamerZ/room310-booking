@@ -2,6 +2,9 @@
 # Interleaved A/B: ab.sh <out-dir> <base-url> <new-url>
 # Runs the probe for both profiles against the baseline app and
 # the new app, alternating so machine load drifts the same way for both.
+# Both servers must read ONE database: start both `wrangler dev` with the same
+# `--persist-to <dir>` and seed it once. Two separately seeded databases get
+# different random demo bookings, so the rooms differ and the draw counts mean nothing.
 set -u
 OUT="$1"; BASE_URL="$2"; NEW_URL="$3"
 mkdir -p "$OUT/data"
