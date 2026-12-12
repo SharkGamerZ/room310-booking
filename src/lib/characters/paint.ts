@@ -47,6 +47,8 @@ export const FACE_COLORS = {
   lash: '#2e211c',
   lipLight: '#d99893',
   blush: '#efa393',
+  /** Teeth of the `grin`: off-white, a little warm, so the row does not glare against the skin. */
+  teeth: '#e9dfcc',
   /** The ink of freckles is this brown mixed into the skin, see `freckleShade`. */
   freckle: '#3a1c0e'
 } as const;
@@ -267,11 +269,13 @@ export function faceGrid(face: Face, options: FaceOptions = {}): string[] {
       box(2, 2, 5, 2, 'm');
       break;
     case 'grin':
-      // a wide smile: raised dark corners, a row of teeth, a dark lower lip
+      // a broad smile (round 1211b W8 teeth round 2): raised dark corners, one row of four off-white
+      // teeth between dark corner pixels, a dark lower lip as wide as the teeth. The old grin had only
+      // two pure white teeth in the middle, which read as beaver teeth at room size.
       pair(1, 3, 'm');
-      pair(2, 2, 'm');
-      box(3, 2, 4, 2, 't');
-      box(3, 1, 4, 1, 'm');
+      pair(1, 2, 'm');
+      box(2, 2, 5, 2, 't');
+      box(2, 1, 5, 1, 'm');
       break;
     default:
       box(3, 2, 4, 2, 'm');
@@ -283,10 +287,13 @@ export function faceGrid(face: Face, options: FaceOptions = {}): string[] {
     box(7, 4, 7, 5, 'l');
   }
   if (extras.has('freckles')) {
-    // three dots on each cheek beside the nose
-    pair(1, 4, 'f');
-    pair(2, 5, 'f');
-    pair(1, 2, 'f');
+    // three dots on each cheek beside the nose; a dot never covers a feature (the broad grin
+    // reaches the lowest pair)
+    for (const [x, y] of [[1, 4], [2, 5], [1, 2]] as const) {
+      for (const fx of [x, 7 - x]) {
+        if (rows[y][fx] === '.') put(fx, y, 'f');
+      }
+    }
   }
   if (extras.has('beauty-mark')) {
     // one mole on the right cheek (the right of the picture), beside the nose
@@ -315,7 +322,7 @@ export function paintFace(
     n: parseHex(options.nose ?? noseShade(skin)),
     m: parseHex(face.mouth.color),
     r: parseHex(options.lipLight ?? lipLightShade(face.mouth.color)),
-    t: parseHex(FACE_COLORS.eyeWhite),
+    t: parseHex(FACE_COLORS.teeth),
     k: parseHex(FACE_COLORS.lash),
     l: parseHex(FACE_COLORS.blush),
     s: parseHex(options.stache ?? face.brows.color),

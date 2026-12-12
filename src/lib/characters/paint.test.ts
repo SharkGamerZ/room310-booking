@@ -316,7 +316,7 @@ describe('face colours', () => {
     const at = (col: number, row: number) => canvas.get(cell[0] + col * 4, cell[1] + row * 4).slice(0, 3);
     expect(at(2, 7)).toEqual(rgb('#123456'));
     expect(at(1, 11)).toEqual(rgb('#654321'));
-    expect(at(3, 2)).toEqual(rgb(FACE_COLORS.eyeWhite));
+    expect(at(3, 2)).toEqual(rgb(FACE_COLORS.teeth));
     expect(at(2, 4)).toEqual(rgb(noseShade('#e8b592')));
     expect(at(1, 4)).toEqual(rgb(freckleShade('#e8b592')));
     expect(at(0, 0)).toEqual(rgb('#e8b592'));
