@@ -1622,6 +1622,1141 @@
         "short"
       ]
     },
+    "fun-backpack-bear": {
+      "id": "fun-backpack-bear",
+      "name": "Bear backpack",
+      "category": "bag",
+      "slots": [
+        "back"
+      ],
+      "channels": {
+        "main": {
+          "default": "#a8744a",
+          "family": "cloth",
+          "label": "Fur"
+        },
+        "face": {
+          "default": "#ecd9b8",
+          "family": "cloth",
+          "label": "Muzzle"
+        },
+        "dark": {
+          "default": "#2b2420",
+          "family": "cloth",
+          "label": "Eyes and straps"
+        }
+      },
+      "tris": {
+        "seated": 188,
+        "stand": 236
+      },
+      "tags": [
+        "backpack",
+        "bag",
+        "bear",
+        "fun"
+      ],
+      "seated": "floor"
+    },
+    "fun-bangles": {
+      "id": "fun-bangles",
+      "name": "Stacked bangles",
+      "category": "wrist",
+      "slots": [
+        "wrist-r"
+      ],
+      "channels": {
+        "a": {
+          "default": "#e8508f",
+          "family": "cloth",
+          "label": "Bangle 1"
+        },
+        "b": {
+          "default": "#f2c230",
+          "family": "cloth",
+          "label": "Bangle 2"
+        },
+        "c": {
+          "default": "#35b6e8",
+          "family": "cloth",
+          "label": "Bangle 3"
+        }
+      },
+      "tris": {
+        "seated": 36,
+        "stand": 36
+      },
+      "tags": [
+        "bangles",
+        "bracelet",
+        "fun",
+        "jewellery"
+      ]
+    },
+    "fun-beanie": {
+      "id": "fun-beanie",
+      "name": "Pom-pom beanie",
+      "category": "hat",
+      "slots": [
+        "hat"
+      ],
+      "channels": {
+        "main": {
+          "default": "#d8423d",
+          "family": "cloth",
+          "label": "Knit"
+        },
+        "cuff": {
+          "default": "#f3efe6",
+          "family": "cloth",
+          "label": "Cuff"
+        },
+        "pom": {
+          "default": "#f3efe6",
+          "family": "cloth",
+          "label": "Pom-pom"
+        }
+      },
+      "tris": {
+        "seated": 164,
+        "stand": 164
+      },
+      "tags": [
+        "beanie",
+        "fun",
+        "winter"
+      ],
+      "hides": [
+        "hair-crown"
+      ]
+    },
+    "fun-beehive": {
+      "id": "fun-beehive",
+      "name": "Beehive",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#5a3a28",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "ribbon": {
+          "default": "#e8508f",
+          "family": "cloth",
+          "label": "Ribbon"
+        }
+      },
+      "tris": {
+        "seated": 608,
+        "stand": 608
+      },
+      "tags": [
+        "beehive",
+        "fun",
+        "tall",
+        "updo"
+      ]
+    },
+    "fun-beret": {
+      "id": "fun-beret",
+      "name": "Beret",
+      "category": "hat",
+      "slots": [
+        "hat"
+      ],
+      "channels": {
+        "main": {
+          "default": "#8f2f3d",
+          "family": "cloth",
+          "label": "Felt"
+        },
+        "stalk": {
+          "default": "#4a1a22",
+          "family": "cloth",
+          "label": "Stalk"
+        }
+      },
+      "tris": {
+        "seated": 104,
+        "stand": 104
+      },
+      "tags": [
+        "artist",
+        "beret",
+        "fun"
+      ],
+      "hides": [
+        "hair-crown"
+      ]
+    },
+    "fun-bow-tie": {
+      "id": "fun-bow-tie",
+      "name": "Big bow tie",
+      "category": "neck",
+      "slots": [
+        "neck-a"
+      ],
+      "channels": {
+        "main": {
+          "default": "#d62f4d",
+          "family": "cloth",
+          "label": "Wings"
+        },
+        "knot": {
+          "default": "#8f1d33",
+          "family": "cloth",
+          "label": "Knot"
+        }
+      },
+      "tris": {
+        "seated": 44,
+        "stand": 44
+      },
+      "tags": [
+        "bow-tie",
+        "formal",
+        "fun"
+      ]
+    },
+    "fun-bucket-hat": {
+      "id": "fun-bucket-hat",
+      "name": "Bucket hat",
+      "category": "hat",
+      "slots": [
+        "hat"
+      ],
+      "channels": {
+        "main": {
+          "default": "#7fb26a",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "band": {
+          "default": "#f6f0dc",
+          "family": "cloth",
+          "label": "Band"
+        }
+      },
+      "tris": {
+        "seated": 200,
+        "stand": 200
+      },
+      "tags": [
+        "bucket",
+        "fun",
+        "sun"
+      ],
+      "hides": [
+        "hair-crown"
+      ]
+    },
+    "fun-bun-bows": {
+      "id": "fun-bun-bows",
+      "name": "Buns with bows",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "ribbon": {
+          "default": "#e8508f",
+          "family": "cloth",
+          "label": "Ribbons"
+        },
+        "shade": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Parting"
+        }
+      },
+      "tris": {
+        "seated": 504,
+        "stand": 504
+      },
+      "tags": [
+        "bows",
+        "bun",
+        "buns",
+        "fun",
+        "ribbon"
+      ]
+    },
+    "fun-cape": {
+      "id": "fun-cape",
+      "name": "Hero cape",
+      "category": "outer",
+      "slots": [
+        "outer"
+      ],
+      "channels": {
+        "main": {
+          "default": "#d43a3a",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "lining": {
+          "default": "#f2c230",
+          "family": "cloth",
+          "label": "Hem stripe"
+        },
+        "clasp": {
+          "default": "#e8b930",
+          "family": "frame",
+          "label": "Clasps"
+        }
+      },
+      "tris": {
+        "seated": 132,
+        "stand": 132
+      },
+      "tags": [
+        "cape",
+        "cloak",
+        "costume",
+        "fun"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "fun-cat-ears": {
+      "id": "fun-cat-ears",
+      "name": "Cat ears",
+      "category": "headband",
+      "slots": [
+        "headband"
+      ],
+      "channels": {
+        "main": {
+          "default": "#f1ebe0",
+          "family": "cloth",
+          "label": "Band and ears"
+        },
+        "inner": {
+          "default": "#f27aa8",
+          "family": "cloth",
+          "label": "Ear tips"
+        }
+      },
+      "tris": {
+        "seated": 100,
+        "stand": 100
+      },
+      "tags": [
+        "cat",
+        "ears",
+        "fun",
+        "headband"
+      ]
+    },
+    "fun-chain-chunky": {
+      "id": "fun-chain-chunky",
+      "name": "Chunky chain",
+      "category": "neck",
+      "slots": [
+        "neck-b"
+      ],
+      "channels": {
+        "metal": {
+          "default": "#e8b930",
+          "family": "frame",
+          "label": "Gold"
+        },
+        "stone": {
+          "default": "#2fb3d6",
+          "family": "frame",
+          "label": "Stone"
+        }
+      },
+      "tris": {
+        "seated": 80,
+        "stand": 80
+      },
+      "tags": [
+        "chain",
+        "fun",
+        "jewellery",
+        "necklace"
+      ]
+    },
+    "fun-clown-puff": {
+      "id": "fun-clown-puff",
+      "name": "Clown puffs",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#e0384a",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 224,
+        "stand": 224
+      },
+      "tags": [
+        "clown",
+        "fun",
+        "puffs"
+      ]
+    },
+    "fun-cowboy-hat": {
+      "id": "fun-cowboy-hat",
+      "name": "Cowboy hat",
+      "category": "hat",
+      "slots": [
+        "hat"
+      ],
+      "channels": {
+        "main": {
+          "default": "#4a3d36",
+          "family": "cloth",
+          "label": "Felt"
+        },
+        "band": {
+          "default": "#c8a24e",
+          "family": "cloth",
+          "label": "Band"
+        }
+      },
+      "tris": {
+        "seated": 244,
+        "stand": 244
+      },
+      "tags": [
+        "cowboy",
+        "fun",
+        "western",
+        "wide-brim"
+      ],
+      "hides": [
+        "hair-crown"
+      ]
+    },
+    "fun-crown": {
+      "id": "fun-crown",
+      "name": "Gold crown",
+      "category": "hat",
+      "slots": [
+        "hat"
+      ],
+      "channels": {
+        "metal": {
+          "default": "#e8b930",
+          "family": "frame",
+          "label": "Metal"
+        },
+        "gem": {
+          "default": "#d6284a",
+          "family": "cloth",
+          "label": "Gems"
+        }
+      },
+      "tris": {
+        "seated": 184,
+        "stand": 184
+      },
+      "tags": [
+        "crown",
+        "fun",
+        "royal"
+      ]
+    },
+    "fun-flower-crown": {
+      "id": "fun-flower-crown",
+      "name": "Flower crown",
+      "category": "headband",
+      "slots": [
+        "headband"
+      ],
+      "channels": {
+        "leaf": {
+          "default": "#3f8a4a",
+          "family": "cloth",
+          "label": "Leaves"
+        },
+        "bloom": {
+          "default": "#f27aa8",
+          "family": "cloth",
+          "label": "Flowers A"
+        },
+        "bloom2": {
+          "default": "#f6f0dc",
+          "family": "cloth",
+          "label": "Flowers B"
+        },
+        "heart": {
+          "default": "#f2c230",
+          "family": "cloth",
+          "label": "Centres"
+        }
+      },
+      "tris": {
+        "seated": 176,
+        "stand": 176
+      },
+      "tags": [
+        "crown",
+        "festival",
+        "flowers",
+        "fun"
+      ]
+    },
+    "fun-hawaiian-shirt": {
+      "id": "fun-hawaiian-shirt",
+      "name": "Hawaiian shirt",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#1d8f9a",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "bloom": {
+          "default": "#f2c230",
+          "family": "cloth",
+          "label": "Flowers A"
+        },
+        "bloom2": {
+          "default": "#e8508f",
+          "family": "cloth",
+          "label": "Flowers B"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 656,
+        "stand": 536
+      },
+      "tags": [
+        "fun",
+        "hawaiian",
+        "shirt",
+        "short-sleeve"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "fun-headphones": {
+      "id": "fun-headphones",
+      "name": "Headphones",
+      "category": "headband",
+      "slots": [
+        "headband"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2c2c33",
+          "family": "cloth",
+          "label": "Band"
+        },
+        "pad": {
+          "default": "#f0521f",
+          "family": "cloth",
+          "label": "Cups"
+        }
+      },
+      "tris": {
+        "seated": 164,
+        "stand": 164
+      },
+      "tags": [
+        "fun",
+        "headphones",
+        "music"
+      ]
+    },
+    "fun-heart-shades": {
+      "id": "fun-heart-shades",
+      "name": "Heart shades",
+      "category": "eyewear",
+      "slots": [
+        "eyewear"
+      ],
+      "channels": {
+        "lens": {
+          "default": "#ff4d94",
+          "family": "cloth",
+          "label": "Lens"
+        },
+        "frame": {
+          "default": "#f6f2ea",
+          "family": "frame",
+          "label": "Rim"
+        }
+      },
+      "tris": {
+        "seated": 212,
+        "stand": 212
+      },
+      "tags": [
+        "fun",
+        "glasses",
+        "heart",
+        "sunglasses"
+      ]
+    },
+    "fun-hoops-big": {
+      "id": "fun-hoops-big",
+      "name": "Big hoops",
+      "category": "earring",
+      "slots": [
+        "ear-l"
+      ],
+      "channels": {
+        "metal": {
+          "default": "#e8b930",
+          "family": "frame",
+          "label": "Metal"
+        }
+      },
+      "tris": {
+        "seated": 120,
+        "stand": 120
+      },
+      "occupies": [
+        "ear-r"
+      ],
+      "tags": [
+        "earring",
+        "fun",
+        "hoop",
+        "jewellery"
+      ]
+    },
+    "fun-kimono-robe": {
+      "id": "fun-kimono-robe",
+      "name": "Kimono robe",
+      "category": "outer",
+      "slots": [
+        "outer"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2a4d8f",
+          "family": "cloth",
+          "label": "Robe"
+        },
+        "trim": {
+          "default": "#f3efe6",
+          "family": "cloth",
+          "label": "Lapels and cuffs"
+        },
+        "sash": {
+          "default": "#d43a5a",
+          "family": "cloth",
+          "label": "Sash"
+        }
+      },
+      "tris": {
+        "seated": 376,
+        "stand": 320
+      },
+      "tags": [
+        "fun",
+        "kimono",
+        "robe",
+        "wrap"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "fun-liberty-spikes": {
+      "id": "fun-liberty-spikes",
+      "name": "Liberty spikes",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2c211b",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "tip": {
+          "default": "#e8508f",
+          "family": "hair",
+          "label": "Tips"
+        },
+        "shade": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Shaved sides"
+        }
+      },
+      "tris": {
+        "seated": 546,
+        "stand": 546
+      },
+      "tags": [
+        "fun",
+        "punk",
+        "shaved",
+        "spikes"
+      ]
+    },
+    "fun-messenger": {
+      "id": "fun-messenger",
+      "name": "Messenger bag",
+      "category": "bag",
+      "slots": [
+        "back"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3f8f6b",
+          "family": "cloth",
+          "label": "Bag"
+        },
+        "flap": {
+          "default": "#f0c040",
+          "family": "cloth",
+          "label": "Flap"
+        },
+        "buckle": {
+          "default": "#d9d9d2",
+          "family": "frame",
+          "label": "Buckle"
+        }
+      },
+      "tris": {
+        "seated": 84,
+        "stand": 120
+      },
+      "tags": [
+        "bag",
+        "crossbody",
+        "fun",
+        "messenger"
+      ],
+      "seated": "floor"
+    },
+    "fun-party-hat": {
+      "id": "fun-party-hat",
+      "name": "Party hat",
+      "category": "hat",
+      "slots": [
+        "hat"
+      ],
+      "channels": {
+        "main": {
+          "default": "#e8508f",
+          "family": "cloth",
+          "label": "Cone"
+        },
+        "stripe": {
+          "default": "#f6d44a",
+          "family": "cloth",
+          "label": "Stripe"
+        },
+        "pom": {
+          "default": "#3fb6e8",
+          "family": "cloth",
+          "label": "Pom-pom"
+        }
+      },
+      "tris": {
+        "seated": 156,
+        "stand": 156
+      },
+      "tags": [
+        "cone",
+        "fun",
+        "party",
+        "tall-hat"
+      ]
+    },
+    "fun-poncho": {
+      "id": "fun-poncho",
+      "name": "Striped poncho",
+      "category": "outer",
+      "slots": [
+        "outer"
+      ],
+      "channels": {
+        "main": {
+          "default": "#c8573a",
+          "family": "cloth",
+          "label": "Poncho"
+        },
+        "stripe": {
+          "default": "#f2ebd8",
+          "family": "cloth",
+          "label": "Stripe"
+        }
+      },
+      "tris": {
+        "seated": 132,
+        "stand": 132
+      },
+      "tags": [
+        "blanket",
+        "cosy",
+        "fun",
+        "poncho"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "fun-rainbow-split": {
+      "id": "fun-rainbow-split",
+      "name": "Split-dye bob",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#e8508f",
+          "family": "hair",
+          "label": "Left half"
+        },
+        "second": {
+          "default": "#35b6e8",
+          "family": "hair",
+          "label": "Right half"
+        }
+      },
+      "tris": {
+        "seated": 492,
+        "stand": 492
+      },
+      "tags": [
+        "bob",
+        "fun",
+        "medium",
+        "two-tone"
+      ]
+    },
+    "fun-ruff-collar": {
+      "id": "fun-ruff-collar",
+      "name": "Ruff collar",
+      "category": "neck",
+      "slots": [
+        "neck-a"
+      ],
+      "channels": {
+        "main": {
+          "default": "#f3efe6",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "edge": {
+          "default": "#e8608f",
+          "family": "cloth",
+          "label": "Lower frill"
+        }
+      },
+      "tris": {
+        "seated": 112,
+        "stand": 112
+      },
+      "tags": [
+        "collar",
+        "fun",
+        "historical",
+        "ruff"
+      ],
+      "hides": [
+        "beard-chin"
+      ]
+    },
+    "fun-sequin-jacket": {
+      "id": "fun-sequin-jacket",
+      "name": "Sequin jacket",
+      "category": "outer",
+      "slots": [
+        "outer"
+      ],
+      "channels": {
+        "main": {
+          "default": "#5a2a8a",
+          "family": "cloth",
+          "label": "Base"
+        },
+        "spark": {
+          "default": "#f5c64a",
+          "family": "cloth",
+          "label": "Sequins"
+        },
+        "trim": {
+          "default": "#1d1d24",
+          "family": "cloth",
+          "label": "Hem and cuffs"
+        }
+      },
+      "tris": {
+        "seated": 476,
+        "stand": 452
+      },
+      "tags": [
+        "fun",
+        "jacket",
+        "party",
+        "sequin"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "fun-shades-big": {
+      "id": "fun-shades-big",
+      "name": "Big sunglasses",
+      "category": "eyewear",
+      "slots": [
+        "eyewear"
+      ],
+      "channels": {
+        "frame": {
+          "default": "#e8508f",
+          "family": "frame",
+          "label": "Frame"
+        },
+        "lens": {
+          "default": "#1b1b24",
+          "family": "cloth",
+          "label": "Lens"
+        }
+      },
+      "tris": {
+        "seated": 244,
+        "stand": 244
+      },
+      "tags": [
+        "fun",
+        "glasses",
+        "sunglasses"
+      ]
+    },
+    "fun-side-shave": {
+      "id": "fun-side-shave",
+      "name": "Side shave",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a2a23",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "shade": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Shaved side"
+        }
+      },
+      "tris": {
+        "seated": 388,
+        "stand": 388
+      },
+      "tags": [
+        "asymmetric",
+        "fun",
+        "long-top",
+        "shaved"
+      ]
+    },
+    "fun-space-suit": {
+      "id": "fun-space-suit",
+      "name": "Space suit",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#eceae4",
+          "family": "cloth",
+          "label": "Suit"
+        },
+        "accent": {
+          "default": "#f0652a",
+          "family": "cloth",
+          "label": "Stripes and collar"
+        },
+        "panel": {
+          "default": "#2a2e3a",
+          "family": "cloth",
+          "label": "Panel"
+        },
+        "light": {
+          "default": "#3fd16a",
+          "family": "cloth",
+          "label": "Lights"
+        },
+        "glove": {
+          "default": "#f0652a",
+          "family": "cloth",
+          "label": "Gloves"
+        }
+      },
+      "tris": {
+        "seated": 556,
+        "stand": 380
+      },
+      "tags": [
+        "costume",
+        "fun",
+        "long-sleeve",
+        "space",
+        "suit"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "fun-spiky-anime": {
+      "id": "fun-spiky-anime",
+      "name": "Anime spikes",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2f6fe0",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 632,
+        "stand": 632
+      },
+      "tags": [
+        "anime",
+        "fun",
+        "spiky"
+      ]
+    },
+    "fun-top-hat": {
+      "id": "fun-top-hat",
+      "name": "Top hat",
+      "category": "hat",
+      "slots": [
+        "hat"
+      ],
+      "channels": {
+        "main": {
+          "default": "#1e1e24",
+          "family": "cloth",
+          "label": "Felt"
+        },
+        "band": {
+          "default": "#d4a62a",
+          "family": "cloth",
+          "label": "Band"
+        }
+      },
+      "tris": {
+        "seated": 232,
+        "stand": 232
+      },
+      "tags": [
+        "formal",
+        "fun",
+        "tall-hat",
+        "top-hat"
+      ],
+      "hides": [
+        "hair-crown"
+      ]
+    },
+    "fun-topknot-sticks": {
+      "id": "fun-topknot-sticks",
+      "name": "Top knot with chopsticks",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2c211b",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "stick": {
+          "default": "#c62f2f",
+          "family": "cloth",
+          "label": "Sticks"
+        },
+        "tip": {
+          "default": "#e8b930",
+          "family": "frame",
+          "label": "Tips"
+        },
+        "tie": {
+          "default": "#f3efe6",
+          "family": "cloth",
+          "label": "Tie"
+        }
+      },
+      "tris": {
+        "seated": 548,
+        "stand": 548
+      },
+      "tags": [
+        "bun",
+        "fun",
+        "sticks",
+        "top-knot",
+        "updo"
+      ]
+    },
+    "fun-visor-shades": {
+      "id": "fun-visor-shades",
+      "name": "Visor shades",
+      "category": "eyewear",
+      "slots": [
+        "eyewear"
+      ],
+      "channels": {
+        "lens": {
+          "default": "#35d0e8",
+          "family": "cloth",
+          "label": "Visor"
+        },
+        "frame": {
+          "default": "#25252c",
+          "family": "frame",
+          "label": "Ends"
+        }
+      },
+      "tris": {
+        "seated": 148,
+        "stand": 148
+      },
+      "tags": [
+        "fun",
+        "glasses",
+        "sunglasses",
+        "visor"
+      ]
+    },
     "glasses-round": {
       "id": "glasses-round",
       "name": "Round glasses",

@@ -67,7 +67,7 @@ TRI_BUDGET = {
 LEGACY_TRI_CEILING = 1700
 MEDIAN_PART_BYTES = 16 * 1024  # raised from 12 KB on 2026-12-12 (owner OK): the hair-B and hair-C styles run 12-26 KB
 HAIR_PART_BYTES = 25 * 1024
-LIBRARY_BYTES = 3_200_000  # raised from 2.5 MB on 2026-12-12 (owner OK): hair B and C plus bottoms and shoes
+LIBRARY_BYTES = 4_000_000  # raised to 4 MB on 2026-12-12 (owner OK): parts load only in the editor, never on the room path
 PACK_BYTES = 600 * 1024
 
 # categories that carry geometry; `head` is the base body (jaw shapes), `tattoo` is painter data

@@ -41,7 +41,7 @@ const partsOut = path.join(root, 'public', 'room3d', 'habbo', 'parts');
 const indexPath = path.join(root, 'parts', 'index.json');
 
 const PACK_GZIP_LIMIT = 600 * 1024;
-const LIBRARY_LIMIT = 3_200_000; // raised from 2.5 MB on 2026-12-12 (owner OK), keep equal to LIBRARY_BYTES in lib/formats.py
+const LIBRARY_LIMIT = 4_000_000; // raised to 4 MB on 2026-12-12 (owner OK), keep equal to LIBRARY_BYTES in lib/formats.py
 
 const args = process.argv.slice(2);
 const checkOnly = args.includes('--check');
