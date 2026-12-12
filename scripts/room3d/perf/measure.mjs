@@ -221,7 +221,11 @@ async function window_(cdp, session, ms, action) {
     renderCbMsP95: round(pct(frames.map((f) => f.ms), 95), 2),
     frameIntervalMsP50: round(pct(intervals, 50), 1),
     frameIntervalMsP95: round(pct(intervals, 95), 1),
+    // drawsPerFrame also counts draws made outside a rAF callback (atlas paints, shader warm-up), so it
+    // swings between runs; drawsInFrameP50 is the draw count of one rendered frame, the number to compare.
     drawsPerFrame: frames.length ? round((d1 - d0) / frames.length, 1) : 0,
+    drawsInFrameP50: round(pct(frames.map((f) => f.draws), 50), 1),
+    drawsOutsideFrames: (d1 - d0) - frames.reduce((a, f) => a + f.draws, 0),
     glCallsPerFrame: frames.length ? Math.round(frames.reduce((a, f) => a + f.gl, 0) / frames.length) : 0,
     trisPerFrame: frames.length ? Math.round(frames.reduce((a, f) => a + f.tris, 0) / frames.length) : 0
   };
