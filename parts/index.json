@@ -2634,6 +2634,83 @@
       "source_hash": "734589a13d52ee4f2b6451de6ac6927b50bf85617c41fe66e7f361ef95264178",
       "bytes": 55648
     },
+    "curly-long": {
+      "id": "curly-long",
+      "name": "Curly long",
+      "category": "hair",
+      "tags": [
+        "big",
+        "curls",
+        "curly",
+        "long"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#3a261b",
+          "family": "hair"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/curly-long.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 276,
+          "min": [
+            -0.301698,
+            -0.153978,
+            -0.2862
+          ],
+          "max": [
+            0.301698,
+            0.49538,
+            0.256234
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 242,
+          "min": [
+            -0.290228,
+            0.238948,
+            -0.285942
+          ],
+          "max": [
+            0.290228,
+            0.5828,
+            0.164697
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#3a261b"
+      },
+      "tris": {
+        "seated": 518,
+        "stand": 518
+      },
+      "source_hash": "fdf9b16f469aa46956527c43a9bdca1abbd8122b11492b15afc65e6e8e5922cf",
+      "bytes": 20996
+    },
     "curly-mop": {
       "id": "curly-mop",
       "name": "Curly mop",
@@ -4442,6 +4519,84 @@
       "source_hash": "0ec31fefcbbc390eda7875db5925853112ad041b3548e7229a40aa8444081bdd",
       "bytes": 17260
     },
+    "long-straight-centre": {
+      "id": "long-straight-centre",
+      "name": "Long straight, centre part",
+      "category": "hair",
+      "tags": [
+        "centre-part",
+        "long",
+        "parted",
+        "straight"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#3b2a20",
+          "family": "hair"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/long-straight-centre.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 320,
+          "min": [
+            -0.258634,
+            -0.3196,
+            -0.236357
+          ],
+          "max": [
+            0.258634,
+            0.40672,
+            0.164339
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 320,
+          "min": [
+            -0.2488,
+            0.27776,
+            -0.220772
+          ],
+          "max": [
+            0.2488,
+            0.54614,
+            0.218048
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#3b2a20",
+        "ch:main:d1": "#000000"
+      },
+      "tris": {
+        "seated": 640,
+        "stand": 640
+      },
+      "source_hash": "9cfc6a69c879e1b28a18a8e358c863cc8106c4357a6f946cba7d42199ba234a8",
+      "bytes": 25236
+    },
     "mohawk": {
       "id": "mohawk",
       "name": "Mohawk",
@@ -4629,6 +4784,84 @@
       },
       "source_hash": "f85fcba1aefd1d092aaf3172c703262badbc4b43f0a9454b492f2d1b8c9bc2e4",
       "bytes": 6684
+    },
+    "mullet": {
+      "id": "mullet",
+      "name": "Mullet",
+      "category": "hair",
+      "tags": [
+        "long",
+        "mullet",
+        "short",
+        "textured"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#6b4a2e",
+          "family": "hair"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/mullet.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 168,
+          "min": [
+            -0.253955,
+            -0.146877,
+            -0.23713
+          ],
+          "max": [
+            0.253955,
+            0.40672,
+            -0.077781
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 330,
+          "min": [
+            -0.262552,
+            0.25296,
+            -0.2462
+          ],
+          "max": [
+            0.262552,
+            0.5456,
+            0.23281
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#6b4a2e",
+        "ch:main:d1": "#2b1e12"
+      },
+      "tris": {
+        "seated": 498,
+        "stand": 498
+      },
+      "source_hash": "8660ddf01d25e36f4a0e7cc0f86c13ebd7a8a9df215da081e51637317c84b441",
+      "bytes": 20516
     },
     "mutton-chops": {
       "id": "mutton-chops",
@@ -5450,6 +5683,83 @@
       "source_hash": "cbf6649caa1a7e504c638fecb40830c56aca6ad4e88adfe2b7927413f226404d",
       "bytes": 18812
     },
+    "pixie": {
+      "id": "pixie",
+      "name": "Pixie",
+      "category": "hair",
+      "tags": [
+        "fringe",
+        "pixie",
+        "short",
+        "textured"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#4a3226",
+          "family": "hair"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/pixie.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 4,
+          "min": [
+            -0.228636,
+            0.2316,
+            0.049333
+          ],
+          "max": [
+            0.228636,
+            0.3216,
+            0.119093
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 260,
+          "min": [
+            -0.2518,
+            0.19128,
+            -0.223649
+          ],
+          "max": [
+            0.2518,
+            0.53816,
+            0.215709
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#4a3226"
+      },
+      "tris": {
+        "seated": 264,
+        "stand": 264
+      },
+      "source_hash": "d766563dd856afe0dd08d6642f123151880da6c0d53b09a29c8a79bef0a3978d",
+      "bytes": 11676
+    },
     "plain-full": {
       "id": "plain-full",
       "name": "Full plain beard",
@@ -6200,6 +6510,84 @@
       },
       "source_hash": "3a22be5caa5e35eb6cea2edfdbda95da7ecf356d617078d1e628fad2a3f328ad",
       "bytes": 3992
+    },
+    "shag": {
+      "id": "shag",
+      "name": "Shag",
+      "category": "hair",
+      "tags": [
+        "fringe",
+        "layered",
+        "medium",
+        "shag"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#7a5232",
+          "family": "hair"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/shag.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 280,
+          "min": [
+            -0.289422,
+            -0.0836,
+            -0.2762
+          ],
+          "max": [
+            0.289422,
+            0.40672,
+            0.17727
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 300,
+          "min": [
+            -0.270664,
+            0.27776,
+            -0.241871
+          ],
+          "max": [
+            0.270664,
+            0.558,
+            0.234685
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#7a5232",
+        "ch:main:d1": "#392617"
+      },
+      "tris": {
+        "seated": 580,
+        "stand": 580
+      },
+      "source_hash": "e1f3a4835a880c387df237bbc8bf01a761a09cdefea47a13e874e9d660b2cf4e",
+      "bytes": 23724
     },
     "shirt-button": {
       "id": "shirt-button",
@@ -11961,6 +12349,83 @@
       },
       "source_hash": "73af1fd9cc0aaa1229b8efb9d7be751b8d33545b02154e2cc080fce86063fb6d",
       "bytes": 7968
+    },
+    "wavy-medium": {
+      "id": "wavy-medium",
+      "name": "Wavy medium",
+      "category": "hair",
+      "tags": [
+        "medium",
+        "parted",
+        "wavy"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#8a5a34",
+          "family": "hair"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/wavy-medium.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 324,
+          "min": [
+            -0.290106,
+            -0.100159,
+            -0.252188
+          ],
+          "max": [
+            0.29699,
+            0.40672,
+            0.148566
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 300,
+          "min": [
+            -0.2568,
+            0.27776,
+            -0.228444
+          ],
+          "max": [
+            0.2568,
+            0.558,
+            0.228444
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#8a5a34",
+        "ch:main:d1": "#472f1b"
+      },
+      "tris": {
+        "seated": 624,
+        "stand": 624
+      },
+      "source_hash": "7279c9e497f80a4e1365ad30b90e1fa72de92a9990f991dd27332afed102bcf2",
+      "bytes": 24556
     }
   }
 }

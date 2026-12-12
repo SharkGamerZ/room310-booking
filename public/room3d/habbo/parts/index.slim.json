@@ -909,6 +909,31 @@
         "short"
       ]
     },
+    "curly-long": {
+      "id": "curly-long",
+      "name": "Curly long",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a261b",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 518,
+        "stand": 518
+      },
+      "tags": [
+        "big",
+        "curls",
+        "curly",
+        "long"
+      ]
+    },
     "curly-mop": {
       "id": "curly-mop",
       "name": "Curly mop",
@@ -1500,6 +1525,31 @@
       ],
       "deprecated": true
     },
+    "long-straight-centre": {
+      "id": "long-straight-centre",
+      "name": "Long straight, centre part",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3b2a20",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 640,
+        "stand": 640
+      },
+      "tags": [
+        "centre-part",
+        "long",
+        "parted",
+        "straight"
+      ]
+    },
     "mohawk": {
       "id": "mohawk",
       "name": "Mohawk",
@@ -1557,6 +1607,31 @@
           "long"
         ]
       }
+    },
+    "mullet": {
+      "id": "mullet",
+      "name": "Mullet",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6b4a2e",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 498,
+        "stand": 498
+      },
+      "tags": [
+        "long",
+        "mullet",
+        "short",
+        "textured"
+      ]
     },
     "mutton-chops": {
       "id": "mutton-chops",
@@ -1828,6 +1903,31 @@
         "tails"
       ]
     },
+    "pixie": {
+      "id": "pixie",
+      "name": "Pixie",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#4a3226",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 264,
+        "stand": 264
+      },
+      "tags": [
+        "fringe",
+        "pixie",
+        "short",
+        "textured"
+      ]
+    },
     "plain-full": {
       "id": "plain-full",
       "name": "Full plain beard",
@@ -2083,6 +2183,31 @@
       ],
       "hides": [
         "beard-chin"
+      ]
+    },
+    "shag": {
+      "id": "shag",
+      "name": "Shag",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#7a5232",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 580,
+        "stand": 580
+      },
+      "tags": [
+        "fringe",
+        "layered",
+        "medium",
+        "shag"
       ]
     },
     "shirt-button": {
@@ -3823,6 +3948,30 @@
           "taha"
         ]
       }
+    },
+    "wavy-medium": {
+      "id": "wavy-medium",
+      "name": "Wavy medium",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#8a5a34",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 624,
+        "stand": 624
+      },
+      "tags": [
+        "medium",
+        "parted",
+        "wavy"
+      ]
     }
   }
 }
