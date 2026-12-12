@@ -141,3 +141,33 @@ and `hair-audit-closeups.py`; the before/after report: `hair-audit-report.py`. T
   16 cm of the head top (`check_parts.py` headwear band): the top knot is wide rather than tall.
 - **Library median**: each new hair glb is 20 to 26 KB. With more than four new hair parts above the median, the
   `median part <= 12288 bytes` rule of `check_parts.py` fails (six new parts give 12900). See the W13 report.
+
+## Tops and outer layers (stream W14, round 1212, tasks N5 and N6)
+
+New parts, all built on the reference body and checked on the broad and curvy builds, with a cap, a beard, glasses, a
+lanyard and a scarf (the neck slots sit in front of every new outer layer):
+
+- **Tops** (`top`): `tee-v`, `tee-oversized` (boxy, drops at the shoulder, ends 3 cm below the hip), `tank` (bare
+  shoulders: a skin torso block under the shell shows through armholes and the scoop), `henley`, `breton-stripes`
+  (pattern `stripes-h`, three-quarter sleeves, navy by painter default), `polo-stripe`, `shirt-oxford` (rolled sleeves),
+  `shirt-hawaii` (painted floral print), `crop` (bare midriff), `sweater-cable` (painted cable knit).
+- **Outer** (`outer`): `hoodie-zip` (hood bunched behind the neck), `cardigan`, `jacket-leather`, `jacket-denim`,
+  `bomber`, `puffer-vest` (four stacked quilted bands, no sleeves), `labcoat`, `windbreaker`.
+- **Skipped on purpose**: `tee-long` already exists (legacy); `sweater-turtle`, `blazer-slim`, `overshirt` and `parka`
+  were built and dropped (the turtleneck roll hides under the head, the other three look like parts that already ship;
+  the library cap of 3.2 MB also left no room). Their sources are kept outside the repo in the W14 screenshot folder.
+
+How they work (helpers in `scripts/characters/lib/topkit.py`, no change to `sdk.py`):
+
+- `shell()` and `arms()` build a top: shell 0.5 to 0.9 cm outside the body (`tee-oversized` 1.3, the top band stops at
+  1.6) and sleeves of four reaches (`none`, `short`/`elbow`, `three-quarter`, `long`) with optional cuff band, rolled
+  cuff and stripe mapping. `outer_shell()` and `outer_arms()` build an outer layer: shell 1.4 to 2.0 cm, sleeves 1.5 cm
+  outside the arms, no hands (the top's hands come out of the cuffs), the same geometry as `jacket-open`.
+- A hood cannot live in the torso node (the band check allows 2.2 cm of depth), so `hood_back()` puts it in the `head`
+  node, under the back of the skull.
+- Painters (`src/lib/characters/paint/tops.ts`, registered by one import and one spread line in `paint.ts`):
+  `breton-stripes` (default navy for pattern colour `b`), `polo-stripe` (chest stripe from channel `stripe`),
+  `shirt-hawaii` (blossoms, hearts and leaves from channels `flower`, `heart`, `leaf`), `sweater-cable`.
+  Stripes are texels of the atlas `stripes-h` pattern; the sleeves wrap the sleeve cell along the arm (`uv_along`) so the
+  rings go round the arm.
+- Part sizes run 11 to 20 KB per pose pair; the library is at 3.18 MB of the 3.2 MB cap.

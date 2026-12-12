@@ -121,7 +121,32 @@ export function paintHawaii(canvas: PixelCanvas, context: PartPaintContext): voi
   }
 }
 
+function mix(a: Rgb, b: Rgb, t: number): Rgb {
+  return [0, 1, 2].map((i) => Math.round(a[i] + (b[i] - a[i]) * t)) as unknown as Rgb;
+}
+
+/** Cable knit: a 20 texel period of two dark valleys, a light cable six texels wide and plain knit between, the cable twisting one texel every five rows. */
+export function paintCable(canvas: PixelCanvas, context: PartPaintContext): void {
+  const base = parse(context.base);
+  const light = mix(base, [255, 255, 255], 0.3);
+  const dark = mix(base, [0, 0, 0], 0.22);
+  for (const name of CLOTH_CELLS) {
+    const cell = context.cells[name];
+    const width = cell[2] - cell[0];
+    const height = cell[3] - cell[1];
+    for (let y = 0; y < height; y += 1) {
+      const shift = Math.floor(y / 5) % 2;
+      for (let x = 0; x < width; x += 1) {
+        const k = (x + shift) % 20;
+        const colour = k < 2 || (k >= 8 && k < 10) ? dark : k >= 2 && k < 8 ? light : base;
+        canvas.cellRect(cell, x, y, x + 1, y + 1, colour);
+      }
+    }
+  }
+}
+
 export const TOPS_PART_PAINTERS = {
+  'sweater-cable': paintCable,
   'breton-stripes': paintBreton,
   'polo-stripe': paintPoloStripe,
   'shirt-hawaii': paintHawaii

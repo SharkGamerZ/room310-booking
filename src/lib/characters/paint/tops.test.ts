@@ -44,4 +44,15 @@ describe('variety top painters', () => {
     expect(colours).toContain('7fc27a');
     expect(colours).toContain('1f6f78');
   });
+
+  it('paints cable columns: a light cable between two darker valleys, twisting by one texel every five rows', () => {
+    const rows = cell(wearing({ id: 'sweater-cable' }), 'torso-front');
+    const base = hex(rows[0][12]);
+    expect(base).toBe('d9cfb8');
+    const light = hex(rows[0][4]);
+    expect(light).not.toBe(base);
+    expect(hex(rows[0][0])).not.toBe(base);
+    // five rows up the pattern is shifted one texel, so the light cable starts a texel to the left
+    expect(hex(rows[5][3])).toBe(light);
+  });
 });

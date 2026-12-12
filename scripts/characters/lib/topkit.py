@@ -144,3 +144,69 @@ def _standing(ctx, arm, sx, sleeve, skin, bare, cuff, reach, pad, cuff_h, stripe
         rbx(arm, key + 'roll', M, (xo - aw / 2 - pad - 0.5, -aw / 2 - pad - 0.5, zs - 0.3),
             (xo + aw / 2 + pad + 0.5, aw / 2 + pad + 0.5, zs + 3.6), roll, r=1.6, seg=1)
     rbx(arm, key + 'hand', M, (xo - 3, -3, zlo - 6.5 * s), (xo + 3, 3, zlo + 0.5), skin, r=1.5, seg=1)
+
+
+# ----------------------------------------------------------------------------------------------- outer layers
+
+def outer_shell(ctx, group, o=1.7, z0=None, z1=None, gap=0.0, rv=3.0, rt=3.0, name='shell'):
+    """The torso block of an outer layer `o` cm outside the body (band 1.2 to 2.2). `gap` is the half width
+    of an open front (0 closes it); the default hem hangs 2 cm below the hip plane like `jacket-open`."""
+    torso = ctx.part('torso')
+    z0 = ctx.t0 - 2.0 if z0 is None else z0
+    z1 = ctx.t1 + 0.8 if z1 is None else z1
+    td = ctx.td
+    cuts = [((-gap, td / 2, z0 - 3), (gap, td / 2 + o + 3, z1 + 3))] if gap > 0 else None
+    lo = (-ctx.tw / 2 - o, -td / 2 - o, z0)
+    hi = (ctx.tw / 2 + o, td / 2 + o, z1)
+    torso.box(name, lo, hi, group, M=ctx.M_torso, rv=rv, rt=rt, seg=1, cuts=cuts)
+    return lo, hi
+
+
+def outer_arms(ctx, main, cuff=None, infl=1.5, cuff_h=1.8, reach='long', cuff_pad=0.2):
+    """Sleeves of an outer layer, 1.5 cm outside the arms and without hands (the top's hands come out of the
+    cuffs). `reach='none'` builds nothing (a vest). Same geometry as `jacket-open`."""
+    if reach == 'none':
+        return
+    aw = ctx.aw + 2 * infl
+    t1 = ctx.t1
+    for sx in (-1, 1):
+        arm = ctx.part('arm-l' if sx < 0 else 'arm-r')
+        xo = ctx.arm_x(sx)
+        Ma = ctx.M_arm(sx)
+        if ctx.seated:
+            fz = ctx.armZ - 76.5
+            z_elbow = min(77, t1 - 6)
+            rbx(arm, 'ua%d' % sx, Ma, (xo - aw / 2, -aw / 2, z_elbow - 0.5), (xo + aw / 2, aw / 2 + 2, t1 + 0.3),
+                main, r=2, rt=3)
+            arm.box('fa%d' % sx, (xo - aw / 2, -aw / 2 + 1, 76.5 + fz - infl),
+                    (xo + aw / 2, 26.0, 76.5 + fz + ctx.aw + infl), main, M=Ma, rv=1.2, seg=1)
+            if cuff is not None:
+                arm.box('cuff%d' % sx, (xo - aw / 2 - cuff_pad, 26.6 - cuff_h, 76.5 + fz - infl - cuff_pad),
+                        (xo + aw / 2 + cuff_pad, 26.6, 76.5 + fz + ctx.aw + infl + cuff_pad), cuff, M=Ma)
+        else:
+            zlo, zhi = t1 - ctx.th * 0.85, t1 + 0.3
+            rbx(arm, 'ua%d' % sx, Ma, (xo - aw / 2, -aw / 2, zlo + 1.6), (xo + aw / 2, aw / 2, zhi), main, r=2,
+                rt=3)
+            if cuff is not None:
+                arm.box('cuff%d' % sx, (xo - aw / 2 - cuff_pad, -aw / 2 - cuff_pad, zlo),
+                        (xo + aw / 2 + cuff_pad, aw / 2 + cuff_pad, zlo + cuff_h), cuff, M=Ma, rv=1.0, seg=1)
+
+
+def pocket(ctx, group, x0, x1, z0, z1, y, lift=0.4):
+    """A flat patch (pocket, flap, panel) on the front at depth `y`."""
+    ctx.part('torso').box('pocket', (x0, y - 0.1, z0), (x1, y + lift, z1), group, M=ctx.M_torso)
+
+
+def front_buttons(ctx, group, y, zs, x=0.0, size=0.55):
+    for k, z in enumerate(zs):
+        ctx.part('torso').box('fbtn%d' % k, (x - size, y, z - size), (x + size, y + 0.45, z + size), group,
+                              M=ctx.M_torso)
+
+
+def hood_back(ctx, group, o=1.7, rise=5.0, depth=4.2, half=7.5, name='hood'):
+    """A hood bunched behind the neck: a rounded block that sits on the shoulders under the back of the head.
+    It lives in the `head` node (the torso band check allows no more than 2.2 cm of depth), so it keeps
+    its place behind the neck when the head turns; `rise` is how far it climbs behind the skull, `depth` how
+    far it stands out behind the shoulders."""
+    ctx.part('head').box(name, (-half, -ctx.td / 2 - o - depth, ctx.h0 - 8.5), (half, -ctx.td / 2 - o + 5.0, ctx.h0 + rise),
+                         group, M=ctx.M_head, rv=2.4, rt=2.0, seg=1)
