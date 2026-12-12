@@ -108,6 +108,8 @@ and `hair-audit-closeups.py`; the before/after report: `hair-audit-report.py`. T
 ## Hair C (stream W13, round 1212, task N3)
 
 - **New parts**: hair `top-knot`, `high-ponytail`, `dreadlocks`, `curtains`.
+- **Second commit, waiting on the median rule**: `braids` (two plaits behind the ears, two-tone lumps, ties) and
+  `fringe-bob` (blunt bob with a heavy straight fringe; close to W3's `bob`, the owner may drop it).
 - **Reworked**: `twin-buns` (no look wears it). Its back read as a box: the cap is now a round `bowl`, a scalp-coloured
   parting runs from the brow to the nape, and the buns are bigger, wider and set back. Tag `space-buns` added.
 - **Not added, already covered**: `pigtails` (W3), `space-buns` (= `twin-buns`), `man-bun` (= `swept-back-bun`, Saverio's

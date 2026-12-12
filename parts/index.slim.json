@@ -422,6 +422,41 @@
         "jewellery"
       ]
     },
+    "braids": {
+      "id": "braids",
+      "name": "Braids",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6b4428",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "tie": {
+          "default": "#3f7fb8",
+          "family": "cloth",
+          "label": "Ties"
+        },
+        "shade": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Parting"
+        }
+      },
+      "tris": {
+        "seated": 616,
+        "stand": 616
+      },
+      "tags": [
+        "braids",
+        "long",
+        "parted",
+        "plaits"
+      ]
+    },
     "brow-bar": {
       "id": "brow-bar",
       "name": "Eyebrow bar",
@@ -1087,6 +1122,31 @@
           "right"
         ]
       }
+    },
+    "fringe-bob": {
+      "id": "fringe-bob",
+      "name": "Fringe bob",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#5c3a26",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 536,
+        "stand": 536
+      },
+      "tags": [
+        "blunt",
+        "bob",
+        "fringe",
+        "medium"
+      ]
     },
     "fu-manchu": {
       "id": "fu-manchu",
