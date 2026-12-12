@@ -953,6 +953,143 @@
       "source_hash": "cb254ea9913be554e0e739124dd6589d3e8167755c0503c0502a7f4c6ddcd4ad",
       "bytes": 20760
     },
+    "bomber": {
+      "id": "bomber",
+      "name": "Bomber jacket",
+      "category": "outer",
+      "tags": [
+        "bomber",
+        "closed",
+        "jacket",
+        "short",
+        "zip"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "outer"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Nylon",
+          "default": "#4c5c3b",
+          "family": "cloth"
+        },
+        "rib": {
+          "label": "Rib collar, hem, cuffs",
+          "default": "#2f3a26",
+          "family": "cloth"
+        },
+        "zip": {
+          "label": "Zip",
+          "default": "#c9c6bb",
+          "family": "cloth"
+        },
+        "lining": {
+          "label": "Sleeve pocket",
+          "default": "#e0782e",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "outer/bomber.glb",
+        "stand": "outer/bomber.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 96,
+          "min": [
+            -0.0565,
+            -0.07836,
+            -0.0545
+          ],
+          "max": [
+            0.059,
+            0.03464,
+            0.266
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 84,
+          "min": [
+            -0.0565,
+            -0.291956,
+            -0.0565
+          ],
+          "max": [
+            0.059,
+            0.008,
+            0.0565
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 96,
+          "min": [
+            -0.059,
+            -0.07836,
+            -0.0545
+          ],
+          "max": [
+            0.0565,
+            0.03464,
+            0.266
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 84,
+          "min": [
+            -0.059,
+            -0.291956,
+            -0.0565
+          ],
+          "max": [
+            0.0565,
+            0.008,
+            0.0565
+          ]
+        },
+        "torso": {
+          "tris": 128,
+          "min": [
+            -0.176,
+            -0.01,
+            -0.111
+          ],
+          "max": [
+            0.176,
+            0.37836,
+            0.113
+          ]
+        }
+      },
+      "materials": {
+        "ch:lining": "#e0782e",
+        "ch:main": "#4c5c3b",
+        "ch:rib": "#2f3a26",
+        "ch:zip": "#c9c6bb"
+      },
+      "tris": {
+        "seated": 320,
+        "stand": 296
+      },
+      "source_hash": "81d086bed2ca15f2f260cd510e86b73f33c50eda9a1209719194b59869c6d1e2",
+      "bytes": 19280
+    },
     "boots-chelsea": {
       "id": "boots-chelsea",
       "name": "Chelsea boots",
@@ -1395,6 +1532,136 @@
       "source_hash": "faed7e0f3c8b9235f6df0e7cb21bc3214ac38a2468e8d7effc8d769c46909c7c",
       "bytes": 24976
     },
+    "breton-stripes": {
+      "id": "breton-stripes",
+      "name": "Breton stripes",
+      "category": "top",
+      "tags": [
+        "boat-neck",
+        "breton",
+        "stripes",
+        "three-quarter"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "top"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cream stripe",
+          "default": "#ece6d6",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Neck band",
+          "default": "#1f3358",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "stripes-h"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "top/breton-stripes.glb",
+        "stand": "top/breton-stripes.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 176,
+          "min": [
+            -0.1255,
+            -0.06436,
+            -0.0425
+          ],
+          "max": [
+            0.0425,
+            0.02064,
+            0.35
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 116,
+          "min": [
+            -0.0425,
+            -0.356956,
+            -0.0425
+          ],
+          "max": [
+            0.0425,
+            0.005,
+            0.0425
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 176,
+          "min": [
+            -0.0425,
+            -0.06436,
+            -0.0425
+          ],
+          "max": [
+            0.1255,
+            0.02064,
+            0.35
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 116,
+          "min": [
+            -0.0425,
+            -0.356956,
+            -0.0425
+          ],
+          "max": [
+            0.0425,
+            0.005,
+            0.0425
+          ]
+        },
+        "torso": {
+          "tris": 72,
+          "min": [
+            -0.161,
+            0.0,
+            -0.096
+          ],
+          "max": [
+            0.161,
+            0.36236,
+            0.099
+          ]
+        }
+      },
+      "materials": {
+        "atlas": "#ffffff",
+        "ch:skin": "#e8b592",
+        "ch:trim": "#1f3358"
+      },
+      "tris": {
+        "seated": 424,
+        "stand": 304
+      },
+      "source_hash": "96ae30a834dc0a0c854615085c203b710b35a33e8b0b9a416de6f8585286c79a",
+      "bytes": 25064
+    },
     "brow-bar": {
       "id": "brow-bar",
       "name": "Eyebrow bar",
@@ -1691,6 +1958,136 @@
       },
       "source_hash": "d9e6515a00281e533efe7afa71da9257b881dddc94a47fcb563686a6ff8978b0",
       "bytes": 5880
+    },
+    "cardigan": {
+      "id": "cardigan",
+      "name": "Cardigan",
+      "category": "outer",
+      "tags": [
+        "cardigan",
+        "knit",
+        "long",
+        "open"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "outer"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Knit",
+          "default": "#9c8f77",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Bands, collar, cuffs",
+          "default": "#7d725e",
+          "family": "cloth"
+        },
+        "buttons": {
+          "label": "Buttons",
+          "default": "#e4dccb",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "outer/cardigan.glb",
+        "stand": "outer/cardigan.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "torso": {
+          "tris": 206,
+          "min": [
+            -0.172,
+            -0.04,
+            -0.107
+          ],
+          "max": [
+            0.172,
+            0.37336,
+            0.1155
+          ]
+        }
+      },
+      "materials": {
+        "ch:buttons": "#e4dccb",
+        "ch:main": "#9c8f77",
+        "ch:trim": "#7d725e"
+      },
+      "tris": {
+        "seated": 374,
+        "stand": 350
+      },
+      "source_hash": "e90c2c48f30f18a0e33bfe5af6e70073d7db70746d605e861073988b47139075",
+      "bytes": 17644
     },
     "cargo-pants": {
       "id": "cargo-pants",
@@ -2724,6 +3121,135 @@
       },
       "source_hash": "f366083d7b6719c76a0a2dbfce257bd9ea83de5d4b345d521a36767f00939bd4",
       "bytes": 13564
+    },
+    "crop": {
+      "id": "crop",
+      "name": "Crop top",
+      "category": "top",
+      "tags": [
+        "crop",
+        "fitted",
+        "short-sleeve"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "top"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#d9768f",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Neck rib, hem band, sleeve hems",
+          "default": "#b5546e",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "top/crop.glb",
+        "stand": "top/crop.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 220,
+          "min": [
+            -0.1255,
+            -0.0595,
+            -0.0445
+          ],
+          "max": [
+            0.0445,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 160,
+          "min": [
+            -0.045,
+            -0.356956,
+            -0.045
+          ],
+          "max": [
+            0.045,
+            0.0045,
+            0.045
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 220,
+          "min": [
+            -0.0445,
+            -0.0595,
+            -0.0445
+          ],
+          "max": [
+            0.1255,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 160,
+          "min": [
+            -0.045,
+            -0.356956,
+            -0.045
+          ],
+          "max": [
+            0.045,
+            0.0045,
+            0.045
+          ]
+        },
+        "torso": {
+          "tris": 144,
+          "min": [
+            -0.1612,
+            0.0,
+            -0.0962
+          ],
+          "max": [
+            0.1612,
+            0.36436,
+            0.0985
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#d9768f",
+        "ch:skin": "#e8b592",
+        "ch:trim": "#b5546e"
+      },
+      "tris": {
+        "seated": 584,
+        "stand": 464
+      },
+      "source_hash": "7158c4ad7b4571e442dcfad734aef8289995429b7469923a1955431659e51236",
+      "bytes": 28312
     },
     "crop-fade": {
       "id": "crop-fade",
@@ -4769,6 +5295,142 @@
       "source_hash": "cee7a05202ee2549fcdbe6a8a2dc201c71a8ad82bff7e217982d3cc9e0b12907",
       "bytes": 9168
     },
+    "henley": {
+      "id": "henley",
+      "name": "Henley",
+      "category": "top",
+      "tags": [
+        "buttons",
+        "henley",
+        "long-sleeve",
+        "placket"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "top"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#a9654a",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Collar, placket, cuffs",
+          "default": "#8a4f39",
+          "family": "cloth"
+        },
+        "buttons": {
+          "label": "Buttons",
+          "default": "#e9e4d4",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "top/henley.glb",
+        "stand": "top/henley.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 216,
+          "min": [
+            -0.1255,
+            -0.06436,
+            -0.0425
+          ],
+          "max": [
+            0.0425,
+            0.02064,
+            0.35
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 132,
+          "min": [
+            -0.0455,
+            -0.356956,
+            -0.0455
+          ],
+          "max": [
+            0.0455,
+            0.005,
+            0.0455
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 216,
+          "min": [
+            -0.0425,
+            -0.06436,
+            -0.0425
+          ],
+          "max": [
+            0.1255,
+            0.02064,
+            0.35
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 132,
+          "min": [
+            -0.0455,
+            -0.356956,
+            -0.0455
+          ],
+          "max": [
+            0.0455,
+            0.005,
+            0.0455
+          ]
+        },
+        "torso": {
+          "tris": 120,
+          "min": [
+            -0.161,
+            0.0,
+            -0.096
+          ],
+          "max": [
+            0.161,
+            0.36636,
+            0.105
+          ]
+        }
+      },
+      "materials": {
+        "ch:buttons": "#e9e4d4",
+        "ch:main": "#a9654a",
+        "ch:skin": "#e8b592",
+        "ch:trim": "#8a4f39"
+      },
+      "tris": {
+        "seated": 552,
+        "stand": 384
+      },
+      "source_hash": "03741abd61d5e102903251cea153e0aa71ff89d97b42a5ba6b91ba5b08b0771f",
+      "bytes": 26216
+    },
     "high-ponytail": {
       "id": "high-ponytail",
       "name": "High ponytail",
@@ -5008,6 +5670,419 @@
       },
       "source_hash": "b176e5761b5e70dfc9c8672523310ba730112d50b30d3d8e9cdc56eb32fe086c",
       "bytes": 32020
+    },
+    "hoodie-zip": {
+      "id": "hoodie-zip",
+      "name": "Zip hoodie",
+      "category": "outer",
+      "tags": [
+        "casual",
+        "hooded",
+        "hoodie",
+        "jacket",
+        "open",
+        "zip"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "outer"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cotton",
+          "default": "#5d6a7c",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Rib hem and cuffs",
+          "default": "#4b5666",
+          "family": "cloth"
+        },
+        "zip": {
+          "label": "Zip",
+          "default": "#d8d8d0",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "outer/hoodie-zip.glb",
+        "stand": "outer/hoodie-zip.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "head": {
+          "tris": 44,
+          "min": [
+            -0.085,
+            -0.085,
+            -0.153
+          ],
+          "max": [
+            0.085,
+            0.054,
+            -0.057
+          ]
+        },
+        "torso": {
+          "tris": 172,
+          "min": [
+            -0.174,
+            -0.02,
+            -0.109
+          ],
+          "max": [
+            0.174,
+            0.35736,
+            0.1115
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#5d6a7c",
+        "ch:trim": "#4b5666",
+        "ch:zip": "#d8d8d0"
+      },
+      "tris": {
+        "seated": 384,
+        "stand": 360
+      },
+      "source_hash": "cea7727b7fe1e78b6c69147f0cfd2949d0e45cf3bc52b442875a909e413634ab",
+      "bytes": 18300
+    },
+    "jacket-denim": {
+      "id": "jacket-denim",
+      "name": "Denim jacket",
+      "category": "outer",
+      "tags": [
+        "buttons",
+        "closed",
+        "denim",
+        "jacket",
+        "trucker"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "outer"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Denim",
+          "default": "#587aa8",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Collar, bands, flaps",
+          "default": "#45628b",
+          "family": "cloth"
+        },
+        "stitch": {
+          "label": "Stitching",
+          "default": "#d6a64a",
+          "family": "cloth"
+        },
+        "buttons": {
+          "label": "Buttons",
+          "default": "#cfc7b4",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "outer/jacket-denim.glb",
+        "stand": "outer/jacket-denim.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "torso": {
+          "tris": 232,
+          "min": [
+            -0.173,
+            -0.01,
+            -0.108
+          ],
+          "max": [
+            0.173,
+            0.37536,
+            0.1135
+          ]
+        }
+      },
+      "materials": {
+        "ch:buttons": "#cfc7b4",
+        "ch:main": "#587aa8",
+        "ch:stitch": "#d6a64a",
+        "ch:trim": "#45628b"
+      },
+      "tris": {
+        "seated": 400,
+        "stand": 376
+      },
+      "source_hash": "4f1c4e1d0f2ea3c90e898feb7a9df95e2150b3c93d8b186e8e18de37fc6adb16",
+      "bytes": 18760
+    },
+    "jacket-leather": {
+      "id": "jacket-leather",
+      "name": "Leather jacket",
+      "category": "outer",
+      "tags": [
+        "biker",
+        "closed",
+        "jacket",
+        "leather",
+        "zip"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "outer"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Leather",
+          "default": "#2a2623",
+          "family": "cloth"
+        },
+        "lapel": {
+          "label": "Lapels and collar",
+          "default": "#3d3733",
+          "family": "cloth"
+        },
+        "zip": {
+          "label": "Zip and studs",
+          "default": "#b9b6ae",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "outer/jacket-leather.glb",
+        "stand": "outer/jacket-leather.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "torso": {
+          "tris": 204,
+          "min": [
+            -0.173,
+            -0.012,
+            -0.108
+          ],
+          "max": [
+            0.173,
+            0.37736,
+            0.111
+          ]
+        }
+      },
+      "materials": {
+        "ch:lapel": "#3d3733",
+        "ch:main": "#2a2623",
+        "ch:zip": "#b9b6ae"
+      },
+      "tris": {
+        "seated": 372,
+        "stand": 348
+      },
+      "source_hash": "0658366498fc7cfd78ae1e702a9cb598b5fcfc4b683c04c2d47660e9f307892b",
+      "bytes": 17768
     },
     "jacket-open": {
       "id": "jacket-open",
@@ -5470,6 +6545,138 @@
       },
       "source_hash": "c1568a0a2762f421776bc6a8173bab41ac4459b8f5633b6bce6cf85eff9ac91e",
       "bytes": 13360
+    },
+    "labcoat": {
+      "id": "labcoat",
+      "name": "Lab coat",
+      "category": "outer",
+      "tags": [
+        "buttons",
+        "closed",
+        "coat",
+        "lab",
+        "long",
+        "white"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "outer"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cotton",
+          "default": "#f0f0eb",
+          "family": "cloth"
+        },
+        "shade": {
+          "label": "Lapels and pockets",
+          "default": "#dcdcd5",
+          "family": "cloth"
+        },
+        "buttons": {
+          "label": "Buttons",
+          "default": "#a9b4c4",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "outer/labcoat.glb",
+        "stand": "outer/labcoat.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "torso": {
+          "tris": 176,
+          "min": [
+            -0.173,
+            -0.065,
+            -0.108
+          ],
+          "max": [
+            0.173,
+            0.37736,
+            0.1125
+          ]
+        }
+      },
+      "materials": {
+        "ch:buttons": "#a9b4c4",
+        "ch:main": "#f0f0eb",
+        "ch:shade": "#dcdcd5"
+      },
+      "tris": {
+        "seated": 344,
+        "stand": 320
+      },
+      "source_hash": "45bd2733a4b16d9a23e717be23576824f9ece259869120082dc40cd349616630",
+      "bytes": 17244
     },
     "lanyard": {
       "id": "lanyard",
@@ -7755,6 +8962,147 @@
       "source_hash": "f1303e0f334308274e66cd223982263d60109f3b23d05e594a84100c4886ef2d",
       "bytes": 62412
     },
+    "polo-stripe": {
+      "id": "polo-stripe",
+      "name": "Striped polo",
+      "category": "top",
+      "tags": [
+        "collared",
+        "polo",
+        "short-sleeve",
+        "stripes"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "top"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#2f4f3e",
+          "family": "cloth"
+        },
+        "stripe": {
+          "label": "Chest stripe",
+          "default": "#e8e2cf",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Collar and sleeve hems",
+          "default": "#e8e2cf",
+          "family": "cloth"
+        },
+        "buttons": {
+          "label": "Buttons",
+          "default": "#1f2f26",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "top/polo-stripe.glb",
+        "stand": "top/polo-stripe.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 220,
+          "min": [
+            -0.1255,
+            -0.06,
+            -0.045
+          ],
+          "max": [
+            0.045,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 160,
+          "min": [
+            -0.0455,
+            -0.356956,
+            -0.0455
+          ],
+          "max": [
+            0.0455,
+            0.005,
+            0.0455
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 220,
+          "min": [
+            -0.045,
+            -0.06,
+            -0.045
+          ],
+          "max": [
+            0.1255,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 160,
+          "min": [
+            -0.0455,
+            -0.356956,
+            -0.0455
+          ],
+          "max": [
+            0.0455,
+            0.005,
+            0.0455
+          ]
+        },
+        "torso": {
+          "tris": 132,
+          "min": [
+            -0.161,
+            0.0,
+            -0.097
+          ],
+          "max": [
+            0.161,
+            0.36836,
+            0.104
+          ]
+        }
+      },
+      "materials": {
+        "atlas": "#ffffff",
+        "ch:buttons": "#1f2f26",
+        "ch:skin": "#e8b592",
+        "ch:trim": "#e8e2cf"
+      },
+      "tris": {
+        "seated": 572,
+        "stand": 452
+      },
+      "source_hash": "0074605e3c31be03ec23ad7408352e94fe4abae5d7f3900b07fbd989aa9c0219",
+      "bytes": 31604
+    },
     "pompadour": {
       "id": "pompadour",
       "name": "Pompadour",
@@ -7915,6 +9263,85 @@
       },
       "source_hash": "6b2839a03ce92726bf5eefafb746f1de8442e3b342169d5c5432e18b6ddf7555",
       "bytes": 27992
+    },
+    "puffer-vest": {
+      "id": "puffer-vest",
+      "name": "Puffer vest",
+      "category": "outer",
+      "tags": [
+        "puffer",
+        "quilted",
+        "sleeveless",
+        "vest",
+        "zip"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "outer"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Puffer",
+          "default": "#d98a2e",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Collar and edge",
+          "default": "#2b2d33",
+          "family": "cloth"
+        },
+        "zip": {
+          "label": "Zip",
+          "default": "#cfccc0",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "outer/puffer-vest.glb",
+        "stand": null
+      },
+      "nodes": {
+        "torso": {
+          "tris": 362,
+          "min": [
+            -0.175,
+            -0.015,
+            -0.11
+          ],
+          "max": [
+            0.175,
+            0.38536,
+            0.114
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#d98a2e",
+        "ch:trim": "#2b2d33",
+        "ch:zip": "#cfccc0"
+      },
+      "tris": {
+        "seated": 362,
+        "stand": 362
+      },
+      "source_hash": "b9913605f9f70564a9e7074f9dd24b68c5c7afdafbf512a19f97e296da129e9f",
+      "bytes": 9960
     },
     "quiff": {
       "id": "quiff",
@@ -9024,6 +10451,296 @@
       },
       "source_hash": "06311d599624b1373445bfea501f882b0554ce2bbaf836ce69004e142c54399d",
       "bytes": 59384
+    },
+    "shirt-hawaii": {
+      "id": "shirt-hawaii",
+      "name": "Hawaiian shirt",
+      "category": "top",
+      "tags": [
+        "camp-collar",
+        "floral",
+        "hawaii",
+        "print",
+        "shirt",
+        "short-sleeve"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "top"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Ground",
+          "default": "#1f6f78",
+          "family": "cloth"
+        },
+        "flower": {
+          "label": "Blossoms",
+          "default": "#f0a3b2",
+          "family": "cloth"
+        },
+        "heart": {
+          "label": "Blossom centre",
+          "default": "#f4d35e",
+          "family": "cloth"
+        },
+        "leaf": {
+          "label": "Leaves",
+          "default": "#7fc27a",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Collar and sleeve hems",
+          "default": "#174f56",
+          "family": "cloth"
+        },
+        "buttons": {
+          "label": "Buttons",
+          "default": "#f1eee4",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "top/shirt-hawaii.glb",
+        "stand": "top/shirt-hawaii.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 220,
+          "min": [
+            -0.1255,
+            -0.064,
+            -0.049
+          ],
+          "max": [
+            0.049,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 160,
+          "min": [
+            -0.0495,
+            -0.356956,
+            -0.0495
+          ],
+          "max": [
+            0.0495,
+            0.009,
+            0.0495
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 220,
+          "min": [
+            -0.049,
+            -0.064,
+            -0.049
+          ],
+          "max": [
+            0.1255,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 160,
+          "min": [
+            -0.0495,
+            -0.356956,
+            -0.0495
+          ],
+          "max": [
+            0.0495,
+            0.009,
+            0.0495
+          ]
+        },
+        "torso": {
+          "tris": 148,
+          "min": [
+            -0.164,
+            -0.012,
+            -0.1
+          ],
+          "max": [
+            0.164,
+            0.36836,
+            0.105
+          ]
+        }
+      },
+      "materials": {
+        "atlas": "#ffffff",
+        "ch:buttons": "#f1eee4",
+        "ch:skin": "#e8b592",
+        "ch:trim": "#174f56"
+      },
+      "tris": {
+        "seated": 588,
+        "stand": 468
+      },
+      "source_hash": "fdc6a140d2f42ae84e3898d4e0c15e3db709a8b87fb664bf99298bbf50354044",
+      "bytes": 32360
+    },
+    "shirt-oxford": {
+      "id": "shirt-oxford",
+      "name": "Oxford shirt",
+      "category": "top",
+      "tags": [
+        "button-down",
+        "collared",
+        "oxford",
+        "rolled",
+        "shirt"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "top"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#9db6d4",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Pocket, placket, rolled cuffs",
+          "default": "#86a1c2",
+          "family": "cloth"
+        },
+        "buttons": {
+          "label": "Buttons",
+          "default": "#f1eee4",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "top/shirt-oxford.glb",
+        "stand": "top/shirt-oxford.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 256,
+          "min": [
+            -0.1255,
+            -0.06936,
+            -0.0425
+          ],
+          "max": [
+            0.0475,
+            0.02564,
+            0.35
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 204,
+          "min": [
+            -0.0475,
+            -0.356956,
+            -0.0475
+          ],
+          "max": [
+            0.0475,
+            0.005,
+            0.0475
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 256,
+          "min": [
+            -0.0475,
+            -0.06936,
+            -0.0425
+          ],
+          "max": [
+            0.1255,
+            0.02564,
+            0.35
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 204,
+          "min": [
+            -0.0475,
+            -0.356956,
+            -0.0475
+          ],
+          "max": [
+            0.0475,
+            0.005,
+            0.0475
+          ]
+        },
+        "torso": {
+          "tris": 168,
+          "min": [
+            -0.162,
+            -0.01,
+            -0.097
+          ],
+          "max": [
+            0.162,
+            0.37236,
+            0.1035
+          ]
+        }
+      },
+      "materials": {
+        "ch:buttons": "#f1eee4",
+        "ch:main": "#9db6d4",
+        "ch:skin": "#e8b592",
+        "ch:trim": "#86a1c2"
+      },
+      "tris": {
+        "seated": 680,
+        "stand": 576
+      },
+      "source_hash": "022f5b11f0f8e57a487629a619aa931c9694f0bee172413b538f9763b630502d",
+      "bytes": 31940
     },
     "shoes-dark": {
       "id": "shoes-dark",
@@ -12200,6 +13917,137 @@
       "source_hash": "b28b5366cf101e1ec3a8a473784040a241b2f48261e09c33f81c1ec5023737c2",
       "bytes": 6340
     },
+    "sweater-cable": {
+      "id": "sweater-cable",
+      "name": "Cable-knit sweater",
+      "category": "top",
+      "tags": [
+        "cable",
+        "crew-neck",
+        "knit",
+        "long-sleeve",
+        "sweater"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "top"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Knit",
+          "default": "#d9cfb8",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Neck rib, hem, cuffs",
+          "default": "#c3b79d",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "top/sweater-cable.glb",
+        "stand": "top/sweater-cable.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 216,
+          "min": [
+            -0.1255,
+            -0.06686,
+            -0.045
+          ],
+          "max": [
+            0.045,
+            0.02314,
+            0.35
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 132,
+          "min": [
+            -0.048,
+            -0.356956,
+            -0.048
+          ],
+          "max": [
+            0.048,
+            0.0075,
+            0.048
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 216,
+          "min": [
+            -0.045,
+            -0.06686,
+            -0.045
+          ],
+          "max": [
+            0.1255,
+            0.02314,
+            0.35
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 132,
+          "min": [
+            -0.048,
+            -0.356956,
+            -0.048
+          ],
+          "max": [
+            0.048,
+            0.0075,
+            0.048
+          ]
+        },
+        "torso": {
+          "tris": 100,
+          "min": [
+            -0.1647,
+            0.0,
+            -0.0997
+          ],
+          "max": [
+            0.1647,
+            0.36936,
+            0.1005
+          ]
+        }
+      },
+      "materials": {
+        "atlas": "#ffffff",
+        "ch:skin": "#e8b592",
+        "ch:trim": "#c3b79d"
+      },
+      "tris": {
+        "seated": 532,
+        "stand": 364
+      },
+      "source_hash": "caa11703e8c509d15722f71db0ef535fb1f8461d83992ca742897e57a17ece28",
+      "bytes": 30740
+    },
     "sweater-crew": {
       "id": "sweater-crew",
       "name": "Crew-neck sweater",
@@ -12749,6 +14597,135 @@
       },
       "source_hash": "d80fc169a2e20c1fb2f8fd7b3f98f51a71a581608ee72629dd7cc6bc467ea58f",
       "bytes": 14520
+    },
+    "tank": {
+      "id": "tank",
+      "name": "Tank top",
+      "category": "top",
+      "tags": [
+        "scoop",
+        "sleeveless",
+        "tank"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "top"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#d9d6cc",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Neck and armhole edge",
+          "default": "#b7b3a6",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "top/tank.glb",
+        "stand": "top/tank.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 176,
+          "min": [
+            -0.1255,
+            -0.05936,
+            -0.0375
+          ],
+          "max": [
+            0.0375,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 88,
+          "min": [
+            -0.0375,
+            -0.356956,
+            -0.0375
+          ],
+          "max": [
+            0.0375,
+            0.0,
+            0.0375
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 176,
+          "min": [
+            -0.0375,
+            -0.05936,
+            -0.0375
+          ],
+          "max": [
+            0.1255,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 88,
+          "min": [
+            -0.0375,
+            -0.356956,
+            -0.0375
+          ],
+          "max": [
+            0.0375,
+            0.0,
+            0.0375
+          ]
+        },
+        "torso": {
+          "tris": 214,
+          "min": [
+            -0.16,
+            0.0,
+            -0.095
+          ],
+          "max": [
+            0.16,
+            0.35136,
+            0.0972
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#d9d6cc",
+        "ch:skin": "#e8b592",
+        "ch:trim": "#b7b3a6"
+      },
+      "tris": {
+        "seated": 566,
+        "stand": 390
+      },
+      "source_hash": "884b4bb0286ae3128c822086e904537fba88601e768ffe460cf9c18bf3824205",
+      "bytes": 20496
     },
     "tee-crew": {
       "id": "tee-crew",
@@ -13489,6 +15466,136 @@
       "source_hash": "518cba8d1c8588b2a7dcb6252cc9a5756468cf8a9dae4b94d728cd21b2ad4bdf",
       "bytes": 18484
     },
+    "tee-oversized": {
+      "id": "tee-oversized",
+      "name": "Oversized tee",
+      "category": "top",
+      "tags": [
+        "boxy",
+        "oversized",
+        "short-sleeve",
+        "tee"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "top"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#b9b2a2",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Neck rib and hems",
+          "default": "#a29b8b",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "top/tee-oversized.glb",
+        "stand": "top/tee-oversized.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 220,
+          "min": [
+            -0.1255,
+            -0.072,
+            -0.057
+          ],
+          "max": [
+            0.057,
+            0.017,
+            0.35
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 160,
+          "min": [
+            -0.0575,
+            -0.356956,
+            -0.0575
+          ],
+          "max": [
+            0.0575,
+            0.017,
+            0.0575
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 220,
+          "min": [
+            -0.057,
+            -0.072,
+            -0.057
+          ],
+          "max": [
+            0.1255,
+            0.017,
+            0.35
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 160,
+          "min": [
+            -0.0575,
+            -0.356956,
+            -0.0575
+          ],
+          "max": [
+            0.0575,
+            0.017,
+            0.0575
+          ]
+        },
+        "torso": {
+          "tris": 72,
+          "min": [
+            -0.168,
+            -0.034,
+            -0.103
+          ],
+          "max": [
+            0.168,
+            0.36836,
+            0.104
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#b9b2a2",
+        "ch:skin": "#e8b592",
+        "ch:trim": "#a29b8b"
+      },
+      "tris": {
+        "seated": 512,
+        "stand": 392
+      },
+      "source_hash": "9f6a649d76e94f8a7ad688f5e1a3f3076bb07ba67d1eaedcc7985b178c1d5a71",
+      "bytes": 26108
+    },
     "tee-scoop-fitted": {
       "id": "tee-scoop-fitted",
       "name": "Fitted scoop tee",
@@ -13821,6 +15928,135 @@
       },
       "source_hash": "7d5b751c7478031ea89606333401c3ef92ff032df02454cfbfc731e9b851ff45",
       "bytes": 107068
+    },
+    "tee-v": {
+      "id": "tee-v",
+      "name": "V-neck tee",
+      "category": "top",
+      "tags": [
+        "short-sleeve",
+        "tee",
+        "v-neck"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "top"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#6f8fa8",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Neck rib and hems",
+          "default": "#587489",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "top/tee-v.glb",
+        "stand": "top/tee-v.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 220,
+          "min": [
+            -0.1255,
+            -0.0595,
+            -0.0445
+          ],
+          "max": [
+            0.0445,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 160,
+          "min": [
+            -0.045,
+            -0.356956,
+            -0.045
+          ],
+          "max": [
+            0.045,
+            0.0045,
+            0.045
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 220,
+          "min": [
+            -0.0445,
+            -0.0595,
+            -0.0445
+          ],
+          "max": [
+            0.1255,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 160,
+          "min": [
+            -0.045,
+            -0.356956,
+            -0.045
+          ],
+          "max": [
+            0.045,
+            0.0045,
+            0.045
+          ]
+        },
+        "torso": {
+          "tris": 88,
+          "min": [
+            -0.1605,
+            0.0,
+            -0.097
+          ],
+          "max": [
+            0.1605,
+            0.36136,
+            0.101
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#6f8fa8",
+        "ch:skin": "#e8b592",
+        "ch:trim": "#587489"
+      },
+      "tris": {
+        "seated": 528,
+        "stand": 408
+      },
+      "source_hash": "198a87f6aca913355a7c29a60d2f28ebb300f26f7ee24f422f33dbcf99fb269b",
+      "bytes": 27384
     },
     "tie-classic": {
       "id": "tie-classic",
@@ -15024,6 +17260,143 @@
       },
       "source_hash": "7279c9e497f80a4e1365ad30b90e1fa72de92a9990f991dd27332afed102bcf2",
       "bytes": 24556
+    },
+    "windbreaker": {
+      "id": "windbreaker",
+      "name": "Windbreaker",
+      "category": "outer",
+      "tags": [
+        "closed",
+        "jacket",
+        "sport",
+        "windbreaker",
+        "zip"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "outer"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Nylon",
+          "default": "#2f7f8f",
+          "family": "cloth"
+        },
+        "panel": {
+          "label": "Chest panel",
+          "default": "#e8e4d8",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Collar, hem, cuffs",
+          "default": "#22535c",
+          "family": "cloth"
+        },
+        "zip": {
+          "label": "Zip",
+          "default": "#d2d0c6",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "outer/windbreaker.glb",
+        "stand": "outer/windbreaker.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 72,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "torso": {
+          "tris": 276,
+          "min": [
+            -0.1725,
+            -0.01,
+            -0.1075
+          ],
+          "max": [
+            0.1725,
+            0.38536,
+            0.11
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#2f7f8f",
+        "ch:panel": "#e8e4d8",
+        "ch:trim": "#22535c",
+        "ch:zip": "#d2d0c6"
+      },
+      "tris": {
+        "seated": 444,
+        "stand": 420
+      },
+      "source_hash": "46e1be863b11b1e7cba9b1b8cabc12b297a5ad22df5260286cd44c88fe82c625",
+      "bytes": 19192
     }
   }
 }
