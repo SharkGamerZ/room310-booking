@@ -760,7 +760,7 @@ export function createAvatarLayer(options: AvatarLayerOptions): AvatarLayer {
         let library = options.library;
         if (!library) {
           const { createPartLibrary, gltfParser } = await import('../characters/loader');
-          library = createPartLibrary({ base, parse: gltfParser(loader) });
+          library = createPartLibrary({ base, parse: gltfParser(loader), indexFile: 'index.room.json' });
         }
         await library.ready();
         await options.seed?.(library);

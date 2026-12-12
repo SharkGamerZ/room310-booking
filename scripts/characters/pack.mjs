@@ -21,9 +21,11 @@
  *      that type, so the raw pack went over the wire at 1.0 MB. The loader gunzips with the browser's own
  *      DecompressionStream (no code to ship). `bytes` and every part's `offset`/`bytes` describe the uncompressed
  *      stream; `gzip` is the size of the file. The loader slices a part out and hands it to GLTFLoader.parse.
- *   3. `public/room3d/habbo/characters.json` from the looks of the active set (no `$schema`, key order kept), when
+ *   3. `parts/index.room.json`: the room page's small index, the same format as `index.slim.json` but only the
+ *      entries of the packed parts. The loader falls back to the full index when a saved look wears another part.
+ *   4. `public/room3d/habbo/characters.json` from the looks of the active set (no `$schema`, key order kept), when
  *      the set folder exists, plus `default-new` from `characters/default-new.json` (the look of a new person).
- *   4. Content hashes: sha256 (first 16 hex) of every glb, the packs and the manifest; the loader adds them to its
+ *   5. Content hashes: sha256 (first 16 hex) of every glb, the packs and the manifest; the loader adds them to its
  *      URLs. Output carries no timestamps, so a rerun on unchanged input writes identical bytes.
  * Budgets (FORMAT.md section 9): roster pack at most 600 KB gzipped, whole library at most 2.5 MB.
  */
@@ -155,6 +157,17 @@ async function main() {
   manifest.hash = sha(Buffer.from(hashes.join('\n')));
   manifest.libraryBytes = libraryBytes;
   outputs['pack.json'] = Buffer.from(`${JSON.stringify(manifest, null, 1)}\n`);
+
+  // index.room.json: the full slim index without the parts the room never wears, same format and key order.
+  const slim = await readJson(path.join(partsOut, 'index.slim.json'));
+  const packed = new Set(ids);
+  const roomIndex = { ...slim, parts: {} };
+  for (const [id, entry] of Object.entries(slim.parts)) {
+    if (packed.has(id)) {
+      roomIndex.parts[id] = entry;
+    }
+  }
+  outputs['index.room.json'] = Buffer.from(`${JSON.stringify(roomIndex, null, 2)}\n`);
 
   if (manifest.seated.gzip > PACK_GZIP_LIMIT) {
     throw new Error(`roster pack is ${manifest.seated.gzip} bytes gzipped, limit ${PACK_GZIP_LIMIT}`);

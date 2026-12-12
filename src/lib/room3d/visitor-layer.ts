@@ -187,7 +187,7 @@ export function createVisitorLayer(context: RoomExtrasContext): VisitorLayer {
           import('../characters/loader'),
           import('../characters/assemble')
         ]);
-        const library = createPartLibrary({ base, parse: gltfParser(loader) });
+        const library = createPartLibrary({ base, parse: gltfParser(loader), indexFile: 'index.room.json' });
         await library.ready();
         return { looks: file.characters ?? {}, library, assembleCharacter };
       } catch {

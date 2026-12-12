@@ -209,3 +209,11 @@ How they work (helpers in `scripts/characters/lib/topkit.py`, no change to `sdk.
   `scripts/characters/fun-audit-notes.json` writes `sheet.html`. In a git worktree, the Blender lock file is the one of
   the main checkout (`scan/.blender.lock`), because the worktree has no `scan/`.
 - **Size**: the library total is about 3.15 MB before W14 adds its tops and outer; the 3.2 MB cap leaves little room.
+
+## Room page index
+
+The room page does not read the full library index. `pack.mjs` also writes `parts/index.room.json`, the same
+`version`/`baseTris`/`parts` shape as `index.slim.json` but only the entries of the parts in the packs (the parts the
+built-in looks wear), and `--check` reports it when stale. The room callers pass `indexFile: 'index.room.json'` to
+`createPartLibrary`; when a saved look wears another part, the loader fetches the full `index.slim.json` once, merges
+it, and carries on. The editor and the art tools keep the full index.

@@ -413,13 +413,32 @@ function triangles(geometry: BufferGeometry): number {
   return Math.floor((index ? index.count : (geometry.getAttribute('position')?.count ?? 0)) / 3);
 }
 
+/** Every part id a look can ask the library for: head, worn slots and tattoos. */
+function lookPartIds(look: Look): string[] {
+  const ids: string[] = [look.body.head];
+  for (const slot of SLOTS) {
+    const item = look.wear[slot];
+    if (item) {
+      ids.push(item.id);
+    }
+  }
+  for (const tattoo of look.tattoos ?? []) {
+    ids.push(tattoo.id);
+  }
+  return ids;
+}
+
 /**
  * Assemble a look into a person. `library` must be ready (`await library.ready()`); parts are
  * fetched through it (roster pack first) and cached by id. Seated needs one glb per part, the
  * standing poses add the `.stand.glb` of parts that have one.
  */
 export async function assembleCharacter(look: Look, pose: Pose, library: PartLibrary): Promise<AssembledCharacter> {
-  const index = await library.ready();
+  await library.ready();
+  // A saved look may wear a part outside the room index; make the library load the full index
+  // before resolving the wear, so that part is not dropped as missing.
+  await library.ensureParts(lookPartIds(look));
+  const index = library.index;
   const seated = pose === 'seated';
   const { worn, missing } = resolveWear(look, index);
 
