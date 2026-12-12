@@ -422,6 +422,44 @@
         "jewellery"
       ]
     },
+    "breton-stripes": {
+      "id": "breton-stripes",
+      "name": "Breton stripes",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#ece6d6",
+          "family": "cloth",
+          "label": "Cream stripe"
+        },
+        "trim": {
+          "default": "#1f3358",
+          "family": "cloth",
+          "label": "Neck band"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 424,
+        "stand": 304
+      },
+      "tags": [
+        "boat-neck",
+        "breton",
+        "stripes",
+        "three-quarter"
+      ],
+      "patterns": [
+        "stripes-h"
+      ]
+    },
     "brow-bar": {
       "id": "brow-bar",
       "name": "Eyebrow bar",
@@ -827,6 +865,43 @@
         "upright"
       ]
     },
+    "crop": {
+      "id": "crop",
+      "name": "Crop top",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#d9768f",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "trim": {
+          "default": "#b5546e",
+          "family": "cloth",
+          "label": "Neck rib, hem band, sleeve hems"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 584,
+        "stand": 464
+      },
+      "tags": [
+        "crop",
+        "fitted",
+        "short-sleeve"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
     "crop-fade": {
       "id": "crop-fade",
       "name": "Short crop with fade",
@@ -1209,6 +1284,49 @@
           "long"
         ]
       }
+    },
+    "henley": {
+      "id": "henley",
+      "name": "Henley",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#a9654a",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "trim": {
+          "default": "#8a4f39",
+          "family": "cloth",
+          "label": "Collar, placket, cuffs"
+        },
+        "buttons": {
+          "default": "#e9e4d4",
+          "family": "cloth",
+          "label": "Buttons"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 552,
+        "stand": 384
+      },
+      "tags": [
+        "buttons",
+        "henley",
+        "long-sleeve",
+        "placket"
+      ],
+      "patterns": [
+        "plain"
+      ]
     },
     "hoodie-pullover": {
       "id": "hoodie-pullover",
@@ -1941,6 +2059,54 @@
         "plain"
       ]
     },
+    "polo-stripe": {
+      "id": "polo-stripe",
+      "name": "Striped polo",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2f4f3e",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "stripe": {
+          "default": "#e8e2cf",
+          "family": "cloth",
+          "label": "Chest stripe"
+        },
+        "trim": {
+          "default": "#e8e2cf",
+          "family": "cloth",
+          "label": "Collar and sleeve hems"
+        },
+        "buttons": {
+          "default": "#1f2f26",
+          "family": "cloth",
+          "label": "Buttons"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 572,
+        "stand": 452
+      },
+      "tags": [
+        "collared",
+        "polo",
+        "short-sleeve",
+        "stripes"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
     "pompadour": {
       "id": "pompadour",
       "name": "Pompadour",
@@ -2253,6 +2419,110 @@
           "desensi"
         ]
       },
+      "patterns": [
+        "plain"
+      ]
+    },
+    "shirt-hawaii": {
+      "id": "shirt-hawaii",
+      "name": "Hawaiian shirt",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#1f6f78",
+          "family": "cloth",
+          "label": "Ground"
+        },
+        "flower": {
+          "default": "#f0a3b2",
+          "family": "cloth",
+          "label": "Blossoms"
+        },
+        "heart": {
+          "default": "#f4d35e",
+          "family": "cloth",
+          "label": "Blossom centre"
+        },
+        "leaf": {
+          "default": "#7fc27a",
+          "family": "cloth",
+          "label": "Leaves"
+        },
+        "trim": {
+          "default": "#174f56",
+          "family": "cloth",
+          "label": "Collar and sleeve hems"
+        },
+        "buttons": {
+          "default": "#f1eee4",
+          "family": "cloth",
+          "label": "Buttons"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 588,
+        "stand": 468
+      },
+      "tags": [
+        "camp-collar",
+        "floral",
+        "hawaii",
+        "print",
+        "shirt",
+        "short-sleeve"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "shirt-oxford": {
+      "id": "shirt-oxford",
+      "name": "Oxford shirt",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#9db6d4",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "trim": {
+          "default": "#86a1c2",
+          "family": "cloth",
+          "label": "Pocket, placket, rolled cuffs"
+        },
+        "buttons": {
+          "default": "#f1eee4",
+          "family": "cloth",
+          "label": "Buttons"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 680,
+        "stand": 576
+      },
+      "tags": [
+        "button-down",
+        "collared",
+        "oxford",
+        "rolled",
+        "shirt"
+      ],
       "patterns": [
         "plain"
       ]
@@ -3193,6 +3463,43 @@
         "swept"
       ]
     },
+    "tank": {
+      "id": "tank",
+      "name": "Tank top",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#d9d6cc",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "trim": {
+          "default": "#b7b3a6",
+          "family": "cloth",
+          "label": "Neck and armhole edge"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 566,
+        "stand": 390
+      },
+      "tags": [
+        "scoop",
+        "sleeveless",
+        "tank"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
     "tee-crew": {
       "id": "tee-crew",
       "name": "Crew-neck tee",
@@ -3408,6 +3715,44 @@
         "plain"
       ]
     },
+    "tee-oversized": {
+      "id": "tee-oversized",
+      "name": "Oversized tee",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#b9b2a2",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "trim": {
+          "default": "#a29b8b",
+          "family": "cloth",
+          "label": "Neck rib and hems"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 512,
+        "stand": 392
+      },
+      "tags": [
+        "boxy",
+        "oversized",
+        "short-sleeve",
+        "tee"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
     "tee-scoop-fitted": {
       "id": "tee-scoop-fitted",
       "name": "Fitted scoop tee",
@@ -3472,6 +3817,43 @@
           "stand"
         ]
       },
+      "patterns": [
+        "plain"
+      ]
+    },
+    "tee-v": {
+      "id": "tee-v",
+      "name": "V-neck tee",
+      "category": "top",
+      "slots": [
+        "top"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6f8fa8",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "trim": {
+          "default": "#587489",
+          "family": "cloth",
+          "label": "Neck rib and hems"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 528,
+        "stand": 408
+      },
+      "tags": [
+        "short-sleeve",
+        "tee",
+        "v-neck"
+      ],
       "patterns": [
         "plain"
       ]

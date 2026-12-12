@@ -14,6 +14,7 @@ import { ELIA_PART_PAINTERS } from './paint/elia';
 import { LORENZO_PART_PAINTERS, LORENZO_TATTOOS } from './paint/lorenzo';
 import { MARCO_PART_PAINTERS } from './paint/marco';
 import { MATTEO_PART_PAINTERS } from './paint/matteo';
+import { TOPS_PART_PAINTERS } from './paint/tops';
 import { own } from './util';
 
 /**
@@ -436,7 +437,8 @@ export const PART_PAINTERS: Record<string, PartPainter> = {
   ...ELIA_PART_PAINTERS,
   ...LORENZO_PART_PAINTERS,
   ...MATTEO_PART_PAINTERS,
-  ...MARCO_PART_PAINTERS
+  ...MARCO_PART_PAINTERS,
+  ...TOPS_PART_PAINTERS
 };
 
 function paintClothBand(
