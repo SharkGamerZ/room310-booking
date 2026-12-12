@@ -328,6 +328,40 @@
         "medium"
       ]
     },
+    "boots-chelsea": {
+      "id": "boots-chelsea",
+      "name": "Chelsea boots",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#7a4a2c",
+          "family": "cloth",
+          "label": "Leather"
+        },
+        "sole": {
+          "default": "#1f1814",
+          "family": "cloth",
+          "label": "Sole"
+        },
+        "accent": {
+          "default": "#26272b",
+          "family": "cloth",
+          "label": "Elastic"
+        }
+      },
+      "tris": {
+        "seated": 192,
+        "stand": 192
+      },
+      "tags": [
+        "ankle",
+        "boots",
+        "leather"
+      ]
+    },
     "boots-work": {
       "id": "boots-work",
       "name": "Work boots",
@@ -420,6 +454,41 @@
         "accessory",
         "bracelet",
         "jewellery"
+      ]
+    },
+    "braids": {
+      "id": "braids",
+      "name": "Braids",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6b4428",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "tie": {
+          "default": "#3f7fb8",
+          "family": "cloth",
+          "label": "Ties"
+        },
+        "shade": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Parting"
+        }
+      },
+      "tris": {
+        "seated": 616,
+        "stand": 616
+      },
+      "tags": [
+        "braids",
+        "long",
+        "parted",
+        "plaits"
       ]
     },
     "breton-stripes": {
@@ -731,6 +800,44 @@
         ]
       }
     },
+    "chinos": {
+      "id": "chinos",
+      "name": "Chinos",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#c9a96e",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#e8d6a6",
+          "family": "cloth",
+          "label": "Cuff"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Ankle"
+        }
+      },
+      "tris": {
+        "seated": 224,
+        "stand": 224
+      },
+      "tags": [
+        "casual",
+        "chinos",
+        "cropped",
+        "trousers"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
     "circle": {
       "id": "circle",
       "name": "Circle beard",
@@ -815,6 +922,40 @@
         "jewellery",
         "lip",
         "piercing"
+      ]
+    },
+    "clogs": {
+      "id": "clogs",
+      "name": "Clogs",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#4d6b8c",
+          "family": "cloth",
+          "label": "Leather"
+        },
+        "sole": {
+          "default": "#d6aa6a",
+          "family": "cloth",
+          "label": "Wood"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 160,
+        "stand": 160
+      },
+      "tags": [
+        "casual",
+        "clogs",
+        "wood"
       ]
     },
     "copper": {
@@ -984,6 +1125,31 @@
         "short"
       ]
     },
+    "curly-long": {
+      "id": "curly-long",
+      "name": "Curly long",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3a261b",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 518,
+        "stand": 518
+      },
+      "tags": [
+        "big",
+        "curls",
+        "curly",
+        "long"
+      ]
+    },
     "curly-mop": {
       "id": "curly-mop",
       "name": "Curly mop",
@@ -1007,6 +1173,36 @@
         "curly",
         "medium",
         "mop"
+      ]
+    },
+    "curtains": {
+      "id": "curtains",
+      "name": "Curtains",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#5a3b26",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "shade": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Parting"
+        }
+      },
+      "tris": {
+        "seated": 548,
+        "stand": 548
+      },
+      "tags": [
+        "curtains",
+        "fringe",
+        "medium",
+        "parted"
       ]
     },
     "dark-full": {
@@ -1064,6 +1260,151 @@
         ]
       }
     },
+    "dreadlocks": {
+      "id": "dreadlocks",
+      "name": "Dreadlocks",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2f231d",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 640,
+        "stand": 640
+      },
+      "tags": [
+        "dreadlocks",
+        "locs",
+        "long"
+      ]
+    },
+    "dress-long": {
+      "id": "dress-long",
+      "name": "Long dress",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#7a2c45",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#d9b36a",
+          "family": "cloth",
+          "label": "Sash"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 260,
+        "stand": 260
+      },
+      "occupies": [
+        "top"
+      ],
+      "tags": [
+        "dress",
+        "formal",
+        "long",
+        "one-piece"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "dress-short": {
+      "id": "dress-short",
+      "name": "Short dress",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2f8f8a",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#f2d98a",
+          "family": "cloth",
+          "label": "Sash"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 268,
+        "stand": 236
+      },
+      "occupies": [
+        "top"
+      ],
+      "tags": [
+        "dress",
+        "one-piece",
+        "short",
+        "summer"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "flats": {
+      "id": "flats",
+      "name": "Flats",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#cf4c6e",
+          "family": "cloth",
+          "label": "Shoe"
+        },
+        "sole": {
+          "default": "#2a2224",
+          "family": "cloth",
+          "label": "Sole"
+        },
+        "accent": {
+          "default": "#f3dce2",
+          "family": "cloth",
+          "label": "Bow"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 184,
+        "stand": 184
+      },
+      "tags": [
+        "ballet",
+        "flats",
+        "light"
+      ]
+    },
     "forearm-bands": {
       "id": "forearm-bands",
       "name": "Forearm bands",
@@ -1108,6 +1449,31 @@
           "right"
         ]
       }
+    },
+    "fringe-bob": {
+      "id": "fringe-bob",
+      "name": "Fringe bob",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#5c3a26",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 536,
+        "stand": 536
+      },
+      "tags": [
+        "blunt",
+        "bob",
+        "fringe",
+        "medium"
+      ]
     },
     "fu-manchu": {
       "id": "fu-manchu",
@@ -1285,6 +1651,40 @@
         ]
       }
     },
+    "heels": {
+      "id": "heels",
+      "name": "Heels",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#b3203d",
+          "family": "cloth",
+          "label": "Pump"
+        },
+        "accent": {
+          "default": "#1d1b1e",
+          "family": "cloth",
+          "label": "Heel"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 96,
+        "stand": 96
+      },
+      "tags": [
+        "formal",
+        "heels",
+        "pumps"
+      ]
+    },
     "henley": {
       "id": "henley",
       "name": "Henley",
@@ -1326,6 +1726,35 @@
       ],
       "patterns": [
         "plain"
+      ]
+    },
+    "high-ponytail": {
+      "id": "high-ponytail",
+      "name": "High ponytail",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#8a5a2e",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "tie": {
+          "default": "#d9567a",
+          "family": "cloth",
+          "label": "Tie"
+        }
+      },
+      "tris": {
+        "seated": 498,
+        "stand": 498
+      },
+      "tags": [
+        "high",
+        "long",
+        "ponytail"
       ]
     },
     "hoodie-pullover": {
@@ -1408,6 +1837,72 @@
         "plain"
       ]
     },
+    "jeans-baggy": {
+      "id": "jeans-baggy",
+      "name": "Baggy jeans",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#4a6a94",
+          "family": "cloth",
+          "label": "Denim"
+        },
+        "accent": {
+          "default": "#2f4766",
+          "family": "cloth",
+          "label": "Hem"
+        }
+      },
+      "tris": {
+        "seated": 168,
+        "stand": 168
+      },
+      "tags": [
+        "baggy",
+        "casual",
+        "jeans",
+        "trousers"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "jeans-slim": {
+      "id": "jeans-slim",
+      "name": "Slim jeans",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#27324a",
+          "family": "cloth",
+          "label": "Denim"
+        },
+        "accent": {
+          "default": "#8fa3bf",
+          "family": "cloth",
+          "label": "Hem"
+        }
+      },
+      "tris": {
+        "seated": 168,
+        "stand": 168
+      },
+      "tags": [
+        "casual",
+        "jeans",
+        "slim",
+        "trousers"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
     "jeans-straight": {
       "id": "jeans-straight",
       "name": "Straight jeans",
@@ -1434,6 +1929,39 @@
       "tags": [
         "casual",
         "jeans",
+        "trousers"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "joggers": {
+      "id": "joggers",
+      "name": "Joggers",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6d7078",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#dcdad2",
+          "family": "cloth",
+          "label": "Cuff"
+        }
+      },
+      "tris": {
+        "seated": 252,
+        "stand": 252
+      },
+      "tags": [
+        "casual",
+        "joggers",
+        "sport",
         "trousers"
       ],
       "patterns": [
@@ -1469,6 +1997,38 @@
         "office"
       ]
     },
+    "leggings": {
+      "id": "leggings",
+      "name": "Leggings",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#1d1f26",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#c24d7e",
+          "family": "cloth",
+          "label": "Stripe"
+        }
+      },
+      "tris": {
+        "seated": 196,
+        "stand": 196
+      },
+      "tags": [
+        "leggings",
+        "sport",
+        "tight"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
     "lip-ring": {
       "id": "lip-ring",
       "name": "Lip ring",
@@ -1491,6 +2051,41 @@
         "jewellery",
         "lip",
         "piercing"
+      ]
+    },
+    "loafers": {
+      "id": "loafers",
+      "name": "Loafers",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#7a2433",
+          "family": "cloth",
+          "label": "Leather"
+        },
+        "sole": {
+          "default": "#1b1512",
+          "family": "cloth",
+          "label": "Sole"
+        },
+        "accent": {
+          "default": "#d3ab55",
+          "family": "cloth",
+          "label": "Strap"
+        }
+      },
+      "tris": {
+        "seated": 160,
+        "stand": 160
+      },
+      "tags": [
+        "leather",
+        "loafers",
+        "shoes",
+        "smart"
       ]
     },
     "long-full": {
@@ -1618,6 +2213,31 @@
       ],
       "deprecated": true
     },
+    "long-straight-centre": {
+      "id": "long-straight-centre",
+      "name": "Long straight, centre part",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3b2a20",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 640,
+        "stand": 640
+      },
+      "tags": [
+        "centre-part",
+        "long",
+        "parted",
+        "straight"
+      ]
+    },
     "mohawk": {
       "id": "mohawk",
       "name": "Mohawk",
@@ -1675,6 +2295,31 @@
           "long"
         ]
       }
+    },
+    "mullet": {
+      "id": "mullet",
+      "name": "Mullet",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6b4a2e",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 498,
+        "stand": 498
+      },
+      "tags": [
+        "long",
+        "mullet",
+        "short",
+        "textured"
+      ]
     },
     "mutton-chops": {
       "id": "mutton-chops",
@@ -1944,6 +2589,31 @@
         "medium",
         "pigtails",
         "tails"
+      ]
+    },
+    "pixie": {
+      "id": "pixie",
+      "name": "Pixie",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#4a3226",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 264,
+        "stand": 264
+      },
+      "tags": [
+        "fringe",
+        "pixie",
+        "short",
+        "textured"
       ]
     },
     "plain-full": {
@@ -2220,6 +2890,74 @@
         "wire"
       ]
     },
+    "runners": {
+      "id": "runners",
+      "name": "Running shoes",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#e8552f",
+          "family": "cloth",
+          "label": "Upper"
+        },
+        "sole": {
+          "default": "#f0eee8",
+          "family": "cloth",
+          "label": "Sole"
+        },
+        "accent": {
+          "default": "#2b2d33",
+          "family": "cloth",
+          "label": "Stripe"
+        }
+      },
+      "tris": {
+        "seated": 160,
+        "stand": 160
+      },
+      "tags": [
+        "running",
+        "sneakers",
+        "sport"
+      ]
+    },
+    "sandals": {
+      "id": "sandals",
+      "name": "Sandals",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#8a4f2c",
+          "family": "cloth",
+          "label": "Straps"
+        },
+        "sole": {
+          "default": "#d9c8a0",
+          "family": "cloth",
+          "label": "Sole"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 144,
+        "stand": 144
+      },
+      "tags": [
+        "open",
+        "sandals",
+        "summer"
+      ]
+    },
     "scarf-wrap": {
       "id": "scarf-wrap",
       "name": "Chunky scarf",
@@ -2249,6 +2987,31 @@
       ],
       "hides": [
         "beard-chin"
+      ]
+    },
+    "shag": {
+      "id": "shag",
+      "name": "Shag",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#7a5232",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 580,
+        "stand": 580
+      },
+      "tags": [
+        "fringe",
+        "layered",
+        "medium",
+        "shag"
       ]
     },
     "shirt-button": {
@@ -2772,6 +3535,80 @@
         "short"
       ]
     },
+    "shorts-bermuda": {
+      "id": "shorts-bermuda",
+      "name": "Bermuda shorts",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6a7a4e",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#4f5c39",
+          "family": "cloth",
+          "label": "Hem"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 224,
+        "stand": 168
+      },
+      "tags": [
+        "casual",
+        "shorts",
+        "summer"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "shorts-sport": {
+      "id": "shorts-sport",
+      "name": "Sport shorts",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#1d4a8a",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#f2f0e8",
+          "family": "cloth",
+          "label": "Trim"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 212,
+        "stand": 188
+      },
+      "tags": [
+        "shorts",
+        "sport",
+        "summer"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
     "side-part": {
       "id": "side-part",
       "name": "Side part",
@@ -2820,6 +3657,117 @@
         "wire"
       ]
     },
+    "skirt-midi": {
+      "id": "skirt-midi",
+      "name": "Midi skirt",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3f6b55",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#e0cf9a",
+          "family": "cloth",
+          "label": "Waistband"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 140,
+        "stand": 208
+      },
+      "tags": [
+        "long",
+        "midi",
+        "skirt"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "skirt-mini": {
+      "id": "skirt-mini",
+      "name": "Mini skirt",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#b8404f",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#f1e3d3",
+          "family": "cloth",
+          "label": "Trim"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 196,
+        "stand": 196
+      },
+      "tags": [
+        "mini",
+        "skirt",
+        "summer"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "skirt-pleated": {
+      "id": "skirt-pleated",
+      "name": "Pleated skirt",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6a4a8c",
+          "family": "cloth",
+          "label": "Light fold"
+        },
+        "accent": {
+          "default": "#3a2755",
+          "family": "cloth",
+          "label": "Dark fold"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 168,
+        "stand": 196
+      },
+      "tags": [
+        "pleated",
+        "school",
+        "skirt"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
     "slick-back": {
       "id": "slick-back",
       "name": "Slick back",
@@ -2842,6 +3790,75 @@
         "short",
         "slicked",
         "swept"
+      ]
+    },
+    "slides": {
+      "id": "slides",
+      "name": "Slides",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#232831",
+          "family": "cloth",
+          "label": "Strap"
+        },
+        "sole": {
+          "default": "#f1efe8",
+          "family": "cloth",
+          "label": "Sole"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 160,
+        "stand": 160
+      },
+      "tags": [
+        "open",
+        "slides",
+        "sport",
+        "summer"
+      ]
+    },
+    "sneakers-chunky": {
+      "id": "sneakers-chunky",
+      "name": "Chunky sneakers",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#dedbd0",
+          "family": "cloth",
+          "label": "Upper"
+        },
+        "sole": {
+          "default": "#f2f0ea",
+          "family": "cloth",
+          "label": "Outsole"
+        },
+        "accent": {
+          "default": "#3f6fb4",
+          "family": "cloth",
+          "label": "Midsole and cap"
+        }
+      },
+      "tris": {
+        "seated": 192,
+        "stand": 192
+      },
+      "tags": [
+        "casual",
+        "chunky",
+        "sneakers"
       ]
     },
     "sneakers-desensi": {
@@ -2877,6 +3894,40 @@
           "desensi"
         ]
       }
+    },
+    "sneakers-high": {
+      "id": "sneakers-high",
+      "name": "High-top sneakers",
+      "category": "shoes",
+      "slots": [
+        "shoes"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2c3a52",
+          "family": "cloth",
+          "label": "Upper"
+        },
+        "sole": {
+          "default": "#ecebe4",
+          "family": "cloth",
+          "label": "Sole"
+        },
+        "accent": {
+          "default": "#e8e6df",
+          "family": "cloth",
+          "label": "Toe cap"
+        }
+      },
+      "tris": {
+        "seated": 192,
+        "stand": 192
+      },
+      "tags": [
+        "casual",
+        "high-top",
+        "sneakers"
+      ]
     },
     "sneakers-low": {
       "id": "sneakers-low",
@@ -3887,6 +4938,35 @@
         "tie"
       ]
     },
+    "top-knot": {
+      "id": "top-knot",
+      "name": "Top knot",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#4a3225",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "tie": {
+          "default": "#2b2523",
+          "family": "cloth",
+          "label": "Tie"
+        }
+      },
+      "tris": {
+        "seated": 520,
+        "stand": 520
+      },
+      "tags": [
+        "bun",
+        "top-knot",
+        "updo"
+      ]
+    },
     "tortoise-round": {
       "id": "tortoise-round",
       "name": "Tortoise round glasses",
@@ -4044,15 +5124,21 @@
           "default": "#e0b24a",
           "family": "cloth",
           "label": "Ties"
+        },
+        "shade": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Parting"
         }
       },
       "tris": {
-        "seated": 684,
-        "stand": 684
+        "seated": 612,
+        "stand": 612
       },
       "tags": [
         "bun",
         "buns",
+        "space-buns",
         "updo"
       ]
     },
@@ -4205,6 +5291,30 @@
           "taha"
         ]
       }
+    },
+    "wavy-medium": {
+      "id": "wavy-medium",
+      "name": "Wavy medium",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#8a5a34",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 624,
+        "stand": 624
+      },
+      "tags": [
+        "medium",
+        "parted",
+        "wavy"
+      ]
     }
   }
 }

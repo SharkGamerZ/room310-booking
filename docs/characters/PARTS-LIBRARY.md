@@ -104,3 +104,40 @@ and `hair-audit-closeups.py`; the before/after report: `hair-audit-report.py`. T
 - **New helpers**: `lib/beardkit.py` (`patch`, a beard patch on the face surface), `lib/hairlong.py` (`curtain`, a flared
   hair skin for bob and long-sleek). No change to `sdk.py` or `hairshell.py`, so untouched parts keep their hash.
 - Moustaches are still small at room size by nature; they now differ by shape and length.
+
+## Hair B (stream W12, round 1212, plan task N2)
+
+- **New parts**: `curly-long`, `wavy-medium`, `pixie`, `long-straight-centre`, `shag`, `mullet`. `afro` and `bob` came
+  from W3/W8 and were not duplicated. No look wears the new parts. Test looks: `characters/_wip/hair-<id>.json`.
+- **New helper**: `lib/hairwave.py` (`wavy_curtain`, a `strand_curtain` whose sheet waves in and out along its height).
+- **No bald stripe under a hat**: a curtain that starts at the hairline leaves skin between the cap and the hair once
+  the cap hides the crown. Start the curtain high (0.82 of the head) with a gap 0.8 cm smaller than the crown dome,
+  so it hides inside the dome without a hat and fills the gap under one (`mullet`, `shag`, `wavy-medium`,
+  `long-straight-centre`; `curly-long` adds a plain band inside its cloud).
+- **Fringes over the middle of the forehead do not show**: the painted face decal is drawn over hair in front of it.
+  Locks at the temples (|azimuth| over about 20 degrees) do show (`pixie`).
+- **Library median**: the check keeps the median non-legacy seated glb at 12 KB; hair runs 12 to 25 KB, so every new
+  long style pushes it up. With these six it is 12036 bytes (`pixie` slimmed to 11.7 KB to stay under).
+
+## Hair C (stream W13, round 1212, task N3)
+
+- **New parts**: hair `top-knot`, `high-ponytail`, `dreadlocks`, `curtains`.
+- **Second commit, waiting on the median rule**: `braids` (two plaits behind the ears, two-tone lumps, ties) and
+  `fringe-bob` (blunt bob with a heavy straight fringe; close to W3's `bob`, the owner may drop it).
+- **Reworked**: `twin-buns` (no look wears it). Its back read as a box: the cap is now a round `bowl`, a scalp-coloured
+  parting runs from the brow to the nape, and the buns are bigger, wider and set back. Tag `space-buns` added.
+- **Not added, already covered**: `pigtails` (W3), `space-buns` (= `twin-buns`), `man-bun` (= `swept-back-bun`, Saverio's
+  back bun; a second id would be a look-alike).
+- **New helper** `lib/hairc.py` (a new module, so no existing part's source hash changes):
+  - `Bowl` / `bowl`: a round cap (superellipse in plan, domed profile) that measures the skull along every ray and keeps
+    `clear` cm of hair outside it, so the round outline never cuts into the box head's corners. `Bowl.point` and
+    `Bowl.height` let tails, buns and partings sit on the cap.
+  - `part_line`: a parting strip from the front hairline over the pole and down the back. Use the skin-family channel
+    `shade` with tone `v1` (on top) or `s1` (also readable down the back).
+  - `rope` (tapering tube: locks, tails, front wings), `plait` (a braid of lumps leaning left and right in two tones),
+    `fringe` (blunt front fringe), `lobes` and `add` (bulge helpers).
+- **Lessons**: a hair part the same colour as the cap melts into it (the pixel pass draws no outline between hair
+  materials), so a tail or a lock must stand 8 to 15 cm off the head to read. Pieces over the crown must stay within
+  16 cm of the head top (`check_parts.py` headwear band): the top knot is wide rather than tall.
+- **Library median**: each new hair glb is 20 to 26 KB. With more than four new hair parts above the median, the
+  `median part <= 12288 bytes` rule of `check_parts.py` fails (six new parts give 12900). See the W13 report.
