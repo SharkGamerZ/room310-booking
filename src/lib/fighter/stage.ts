@@ -81,7 +81,7 @@ function lookAssets(): Promise<LookAssets> {
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);
     const { createPartLibrary, gltfParser } = await import('../characters/loader');
-    const library = createPartLibrary({ base: ROOM_BASE, parse: gltfParser(loader) });
+    const library = createPartLibrary({ base: ROOM_BASE, parse: gltfParser(loader), indexFile: 'index.room.json' });
     await library.ready();
     return { looks: file.characters ?? {}, library };
   })();

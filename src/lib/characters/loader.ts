@@ -47,6 +47,11 @@ export interface PartLibraryOptions {
   parse: GlbParser;
   /** Slim index to use instead of fetching `parts/index.slim.json` (tests, the editor). */
   index?: SlimIndex;
+  /**
+   * Index file to fetch under `parts/`, default `index.slim.json`. The room page asks for
+   * `index.room.json` (only the parts its looks wear) and falls back to the full index on demand.
+   */
+  indexFile?: string;
   /** Fetch bytes; null for a missing file. Default: global fetch. */
   fetchBuffer?: (url: string) => Promise<ArrayBuffer | null>;
   /** Fetch JSON; null for a missing file. Default: global fetch. */
@@ -63,6 +68,11 @@ export interface PartLibrary {
   readonly index: SlimIndex;
   /** Resolves when the slim index (and the pack manifest, when present) are loaded. */
   ready(): Promise<SlimIndex>;
+  /**
+   * Make sure the index knows every id, fetching the full `index.slim.json` once when the room
+   * index misses one. Resolves to the index after the merge (never re-fetches, even on failure).
+   */
+  ensureParts(ids: Iterable<string>): Promise<SlimIndex>;
   /** A parsed part scene, or null when the part or file does not exist. Cached. */
   loadPart(id: string, kind: PartKind): Promise<Object3D | null>;
   /** Whether a part has a standing glb as far as the library knows (pack manifest, else its category). */
@@ -84,6 +94,9 @@ const STAND_CATEGORIES: ReadonlySet<string> = new Set(['top', 'outer', 'bottom',
 export function partPath(category: string, id: string, kind: PartKind): string {
   return `parts/${category}/${id}${kind === 'stand' ? '.stand' : ''}.glb`;
 }
+
+/** The full slim index; the room index (`index.room.json`) falls back to it on demand. */
+const FULL_INDEX_FILE = 'index.slim.json';
 
 async function defaultFetchBuffer(url: string): Promise<ArrayBuffer | null> {
   const response = await fetch(url);
@@ -146,6 +159,11 @@ export function createPartLibrary(options: PartLibraryOptions): PartLibrary {
       console.warn(`characters: part ${id} (${kind}) not loaded: ${reason}`);
     });
 
+  const indexFile = options.indexFile ?? FULL_INDEX_FILE;
+  const indexUrl = `${base}parts/${indexFile}`;
+  const fullIndexUrl = `${base}parts/${FULL_INDEX_FILE}`;
+  // With the full index already loaded (or injected) there is nothing left to fetch.
+  const canFetchFullIndex = indexFile !== FULL_INDEX_FILE;
   const parts = new Map<string, Promise<Object3D | null>>();
   const packBuffers = new Map<PartKind, Promise<ArrayBuffer | null>>();
   const warned = new Set<string>();
@@ -153,6 +171,7 @@ export function createPartLibrary(options: PartLibraryOptions): PartLibrary {
   let index: SlimIndex | null = options.index ?? null;
   let pack: PackManifest | null = null;
   let readyPromise: Promise<SlimIndex> | null = null;
+  let fullIndexPromise: Promise<void> | null = null;
 
   function report(id: string, kind: PartKind, reason: string): void {
     const key = `${id}:${kind}`;
@@ -166,11 +185,11 @@ export function createPartLibrary(options: PartLibraryOptions): PartLibrary {
     if (!readyPromise) {
       readyPromise = (async () => {
         const [slim, manifest] = await Promise.all([
-          index ? Promise.resolve(index) : fetchJson<SlimIndex>(`${base}parts/index.slim.json`),
+          index ? Promise.resolve(index) : fetchJson<SlimIndex>(indexUrl),
           options.usePack === false ? Promise.resolve(null) : fetchJson<PackManifest>(`${base}parts/pack.json`)
         ]);
         if (!slim) {
-          throw new Error(`part index missing: ${base}parts/index.slim.json`);
+          throw new Error(`part index missing: ${indexUrl}`);
         }
         index = slim;
         pack = manifest && manifest.version === 1 ? manifest : null;
@@ -178,6 +197,48 @@ export function createPartLibrary(options: PartLibraryOptions): PartLibrary {
       })();
     }
     return readyPromise;
+  }
+
+  /** Resolve an alias so an old saved id is checked against its replacement. */
+  function resolvedId(id: string): string {
+    return own(index?.aliases, id) ?? id;
+  }
+
+  /**
+   * Fetch the full index once and merge it into the loaded index in place, so every caller that
+   * already holds `library.index` sees the new parts too. A failed fetch is not retried.
+   */
+  function fetchFullIndex(): Promise<void> {
+    if (!fullIndexPromise) {
+      fullIndexPromise = (async () => {
+        const full = await fetchJson<SlimIndex>(fullIndexUrl);
+        if (!full || !index) {
+          return;
+        }
+        for (const [id, part] of Object.entries(full.parts)) {
+          if (!own(index.parts, id)) {
+            index.parts[id] = part;
+          }
+        }
+        if (full.aliases) {
+          index.aliases = { ...full.aliases, ...index.aliases };
+        }
+      })().catch(() => undefined);
+    }
+    return fullIndexPromise;
+  }
+
+  async function ensureParts(ids: Iterable<string>): Promise<SlimIndex> {
+    const loaded = await ready();
+    if (canFetchFullIndex) {
+      for (const id of ids) {
+        if (!own(loaded.parts, resolvedId(id))) {
+          await fetchFullIndex();
+          break;
+        }
+      }
+    }
+    return loaded;
   }
 
   function packBuffer(kind: PartKind): Promise<ArrayBuffer | null> {
@@ -198,7 +259,12 @@ export function createPartLibrary(options: PartLibraryOptions): PartLibrary {
 
   async function readPart(id: string, kind: PartKind): Promise<Object3D | null> {
     await ready();
-    const entry = own(index?.parts, id);
+    let entry = own(index?.parts, id);
+    if (!entry && canFetchFullIndex) {
+      // A saved look may wear any library part, not only the ones in the room index.
+      await fetchFullIndex();
+      entry = own(index?.parts, id);
+    }
     if (!entry) {
       report(id, kind, 'not in the part index');
       return null;
@@ -256,6 +322,7 @@ export function createPartLibrary(options: PartLibraryOptions): PartLibrary {
       return index;
     },
     ready,
+    ensureParts,
     loadPart,
     hasStand(id: string): boolean {
       const inPack = own(pack?.parts, id);

@@ -1224,7 +1224,7 @@ export async function buildDay(
   let library: PartLibrary | null = null;
   if (assembled && looks) {
     const { createPartLibrary, gltfParser } = await import('../characters/loader');
-    library = createPartLibrary({ base: config.base, parse: gltfParser(loader) });
+    library = createPartLibrary({ base: config.base, parse: gltfParser(loader), indexFile: 'index.room.json' });
     await library.ready();
   }
 
