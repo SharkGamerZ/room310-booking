@@ -71,5 +71,5 @@ The guest becomes the default character, a 1994 Berlusconi caricature, so every 
 grey guest. Note: the two `guest/*` rows ticked above for hair round 2 already match these panels, so the gate passes
 before the owner has seen this look; do not merge this stage until these rows are ticked.
 
-- seated/guest/*: guest is the default character, Berlusconi 1994: navy double-breasted suit, lapel pin, tie, pocket square, tan, grin, slick-back hair (was the grey guest). See design-shots/round-1211b/W8/berlusconi.html [ ]
-- standing/guest/*: guest is the default character, Berlusconi 1994: navy double-breasted suit, lapel pin, tie, pocket square, tan, grin, slick-back hair (was the grey guest). See design-shots/round-1211b/W8/berlusconi.html [ ]
+- seated/guest/*: guest is the default character, Berlusconi 1994: navy double-breasted suit, lapel pin, tie, pocket square, tan, grin, slick-back hair (was the grey guest). See design-shots/round-1211b/W8/berlusconi.html [x] accepted by the owner 2026-12-12
+- standing/guest/*: guest is the default character, Berlusconi 1994: navy double-breasted suit, lapel pin, tie, pocket square, tan, grin, slick-back hair (was the grey guest). See design-shots/round-1211b/W8/berlusconi.html [x] accepted by the owner 2026-12-12
