@@ -19,6 +19,7 @@
     "character": "node scripts/characters/render-sheet.mjs",
     "characters:check": "node scripts/characters/render-sheet.mjs --all --no-render",
     "characters:diff": "node scripts/characters/migration-gate.mjs",
+    "characters:fuzz": "node scripts/characters/fuzz.mjs",
     "part:build": "flock scan/.blender.lock nice -n 19 blender -b --threads 2 --factory-startup --python scripts/characters/build_parts.py --",
     "parts:build": "npm run part:build --",
     "part:pack": "node scripts/characters/pack.mjs",
