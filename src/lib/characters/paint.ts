@@ -269,13 +269,14 @@ export function faceGrid(face: Face, options: FaceOptions = {}): string[] {
       box(2, 2, 5, 2, 'm');
       break;
     case 'grin':
-      // a broad smile (round 1211b W8 teeth round 2): raised dark corners, one row of four off-white
-      // teeth between dark corner pixels, a dark lower lip as wide as the teeth. The old grin had only
-      // two pure white teeth in the middle, which read as beaver teeth at room size.
+      // a broad open smile (round 1211b W8 teeth round 3): dark raised corners, teeth six wide on top and
+      // four below, a soft lip-tone line under the middle. The teeth are two grid rows tall on purpose: at
+      // room size the pixel pass keeps about every second grid row and column, so a one-row tooth strip
+      // over a dark lip broke up into two light pixels (it read as two teeth, then as fangs).
       pair(1, 3, 'm');
-      pair(1, 2, 'm');
-      box(2, 2, 5, 2, 't');
-      box(2, 1, 5, 1, 'm');
+      box(1, 2, 6, 2, 't');
+      box(2, 1, 5, 1, 't');
+      box(3, 0, 4, 0, 'r');
       break;
     default:
       box(3, 2, 4, 2, 'm');
