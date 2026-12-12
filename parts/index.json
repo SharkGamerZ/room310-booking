@@ -4361,6 +4361,2909 @@
       "source_hash": "1ac1ef7e6e262c5dc1100058feeead4ad85a504146bea3503a83143cb4f6c0cb",
       "bytes": 14672
     },
+    "fun-backpack-bear": {
+      "id": "fun-backpack-bear",
+      "name": "Bear backpack",
+      "category": "bag",
+      "tags": [
+        "backpack",
+        "bag",
+        "bear",
+        "fun"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "back"
+      ],
+      "occupies": [],
+      "layer": 4,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Fur",
+          "default": "#a8744a",
+          "family": "cloth"
+        },
+        "face": {
+          "label": "Muzzle",
+          "default": "#ecd9b8",
+          "family": "cloth"
+        },
+        "dark": {
+          "label": "Eyes and straps",
+          "default": "#2b2420",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "floor",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "bag/fun-backpack-bear.glb",
+        "stand": "bag/fun-backpack-bear.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 188,
+          "min": [
+            0.22,
+            -0.48,
+            -0.04
+          ],
+          "max": [
+            0.5,
+            -0.05,
+            0.144
+          ]
+        },
+        "legs@stand": {
+          "tris": 236,
+          "min": [
+            -0.14,
+            0.47464,
+            -0.284
+          ],
+          "max": [
+            0.14,
+            0.86464,
+            0.122
+          ]
+        }
+      },
+      "materials": {
+        "ch:dark": "#2b2420",
+        "ch:face": "#ecd9b8",
+        "ch:main": "#a8744a"
+      },
+      "tris": {
+        "seated": 188,
+        "stand": 236
+      },
+      "source_hash": "24f2706faea1985d4597c38c7efceb56011f4b69b26d4336c75f89975cac1a0d",
+      "bytes": 13748
+    },
+    "fun-bangles": {
+      "id": "fun-bangles",
+      "name": "Stacked bangles",
+      "category": "wrist",
+      "tags": [
+        "bangles",
+        "bracelet",
+        "fun",
+        "jewellery"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "wrist-r"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "a": {
+          "label": "Bangle 1",
+          "default": "#e8508f",
+          "family": "cloth"
+        },
+        "b": {
+          "label": "Bangle 2",
+          "default": "#f2c230",
+          "family": "cloth"
+        },
+        "c": {
+          "label": "Bangle 3",
+          "default": "#35b6e8",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "wrist/fun-bangles.glb",
+        "stand": "wrist/fun-bangles.stand.glb"
+      },
+      "nodes": {
+        "arm-r@desk": {
+          "tris": 36,
+          "min": [
+            -0.0335,
+            -0.05236,
+            0.174
+          ],
+          "max": [
+            0.09675,
+            0.01314,
+            0.226
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 36,
+          "min": [
+            -0.041,
+            -0.280956,
+            -0.041
+          ],
+          "max": [
+            0.041,
+            -0.228956,
+            0.041
+          ]
+        }
+      },
+      "materials": {
+        "ch:a": "#e8508f",
+        "ch:b": "#f2c230",
+        "ch:c": "#35b6e8"
+      },
+      "tris": {
+        "seated": 36,
+        "stand": 36
+      },
+      "source_hash": "4b46de85d827244951c9214fb32f4694b9c9afa17c664f60bf315ec0a2ac59ea",
+      "bytes": 6972
+    },
+    "fun-beanie": {
+      "id": "fun-beanie",
+      "name": "Pom-pom beanie",
+      "category": "hat",
+      "tags": [
+        "beanie",
+        "fun",
+        "winter"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hat"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [
+        "hair-crown"
+      ],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Knit",
+          "default": "#d8423d",
+          "family": "cloth"
+        },
+        "cuff": {
+          "label": "Cuff",
+          "default": "#f3efe6",
+          "family": "cloth"
+        },
+        "pom": {
+          "label": "Pom-pom",
+          "default": "#f3efe6",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hat/fun-beanie.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 164,
+          "min": [
+            -0.2458,
+            0.326,
+            -0.2272
+          ],
+          "max": [
+            0.2458,
+            0.612,
+            0.2272
+          ]
+        }
+      },
+      "materials": {
+        "ch:cuff": "#f3efe6",
+        "ch:main": "#d8423d",
+        "ch:pom": "#f3efe6"
+      },
+      "tris": {
+        "seated": 164,
+        "stand": 164
+      },
+      "source_hash": "82c7fdab5c836b16fbde7ece502cfd251a4f04fa8c9161ccf87bd2bbd266ebba",
+      "bytes": 6212
+    },
+    "fun-beehive": {
+      "id": "fun-beehive",
+      "name": "Beehive",
+      "category": "hair",
+      "tags": [
+        "beehive",
+        "fun",
+        "tall",
+        "updo"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#5a3a28",
+          "family": "hair"
+        },
+        "ribbon": {
+          "label": "Ribbon",
+          "default": "#e8508f",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/fun-beehive.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 112,
+          "min": [
+            -0.2248,
+            0.0988,
+            -0.244628
+          ],
+          "max": [
+            0.2248,
+            0.37696,
+            0.124157
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 496,
+          "min": [
+            -0.2368,
+            0.165664,
+            -0.2182
+          ],
+          "max": [
+            0.2368,
+            0.648975,
+            0.2182
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#5a3a28",
+        "ch:main:d1": "#1a110c",
+        "ch:ribbon": "#e8508f"
+      },
+      "tris": {
+        "seated": 608,
+        "stand": 608
+      },
+      "source_hash": "758ee67a8839792a7a31d3b6abc50068ad849ddebbf4850e2f3c12e16c833c52",
+      "bytes": 21812
+    },
+    "fun-beret": {
+      "id": "fun-beret",
+      "name": "Beret",
+      "category": "hat",
+      "tags": [
+        "artist",
+        "beret",
+        "fun"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hat"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [
+        "hair-crown"
+      ],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Felt",
+          "default": "#8f2f3d",
+          "family": "cloth"
+        },
+        "stalk": {
+          "label": "Stalk",
+          "default": "#4a1a22",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hat/fun-beret.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 104,
+          "min": [
+            -0.2338,
+            0.41,
+            -0.2152
+          ],
+          "max": [
+            0.2338,
+            0.602503,
+            0.2152
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#8f2f3d",
+        "ch:stalk": "#4a1a22"
+      },
+      "tris": {
+        "seated": 104,
+        "stand": 104
+      },
+      "source_hash": "28e160dbf499fe43424369f5281ef9ecc428ac4155853b1933358a808fc33186",
+      "bytes": 4920
+    },
+    "fun-bow-tie": {
+      "id": "fun-bow-tie",
+      "name": "Big bow tie",
+      "category": "neck",
+      "tags": [
+        "bow-tie",
+        "formal",
+        "fun"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "neck-a"
+      ],
+      "occupies": [],
+      "layer": 3,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Wings",
+          "default": "#d62f4d",
+          "family": "cloth"
+        },
+        "knot": {
+          "label": "Knot",
+          "default": "#8f1d33",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "neck/fun-bow-tie.glb",
+        "stand": null
+      },
+      "nodes": {
+        "torso": {
+          "tris": 44,
+          "min": [
+            -0.1,
+            0.23336,
+            0.11
+          ],
+          "max": [
+            0.1,
+            0.34136,
+            0.127
+          ]
+        }
+      },
+      "materials": {
+        "ch:knot": "#8f1d33",
+        "ch:main": "#d62f4d"
+      },
+      "tris": {
+        "seated": 44,
+        "stand": 44
+      },
+      "source_hash": "8f1b1bdaa731d765e10febd788670587bf090630eefd7b87e869cf392bb41a21",
+      "bytes": 3144
+    },
+    "fun-bucket-hat": {
+      "id": "fun-bucket-hat",
+      "name": "Bucket hat",
+      "category": "hat",
+      "tags": [
+        "bucket",
+        "fun",
+        "sun"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hat"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [
+        "hair-crown"
+      ],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#7fb26a",
+          "family": "cloth"
+        },
+        "band": {
+          "label": "Band",
+          "default": "#f6f0dc",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hat/fun-bucket-hat.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 200,
+          "min": [
+            -0.3158,
+            0.366,
+            -0.2972
+          ],
+          "max": [
+            0.3158,
+            0.526,
+            0.2972
+          ]
+        }
+      },
+      "materials": {
+        "ch:band": "#f6f0dc",
+        "ch:main": "#7fb26a"
+      },
+      "tris": {
+        "seated": 200,
+        "stand": 200
+      },
+      "source_hash": "4f15aac06a20200d9a3192c5173dbb157d3926811fb914f69ca305140c437f65",
+      "bytes": 7392
+    },
+    "fun-bun-bows": {
+      "id": "fun-bun-bows",
+      "name": "Buns with bows",
+      "category": "hair",
+      "tags": [
+        "bows",
+        "bun",
+        "buns",
+        "fun",
+        "ribbon"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#3a2a23",
+          "family": "hair"
+        },
+        "ribbon": {
+          "label": "Ribbons",
+          "default": "#e8508f",
+          "family": "cloth"
+        },
+        "shade": {
+          "label": "Parting",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/fun-bun-bows.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 48,
+          "min": [
+            -0.257494,
+            0.104,
+            -0.2422
+          ],
+          "max": [
+            0.257494,
+            0.386172,
+            0.12695
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 456,
+          "min": [
+            -0.2974,
+            0.16864,
+            -0.229362
+          ],
+          "max": [
+            0.2974,
+            0.616019,
+            0.20447
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#3a2a23",
+        "ch:ribbon": "#e8508f",
+        "ch:shade:s1": "#d2a384"
+      },
+      "tris": {
+        "seated": 504,
+        "stand": 504
+      },
+      "source_hash": "ab5f02126b1e98a378d94923217cee7a64b423f147171dcfd32469bb642ea859",
+      "bytes": 20492
+    },
+    "fun-cape": {
+      "id": "fun-cape",
+      "name": "Hero cape",
+      "category": "outer",
+      "tags": [
+        "cape",
+        "cloak",
+        "costume",
+        "fun"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "outer"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#d43a3a",
+          "family": "cloth"
+        },
+        "lining": {
+          "label": "Hem stripe",
+          "default": "#f2c230",
+          "family": "cloth"
+        },
+        "clasp": {
+          "label": "Clasps",
+          "default": "#e8b930",
+          "family": "frame"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "outer/fun-cape.glb",
+        "stand": "outer/fun-cape.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 44,
+          "min": [
+            -0.25,
+            0.02,
+            -0.134
+          ],
+          "max": [
+            0.25,
+            0.36336,
+            0.112
+          ]
+        },
+        "legs@stand": {
+          "tris": 44,
+          "min": [
+            -0.28,
+            0.16,
+            -0.134
+          ],
+          "max": [
+            0.28,
+            0.808,
+            0.112
+          ]
+        },
+        "torso": {
+          "tris": 88,
+          "min": [
+            -0.177,
+            0.31536,
+            -0.112
+          ],
+          "max": [
+            0.177,
+            0.39136,
+            0.112
+          ]
+        }
+      },
+      "materials": {
+        "ch:clasp": "#e8b930",
+        "ch:lining": "#f2c230",
+        "ch:main": "#d43a3a"
+      },
+      "tris": {
+        "seated": 132,
+        "stand": 132
+      },
+      "source_hash": "257c8e6d8a9f143767ac5de0f757cbc09b0ea011b0eb2eba4a5a61214481deb3",
+      "bytes": 8776
+    },
+    "fun-cat-ears": {
+      "id": "fun-cat-ears",
+      "name": "Cat ears",
+      "category": "headband",
+      "tags": [
+        "cat",
+        "ears",
+        "fun",
+        "headband"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "headband"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Band and ears",
+          "default": "#f1ebe0",
+          "family": "cloth"
+        },
+        "inner": {
+          "label": "Ear tips",
+          "default": "#f27aa8",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "headband/fun-cat-ears.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 100,
+          "min": [
+            -0.2508,
+            0.346,
+            -0.060811
+          ],
+          "max": [
+            0.2508,
+            0.65,
+            0.060811
+          ]
+        }
+      },
+      "materials": {
+        "ch:inner": "#f27aa8",
+        "ch:main": "#f1ebe0"
+      },
+      "tris": {
+        "seated": 100,
+        "stand": 100
+      },
+      "source_hash": "5fad21d40f0ce0cd34888339034520e5a643dbab83bcd4fd588ad6e4edd00eaa",
+      "bytes": 4380
+    },
+    "fun-chain-chunky": {
+      "id": "fun-chain-chunky",
+      "name": "Chunky chain",
+      "category": "neck",
+      "tags": [
+        "chain",
+        "fun",
+        "jewellery",
+        "necklace"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "neck-b"
+      ],
+      "occupies": [],
+      "layer": 3,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "metal": {
+          "label": "Gold",
+          "default": "#e8b930",
+          "family": "frame"
+        },
+        "stone": {
+          "label": "Stone",
+          "default": "#2fb3d6",
+          "family": "frame"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "neck/fun-chain-chunky.glb",
+        "stand": null
+      },
+      "nodes": {
+        "torso": {
+          "tris": 80,
+          "min": [
+            -0.063353,
+            0.17936,
+            0.106
+          ],
+          "max": [
+            0.063353,
+            0.32855,
+            0.13
+          ]
+        }
+      },
+      "materials": {
+        "ch:metal": "#e8b930",
+        "ch:stone": "#2fb3d6"
+      },
+      "tris": {
+        "seated": 80,
+        "stand": 80
+      },
+      "source_hash": "7785510edfe5916bb4fad453baa4de08c05a5d5fec16ccd86a1a332d1e8ed3b7",
+      "bytes": 3772
+    },
+    "fun-clown-puff": {
+      "id": "fun-clown-puff",
+      "name": "Clown puffs",
+      "category": "hair",
+      "tags": [
+        "clown",
+        "fun",
+        "puffs"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#e0384a",
+          "family": "hair"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/fun-clown-puff.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 192,
+          "min": [
+            -0.421547,
+            0.1488,
+            -0.2082
+          ],
+          "max": [
+            0.421547,
+            0.5322,
+            0.156558
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 32,
+          "min": [
+            -0.03568,
+            0.454025,
+            -0.007541
+          ],
+          "max": [
+            0.03568,
+            0.571613,
+            0.083018
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#e0384a",
+        "ch:main:d1": "#a31928"
+      },
+      "tris": {
+        "seated": 224,
+        "stand": 224
+      },
+      "source_hash": "f07cc932bf4c3a58f8475c3426144af1a3bf3af6d7f5e05dc14002783a446b64",
+      "bytes": 9564
+    },
+    "fun-cowboy-hat": {
+      "id": "fun-cowboy-hat",
+      "name": "Cowboy hat",
+      "category": "hat",
+      "tags": [
+        "cowboy",
+        "fun",
+        "western",
+        "wide-brim"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hat"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [
+        "hair-crown"
+      ],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Felt",
+          "default": "#4a3d36",
+          "family": "cloth"
+        },
+        "band": {
+          "label": "Band",
+          "default": "#c8a24e",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hat/fun-cowboy-hat.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 244,
+          "min": [
+            -0.3308,
+            0.394,
+            -0.2922
+          ],
+          "max": [
+            0.3308,
+            0.604,
+            0.2922
+          ]
+        }
+      },
+      "materials": {
+        "ch:band": "#c8a24e",
+        "ch:main": "#4a3d36"
+      },
+      "tris": {
+        "seated": 244,
+        "stand": 244
+      },
+      "source_hash": "c16578f6e74f5761e1e6eae9dd5d8f8bf88ce5d0b084dbfcd9a8a0de600e2df7",
+      "bytes": 8316
+    },
+    "fun-crown": {
+      "id": "fun-crown",
+      "name": "Gold crown",
+      "category": "hat",
+      "tags": [
+        "crown",
+        "fun",
+        "royal"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hat"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "metal": {
+          "label": "Metal",
+          "default": "#e8b930",
+          "family": "frame"
+        },
+        "gem": {
+          "label": "Gems",
+          "default": "#d6284a",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hat/fun-crown.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 184,
+          "min": [
+            -0.156,
+            0.484,
+            -0.148042
+          ],
+          "max": [
+            0.156,
+            0.652,
+            0.148042
+          ]
+        }
+      },
+      "materials": {
+        "ch:gem": "#d6284a",
+        "ch:metal": "#e8b930"
+      },
+      "tris": {
+        "seated": 184,
+        "stand": 184
+      },
+      "source_hash": "2f65d6ff8e600549d64362ad7714da0c9fbbf313c59d4de73e60192b70c54504",
+      "bytes": 5848
+    },
+    "fun-flower-crown": {
+      "id": "fun-flower-crown",
+      "name": "Flower crown",
+      "category": "headband",
+      "tags": [
+        "crown",
+        "festival",
+        "flowers",
+        "fun"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "headband"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "leaf": {
+          "label": "Leaves",
+          "default": "#3f8a4a",
+          "family": "cloth"
+        },
+        "bloom": {
+          "label": "Flowers A",
+          "default": "#f27aa8",
+          "family": "cloth"
+        },
+        "bloom2": {
+          "label": "Flowers B",
+          "default": "#f6f0dc",
+          "family": "cloth"
+        },
+        "heart": {
+          "label": "Centres",
+          "default": "#f2c230",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "headband/fun-flower-crown.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 176,
+          "min": [
+            -0.2368,
+            0.334,
+            -0.2362
+          ],
+          "max": [
+            0.2368,
+            0.398,
+            0.2362
+          ]
+        }
+      },
+      "materials": {
+        "ch:bloom": "#f27aa8",
+        "ch:bloom2": "#f6f0dc",
+        "ch:heart": "#f2c230",
+        "ch:leaf": "#3f8a4a"
+      },
+      "tris": {
+        "seated": 176,
+        "stand": 176
+      },
+      "source_hash": "26138b7722401bc3f0a1cbfc1360712071db571f2185a8ae66bb08691c66ce89",
+      "bytes": 6384
+    },
+    "fun-hawaiian-shirt": {
+      "id": "fun-hawaiian-shirt",
+      "name": "Hawaiian shirt",
+      "category": "top",
+      "tags": [
+        "fun",
+        "hawaiian",
+        "shirt",
+        "short-sleeve"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "top"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#1d8f9a",
+          "family": "cloth"
+        },
+        "bloom": {
+          "label": "Flowers A",
+          "default": "#f2c230",
+          "family": "cloth"
+        },
+        "bloom2": {
+          "label": "Flowers B",
+          "default": "#e8508f",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "top/fun-hawaiian-shirt.glb",
+        "stand": "top/fun-hawaiian-shirt.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 220,
+          "min": [
+            -0.1255,
+            -0.05936,
+            -0.0445
+          ],
+          "max": [
+            0.0445,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 160,
+          "min": [
+            -0.0465,
+            -0.356956,
+            -0.0465
+          ],
+          "max": [
+            0.0465,
+            0.0,
+            0.0465
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 220,
+          "min": [
+            -0.0445,
+            -0.05936,
+            -0.0445
+          ],
+          "max": [
+            0.1255,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 160,
+          "min": [
+            -0.0465,
+            -0.356956,
+            -0.0465
+          ],
+          "max": [
+            0.0465,
+            0.0,
+            0.0465
+          ]
+        },
+        "torso": {
+          "tris": 216,
+          "min": [
+            -0.155,
+            0.0,
+            -0.101
+          ],
+          "max": [
+            0.155,
+            0.36736,
+            0.101
+          ]
+        }
+      },
+      "materials": {
+        "ch:bloom": "#f2c230",
+        "ch:bloom2": "#e8508f",
+        "ch:main": "#1d8f9a",
+        "ch:main:d1": "#0e474d",
+        "ch:main:l1": "#27bfce",
+        "ch:skin": "#e8b592"
+      },
+      "tris": {
+        "seated": 656,
+        "stand": 536
+      },
+      "source_hash": "6ae0a696b72e30038beea90bec1fcebd85f32aabfbf6b8403bcc2d861ecfc126",
+      "bytes": 29920
+    },
+    "fun-headphones": {
+      "id": "fun-headphones",
+      "name": "Headphones",
+      "category": "headband",
+      "tags": [
+        "fun",
+        "headphones",
+        "music"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "headband"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Band",
+          "default": "#2c2c33",
+          "family": "cloth"
+        },
+        "pad": {
+          "label": "Cups",
+          "default": "#f0521f",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "headband/fun-headphones.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 164,
+          "min": [
+            -0.2748,
+            0.13624,
+            -0.024
+          ],
+          "max": [
+            0.2748,
+            0.539,
+            0.136
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#2c2c33",
+        "ch:pad": "#f0521f"
+      },
+      "tris": {
+        "seated": 164,
+        "stand": 164
+      },
+      "source_hash": "017086865e1b0648ff527dd126d76890bbf41ae1fd521c875e750a6bf9ff7a18",
+      "bytes": 5120
+    },
+    "fun-heart-shades": {
+      "id": "fun-heart-shades",
+      "name": "Heart shades",
+      "category": "eyewear",
+      "tags": [
+        "fun",
+        "glasses",
+        "heart",
+        "sunglasses"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "eyewear"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "lens": {
+          "label": "Lens",
+          "default": "#ff4d94",
+          "family": "cloth"
+        },
+        "frame": {
+          "label": "Rim",
+          "default": "#f6f2ea",
+          "family": "frame"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "eyewear/fun-heart-shades.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 212,
+          "min": [
+            -0.217624,
+            0.189012,
+            0.044052
+          ],
+          "max": [
+            0.217624,
+            0.285626,
+            0.2094
+          ]
+        }
+      },
+      "materials": {
+        "ch:frame": "#f6f2ea",
+        "ch:lens": "#ff4d94"
+      },
+      "tris": {
+        "seated": 212,
+        "stand": 212
+      },
+      "source_hash": "aaf784cc4076f0354e6ecb7108ed99b1c31a854144e0d3a9c86961c421d19873",
+      "bytes": 6996
+    },
+    "fun-hoops-big": {
+      "id": "fun-hoops-big",
+      "name": "Big hoops",
+      "category": "earring",
+      "tags": [
+        "earring",
+        "fun",
+        "hoop",
+        "jewellery"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "ear-l"
+      ],
+      "occupies": [
+        "ear-r"
+      ],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "metal": {
+          "label": "Metal",
+          "default": "#e8b930",
+          "family": "frame"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "earring/fun-hoops-big.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 120,
+          "min": [
+            -0.240326,
+            0.086239,
+            -0.009996
+          ],
+          "max": [
+            0.240326,
+            0.222241,
+            0.133004
+          ]
+        }
+      },
+      "materials": {
+        "ch:metal": "#e8b930"
+      },
+      "tris": {
+        "seated": 120,
+        "stand": 120
+      },
+      "source_hash": "b3934e114ead5e1a027729b5e86f3498ed0b2415cd78a77f1cd2f1f3fca7a579",
+      "bytes": 4968
+    },
+    "fun-kimono-robe": {
+      "id": "fun-kimono-robe",
+      "name": "Kimono robe",
+      "category": "outer",
+      "tags": [
+        "fun",
+        "kimono",
+        "robe",
+        "wrap"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "outer"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Robe",
+          "default": "#2a4d8f",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Lapels and cuffs",
+          "default": "#f3efe6",
+          "family": "cloth"
+        },
+        "sash": {
+          "label": "Sash",
+          "default": "#d43a5a",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "outer/fun-kimono-robe.glb",
+        "stand": "outer/fun-kimono-robe.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 84,
+          "min": [
+            -0.0745,
+            -0.09136,
+            -0.0625
+          ],
+          "max": [
+            0.0745,
+            0.04764,
+            0.264
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 56,
+          "min": [
+            -0.0745,
+            -0.313956,
+            -0.0745
+          ],
+          "max": [
+            0.0745,
+            0.008,
+            0.0745
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 84,
+          "min": [
+            -0.0745,
+            -0.09136,
+            -0.0625
+          ],
+          "max": [
+            0.0745,
+            0.04764,
+            0.264
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 56,
+          "min": [
+            -0.0745,
+            -0.313956,
+            -0.0745
+          ],
+          "max": [
+            0.0745,
+            0.008,
+            0.0745
+          ]
+        },
+        "torso": {
+          "tris": 208,
+          "min": [
+            -0.176,
+            -0.08,
+            -0.112
+          ],
+          "max": [
+            0.176,
+            0.37536,
+            0.116
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#2a4d8f",
+        "ch:sash": "#d43a5a",
+        "ch:trim": "#f3efe6"
+      },
+      "tris": {
+        "seated": 376,
+        "stand": 320
+      },
+      "source_hash": "87a2df20ac3f46cf4e373a3a8795516fcc7636792a9a2ac5409a2d4c24fbedeb",
+      "bytes": 17600
+    },
+    "fun-liberty-spikes": {
+      "id": "fun-liberty-spikes",
+      "name": "Liberty spikes",
+      "category": "hair",
+      "tags": [
+        "fun",
+        "punk",
+        "shaved",
+        "spikes"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#2c211b",
+          "family": "hair"
+        },
+        "tip": {
+          "label": "Tips",
+          "default": "#e8508f",
+          "family": "hair"
+        },
+        "shade": {
+          "label": "Shaved sides",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/fun-liberty-spikes.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 72,
+          "min": [
+            -0.2138,
+            0.13888,
+            -0.1952
+          ],
+          "max": [
+            0.2138,
+            0.34968,
+            0.118601
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 474,
+          "min": [
+            -0.24759,
+            0.17856,
+            -0.1967
+          ],
+          "max": [
+            0.247698,
+            0.652,
+            0.194792
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#2c211b",
+        "ch:shade:v2": "#735948",
+        "ch:tip": "#e8508f"
+      },
+      "tris": {
+        "seated": 546,
+        "stand": 546
+      },
+      "source_hash": "a5821154d5cfb824dcb31525f1cdca433cffce83c40645fde506f76de0bfa101",
+      "bytes": 19448
+    },
+    "fun-messenger": {
+      "id": "fun-messenger",
+      "name": "Messenger bag",
+      "category": "bag",
+      "tags": [
+        "bag",
+        "crossbody",
+        "fun",
+        "messenger"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "back"
+      ],
+      "occupies": [],
+      "layer": 4,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Bag",
+          "default": "#3f8f6b",
+          "family": "cloth"
+        },
+        "flap": {
+          "label": "Flap",
+          "default": "#f0c040",
+          "family": "cloth"
+        },
+        "buckle": {
+          "label": "Buckle",
+          "default": "#d9d9d2",
+          "family": "frame"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "floor",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "bag/fun-messenger.glb",
+        "stand": "bag/fun-messenger.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 84,
+          "min": [
+            0.207,
+            -0.48,
+            0.002
+          ],
+          "max": [
+            0.513,
+            -0.237,
+            0.127
+          ]
+        },
+        "legs@stand": {
+          "tris": 120,
+          "min": [
+            -0.096,
+            0.34464,
+            -0.121
+          ],
+          "max": [
+            0.301,
+            0.810632,
+            0.146
+          ]
+        }
+      },
+      "materials": {
+        "ch:buckle": "#d9d9d2",
+        "ch:flap": "#f0c040",
+        "ch:main": "#3f8f6b"
+      },
+      "tris": {
+        "seated": 84,
+        "stand": 120
+      },
+      "source_hash": "d6c6de63818b4fc05f85c8ffd448b69e8b885efe5a4cb1bdac182f9d7562fb03",
+      "bytes": 9548
+    },
+    "fun-party-hat": {
+      "id": "fun-party-hat",
+      "name": "Party hat",
+      "category": "hat",
+      "tags": [
+        "cone",
+        "fun",
+        "party",
+        "tall-hat"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hat"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cone",
+          "default": "#e8508f",
+          "family": "cloth"
+        },
+        "stripe": {
+          "label": "Stripe",
+          "default": "#f6d44a",
+          "family": "cloth"
+        },
+        "pom": {
+          "label": "Pom-pom",
+          "default": "#3fb6e8",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hat/fun-party-hat.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 156,
+          "min": [
+            -0.053182,
+            0.471403,
+            -0.102931
+          ],
+          "max": [
+            0.123182,
+            0.65199,
+            0.092931
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#e8508f",
+        "ch:pom": "#3fb6e8",
+        "ch:stripe": "#f6d44a"
+      },
+      "tris": {
+        "seated": 156,
+        "stand": 156
+      },
+      "source_hash": "2a05e1150f8d1324bdb7cc6cd3dae6ad9445cbf379b4e6ee123b7c472da27dd1",
+      "bytes": 7228
+    },
+    "fun-poncho": {
+      "id": "fun-poncho",
+      "name": "Striped poncho",
+      "category": "outer",
+      "tags": [
+        "blanket",
+        "cosy",
+        "fun",
+        "poncho"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "outer"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Poncho",
+          "default": "#c8573a",
+          "family": "cloth"
+        },
+        "stripe": {
+          "label": "Stripe",
+          "default": "#f2ebd8",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "outer/fun-poncho.glb",
+        "stand": "outer/fun-poncho.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 100,
+          "min": [
+            -0.27,
+            0.03,
+            -0.1255
+          ],
+          "max": [
+            0.27,
+            0.36136,
+            0.1255
+          ]
+        },
+        "legs@stand": {
+          "tris": 100,
+          "min": [
+            -0.27,
+            0.35464,
+            -0.1255
+          ],
+          "max": [
+            0.27,
+            0.806,
+            0.1255
+          ]
+        },
+        "torso": {
+          "tris": 32,
+          "min": [
+            -0.177,
+            0.33736,
+            -0.112
+          ],
+          "max": [
+            0.177,
+            0.38336,
+            0.112
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#c8573a",
+        "ch:stripe": "#f2ebd8"
+      },
+      "tris": {
+        "seated": 132,
+        "stand": 132
+      },
+      "source_hash": "8b1e8a1e59153f2ad68c254845595d8679b15485ad5a68c810b5a2cd3fae47dd",
+      "bytes": 9232
+    },
+    "fun-rainbow-split": {
+      "id": "fun-rainbow-split",
+      "name": "Split-dye bob",
+      "category": "hair",
+      "tags": [
+        "bob",
+        "fun",
+        "medium",
+        "two-tone"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Left half",
+          "default": "#e8508f",
+          "family": "hair"
+        },
+        "second": {
+          "label": "Right half",
+          "default": "#35b6e8",
+          "family": "hair"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/fun-rainbow-split.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 192,
+          "min": [
+            -0.272996,
+            -0.01016,
+            -0.237395
+          ],
+          "max": [
+            0.272996,
+            0.336453,
+            0.128978
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 300,
+          "min": [
+            -0.248201,
+            0.27776,
+            -0.2402
+          ],
+          "max": [
+            0.248201,
+            0.558,
+            0.2402
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#e8508f",
+        "ch:second": "#35b6e8"
+      },
+      "tris": {
+        "seated": 492,
+        "stand": 492
+      },
+      "source_hash": "a5427115b26dd8e4baba00cf6e841d4272cf1a179d3e97e95ed901ee06c3a82b",
+      "bytes": 20048
+    },
+    "fun-ruff-collar": {
+      "id": "fun-ruff-collar",
+      "name": "Ruff collar",
+      "category": "neck",
+      "tags": [
+        "collar",
+        "fun",
+        "historical",
+        "ruff"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "neck-a"
+      ],
+      "occupies": [],
+      "layer": 3,
+      "hides": [
+        "beard-chin"
+      ],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#f3efe6",
+          "family": "cloth"
+        },
+        "edge": {
+          "label": "Lower frill",
+          "default": "#e8608f",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "neck/fun-ruff-collar.glb",
+        "stand": null
+      },
+      "nodes": {
+        "torso": {
+          "tris": 112,
+          "min": [
+            -0.275,
+            0.29336,
+            -0.205
+          ],
+          "max": [
+            0.275,
+            0.36736,
+            0.205
+          ]
+        }
+      },
+      "materials": {
+        "ch:edge": "#e8608f",
+        "ch:main": "#f3efe6"
+      },
+      "tris": {
+        "seated": 112,
+        "stand": 112
+      },
+      "source_hash": "208c260daa54e66224ee011b71a08fd773b1da6623443e8ccc114614ca1469b9",
+      "bytes": 5572
+    },
+    "fun-sequin-jacket": {
+      "id": "fun-sequin-jacket",
+      "name": "Sequin jacket",
+      "category": "outer",
+      "tags": [
+        "fun",
+        "jacket",
+        "party",
+        "sequin"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "outer"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Base",
+          "default": "#5a2a8a",
+          "family": "cloth"
+        },
+        "spark": {
+          "label": "Sequins",
+          "default": "#f5c64a",
+          "family": "cloth"
+        },
+        "trim": {
+          "label": "Hem and cuffs",
+          "default": "#1d1d24",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "outer/fun-sequin-jacket.glb",
+        "stand": "outer/fun-sequin-jacket.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 96,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 96,
+          "min": [
+            -0.0545,
+            -0.07636,
+            -0.0525
+          ],
+          "max": [
+            0.0545,
+            0.03264,
+            0.266
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 84,
+          "min": [
+            -0.0545,
+            -0.291956,
+            -0.0545
+          ],
+          "max": [
+            0.0545,
+            0.008,
+            0.0545
+          ]
+        },
+        "torso": {
+          "tris": 284,
+          "min": [
+            -0.174,
+            -0.02,
+            -0.112
+          ],
+          "max": [
+            0.174,
+            0.38136,
+            0.112
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#5a2a8a",
+        "ch:spark": "#f5c64a",
+        "ch:trim": "#1d1d24"
+      },
+      "tris": {
+        "seated": 476,
+        "stand": 452
+      },
+      "source_hash": "3ea9a5c5290b2798f661082e5f6c4d2699933455659d1ac3cc2a51799818cd29",
+      "bytes": 21152
+    },
+    "fun-shades-big": {
+      "id": "fun-shades-big",
+      "name": "Big sunglasses",
+      "category": "eyewear",
+      "tags": [
+        "fun",
+        "glasses",
+        "sunglasses"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "eyewear"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "frame": {
+          "label": "Frame",
+          "default": "#e8508f",
+          "family": "frame"
+        },
+        "lens": {
+          "label": "Lens",
+          "default": "#1b1b24",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "eyewear/fun-shades-big.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 244,
+          "min": [
+            -0.218123,
+            0.180021,
+            0.044002
+          ],
+          "max": [
+            0.218123,
+            0.290004,
+            0.2104
+          ]
+        }
+      },
+      "materials": {
+        "ch:frame": "#e8508f",
+        "ch:lens": "#1b1b24"
+      },
+      "tris": {
+        "seated": 244,
+        "stand": 244
+      },
+      "source_hash": "0529f4d0d0a2c5f8d9059fbcc28a5f9433533bdfb80ae5abecbe44fa02a95503",
+      "bytes": 7200
+    },
+    "fun-side-shave": {
+      "id": "fun-side-shave",
+      "name": "Side shave",
+      "category": "hair",
+      "tags": [
+        "asymmetric",
+        "fun",
+        "long-top",
+        "shaved"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#3a2a23",
+          "family": "hair"
+        },
+        "shade": {
+          "label": "Shaved side",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/fun-side-shave.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 80,
+          "min": [
+            -0.272741,
+            -0.01016,
+            -0.233179
+          ],
+          "max": [
+            0.0,
+            0.34968,
+            0.128978
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 308,
+          "min": [
+            -0.264799,
+            0.17856,
+            -0.2382
+          ],
+          "max": [
+            0.2153,
+            0.578581,
+            0.23607
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#3a2a23",
+        "ch:shade:v2": "#7c5f4d"
+      },
+      "tris": {
+        "seated": 388,
+        "stand": 388
+      },
+      "source_hash": "44081cfb6975d7573860c67c237f4806768e024ab57e9d05615bf453d5c8418e",
+      "bytes": 16108
+    },
+    "fun-space-suit": {
+      "id": "fun-space-suit",
+      "name": "Space suit",
+      "category": "top",
+      "tags": [
+        "costume",
+        "fun",
+        "long-sleeve",
+        "space",
+        "suit"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "top"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Suit",
+          "default": "#eceae4",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Stripes and collar",
+          "default": "#f0652a",
+          "family": "cloth"
+        },
+        "panel": {
+          "label": "Panel",
+          "default": "#2a2e3a",
+          "family": "cloth"
+        },
+        "light": {
+          "label": "Lights",
+          "default": "#3fd16a",
+          "family": "cloth"
+        },
+        "glove": {
+          "label": "Gloves",
+          "default": "#f0652a",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "top/fun-space-suit.glb",
+        "stand": "top/fun-space-suit.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 176,
+          "min": [
+            -0.1255,
+            -0.05936,
+            -0.0375
+          ],
+          "max": [
+            0.0375,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 88,
+          "min": [
+            -0.0375,
+            -0.356956,
+            -0.0375
+          ],
+          "max": [
+            0.0375,
+            0.0,
+            0.0375
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 176,
+          "min": [
+            -0.0375,
+            -0.05936,
+            -0.0375
+          ],
+          "max": [
+            0.1255,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 88,
+          "min": [
+            -0.0375,
+            -0.356956,
+            -0.0375
+          ],
+          "max": [
+            0.0375,
+            0.0,
+            0.0375
+          ]
+        },
+        "torso": {
+          "tris": 204,
+          "min": [
+            -0.165,
+            0.0,
+            -0.1
+          ],
+          "max": [
+            0.165,
+            0.39536,
+            0.1
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#f0652a",
+        "ch:glove": "#f0652a",
+        "ch:light": "#3fd16a",
+        "ch:main": "#eceae4",
+        "ch:panel": "#2a2e3a"
+      },
+      "tris": {
+        "seated": 556,
+        "stand": 380
+      },
+      "source_hash": "b9113e469108b5f8c058361d63d2ee8c9b7a33a28796c4a04177b8789d2fa668",
+      "bytes": 23340
+    },
+    "fun-spiky-anime": {
+      "id": "fun-spiky-anime",
+      "name": "Anime spikes",
+      "category": "hair",
+      "tags": [
+        "anime",
+        "fun",
+        "spiky"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#2f6fe0",
+          "family": "hair"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/fun-spiky-anime.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 112,
+          "min": [
+            -0.2208,
+            0.124,
+            -0.2022
+          ],
+          "max": [
+            0.2208,
+            0.377508,
+            0.169654
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 520,
+          "min": [
+            -0.268294,
+            0.166656,
+            -0.244104
+          ],
+          "max": [
+            0.268294,
+            0.647386,
+            0.235554
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#2f6fe0"
+      },
+      "tris": {
+        "seated": 632,
+        "stand": 632
+      },
+      "source_hash": "6cdf3e8ba543ab02365c1347a41cc936534834459250837bb2f18839e98605c1",
+      "bytes": 20116
+    },
+    "fun-top-hat": {
+      "id": "fun-top-hat",
+      "name": "Top hat",
+      "category": "hat",
+      "tags": [
+        "formal",
+        "fun",
+        "tall-hat",
+        "top-hat"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hat"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [
+        "hair-crown"
+      ],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Felt",
+          "default": "#1e1e24",
+          "family": "cloth"
+        },
+        "band": {
+          "label": "Band",
+          "default": "#d4a62a",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hat/fun-top-hat.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 232,
+          "min": [
+            -0.198,
+            0.481,
+            -0.184
+          ],
+          "max": [
+            0.198,
+            0.632,
+            0.184
+          ]
+        }
+      },
+      "materials": {
+        "ch:band": "#d4a62a",
+        "ch:main": "#1e1e24"
+      },
+      "tris": {
+        "seated": 232,
+        "stand": 232
+      },
+      "source_hash": "ab010527ad62feb2980c9eca68ba1adfd2af338d363daf4def87d70097bec1ca",
+      "bytes": 7468
+    },
+    "fun-topknot-sticks": {
+      "id": "fun-topknot-sticks",
+      "name": "Top knot with chopsticks",
+      "category": "hair",
+      "tags": [
+        "bun",
+        "fun",
+        "sticks",
+        "top-knot",
+        "updo"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#2c211b",
+          "family": "hair"
+        },
+        "stick": {
+          "label": "Sticks",
+          "default": "#c62f2f",
+          "family": "cloth"
+        },
+        "tip": {
+          "label": "Tips",
+          "default": "#e8b930",
+          "family": "frame"
+        },
+        "tie": {
+          "label": "Tie",
+          "default": "#f3efe6",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/fun-topknot-sticks.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 72,
+          "min": [
+            -0.252428,
+            0.170779,
+            -0.228701
+          ],
+          "max": [
+            0.252428,
+            0.363182,
+            0.119423
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 476,
+          "min": [
+            -0.23743,
+            0.23312,
+            -0.2282
+          ],
+          "max": [
+            0.23743,
+            0.651789,
+            0.21226
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#2c211b",
+        "ch:stick": "#c62f2f",
+        "ch:tie": "#f3efe6",
+        "ch:tip": "#e8b930"
+      },
+      "tris": {
+        "seated": 548,
+        "stand": 548
+      },
+      "source_hash": "1c0619d700b8e002eef519b6c0c05f10decc0fced8af07988bd1903db1f06f8d",
+      "bytes": 21808
+    },
+    "fun-visor-shades": {
+      "id": "fun-visor-shades",
+      "name": "Visor shades",
+      "category": "eyewear",
+      "tags": [
+        "fun",
+        "glasses",
+        "sunglasses",
+        "visor"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "eyewear"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "lens": {
+          "label": "Visor",
+          "default": "#35d0e8",
+          "family": "cloth"
+        },
+        "frame": {
+          "label": "Ends",
+          "default": "#25252c",
+          "family": "frame"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "eyewear/fun-visor-shades.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 148,
+          "min": [
+            -0.2478,
+            0.210012,
+            0.0344
+          ],
+          "max": [
+            0.2478,
+            0.268012,
+            0.207696
+          ]
+        }
+      },
+      "materials": {
+        "ch:frame": "#25252c",
+        "ch:lens": "#35d0e8"
+      },
+      "tris": {
+        "seated": 148,
+        "stand": 148
+      },
+      "source_hash": "c647b0c97a40a6a03887b5dc6629c315c6fc9e3fbb73187ed62c259ed776c93f",
+      "bytes": 4968
+    },
     "glasses-round": {
       "id": "glasses-round",
       "name": "Round glasses",
