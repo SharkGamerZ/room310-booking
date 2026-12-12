@@ -65,9 +65,9 @@ TRI_BUDGET = {
     'shoes': 200, 'wrist': 120, 'bag': 250, 'belt': 120, 'pin': 120, 'head': 700, 'tattoo': 60,
 }
 LEGACY_TRI_CEILING = 1700
-MEDIAN_PART_BYTES = 12 * 1024  # raised from 8 KB on 2026-12-10: hair and beard shells with silhouettes run 8-9 KB
+MEDIAN_PART_BYTES = 16 * 1024  # raised from 12 KB on 2026-12-12 (owner OK): the hair-B and hair-C styles run 12-26 KB
 HAIR_PART_BYTES = 25 * 1024
-LIBRARY_BYTES = 2_500_000
+LIBRARY_BYTES = 3_200_000  # raised from 2.5 MB on 2026-12-12 (owner OK): hair B and C plus bottoms and shoes
 PACK_BYTES = 600 * 1024
 
 # categories that carry geometry; `head` is the base body (jaw shapes), `tattoo` is painter data

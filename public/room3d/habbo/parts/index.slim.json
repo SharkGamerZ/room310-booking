@@ -422,6 +422,41 @@
         "jewellery"
       ]
     },
+    "braids": {
+      "id": "braids",
+      "name": "Braids",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6b4428",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "tie": {
+          "default": "#3f7fb8",
+          "family": "cloth",
+          "label": "Ties"
+        },
+        "shade": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Parting"
+        }
+      },
+      "tris": {
+        "seated": 616,
+        "stand": 616
+      },
+      "tags": [
+        "braids",
+        "long",
+        "parted",
+        "plaits"
+      ]
+    },
     "brow-bar": {
       "id": "brow-bar",
       "name": "Eyebrow bar",
@@ -959,6 +994,36 @@
         "mop"
       ]
     },
+    "curtains": {
+      "id": "curtains",
+      "name": "Curtains",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#5a3b26",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "shade": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Parting"
+        }
+      },
+      "tris": {
+        "seated": 548,
+        "stand": 548
+      },
+      "tags": [
+        "curtains",
+        "fringe",
+        "medium",
+        "parted"
+      ]
+    },
     "dark-full": {
       "id": "dark-full",
       "name": "Dark full beard",
@@ -1014,6 +1079,30 @@
         ]
       }
     },
+    "dreadlocks": {
+      "id": "dreadlocks",
+      "name": "Dreadlocks",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2f231d",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 640,
+        "stand": 640
+      },
+      "tags": [
+        "dreadlocks",
+        "locs",
+        "long"
+      ]
+    },
     "forearm-bands": {
       "id": "forearm-bands",
       "name": "Forearm bands",
@@ -1058,6 +1147,31 @@
           "right"
         ]
       }
+    },
+    "fringe-bob": {
+      "id": "fringe-bob",
+      "name": "Fringe bob",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#5c3a26",
+          "family": "hair",
+          "label": "Hair"
+        }
+      },
+      "tris": {
+        "seated": 536,
+        "stand": 536
+      },
+      "tags": [
+        "blunt",
+        "bob",
+        "fringe",
+        "medium"
+      ]
     },
     "fu-manchu": {
       "id": "fu-manchu",
@@ -1234,6 +1348,35 @@
           "long"
         ]
       }
+    },
+    "high-ponytail": {
+      "id": "high-ponytail",
+      "name": "High ponytail",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#8a5a2e",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "tie": {
+          "default": "#d9567a",
+          "family": "cloth",
+          "label": "Tie"
+        }
+      },
+      "tris": {
+        "seated": 498,
+        "stand": 498
+      },
+      "tags": [
+        "high",
+        "long",
+        "ponytail"
+      ]
     },
     "hoodie-pullover": {
       "id": "hoodie-pullover",
@@ -3630,6 +3773,35 @@
         "tie"
       ]
     },
+    "top-knot": {
+      "id": "top-knot",
+      "name": "Top knot",
+      "category": "hair",
+      "slots": [
+        "hair"
+      ],
+      "channels": {
+        "main": {
+          "default": "#4a3225",
+          "family": "hair",
+          "label": "Hair"
+        },
+        "tie": {
+          "default": "#2b2523",
+          "family": "cloth",
+          "label": "Tie"
+        }
+      },
+      "tris": {
+        "seated": 520,
+        "stand": 520
+      },
+      "tags": [
+        "bun",
+        "top-knot",
+        "updo"
+      ]
+    },
     "tortoise-round": {
       "id": "tortoise-round",
       "name": "Tortoise round glasses",
@@ -3787,15 +3959,21 @@
           "default": "#e0b24a",
           "family": "cloth",
           "label": "Ties"
+        },
+        "shade": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Parting"
         }
       },
       "tris": {
-        "seated": 684,
-        "stand": 684
+        "seated": 612,
+        "stand": 612
       },
       "tags": [
         "bun",
         "buns",
+        "space-buns",
         "updo"
       ]
     },

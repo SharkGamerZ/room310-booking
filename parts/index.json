@@ -1217,6 +1217,96 @@
       "source_hash": "eb04ae28a071fff41c6dcc5b296f47f99004c286a40f53a356929b6bb37bf90b",
       "bytes": 7244
     },
+    "braids": {
+      "id": "braids",
+      "name": "Braids",
+      "category": "hair",
+      "tags": [
+        "braids",
+        "long",
+        "parted",
+        "plaits"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#6b4428",
+          "family": "hair"
+        },
+        "tie": {
+          "label": "Ties",
+          "default": "#3f7fb8",
+          "family": "cloth"
+        },
+        "shade": {
+          "label": "Parting",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/braids.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 364,
+          "min": [
+            -0.305619,
+            -0.062038,
+            -0.228701
+          ],
+          "max": [
+            0.311667,
+            0.356293,
+            0.120518
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 252,
+          "min": [
+            -0.243371,
+            0.25792,
+            -0.220028
+          ],
+          "max": [
+            0.243371,
+            0.522269,
+            0.213004
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#6b4428",
+        "ch:main:d1": "#281a0f",
+        "ch:shade:v1": "#b68868",
+        "ch:tie": "#3f7fb8"
+      },
+      "tris": {
+        "seated": 616,
+        "stand": 616
+      },
+      "source_hash": "faed7e0f3c8b9235f6df0e7cb21bc3214ac38a2468e8d7effc8d769c46909c7c",
+      "bytes": 24976
+    },
     "brow-bar": {
       "id": "brow-bar",
       "name": "Eyebrow bar",
@@ -2801,6 +2891,89 @@
       "source_hash": "07964359a36816928a761af03db8d6fb8fd6e2c539a740aa1e9ef3a615ac2fed",
       "bytes": 35188
     },
+    "curtains": {
+      "id": "curtains",
+      "name": "Curtains",
+      "category": "hair",
+      "tags": [
+        "curtains",
+        "fringe",
+        "medium",
+        "parted"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#5a3b26",
+          "family": "hair"
+        },
+        "shade": {
+          "label": "Parting",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/curtains.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 120,
+          "min": [
+            -0.263538,
+            0.1228,
+            -0.2462
+          ],
+          "max": [
+            0.263538,
+            0.351333,
+            0.124896
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 428,
+          "min": [
+            -0.255483,
+            0.226251,
+            -0.223869
+          ],
+          "max": [
+            0.255483,
+            0.534671,
+            0.240427
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#5a3b26",
+        "ch:shade:v1": "#af8467"
+      },
+      "tris": {
+        "seated": 548,
+        "stand": 548
+      },
+      "source_hash": "a1a2e434aa16f604af12ae211e5a5731df8699f1948186b082d523bbbf32e7ce",
+      "bytes": 22000
+    },
     "dark-full": {
       "id": "dark-full",
       "name": "Dark full beard",
@@ -2945,6 +3118,83 @@
       },
       "source_hash": "b557c2d3381e820a518748dc23898f9088602a19bb6be79688c8cf31126167a4",
       "bytes": 15044
+    },
+    "dreadlocks": {
+      "id": "dreadlocks",
+      "name": "Dreadlocks",
+      "category": "hair",
+      "tags": [
+        "dreadlocks",
+        "locs",
+        "long"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#2f231d",
+          "family": "hair"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/dreadlocks.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 496,
+          "min": [
+            -0.289374,
+            -0.021328,
+            -0.270838
+          ],
+          "max": [
+            0.289364,
+            0.386302,
+            0.177306
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 144,
+          "min": [
+            -0.251284,
+            0.28272,
+            -0.240981
+          ],
+          "max": [
+            0.251284,
+            0.52824,
+            0.228102
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#2f231d",
+        "ch:main:d1": "#000000"
+      },
+      "tris": {
+        "seated": 640,
+        "stand": 640
+      },
+      "source_hash": "3d42f29131fd03242a2bbdf1a97f1e03f01e2b619eb15c124770886aa0506422",
+      "bytes": 25536
     },
     "forearm-bands": {
       "id": "forearm-bands",
@@ -3171,6 +3421,97 @@
       },
       "source_hash": "aa24b14e8549a801b13fb325a63ec5d48ade16c10ed3c9b5b57367e8784ed2bd",
       "bytes": 17924
+    },
+    "fringe-bob": {
+      "id": "fringe-bob",
+      "name": "Fringe bob",
+      "category": "hair",
+      "tags": [
+        "blunt",
+        "bob",
+        "fringe",
+        "medium"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#5c3a26",
+          "family": "hair"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/fringe-bob.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 220,
+          "min": [
+            -0.277668,
+            0.047662,
+            -0.269308
+          ],
+          "max": [
+            0.277668,
+            0.3596,
+            0.152137
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 260,
+          "min": [
+            -0.24473,
+            0.28272,
+            -0.237988
+          ],
+          "max": [
+            0.24473,
+            0.5456,
+            0.226018
+          ]
+        },
+        "tag:hair-fringe": {
+          "tris": 56,
+          "min": [
+            -0.228475,
+            0.296069,
+            0.121483
+          ],
+          "max": [
+            0.228475,
+            0.4068,
+            0.239764
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#5c3a26",
+        "ch:main:d1": "#1b110b"
+      },
+      "tris": {
+        "seated": 536,
+        "stand": 536
+      },
+      "source_hash": "385b9d12092aba0ccc0a25cfa0501799ed628952c2973e6ed1b3a26fba79151f",
+      "bytes": 21828
     },
     "fu-manchu": {
       "id": "fu-manchu",
@@ -3662,6 +4003,89 @@
       },
       "source_hash": "7425f173d63a47487ce5195f7d6eea4d517210b3f02f9a5fa8eaeca74d3c9992",
       "bytes": 11672
+    },
+    "high-ponytail": {
+      "id": "high-ponytail",
+      "name": "High ponytail",
+      "category": "hair",
+      "tags": [
+        "high",
+        "long",
+        "ponytail"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#8a5a2e",
+          "family": "hair"
+        },
+        "tie": {
+          "label": "Tie",
+          "default": "#d9567a",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/high-ponytail.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 238,
+          "min": [
+            -0.252428,
+            0.044372,
+            -0.401365
+          ],
+          "max": [
+            0.252428,
+            0.532485,
+            0.119423
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 260,
+          "min": [
+            -0.23743,
+            0.23808,
+            -0.2282
+          ],
+          "max": [
+            0.23743,
+            0.5208,
+            0.214508
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#8a5a2e",
+        "ch:main:d1": "#452d17",
+        "ch:tie": "#d9567a"
+      },
+      "tris": {
+        "seated": 498,
+        "stand": 498
+      },
+      "source_hash": "e3f843739178e56cd6b00329817f6aded0dfced9cb0f3efd29bb80b1616443fb",
+      "bytes": 20272
     },
     "hoodie-pullover": {
       "id": "hoodie-pullover",
@@ -11383,6 +11807,89 @@
       "source_hash": "5dc89afb5612f88ae843ab105f84051130c8305e8bcd8ed1083cb0eb804633fd",
       "bytes": 2876
     },
+    "top-knot": {
+      "id": "top-knot",
+      "name": "Top knot",
+      "category": "hair",
+      "tags": [
+        "bun",
+        "top-knot",
+        "updo"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "hair"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Hair",
+          "default": "#4a3225",
+          "family": "hair"
+        },
+        "tie": {
+          "label": "Tie",
+          "default": "#2b2523",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "hair/top-knot.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 72,
+          "min": [
+            -0.252428,
+            0.170779,
+            -0.228701
+          ],
+          "max": [
+            0.252428,
+            0.363182,
+            0.119423
+          ]
+        },
+        "tag:hair-crown": {
+          "tris": 448,
+          "min": [
+            -0.23743,
+            0.23312,
+            -0.2282
+          ],
+          "max": [
+            0.23743,
+            0.645191,
+            0.21226
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#4a3225",
+        "ch:main:d1": "#0d0906",
+        "ch:tie": "#2b2523"
+      },
+      "tris": {
+        "seated": 520,
+        "stand": 520
+      },
+      "source_hash": "b21d7d0b8352bfc8bead5df24c042d7dc824d5e76b61a552a84d972860359c5b",
+      "bytes": 21036
+    },
     "tortoise-round": {
       "id": "tortoise-round",
       "name": "Tortoise round glasses",
@@ -11798,6 +12305,7 @@
       "tags": [
         "bun",
         "buns",
+        "space-buns",
         "updo"
       ],
       "author": "room310",
@@ -11820,6 +12328,11 @@
           "label": "Ties",
           "default": "#e0b24a",
           "family": "cloth"
+        },
+        "shade": {
+          "label": "Parting",
+          "default": "#e8b592",
+          "family": "skin"
         }
       },
       "options": {},
@@ -11838,41 +12351,42 @@
         "head": {
           "tris": 72,
           "min": [
-            -0.250474,
-            0.116818,
-            -0.22737
+            -0.260432,
+            0.112818,
+            -0.236747
           ],
           "max": [
-            0.250474,
+            0.260432,
             0.386172,
-            0.128025
+            0.12695
           ]
         },
         "tag:hair-crown": {
-          "tris": 612,
+          "tris": 540,
           "min": [
-            -0.238417,
+            -0.273121,
             0.16864,
-            -0.2292
+            -0.233466
           ],
           "max": [
-            0.238417,
-            0.647567,
-            0.22085
+            0.250739,
+            0.63535,
+            0.204946
           ]
         }
       },
       "materials": {
         "ch:main": "#3a2a23",
         "ch:main:d1": "#010100",
+        "ch:shade:s1": "#d2a384",
         "ch:tie": "#e0b24a"
       },
       "tris": {
-        "seated": 684,
-        "stand": 684
+        "seated": 612,
+        "stand": 612
       },
-      "source_hash": "a8efeb01d2fc984e71ad423a26a1fff4ded57de7e426d89837bf840ff267af13",
-      "bytes": 25512
+      "source_hash": "1c38955457f7b669d7496c29bc253e2fcdf422b5376690f1d70519eb54e00a8b",
+      "bytes": 24540
     },
     "undercut": {
       "id": "undercut",

@@ -118,3 +118,26 @@ and `hair-audit-closeups.py`; the before/after report: `hair-audit-report.py`. T
   Locks at the temples (|azimuth| over about 20 degrees) do show (`pixie`).
 - **Library median**: the check keeps the median non-legacy seated glb at 12 KB; hair runs 12 to 25 KB, so every new
   long style pushes it up. With these six it is 12036 bytes (`pixie` slimmed to 11.7 KB to stay under).
+
+## Hair C (stream W13, round 1212, task N3)
+
+- **New parts**: hair `top-knot`, `high-ponytail`, `dreadlocks`, `curtains`.
+- **Second commit, waiting on the median rule**: `braids` (two plaits behind the ears, two-tone lumps, ties) and
+  `fringe-bob` (blunt bob with a heavy straight fringe; close to W3's `bob`, the owner may drop it).
+- **Reworked**: `twin-buns` (no look wears it). Its back read as a box: the cap is now a round `bowl`, a scalp-coloured
+  parting runs from the brow to the nape, and the buns are bigger, wider and set back. Tag `space-buns` added.
+- **Not added, already covered**: `pigtails` (W3), `space-buns` (= `twin-buns`), `man-bun` (= `swept-back-bun`, Saverio's
+  back bun; a second id would be a look-alike).
+- **New helper** `lib/hairc.py` (a new module, so no existing part's source hash changes):
+  - `Bowl` / `bowl`: a round cap (superellipse in plan, domed profile) that measures the skull along every ray and keeps
+    `clear` cm of hair outside it, so the round outline never cuts into the box head's corners. `Bowl.point` and
+    `Bowl.height` let tails, buns and partings sit on the cap.
+  - `part_line`: a parting strip from the front hairline over the pole and down the back. Use the skin-family channel
+    `shade` with tone `v1` (on top) or `s1` (also readable down the back).
+  - `rope` (tapering tube: locks, tails, front wings), `plait` (a braid of lumps leaning left and right in two tones),
+    `fringe` (blunt front fringe), `lobes` and `add` (bulge helpers).
+- **Lessons**: a hair part the same colour as the cap melts into it (the pixel pass draws no outline between hair
+  materials), so a tail or a lock must stand 8 to 15 cm off the head to read. Pieces over the crown must stay within
+  16 cm of the head top (`check_parts.py` headwear band): the top knot is wide rather than tall.
+- **Library median**: each new hair glb is 20 to 26 KB. With more than four new hair parts above the median, the
+  `median part <= 12288 bytes` rule of `check_parts.py` fails (six new parts give 12900). See the W13 report.
