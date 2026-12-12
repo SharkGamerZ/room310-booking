@@ -36,8 +36,8 @@ describe('the new-character look (characters/default-new.json)', () => {
   it('is in the repo defaults, validates, and is not a roster member', () => {
     const look = LOOKS_DEFAULTS[NEW_CHARACTER_SLUG];
     expect(look).toBeDefined();
-    expect(look.wear.outer?.id).toBe('suit-jacket');
-    expect(look.wear.hair?.id).toBe('swept-back-receding');
+    expect(look.wear.outer?.id).toBe('suit-double');
+    expect(look.wear.hair?.id).toBe('slick-back');
     expect(look.face.mouth.style).toBe('grin');
     const result = validateLook(look, LOOKS_INDEX, { source: 'repo' });
     expect(result.ok, JSON.stringify(result.ok ? [] : result.errors)).toBe(true);
@@ -47,6 +47,12 @@ describe('the new-character look (characters/default-new.json)', () => {
     expect(roster.bySlugOrAlias.get('newcharacter')).toBeUndefined();
     expect(roster.bySlugOrAlias.get('defaultnew')).toBeUndefined();
     expect(roster.slugs.has('matteo')).toBe(true);
+  });
+  it('is the guest look: a new person starts as the default character the room draws for people without a look', () => {
+    const { id: _a, name: _b, ...fresh } = LOOKS_DEFAULTS[NEW_CHARACTER_SLUG];
+    // `screen` (what the guest's monitor shows in the room) is the one field a new person does not inherit
+    const { id: _c, name: _d, screen: _e, ...guest } = LOOKS_DEFAULTS.guest;
+    expect(fresh).toEqual(guest);
   });
 });
 
@@ -184,7 +190,7 @@ describe('backfill of people made with the old default_look marker', () => {
     expect(response.status).toBe(200);
     const body = (await response.json()) as { rev: number; looks: Record<string, Look> };
     expect(Object.keys(body.looks)).toEqual(['gigi']);
-    expect(body.looks.gigi.wear.outer?.id).toBe('suit-jacket');
+    expect(body.looks.gigi.wear.outer?.id).toBe('suit-double');
     expect(body.rev).toBeGreaterThan(0);
   });
 });

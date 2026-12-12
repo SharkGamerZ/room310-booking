@@ -3,23 +3,81 @@
   "version": 1,
   "id": "default-new",
   "name": "New character",
-  "body": { "height": 1.65, "build": "average", "legs": "short", "head": "standard", "skin": "#d99a6c" },
+  "body": {
+    "height": 1.75,
+    "build": "average",
+    "legs": "average",
+    "head": "standard",
+    "skin": "#c98a5c"
+  },
   "face": {
-    "eyes": { "style": "round", "color": "#1a1512" },
-    "brows": { "style": "thick", "color": "#1d1612" },
-    "mouth": { "style": "grin", "color": "#6e2a22" },
+    "eyes": {
+      "style": "round",
+      "color": "#1a1512"
+    },
+    "brows": {
+      "style": "thick",
+      "color": "#22170f"
+    },
+    "mouth": {
+      "style": "grin",
+      "color": "#6e2a22"
+    },
     "nose": "small",
-    "extras": ["blush"]
+    "extras": []
   },
   "wear": {
-    "hair": { "id": "swept-back-receding", "colors": { "main": "#1d1612" } },
-    "top": { "id": "shirt-dress", "colors": { "main": "#f1eee6" } },
-    "outer": { "id": "suit-jacket", "colors": { "main": "#27324a", "lapel": "#3a4866" } },
-    "neck-a": { "id": "tie-classic", "colors": { "main": "#2d5fa8", "knot": "#254f8d" } },
-    "chest": { "id": "pocket-square", "colors": { "main": "#f4f1ea" } },
-    "bottom": { "id": "trousers-suit", "colors": { "main": "#27324a" } },
-    "shoes": { "id": "shoes-dress", "colors": { "main": "#14110f" } }
+    "hair": {
+      "id": "slick-back",
+      "colors": {
+        "main": "#2e1d14"
+      }
+    },
+    "top": {
+      "id": "shirt-dress",
+      "colors": {
+        "main": "#f3f1ea"
+      }
+    },
+    "outer": {
+      "id": "suit-double",
+      "colors": {
+        "main": "#1f2c4c",
+        "lapel": "#2f4169",
+        "pin": "#2f6fd0"
+      },
+      "options": {
+        "pin": "round"
+      }
+    },
+    "neck-a": {
+      "id": "tie-classic",
+      "colors": {
+        "main": "#2d5fa8",
+        "knot": "#254f8d"
+      }
+    },
+    "chest": {
+      "id": "pocket-square",
+      "colors": {
+        "main": "#f4f1ea"
+      }
+    },
+    "bottom": {
+      "id": "trousers-suit",
+      "colors": {
+        "main": "#1f2c4c"
+      }
+    },
+    "shoes": {
+      "id": "shoes-dress",
+      "colors": {
+        "main": "#14110f"
+      }
+    }
   },
   "tattoos": [],
-  "mug": { "color": "#d9b13b" }
+  "mug": {
+    "color": "#d9b13b"
+  }
 }
