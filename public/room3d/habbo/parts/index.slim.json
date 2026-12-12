@@ -693,6 +693,44 @@
         ]
       }
     },
+    "chinos": {
+      "id": "chinos",
+      "name": "Chinos",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#c9a96e",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#e8d6a6",
+          "family": "cloth",
+          "label": "Cuff"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Ankle"
+        }
+      },
+      "tris": {
+        "seated": 224,
+        "stand": 224
+      },
+      "tags": [
+        "casual",
+        "chinos",
+        "cropped",
+        "trousers"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
     "circle": {
       "id": "circle",
       "name": "Circle beard",
@@ -988,6 +1026,88 @@
           "desensi"
         ]
       }
+    },
+    "dress-long": {
+      "id": "dress-long",
+      "name": "Long dress",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#7a2c45",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#d9b36a",
+          "family": "cloth",
+          "label": "Sash"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 260,
+        "stand": 260
+      },
+      "occupies": [
+        "top"
+      ],
+      "tags": [
+        "dress",
+        "formal",
+        "long",
+        "one-piece"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "dress-short": {
+      "id": "dress-short",
+      "name": "Short dress",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#2f8f8a",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#f2d98a",
+          "family": "cloth",
+          "label": "Sash"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 268,
+        "stand": 236
+      },
+      "occupies": [
+        "top"
+      ],
+      "tags": [
+        "dress",
+        "one-piece",
+        "short",
+        "summer"
+      ],
+      "patterns": [
+        "plain"
+      ]
     },
     "forearm-bands": {
       "id": "forearm-bands",
@@ -1290,6 +1410,72 @@
         "plain"
       ]
     },
+    "jeans-baggy": {
+      "id": "jeans-baggy",
+      "name": "Baggy jeans",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#4a6a94",
+          "family": "cloth",
+          "label": "Denim"
+        },
+        "accent": {
+          "default": "#2f4766",
+          "family": "cloth",
+          "label": "Hem"
+        }
+      },
+      "tris": {
+        "seated": 168,
+        "stand": 168
+      },
+      "tags": [
+        "baggy",
+        "casual",
+        "jeans",
+        "trousers"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "jeans-slim": {
+      "id": "jeans-slim",
+      "name": "Slim jeans",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#27324a",
+          "family": "cloth",
+          "label": "Denim"
+        },
+        "accent": {
+          "default": "#8fa3bf",
+          "family": "cloth",
+          "label": "Hem"
+        }
+      },
+      "tris": {
+        "seated": 168,
+        "stand": 168
+      },
+      "tags": [
+        "casual",
+        "jeans",
+        "slim",
+        "trousers"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
     "jeans-straight": {
       "id": "jeans-straight",
       "name": "Straight jeans",
@@ -1316,6 +1502,39 @@
       "tags": [
         "casual",
         "jeans",
+        "trousers"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "joggers": {
+      "id": "joggers",
+      "name": "Joggers",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6d7078",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#dcdad2",
+          "family": "cloth",
+          "label": "Cuff"
+        }
+      },
+      "tris": {
+        "seated": 252,
+        "stand": 252
+      },
+      "tags": [
+        "casual",
+        "joggers",
+        "sport",
         "trousers"
       ],
       "patterns": [
@@ -1349,6 +1568,38 @@
         "badge",
         "lanyard",
         "office"
+      ]
+    },
+    "leggings": {
+      "id": "leggings",
+      "name": "Leggings",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#1d1f26",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#c24d7e",
+          "family": "cloth",
+          "label": "Stripe"
+        }
+      },
+      "tris": {
+        "seated": 196,
+        "stand": 196
+      },
+      "tags": [
+        "leggings",
+        "sport",
+        "tight"
+      ],
+      "patterns": [
+        "plain"
       ]
     },
     "lip-ring": {
@@ -2502,6 +2753,80 @@
         "short"
       ]
     },
+    "shorts-bermuda": {
+      "id": "shorts-bermuda",
+      "name": "Bermuda shorts",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6a7a4e",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#4f5c39",
+          "family": "cloth",
+          "label": "Hem"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 224,
+        "stand": 168
+      },
+      "tags": [
+        "casual",
+        "shorts",
+        "summer"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "shorts-sport": {
+      "id": "shorts-sport",
+      "name": "Sport shorts",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#1d4a8a",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#f2f0e8",
+          "family": "cloth",
+          "label": "Trim"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 212,
+        "stand": 188
+      },
+      "tags": [
+        "shorts",
+        "sport",
+        "summer"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
     "side-part": {
       "id": "side-part",
       "name": "Side part",
@@ -2548,6 +2873,117 @@
         "glasses",
         "silver",
         "wire"
+      ]
+    },
+    "skirt-midi": {
+      "id": "skirt-midi",
+      "name": "Midi skirt",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#3f6b55",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#e0cf9a",
+          "family": "cloth",
+          "label": "Waistband"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 140,
+        "stand": 208
+      },
+      "tags": [
+        "long",
+        "midi",
+        "skirt"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "skirt-mini": {
+      "id": "skirt-mini",
+      "name": "Mini skirt",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#b8404f",
+          "family": "cloth",
+          "label": "Cloth"
+        },
+        "accent": {
+          "default": "#f1e3d3",
+          "family": "cloth",
+          "label": "Trim"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 196,
+        "stand": 196
+      },
+      "tags": [
+        "mini",
+        "skirt",
+        "summer"
+      ],
+      "patterns": [
+        "plain"
+      ]
+    },
+    "skirt-pleated": {
+      "id": "skirt-pleated",
+      "name": "Pleated skirt",
+      "category": "bottom",
+      "slots": [
+        "bottom"
+      ],
+      "channels": {
+        "main": {
+          "default": "#6a4a8c",
+          "family": "cloth",
+          "label": "Light fold"
+        },
+        "accent": {
+          "default": "#3a2755",
+          "family": "cloth",
+          "label": "Dark fold"
+        },
+        "skin": {
+          "default": "#e8b592",
+          "family": "skin",
+          "label": "Skin"
+        }
+      },
+      "tris": {
+        "seated": 168,
+        "stand": 196
+      },
+      "tags": [
+        "pleated",
+        "school",
+        "skirt"
+      ],
+      "patterns": [
+        "plain"
       ]
     },
     "slick-back": {

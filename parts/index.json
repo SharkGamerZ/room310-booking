@@ -1997,6 +1997,97 @@
       "source_hash": "d64e6ed14f71f04cbf7639c5f77579ce4042978d691f0d7d3f163c209e78a0b4",
       "bytes": 34268
     },
+    "chinos": {
+      "id": "chinos",
+      "name": "Chinos",
+      "category": "bottom",
+      "tags": [
+        "casual",
+        "chinos",
+        "cropped",
+        "trousers"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "bottom"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#c9a96e",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Cuff",
+          "default": "#e8d6a6",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Ankle",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "bottom/chinos.glb",
+        "stand": "bottom/chinos.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 224,
+          "min": [
+            -0.152,
+            -0.39,
+            -0.09
+          ],
+          "max": [
+            0.152,
+            0.02,
+            0.32
+          ]
+        },
+        "legs@stand": {
+          "tris": 224,
+          "min": [
+            -0.152,
+            0.06,
+            -0.077
+          ],
+          "max": [
+            0.152,
+            0.46464,
+            0.077
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#e8d6a6",
+        "ch:main": "#c9a96e",
+        "ch:skin": "#e8b592"
+      },
+      "tris": {
+        "seated": 224,
+        "stand": 224
+      },
+      "source_hash": "79e90d7d5e69a70495073500bd17969f46928d81e5b1eeb03d6f01dbcd7e833d",
+      "bytes": 13356
+    },
     "circle": {
       "id": "circle",
       "name": "Circle beard",
@@ -2868,6 +2959,322 @@
       },
       "source_hash": "b557c2d3381e820a518748dc23898f9088602a19bb6be79688c8cf31126167a4",
       "bytes": 15044
+    },
+    "dress-long": {
+      "id": "dress-long",
+      "name": "Long dress",
+      "category": "bottom",
+      "tags": [
+        "dress",
+        "formal",
+        "long",
+        "one-piece"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "bottom"
+      ],
+      "occupies": [
+        "top"
+      ],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#7a2c45",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Sash",
+          "default": "#d9b36a",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "bottom/dress-long.glb",
+        "stand": "bottom/dress-long.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 64,
+          "min": [
+            -0.1255,
+            -0.05936,
+            -0.0405
+          ],
+          "max": [
+            0.0405,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 52,
+          "min": [
+            -0.0425,
+            -0.356956,
+            -0.0425
+          ],
+          "max": [
+            0.0425,
+            0.0,
+            0.0425
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 64,
+          "min": [
+            -0.0405,
+            -0.05936,
+            -0.0405
+          ],
+          "max": [
+            0.1255,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 52,
+          "min": [
+            -0.0425,
+            -0.356956,
+            -0.0425
+          ],
+          "max": [
+            0.0425,
+            0.0,
+            0.0425
+          ]
+        },
+        "legs@seated": {
+          "tris": 92,
+          "min": [
+            -0.193,
+            -0.4,
+            -0.102
+          ],
+          "max": [
+            0.193,
+            0.042,
+            0.362
+          ]
+        },
+        "legs@stand": {
+          "tris": 116,
+          "min": [
+            -0.25,
+            0.06,
+            -0.17
+          ],
+          "max": [
+            0.25,
+            0.45464,
+            0.17
+          ]
+        },
+        "torso": {
+          "tris": 40,
+          "min": [
+            -0.1645,
+            0.0,
+            -0.0995
+          ],
+          "max": [
+            0.1645,
+            0.34936,
+            0.0995
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#d9b36a",
+        "ch:main": "#7a2c45",
+        "ch:skin": "#e8b592"
+      },
+      "tris": {
+        "seated": 260,
+        "stand": 260
+      },
+      "source_hash": "e3f13aaccacb8fe1195f5c3fd9d3df1ce2d7ef7f872bdae4ef70b6576da3eb78",
+      "bytes": 19380
+    },
+    "dress-short": {
+      "id": "dress-short",
+      "name": "Short dress",
+      "category": "bottom",
+      "tags": [
+        "dress",
+        "one-piece",
+        "short",
+        "summer"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "bottom"
+      ],
+      "occupies": [
+        "top"
+      ],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#2f8f8a",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Sash",
+          "default": "#f2d98a",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "bottom/dress-short.glb",
+        "stand": "bottom/dress-short.stand.glb"
+      },
+      "nodes": {
+        "arm-l@desk": {
+          "tris": 64,
+          "min": [
+            -0.1255,
+            -0.05936,
+            -0.0405
+          ],
+          "max": [
+            0.0405,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-l@hang": {
+          "tris": 52,
+          "min": [
+            -0.0405,
+            -0.356956,
+            -0.0405
+          ],
+          "max": [
+            0.0405,
+            0.0,
+            0.0405
+          ]
+        },
+        "arm-r@desk": {
+          "tris": 64,
+          "min": [
+            -0.0405,
+            -0.05936,
+            -0.0405
+          ],
+          "max": [
+            0.1255,
+            0.01564,
+            0.35
+          ]
+        },
+        "arm-r@hang": {
+          "tris": 52,
+          "min": [
+            -0.0405,
+            -0.356956,
+            -0.0405
+          ],
+          "max": [
+            0.0405,
+            0.0,
+            0.0405
+          ]
+        },
+        "legs@seated": {
+          "tris": 100,
+          "min": [
+            -0.192,
+            -0.38,
+            -0.102
+          ],
+          "max": [
+            0.192,
+            0.042,
+            0.325
+          ]
+        },
+        "legs@stand": {
+          "tris": 92,
+          "min": [
+            -0.24,
+            0.07,
+            -0.156
+          ],
+          "max": [
+            0.24,
+            0.45464,
+            0.156
+          ]
+        },
+        "torso": {
+          "tris": 40,
+          "min": [
+            -0.1645,
+            0.0,
+            -0.0995
+          ],
+          "max": [
+            0.1645,
+            0.34936,
+            0.0995
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#f2d98a",
+        "ch:main": "#2f8f8a",
+        "ch:skin": "#e8b592"
+      },
+      "tris": {
+        "seated": 268,
+        "stand": 236
+      },
+      "source_hash": "eeaa8244180210a81fdd4444047d98fa8e27beb547d03ef990c39d5aad8fdfa7",
+      "bytes": 18464
     },
     "forearm-bands": {
       "id": "forearm-bands",
@@ -3866,6 +4273,176 @@
       "source_hash": "38122cac5a06955f78ba9762000c14436c2e846e4ffd40531e339887e9eed408",
       "bytes": 16304
     },
+    "jeans-baggy": {
+      "id": "jeans-baggy",
+      "name": "Baggy jeans",
+      "category": "bottom",
+      "tags": [
+        "baggy",
+        "casual",
+        "jeans",
+        "trousers"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "bottom"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Denim",
+          "default": "#4a6a94",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Hem",
+          "default": "#2f4766",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "bottom/jeans-baggy.glb",
+        "stand": "bottom/jeans-baggy.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 168,
+          "min": [
+            -0.18,
+            -0.44,
+            -0.1
+          ],
+          "max": [
+            0.18,
+            0.032,
+            0.334
+          ]
+        },
+        "legs@stand": {
+          "tris": 168,
+          "min": [
+            -0.181,
+            0.032,
+            -0.105
+          ],
+          "max": [
+            0.181,
+            0.46664,
+            0.105
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#2f4766",
+        "ch:main": "#4a6a94"
+      },
+      "tris": {
+        "seated": 168,
+        "stand": 168
+      },
+      "source_hash": "f0370f97d10628a9e37681c8a131ceba8ea5f12588b247c7b5a5380c9c72883b",
+      "bytes": 10472
+    },
+    "jeans-slim": {
+      "id": "jeans-slim",
+      "name": "Slim jeans",
+      "category": "bottom",
+      "tags": [
+        "casual",
+        "jeans",
+        "slim",
+        "trousers"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "bottom"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Denim",
+          "default": "#27324a",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Hem",
+          "default": "#8fa3bf",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "bottom/jeans-slim.glb",
+        "stand": "bottom/jeans-slim.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 168,
+          "min": [
+            -0.142,
+            -0.384,
+            -0.09
+          ],
+          "max": [
+            0.142,
+            0.018,
+            0.31
+          ]
+        },
+        "legs@stand": {
+          "tris": 168,
+          "min": [
+            -0.142,
+            0.066,
+            -0.074
+          ],
+          "max": [
+            0.142,
+            0.46464,
+            0.074
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#8fa3bf",
+        "ch:main": "#27324a"
+      },
+      "tris": {
+        "seated": 168,
+        "stand": 168
+      },
+      "source_hash": "4f3593ce17490f89683497b29f7f87a7a130e312483dc6a0a17b56f72ea7cf33",
+      "bytes": 10448
+    },
     "jeans-straight": {
       "id": "jeans-straight",
       "name": "Straight jeans",
@@ -3950,6 +4527,91 @@
       "source_hash": "5128b6fdb72c66af00482c564560eb0f83c86368f48c60fb0230a5d5c60ab991",
       "bytes": 11936
     },
+    "joggers": {
+      "id": "joggers",
+      "name": "Joggers",
+      "category": "bottom",
+      "tags": [
+        "casual",
+        "joggers",
+        "sport",
+        "trousers"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "bottom"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#6d7078",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Cuff",
+          "default": "#dcdad2",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "bottom/joggers.glb",
+        "stand": "bottom/joggers.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 252,
+          "min": [
+            -0.178,
+            -0.394,
+            -0.099
+          ],
+          "max": [
+            0.178,
+            0.03,
+            0.332
+          ]
+        },
+        "legs@stand": {
+          "tris": 252,
+          "min": [
+            -0.178,
+            0.06,
+            -0.104
+          ],
+          "max": [
+            0.178,
+            0.46664,
+            0.104
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#dcdad2",
+        "ch:main": "#6d7078"
+      },
+      "tris": {
+        "seated": 252,
+        "stand": 252
+      },
+      "source_hash": "97d5a6475147dff959be91aa3ac8aa28f39384e746c00ea8010d4d2d3a902038",
+      "bytes": 13332
+    },
     "lanyard": {
       "id": "lanyard",
       "name": "Lanyard with badge",
@@ -4019,6 +4681,90 @@
       },
       "source_hash": "63f721f765f4519972cba983e6571ea5aa3d0acd166897b43bd0255fae86ef1c",
       "bytes": 4012
+    },
+    "leggings": {
+      "id": "leggings",
+      "name": "Leggings",
+      "category": "bottom",
+      "tags": [
+        "leggings",
+        "sport",
+        "tight"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "bottom"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#1d1f26",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Stripe",
+          "default": "#c24d7e",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "bottom/leggings.glb",
+        "stand": "bottom/leggings.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 196,
+          "min": [
+            -0.163,
+            -0.38,
+            -0.098
+          ],
+          "max": [
+            0.163,
+            0.03,
+            0.31
+          ]
+        },
+        "legs@stand": {
+          "tris": 196,
+          "min": [
+            -0.163,
+            0.07,
+            -0.098
+          ],
+          "max": [
+            0.163,
+            0.46464,
+            0.098
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#c24d7e",
+        "ch:main": "#1d1f26"
+      },
+      "tris": {
+        "seated": 196,
+        "stand": 196
+      },
+      "source_hash": "1dcfd513b39a83d21758381514ffc519170e4af4a47cfe0d5164db5838a1fa7d",
+      "bytes": 11440
     },
     "lip-ring": {
       "id": "lip-ring",
@@ -7624,6 +8370,186 @@
       "source_hash": "351c54ed2c9c31651bf34135a67332e0fc181d38ae26b526eb6e11a9d51d6bca",
       "bytes": 17092
     },
+    "shorts-bermuda": {
+      "id": "shorts-bermuda",
+      "name": "Bermuda shorts",
+      "category": "bottom",
+      "tags": [
+        "casual",
+        "shorts",
+        "summer"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "bottom"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#6a7a4e",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Hem",
+          "default": "#4f5c39",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "bottom/shorts-bermuda.glb",
+        "stand": "bottom/shorts-bermuda.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 224,
+          "min": [
+            -0.164,
+            -0.38,
+            -0.094
+          ],
+          "max": [
+            0.164,
+            0.032,
+            0.325
+          ]
+        },
+        "legs@stand": {
+          "tris": 168,
+          "min": [
+            -0.164,
+            0.07,
+            -0.088
+          ],
+          "max": [
+            0.164,
+            0.46664,
+            0.088
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#4f5c39",
+        "ch:main": "#6a7a4e",
+        "ch:skin": "#e8b592"
+      },
+      "tris": {
+        "seated": 224,
+        "stand": 168
+      },
+      "source_hash": "bc4e4e8ff55c3ff4ffb4f61cc06f78b4a9de39344a06e9a174272d0149c9e51f",
+      "bytes": 12456
+    },
+    "shorts-sport": {
+      "id": "shorts-sport",
+      "name": "Sport shorts",
+      "category": "bottom",
+      "tags": [
+        "shorts",
+        "sport",
+        "summer"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "bottom"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#1d4a8a",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Trim",
+          "default": "#f2f0e8",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "bottom/shorts-sport.glb",
+        "stand": "bottom/shorts-sport.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 212,
+          "min": [
+            -0.174,
+            -0.38,
+            -0.099
+          ],
+          "max": [
+            0.174,
+            0.03,
+            0.325
+          ]
+        },
+        "legs@stand": {
+          "tris": 188,
+          "min": [
+            -0.176,
+            0.07,
+            -0.099
+          ],
+          "max": [
+            0.176,
+            0.46664,
+            0.099
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#f2f0e8",
+        "ch:main": "#1d4a8a",
+        "ch:skin": "#e8b592"
+      },
+      "tris": {
+        "seated": 212,
+        "stand": 188
+      },
+      "source_hash": "4e4d55d62bf48568fdd980eb37659c596dfa95b196b2f14b729d1c81281ed129",
+      "bytes": 12636
+    },
     "side-part": {
       "id": "side-part",
       "name": "Side part",
@@ -7766,6 +8692,276 @@
       },
       "source_hash": "c335f273c787c1f359f4b4b2a97c1d60c00bbc51faa4b47a5030fd718507eae1",
       "bytes": 10076
+    },
+    "skirt-midi": {
+      "id": "skirt-midi",
+      "name": "Midi skirt",
+      "category": "bottom",
+      "tags": [
+        "long",
+        "midi",
+        "skirt"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "bottom"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#3f6b55",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Waistband",
+          "default": "#e0cf9a",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "bottom/skirt-midi.glb",
+        "stand": "bottom/skirt-midi.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 140,
+          "min": [
+            -0.186,
+            -0.38,
+            -0.102
+          ],
+          "max": [
+            0.186,
+            0.042,
+            0.355
+          ]
+        },
+        "legs@stand": {
+          "tris": 208,
+          "min": [
+            -0.236,
+            0.07,
+            -0.156
+          ],
+          "max": [
+            0.236,
+            0.45664,
+            0.156
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#e0cf9a",
+        "ch:main": "#3f6b55",
+        "ch:skin": "#e8b592"
+      },
+      "tris": {
+        "seated": 140,
+        "stand": 208
+      },
+      "source_hash": "7479ee724bedc7a002f3494b3707968296e4b20ee569746a2ca6934615776549",
+      "bytes": 13080
+    },
+    "skirt-mini": {
+      "id": "skirt-mini",
+      "name": "Mini skirt",
+      "category": "bottom",
+      "tags": [
+        "mini",
+        "skirt",
+        "summer"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "bottom"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Cloth",
+          "default": "#b8404f",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Trim",
+          "default": "#f1e3d3",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "bottom/skirt-mini.glb",
+        "stand": "bottom/skirt-mini.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 196,
+          "min": [
+            -0.192,
+            -0.38,
+            -0.102
+          ],
+          "max": [
+            0.192,
+            0.042,
+            0.325
+          ]
+        },
+        "legs@stand": {
+          "tris": 196,
+          "min": [
+            -0.243,
+            0.07,
+            -0.159
+          ],
+          "max": [
+            0.243,
+            0.45664,
+            0.159
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#f1e3d3",
+        "ch:main": "#b8404f",
+        "ch:skin": "#e8b592"
+      },
+      "tris": {
+        "seated": 196,
+        "stand": 196
+      },
+      "source_hash": "fbd2042c8591896a22e9b769bc2c8ae4555d93d79ab1502ef0443ceeec642dd0",
+      "bytes": 13592
+    },
+    "skirt-pleated": {
+      "id": "skirt-pleated",
+      "name": "Pleated skirt",
+      "category": "bottom",
+      "tags": [
+        "pleated",
+        "school",
+        "skirt"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "bottom"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Light fold",
+          "default": "#6a4a8c",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Dark fold",
+          "default": "#3a2755",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [
+        "plain"
+      ],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "bottom/skirt-pleated.glb",
+        "stand": "bottom/skirt-pleated.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 168,
+          "min": [
+            -0.182,
+            -0.38,
+            -0.102
+          ],
+          "max": [
+            0.182,
+            0.042,
+            0.325
+          ]
+        },
+        "legs@stand": {
+          "tris": 196,
+          "min": [
+            -0.24,
+            0.07,
+            -0.16
+          ],
+          "max": [
+            0.24,
+            0.45664,
+            0.16
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#3a2755",
+        "ch:main": "#6a4a8c",
+        "ch:skin": "#e8b592"
+      },
+      "tris": {
+        "seated": 168,
+        "stand": 196
+      },
+      "source_hash": "87ea677c55e5df3bbd46ed0483edd9798498df67e6b436c24552fcecd4834ede",
+      "bytes": 13328
     },
     "slick-back": {
       "id": "slick-back",
