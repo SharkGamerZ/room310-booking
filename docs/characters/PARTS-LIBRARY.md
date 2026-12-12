@@ -141,3 +141,41 @@ and `hair-audit-closeups.py`; the before/after report: `hair-audit-report.py`. T
   16 cm of the head top (`check_parts.py` headwear band): the top knot is wide rather than tall.
 - **Library median**: each new hair glb is 20 to 26 KB. With more than four new hair parts above the median, the
   `median part <= 12288 bytes` rule of `check_parts.py` fails (six new parts give 12900). See the W13 report.
+
+## Fun parts (stream W16, round 1212, tasks N9 to N11)
+
+- **New parts, 34**:
+  - eyewear `fun-visor-shades`, `fun-heart-shades`, `fun-shades-big`
+  - hat `fun-beanie`, `fun-bucket-hat`, `fun-beret`, `fun-top-hat`, `fun-cowboy-hat`, `fun-party-hat`, `fun-crown`
+  - headband `fun-cat-ears`, `fun-headphones`, `fun-flower-crown`
+  - earring `fun-hoops-big`; neck `fun-bow-tie`, `fun-chain-chunky`, `fun-ruff-collar`; wrist `fun-bangles`
+  - bag `fun-backpack-bear`, `fun-messenger`
+  - hair `fun-rainbow-split`, `fun-spiky-anime`, `fun-clown-puff`, `fun-bun-bows`, `fun-liberty-spikes`, `fun-beehive`,
+    `fun-side-shave`, `fun-topknot-sticks`
+  - top `fun-hawaiian-shirt`, `fun-space-suit`; outer `fun-sequin-jacket`, `fun-cape`, `fun-poncho`, `fun-kimono-robe`
+- **Ids**: every one starts with `fun-`, so they never clash with the ordinary tops and outer of W14.
+- **Not added**: monocle (a 3 cm ring is sub-pixel), neckerchief, wristband, fanny pack and star brooch (too close to
+  existing parts or too small to read). Unsure and shipped: `fun-party-hat`, `fun-ruff-collar`, `fun-beehive`,
+  `fun-side-shave`, `fun-topknot-sticks`, `fun-hawaiian-shirt`, `fun-kimono-robe` (the review sheet says why).
+- **New helper** `lib/funkit.py` (a new module): `Face` (eye and face positions), outlines (`rrect`, `ellipse`, `heart`,
+  `star`, `grow`), `plate`, `wire` (a 4-sided tube along a path), `ring`, `cone`, `temples`, `head_box` (a concentric
+  rounded box over the skull), `brim`, `head_arc` (a path over the head from ear to ear), `half_dome`, `strand_range`,
+  `spike` (a tapering rope) and `sheet_ring` (a flat, double-sided ring: a ruff or a frill at 4 triangles a station).
+  Any edit of it makes every part that imports it stale for `check_parts.py`: rebuild all `fun-` parts after it.
+- **Lessons**:
+  - At the room scale (about 0.28 px/cm) anything under 4 cm is sub-pixel. A part has to be big, bright and a different
+    colour from what it sits on: cat ears are cream with pink tips because flat dark prisms vanish against hair, the
+    ruff has a pink frill because a cream one melts into a grey tee, the hawaiian flowers are 7 cm squares.
+  - The 16 cm headwear limit is measured from the head top, not from the hair. A party hat has to lean (a rotated matrix,
+    as in `fun-beret`) to stay under it and still look like a cone; a hat sunk into messy hair loses its lower third.
+  - The tri budget bites on neck (120) and wrist (120): use boxes, not rounded boxes, for bangles; a closed `tube` of
+    two-point rings fails (duplicate faces), so `sheet_ring` builds both sides with `mesh`.
+  - Torso-node parts must stay inside the layer bands of `check_parts.py` (outer 2.2 cm off the block, top 1 cm):
+    clasps, bows and shoulder pads have to be flat. Wide shapes (`fun-cape`, `fun-poncho`) live on the `legs` node.
+  - Wear in a look is keyed by slot (`neck-a`, `ear-l`, `wrist-r`, `back`, `waist`), not by category.
+- **Review sheet**: `scripts/characters/render-fun-audit.mjs` renders every part through the real pixel pass (room size
+  seated and standing in four directions, head or body close-ups, three colour sets, broad and curvy bodies, combos with
+  cap, beard, glasses, jacket, backpack and other hair); `scripts/characters/fun-audit-sheet.mjs` with
+  `scripts/characters/fun-audit-notes.json` writes `sheet.html`. In a git worktree, the Blender lock file is the one of
+  the main checkout (`scan/.blender.lock`), because the worktree has no `scan/`.
+- **Size**: the library total is about 3.15 MB before W14 adds its tops and outer; the 3.2 MB cap leaves little room.
