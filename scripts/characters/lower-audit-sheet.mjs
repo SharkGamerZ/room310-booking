@@ -56,6 +56,11 @@ for (const [id, entry] of Object.entries(manifest)) {
       ...[45, 135, 225].map((a) => img(id, 'main', `feet-seated-${a}`, 'b', `seated feet ${a}`)),
       ...[45, 135, 225].map((a) => img(id, 'main', `feet-stand-${a}`, 'b', `standing feet ${a}`))]);
   }
+  if (entry.jobs['under-slim']) {
+    html += '<h3>Under slim jeans, bermuda shorts and the mini skirt (standing feet, then the whole figure)</h3>' + row([
+      img(id, 'under-slim', 'feet-stand-45', 'b', 'slim jeans'), img(id, 'under-shorts', 'feet-stand-45', 'b', 'shorts'), img(id, 'under-skirt', 'feet-stand-45', 'b', 'skirt'),
+      img(id, 'under-shorts', 'body-seated-45', 'b', 'shorts seated'), img(id, 'under-skirt', 'body-stand-225', 'b', 'skirt back')]);
+  }
   for (const [job, label] of [['combo-hat-beard', 'With cap, beard and glasses'], ['combo-jacket', 'With open jacket and belt'], ['combo-bag', 'With backpack and hoodie']]) {
     if (!entry.jobs[job]) continue;
     html += `<h3>${label}</h3>` + row([

@@ -24,11 +24,11 @@ def build(ctx):
         base = ctx.leg_x(sx)
         if ctx.seated:
             leg_box(legs, 'thigh%d' % sx, M, sx, base, -td / 2 + 0.4, td / 2 + 22 * s, 40.6, 49.4, main, inner=-1.0, outer=-0.8)
-            leg_box(legs, 'shin%d' % sx, M, sx, base, td / 2 + 14.4 * s, td / 2 + 20.6 * s, 10, 42, main, inner=-2.0, outer=-1.6)
+            leg_box(legs, 'shin%d' % sx, M, sx, base, td / 2 + 13.6 * s, td / 2 + 21.4 * s, 10, 42, main, inner=-1.0, outer=-1.0)
             leg_box(legs, 'stripe%d' % sx, M, sx, base, td / 2 + 4 * s, td / 2 + 20.5 * s, 41.2, 48.8, accent, inner=-12.6, outer=-0.5, r=0.4)
         else:
             leg_box(legs, 'thigh%d' % sx, M, sx, base, -td / 2 + 2.0, td / 2 - 2.0, 26, t0 + 2, main, inner=-1.0, outer=-0.8)
-            leg_box(legs, 'shin%d' % sx, M, sx, base, -td / 2 + 3.0, td / 2 - 3.0, 7, 27, main, inner=-2.0, outer=-1.6)
+            leg_box(legs, 'shin%d' % sx, M, sx, base, -td / 2 + 2.2, td / 2 - 2.2, 7, 27, main, inner=-1.0, outer=-1.0)
             leg_box(legs, 'stripe%d' % sx, M, sx, base, -1.2, 1.2, 8.0, t0 + 1.0, accent, inner=-12.6, outer=-0.3, r=0.4)
     band_z = (46.0, 51.0) if ctx.seated else (t0 - 3.4, t0 + 1.6)
     legs.box('band', (-tw / 2 - 0.8, -td / 2 - 0.8, band_z[0]), (tw / 2 + 0.8, td / 2 + 0.8, band_z[1]), accent, M=M,

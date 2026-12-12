@@ -24,9 +24,9 @@ def build(ctx):
         base = ctx.leg_x(sx)
         if ctx.seated:
             leg_box(legs, 'thigh%d' % sx, M, sx, base, -td / 2, td / 2 + 22 * s, 40.4, 49.8, main, inner=-0.8, outer=-0.6)
-            leg_box(legs, 'shin%d' % sx, M, sx, base, td / 2 + 13.6 * s, td / 2 + 21.4 * s, 10, 42, main, inner=-1.6, outer=-1.2)
-            leg_box(legs, 'hem%d' % sx, M, sx, base, td / 2 + 13.2 * s, td / 2 + 21.8 * s, 9.6, 12.8, accent, inner=-1.3, outer=-0.9, r=1.0)
+            leg_box(legs, 'shin%d' % sx, M, sx, base, td / 2 + 13.4 * s, td / 2 + 21.6 * s, 10, 42, main, inner=-0.9, outer=-0.9)
+            leg_box(legs, 'hem%d' % sx, M, sx, base, td / 2 + 13.1 * s, td / 2 + 21.9 * s, 9.6, 12.8, accent, inner=-0.7, outer=-0.7, r=1.0)
         else:
             leg_box(legs, 'thigh%d' % sx, M, sx, base, -td / 2 + 1.6, td / 2 - 1.6, 27, t0 + 2, main, inner=-0.8, outer=-0.6)
-            leg_box(legs, 'shin%d' % sx, M, sx, base, -td / 2 + 2.6, td / 2 - 2.6, 7, 28, main, inner=-1.6, outer=-1.2)
-            leg_box(legs, 'hem%d' % sx, M, sx, base, -td / 2 + 2.3, td / 2 - 2.3, 6.6, 10.0, accent, inner=-1.3, outer=-0.9, r=1.0)
+            leg_box(legs, 'shin%d' % sx, M, sx, base, -td / 2 + 1.9, td / 2 - 1.9, 7, 28, main, inner=-0.9, outer=-0.9)
+            leg_box(legs, 'hem%d' % sx, M, sx, base, -td / 2 + 1.7, td / 2 - 1.7, 6.6, 10.0, accent, inner=-0.7, outer=-0.7, r=1.0)

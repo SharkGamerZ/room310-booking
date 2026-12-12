@@ -25,9 +25,9 @@ def build(ctx):
     for sx in (-1, 1):
         base = ctx.leg_x(sx)
         if ctx.seated:
-            leg_box(legs, 'skinshin%d' % sx, M, sx, base, td / 2 + 13 * s, td / 2 + 22 * s, 10, 42, skin, inner=-0.4, outer=-0.4)
+            leg_box(legs, 'skinshin%d' % sx, M, sx, base, td / 2 + 13.6 * s, td / 2 + 21.4 * s, 10, 42, skin, inner=-0.9, outer=-0.9)
         else:
-            leg_box(legs, 'skinleg%d' % sx, M, sx, base, -td / 2 + 2.2, td / 2 - 2.2, 7, 20, skin, inner=-0.4, outer=-0.4)
+            leg_box(legs, 'skinleg%d' % sx, M, sx, base, -td / 2 + 2.7, td / 2 - 2.7, 7, 20, skin, inner=-0.9, outer=-0.9)
     if ctx.seated:
         legs.box('lap', (-tw / 2 - 1.8, -td / 2 - 1.2, 40.0), (tw / 2 + 1.8, td / 2 + 25.2 * s, 52.2), main, M=M, rv=3.0, rt=2.4, seg=1)
         legs.box('panel', (-tw / 2 - 3.0, td / 2 + 22.4 * s, 28.0), (tw / 2 + 3.0, td / 2 + 26.4 * s, 47.0), main, M=M, rv=2.0, seg=1)

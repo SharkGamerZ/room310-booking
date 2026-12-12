@@ -32,9 +32,9 @@ def build(ctx):
         base = ctx.leg_x(sx)
         if ctx.seated:
             leg_box(legs, 'skinthigh%d' % sx, M, sx, base, td / 2 + 8 * s, td / 2 + 23.5 * s, 40.6, 49.4, skin, inner=-0.4, outer=-0.4, r=0)
-            leg_box(legs, 'skinshin%d' % sx, M, sx, base, td / 2 + 13 * s, td / 2 + 22 * s, 10, 42, skin, inner=-0.4, outer=-0.4, r=0)
+            leg_box(legs, 'skinshin%d' % sx, M, sx, base, td / 2 + 13.6 * s, td / 2 + 21.4 * s, 10, 42, skin, inner=-0.9, outer=-0.9, r=0)
         else:
-            leg_box(legs, 'skinleg%d' % sx, M, sx, base, -td / 2 + 2.2, td / 2 - 2.2, 7, 34, skin, inner=-0.4, outer=-0.4, r=0)
+            leg_box(legs, 'skinleg%d' % sx, M, sx, base, -td / 2 + 2.7, td / 2 - 2.7, 7, 34, skin, inner=-0.9, outer=-0.9, r=0)
     if ctx.seated:
         # the chair cushion is 51 cm high and ends 22 cm in front of the hips: the skirt has to reach past it
         legs.box('lap', (-tw / 2 - 1.8, -td / 2 - 1.2, 40.2), (tw / 2 + 1.8, td / 2 + 15.6 * s, 52.2), main, M=M, rv=3.0, seg=1)

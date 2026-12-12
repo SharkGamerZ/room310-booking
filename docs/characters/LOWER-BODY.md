@@ -37,3 +37,33 @@ Things the next author must know:
   triangles, so every box without need of a bevel is `r=0`.
 - **Skin channels** (`family: skin`) always take `body.skin`. Parts that show legs have a `skin` channel.
 - `pleats()` alternates two channel groups. A one-colour pleat would read as a plain bell at room size.
+
+## N8 shoes (10 parts, category `shoes`)
+
+Helpers: `lowerkit.foot(ctx)` (the foot frame of `sneakers-low`), `foot_x` (x range of one foot), `wedge` (a slab
+whose bottom and top slope along the foot).
+
+| id | what it is | room-size cue |
+|---|---|---|
+| `sneakers-high` | navy high-top, pale toe cap, shaft to 19 cm | colour, shaft under shorts and skirts |
+| `runners` | orange runner on a wedge sole (3.4 cm heel, 1.4 cm toe), dark side stripe and heel tab | bright colour, long low shape |
+| `boots-chelsea` | brown leather ankle boot, shaft to 17 cm, dark elastic panel | tall brown block |
+| `loafers` | burgundy slip-on, gold penny strap, small heel | dark red |
+| `sandals` | beige sole, three brown straps, bare skin foot (skin channel) | skin-coloured foot |
+| `slides` | thick white sole, one wide dark strap, bare toes and heel | white sole, dark band |
+| `heels` | red pump sloping from ankle to toe on a dark block heel, 6 cm lift | slanted red slab on dark pegs |
+| `flats` | pink ballet flat, toe box only, bow, bare instep | low pink, skin instep |
+| `clogs` | blue leather toe box on a 4.6 cm wooden sole, bare heel | thickest sole of all |
+| `sneakers-chunky` | white trainer on a stacked sole with a blue midsole and toe cap, 1.2 cm wider, 3 cm longer | biggest foot |
+
+- **Open shoes need an ankle.** The bottom's shin ends at z = 10 (seated) or 7 (standing). A shoe lower than that
+  (sandals, slides, flats, clogs, heels) adds a skin ankle column between its foot and the trousers, or the leg
+  would float above the foot. Under trousers the column is hidden.
+- **Tall shafts** (`sneakers-high`, `boots-chelsea`) are sized to sit just inside the 14 cm legs of the straight
+  trousers (shaft inset 0.45 cm) and just outside the bare legs of the shorts, skirts and dresses of N7 (inset
+  0.9 cm). The narrow trousers of N7 (`jeans-slim`, `leggings`, `joggers`) were widened at the shin to the same
+  width, so the shaft pokes through them by under 0.5 cm at most. A trouser part that is narrower than 12.2 cm at
+  the shin will show the shaft.
+- **Heels** cannot tilt the leg: the ankle stays where the legs end, so the pump is a wedge from the ankle line
+  down to the toe and the heel is a block under the rear.
+- Shoe budget is 200 triangles, so every box that does not need a bevel is plain.

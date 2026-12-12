@@ -116,6 +116,25 @@ function jobsFor(part, skin) {
     look: base({ bag: { id: 'backpack', colors: {} }, top: onepiece ? undefined : { id: 'hoodie-pullover', colors: {} } }),
     views: combo
   });
+  if (part.category === 'shoes') {
+    // the shoe under other bottoms: narrow trousers, bare legs and a skirt (tall shafts must not poke through)
+    const under = [
+      ['slim', 'jeans-slim'],
+      ['shorts', 'shorts-bermuda'],
+      ['skirt', 'skirt-mini']
+    ];
+    for (const [label, bottom] of under) {
+      jobs.push({
+        id: `under-${label}`,
+        look: base({ bottom: { id: bottom, colors: {} } }),
+        views: [
+          ...views('body', 'seated', 'body-seated', [45, 225]),
+          ...views('body', 'stand', 'body-stand', [45, 225]),
+          ...views('feet', 'stand', 'feet-stand', [45, 225])
+        ]
+      });
+    }
+  }
   return jobs;
 }
 

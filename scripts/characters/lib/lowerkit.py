@@ -105,3 +105,30 @@ def dress_arms(ctx, sleeve, skin, long_sleeve=False, cuff=None):
                 sleeve, r=1.4, rt=0.0, seg=1)
             arm.box(key + 'ba', (xo - aw / 2, -aw / 2, zlo), (xo + aw / 2, aw / 2, elbow + 1.0), skin, M=M)
         arm.box(key + 'hand', (xo - 3, -3, zlo - 6.5 * s), (xo + 3, 3, zlo + 0.5), skin, M=M)
+
+
+# ---------------------------------------------------------------------------------- shoes
+
+def foot(ctx):
+    """The foot frame of the reference body, as `sneakers-low` lays it out (cm, person frame, floor at z = 0):
+    `y0` heel, `y1` toe, `top` the ankle line where the trousers end, `base` the floor under the sole, and the
+    x margin `m` of the foot box beyond the leg box. `shaft_y` is the y range of the shin above the foot."""
+    td, s = ctx.td, ctx.s
+    if ctx.seated:
+        return dict(y0=td / 2 + 11 * s, y1=td / 2 + 29 * s, top=10.0, base=0.5, m=0.5,
+                    shaft_y=(td / 2 + 13.3 * s, td / 2 + 21.7 * s))
+    return dict(y0=-td / 2 + 0.5, y1=td / 2 + 7 * s, top=8.0, base=0.0, m=0.6, shaft_y=(-td / 2 + 1.8, td / 2 - 1.8))
+
+
+def foot_x(ctx, sx, inner=None, outer=None):
+    """x range of the foot box of side `sx`: the leg box grown by the margin (inner towards the other foot)."""
+    f = foot(ctx)
+    xa, xb = ctx.leg_x(sx)
+    return side_x(sx, xa, xb, f['m'] if inner is None else inner, f['m'] if outer is None else outer)
+
+
+def wedge(part, key, M, group, x0, x1, y0, y1, bot0, top0, bot1, top1):
+    """A solid slab whose bottom and top slope along y: heights (bot, top) at y0 (heel) and at y1 (toe)."""
+    def ring(y, bot, top):
+        return [(x0, y, bot), (x1, y, bot), (x1, y, top), (x0, y, top)]
+    part.tube(key, [ring(y0, bot0, top0), ring(y1, bot1, top1)], group, M=M, closed=False, caps=True)

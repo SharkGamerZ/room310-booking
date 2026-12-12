@@ -953,6 +953,94 @@
       "source_hash": "cb254ea9913be554e0e739124dd6589d3e8167755c0503c0502a7f4c6ddcd4ad",
       "bytes": 20760
     },
+    "boots-chelsea": {
+      "id": "boots-chelsea",
+      "name": "Chelsea boots",
+      "category": "shoes",
+      "tags": [
+        "ankle",
+        "boots",
+        "leather"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "shoes"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Leather",
+          "default": "#7a4a2c",
+          "family": "cloth"
+        },
+        "sole": {
+          "label": "Sole",
+          "default": "#1f1814",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Elastic",
+          "default": "#26272b",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "shoes/boots-chelsea.glb",
+        "stand": "shoes/boots-chelsea.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 192,
+          "min": [
+            -0.153,
+            -0.475,
+            0.2
+          ],
+          "max": [
+            0.153,
+            -0.306,
+            0.38
+          ]
+        },
+        "legs@stand": {
+          "tris": 192,
+          "min": [
+            -0.154,
+            0.0,
+            -0.085
+          ],
+          "max": [
+            0.154,
+            0.174,
+            0.16
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#26272b",
+        "ch:main": "#7a4a2c",
+        "ch:sole": "#1f1814"
+      },
+      "tris": {
+        "seated": 192,
+        "stand": 192
+      },
+      "source_hash": "fab3a2a24ebef21ebc8311087bebfef6722929c6143c8b1b18484de3bb1bf2d8",
+      "bytes": 12976
+    },
     "boots-work": {
       "id": "boots-work",
       "name": "Work boots",
@@ -2085,7 +2173,7 @@
         "seated": 224,
         "stand": 224
       },
-      "source_hash": "79e90d7d5e69a70495073500bd17969f46928d81e5b1eeb03d6f01dbcd7e833d",
+      "source_hash": "bb3072b2af1d93d525ac052196633c74b9129502d935930e3feac5ed3810e61f",
       "bytes": 13356
     },
     "circle": {
@@ -2316,6 +2404,94 @@
       },
       "source_hash": "1faa2c3000508549b5264f8588514a7b47bf885bd64a0a55eecae66dd09cfabd",
       "bytes": 2640
+    },
+    "clogs": {
+      "id": "clogs",
+      "name": "Clogs",
+      "category": "shoes",
+      "tags": [
+        "casual",
+        "clogs",
+        "wood"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "shoes"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Leather",
+          "default": "#4d6b8c",
+          "family": "cloth"
+        },
+        "sole": {
+          "label": "Wood",
+          "default": "#d6aa6a",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "shoes/clogs.glb",
+        "stand": "shoes/clogs.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 160,
+          "min": [
+            -0.158,
+            -0.475,
+            0.198
+          ],
+          "max": [
+            0.158,
+            -0.376,
+            0.388
+          ]
+        },
+        "legs@stand": {
+          "tris": 160,
+          "min": [
+            -0.158,
+            0.0,
+            -0.087
+          ],
+          "max": [
+            0.158,
+            0.09,
+            0.168
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#4d6b8c",
+        "ch:skin": "#e8b592",
+        "ch:sole": "#d6aa6a"
+      },
+      "tris": {
+        "seated": 160,
+        "stand": 160
+      },
+      "source_hash": "3cff03bf738fca4b6c051f37e752c4859a60eab74b1032b1250fd33f8afb28f3",
+      "bytes": 11672
     },
     "copper": {
       "id": "copper",
@@ -3115,7 +3291,7 @@
         "seated": 260,
         "stand": 260
       },
-      "source_hash": "e3f13aaccacb8fe1195f5c3fd9d3df1ce2d7ef7f872bdae4ef70b6576da3eb78",
+      "source_hash": "fc59daebfda437e321f84097c85adc730269680a7b8231ca7f6ccb3d84f405a8",
       "bytes": 19380
     },
     "dress-short": {
@@ -3273,8 +3449,102 @@
         "seated": 268,
         "stand": 236
       },
-      "source_hash": "eeaa8244180210a81fdd4444047d98fa8e27beb547d03ef990c39d5aad8fdfa7",
-      "bytes": 18464
+      "source_hash": "5171f11da79393d89c12c3cfffa044bdc52e77286550815411fa2770fe849ad7",
+      "bytes": 18424
+    },
+    "flats": {
+      "id": "flats",
+      "name": "Flats",
+      "category": "shoes",
+      "tags": [
+        "ballet",
+        "flats",
+        "light"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "shoes"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Shoe",
+          "default": "#cf4c6e",
+          "family": "cloth"
+        },
+        "sole": {
+          "label": "Sole",
+          "default": "#2a2224",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Bow",
+          "default": "#f3dce2",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "shoes/flats.glb",
+        "stand": "shoes/flats.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 184,
+          "min": [
+            -0.153,
+            -0.475,
+            0.2
+          ],
+          "max": [
+            0.153,
+            -0.376,
+            0.38
+          ]
+        },
+        "legs@stand": {
+          "tris": 184,
+          "min": [
+            -0.154,
+            0.0,
+            -0.085
+          ],
+          "max": [
+            0.154,
+            0.084,
+            0.16
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#f3dce2",
+        "ch:main": "#cf4c6e",
+        "ch:skin": "#e8b592",
+        "ch:sole": "#2a2224"
+      },
+      "tris": {
+        "seated": 184,
+        "stand": 184
+      },
+      "source_hash": "545a6d7fd88d9ee18686d815d3087470783ccc804bb5a9708381e8d204ef2725",
+      "bytes": 13524
     },
     "forearm-bands": {
       "id": "forearm-bands",
@@ -3993,6 +4263,94 @@
       "source_hash": "7425f173d63a47487ce5195f7d6eea4d517210b3f02f9a5fa8eaeca74d3c9992",
       "bytes": 11672
     },
+    "heels": {
+      "id": "heels",
+      "name": "Heels",
+      "category": "shoes",
+      "tags": [
+        "formal",
+        "heels",
+        "pumps"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "shoes"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Pump",
+          "default": "#b3203d",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Heel",
+          "default": "#1d1b1e",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "shoes/heels.glb",
+        "stand": "shoes/heels.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 96,
+          "min": [
+            -0.153,
+            -0.475,
+            0.196
+          ],
+          "max": [
+            0.153,
+            -0.374,
+            0.385
+          ]
+        },
+        "legs@stand": {
+          "tris": 96,
+          "min": [
+            -0.153,
+            0.0,
+            -0.089
+          ],
+          "max": [
+            0.153,
+            0.086,
+            0.165
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#1d1b1e",
+        "ch:main": "#b3203d",
+        "ch:skin": "#e8b592"
+      },
+      "tris": {
+        "seated": 96,
+        "stand": 96
+      },
+      "source_hash": "cee7a05202ee2549fcdbe6a8a2dc201c71a8ad82bff7e217982d3cc9e0b12907",
+      "bytes": 9168
+    },
     "hoodie-pullover": {
       "id": "hoodie-pullover",
       "name": "Pullover hoodie",
@@ -4355,7 +4713,7 @@
         "seated": 168,
         "stand": 168
       },
-      "source_hash": "f0370f97d10628a9e37681c8a131ceba8ea5f12588b247c7b5a5380c9c72883b",
+      "source_hash": "f3d33bd5fb792336d9108b6a907d5535dd0deefa24e7df0cf10b6c03ff4112fb",
       "bytes": 10472
     },
     "jeans-slim": {
@@ -4440,8 +4798,8 @@
         "seated": 168,
         "stand": 168
       },
-      "source_hash": "4f3593ce17490f89683497b29f7f87a7a130e312483dc6a0a17b56f72ea7cf33",
-      "bytes": 10448
+      "source_hash": "660fe46cc2eeda7cf784fb686f96c8226bca5e471f55f37e3181301b2468cddb",
+      "bytes": 10408
     },
     "jeans-straight": {
       "id": "jeans-straight",
@@ -4609,8 +4967,8 @@
         "seated": 252,
         "stand": 252
       },
-      "source_hash": "97d5a6475147dff959be91aa3ac8aa28f39384e746c00ea8010d4d2d3a902038",
-      "bytes": 13332
+      "source_hash": "c1568a0a2762f421776bc6a8173bab41ac4459b8f5633b6bce6cf85eff9ac91e",
+      "bytes": 13360
     },
     "lanyard": {
       "id": "lanyard",
@@ -4763,8 +5121,8 @@
         "seated": 196,
         "stand": 196
       },
-      "source_hash": "1dcfd513b39a83d21758381514ffc519170e4af4a47cfe0d5164db5838a1fa7d",
-      "bytes": 11440
+      "source_hash": "3dde23d5d93455fad25f37f7005dd9803b66c9aad7547677d8fb4ce0cbc80832",
+      "bytes": 11512
     },
     "lip-ring": {
       "id": "lip-ring",
@@ -4828,6 +5186,95 @@
       },
       "source_hash": "e50009a4e78b1f2f520e30e6af08ffae45b3741bb88d332677d7a4f9e5fc8243",
       "bytes": 2232
+    },
+    "loafers": {
+      "id": "loafers",
+      "name": "Loafers",
+      "category": "shoes",
+      "tags": [
+        "leather",
+        "loafers",
+        "shoes",
+        "smart"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "shoes"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Leather",
+          "default": "#7a2433",
+          "family": "cloth"
+        },
+        "sole": {
+          "label": "Sole",
+          "default": "#1b1512",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Strap",
+          "default": "#d3ab55",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "shoes/loafers.glb",
+        "stand": "shoes/loafers.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 160,
+          "min": [
+            -0.153,
+            -0.475,
+            0.2
+          ],
+          "max": [
+            0.153,
+            -0.384,
+            0.38
+          ]
+        },
+        "legs@stand": {
+          "tris": 160,
+          "min": [
+            -0.154,
+            0.0,
+            -0.085
+          ],
+          "max": [
+            0.154,
+            0.076,
+            0.16
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#d3ab55",
+        "ch:main": "#7a2433",
+        "ch:sole": "#1b1512"
+      },
+      "tris": {
+        "seated": 160,
+        "stand": 160
+      },
+      "source_hash": "e718c6eed7944195817b6c8dcc707e126d90c670381eb09da68b9b087ec41366",
+      "bytes": 11760
     },
     "long-full": {
       "id": "long-full",
@@ -6877,6 +7324,182 @@
       "source_hash": "4f9f68de49e723df0acad11a39eed68092b698d9839d5eb4e23ff775ed1b4a84",
       "bytes": 8064
     },
+    "runners": {
+      "id": "runners",
+      "name": "Running shoes",
+      "category": "shoes",
+      "tags": [
+        "running",
+        "sneakers",
+        "sport"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "shoes"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Upper",
+          "default": "#e8552f",
+          "family": "cloth"
+        },
+        "sole": {
+          "label": "Sole",
+          "default": "#f0eee8",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Stripe",
+          "default": "#2b2d33",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "shoes/runners.glb",
+        "stand": "shoes/runners.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 160,
+          "min": [
+            -0.1555,
+            -0.475,
+            0.195
+          ],
+          "max": [
+            0.1555,
+            -0.372,
+            0.386
+          ]
+        },
+        "legs@stand": {
+          "tris": 160,
+          "min": [
+            -0.1555,
+            0.0,
+            -0.09
+          ],
+          "max": [
+            0.1555,
+            0.088,
+            0.166
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#2b2d33",
+        "ch:main": "#e8552f",
+        "ch:sole": "#f0eee8"
+      },
+      "tris": {
+        "seated": 160,
+        "stand": 160
+      },
+      "source_hash": "111d6fb1e925934d70448a695a177e93983578592b4db53c38f7edce2a9efb04",
+      "bytes": 11744
+    },
+    "sandals": {
+      "id": "sandals",
+      "name": "Sandals",
+      "category": "shoes",
+      "tags": [
+        "open",
+        "sandals",
+        "summer"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "shoes"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Straps",
+          "default": "#8a4f2c",
+          "family": "cloth"
+        },
+        "sole": {
+          "label": "Sole",
+          "default": "#d9c8a0",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "shoes/sandals.glb",
+        "stand": "shoes/sandals.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 144,
+          "min": [
+            -0.153,
+            -0.475,
+            0.199
+          ],
+          "max": [
+            0.153,
+            -0.376,
+            0.38
+          ]
+        },
+        "legs@stand": {
+          "tris": 144,
+          "min": [
+            -0.154,
+            0.0,
+            -0.086
+          ],
+          "max": [
+            0.154,
+            0.084,
+            0.16
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#8a4f2c",
+        "ch:skin": "#e8b592",
+        "ch:sole": "#d9c8a0"
+      },
+      "tris": {
+        "seated": 144,
+        "stand": 144
+      },
+      "source_hash": "4abcc31f12842661f9bf49254525af6e7f79a94a8cd4e219b6ccac1b7db3a756",
+      "bytes": 10852
+    },
     "scarf-wrap": {
       "id": "scarf-wrap",
       "name": "Chunky scarf",
@@ -8457,8 +9080,8 @@
         "seated": 224,
         "stand": 168
       },
-      "source_hash": "bc4e4e8ff55c3ff4ffb4f61cc06f78b4a9de39344a06e9a174272d0149c9e51f",
-      "bytes": 12456
+      "source_hash": "19ee66426216832627b47a943b39b08fff17f9c06a0cd18b7de5d13f5974e814",
+      "bytes": 12440
     },
     "shorts-sport": {
       "id": "shorts-sport",
@@ -8547,8 +9170,8 @@
         "seated": 212,
         "stand": 188
       },
-      "source_hash": "4e4d55d62bf48568fdd980eb37659c596dfa95b196b2f14b729d1c81281ed129",
-      "bytes": 12636
+      "source_hash": "c4dc8b2a14fa5f448f31499c08b53a99696e8e53ae565d9820c67faca2073aa2",
+      "bytes": 12588
     },
     "side-part": {
       "id": "side-part",
@@ -8780,8 +9403,8 @@
         "seated": 140,
         "stand": 208
       },
-      "source_hash": "7479ee724bedc7a002f3494b3707968296e4b20ee569746a2ca6934615776549",
-      "bytes": 13080
+      "source_hash": "6a1080a164afd827d50ac2308769805220f56cc126e4bcfbbe046353ef197e00",
+      "bytes": 13072
     },
     "skirt-mini": {
       "id": "skirt-mini",
@@ -8870,8 +9493,8 @@
         "seated": 196,
         "stand": 196
       },
-      "source_hash": "fbd2042c8591896a22e9b769bc2c8ae4555d93d79ab1502ef0443ceeec642dd0",
-      "bytes": 13592
+      "source_hash": "bc46c45ec0d6af601d5601972ef3eea8e6832d0965ced1070cd80220d3e7a230",
+      "bytes": 13588
     },
     "skirt-pleated": {
       "id": "skirt-pleated",
@@ -8960,8 +9583,8 @@
         "seated": 168,
         "stand": 196
       },
-      "source_hash": "87ea677c55e5df3bbd46ed0483edd9798498df67e6b436c24552fcecd4834ede",
-      "bytes": 13328
+      "source_hash": "8f6887b102eae81d7dd8e878d575f7103417dc6e8a8aa3ffffaf624f1152c860",
+      "bytes": 13288
     },
     "slick-back": {
       "id": "slick-back",
@@ -9039,6 +9662,183 @@
       },
       "source_hash": "65c3bf9bc7b58abc8fc020f4a141073b8db23796e293c43dd400c0b2327d3333",
       "bytes": 16232
+    },
+    "slides": {
+      "id": "slides",
+      "name": "Slides",
+      "category": "shoes",
+      "tags": [
+        "open",
+        "slides",
+        "sport",
+        "summer"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "shoes"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Strap",
+          "default": "#232831",
+          "family": "cloth"
+        },
+        "sole": {
+          "label": "Sole",
+          "default": "#f1efe8",
+          "family": "cloth"
+        },
+        "skin": {
+          "label": "Skin",
+          "default": "#e8b592",
+          "family": "skin"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "shoes/slides.glb",
+        "stand": "shoes/slides.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 160,
+          "min": [
+            -0.158,
+            -0.475,
+            0.197
+          ],
+          "max": [
+            0.158,
+            -0.376,
+            0.386
+          ]
+        },
+        "legs@stand": {
+          "tris": 160,
+          "min": [
+            -0.158,
+            0.0,
+            -0.088
+          ],
+          "max": [
+            0.158,
+            0.084,
+            0.166
+          ]
+        }
+      },
+      "materials": {
+        "ch:main": "#232831",
+        "ch:skin": "#e8b592",
+        "ch:sole": "#f1efe8"
+      },
+      "tris": {
+        "seated": 160,
+        "stand": 160
+      },
+      "source_hash": "f5f0e71d10c43039ccfff08bf293c95c5d684f666add2fd92cc33b9604f17560",
+      "bytes": 11776
+    },
+    "sneakers-chunky": {
+      "id": "sneakers-chunky",
+      "name": "Chunky sneakers",
+      "category": "shoes",
+      "tags": [
+        "casual",
+        "chunky",
+        "sneakers"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "shoes"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Upper",
+          "default": "#dedbd0",
+          "family": "cloth"
+        },
+        "sole": {
+          "label": "Outsole",
+          "default": "#f2f0ea",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Midsole and cap",
+          "default": "#3f6fb4",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "shoes/sneakers-chunky.glb",
+        "stand": "shoes/sneakers-chunky.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 192,
+          "min": [
+            -0.164,
+            -0.475,
+            0.188
+          ],
+          "max": [
+            0.164,
+            -0.354,
+            0.396
+          ]
+        },
+        "legs@stand": {
+          "tris": 192,
+          "min": [
+            -0.164,
+            0.0,
+            -0.097
+          ],
+          "max": [
+            0.164,
+            0.106,
+            0.176
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#3f6fb4",
+        "ch:main": "#dedbd0",
+        "ch:sole": "#f2f0ea"
+      },
+      "tris": {
+        "seated": 192,
+        "stand": 192
+      },
+      "source_hash": "ac4266f14c1b76b2d0162ee30b5680f16727c45b0d1798e908cbfce031ab6eb5",
+      "bytes": 12864
     },
     "sneakers-desensi": {
       "id": "sneakers-desensi",
@@ -9151,6 +9951,94 @@
       },
       "source_hash": "5e282aead0766bd7bf939c3977e29fe577384d7988c481fd755de89761d52a06",
       "bytes": 15224
+    },
+    "sneakers-high": {
+      "id": "sneakers-high",
+      "name": "High-top sneakers",
+      "category": "shoes",
+      "tags": [
+        "casual",
+        "high-top",
+        "sneakers"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": false,
+      "slots": [
+        "shoes"
+      ],
+      "occupies": [],
+      "layer": 1,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "main": {
+          "label": "Upper",
+          "default": "#2c3a52",
+          "family": "cloth"
+        },
+        "sole": {
+          "label": "Sole",
+          "default": "#ecebe4",
+          "family": "cloth"
+        },
+        "accent": {
+          "label": "Toe cap",
+          "default": "#e8e6df",
+          "family": "cloth"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "shoes/sneakers-high.glb",
+        "stand": "shoes/sneakers-high.stand.glb"
+      },
+      "nodes": {
+        "legs@seated": {
+          "tris": 192,
+          "min": [
+            -0.1545,
+            -0.475,
+            0.2
+          ],
+          "max": [
+            0.1545,
+            -0.286,
+            0.3815
+          ]
+        },
+        "legs@stand": {
+          "tris": 192,
+          "min": [
+            -0.1555,
+            0.0,
+            -0.085
+          ],
+          "max": [
+            0.1555,
+            0.194,
+            0.1615
+          ]
+        }
+      },
+      "materials": {
+        "ch:accent": "#e8e6df",
+        "ch:main": "#2c3a52",
+        "ch:sole": "#ecebe4"
+      },
+      "tris": {
+        "seated": 192,
+        "stand": 192
+      },
+      "source_hash": "aadf8bf49245c7ee9ec3440b29ed58679710a322419664d8ca064e15aedb558c",
+      "bytes": 12956
     },
     "sneakers-low": {
       "id": "sneakers-low",
