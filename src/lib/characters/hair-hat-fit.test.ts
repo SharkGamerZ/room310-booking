@@ -2,8 +2,10 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { resolveWear } from './assemble';
 import { HABBO_DIR } from './assemble.fixture';
 import { conflictingWorn } from './editor-state';
+import { randomizeLook } from './randomize';
 import type { Look, SlimIndex } from './types';
 import { validateLook } from './validate';
 
@@ -73,6 +75,27 @@ describe('hair and head wear fit', () => {
       const issues = result.errors.filter((issue) => issue.code === 'conflict');
       expect(issues.length).toBe(1);
       expect(result.errors.length).toBe(1);
+    }
+  });
+
+  it('a saved look that wears a blocked pair still resolves both parts for the room (nothing dropped)', () => {
+    const look = JSON.parse(readFileSync(path.join(ROOT, 'characters/room310/marco.json'), 'utf8')) as Look;
+    look.wear.hair = { id: 'afro' };
+    look.wear.hat = { id: 'fun-beanie' };
+    delete look.wear.headband;
+    const { worn, missing } = resolveWear(look, index);
+    expect(missing).toEqual([]);
+    expect(worn.map((entry) => entry.part.id)).toEqual(expect.arrayContaining(['afro', 'fun-beanie']));
+  });
+
+  it('the random look never wears a blocked pair', () => {
+    const base = JSON.parse(readFileSync(path.join(ROOT, 'characters/room310/marco.json'), 'utf8')) as Look;
+    for (let seed = 1; seed <= 40; seed += 1) {
+      const look = randomizeLook(base, index, { seed });
+      for (const item of Object.values(look.wear)) {
+        const part = item ? index.parts[item.id] : undefined;
+        if (part) expect(conflictingWorn(look, part, index), `seed ${seed}`).toEqual([]);
+      }
     }
   });
 });

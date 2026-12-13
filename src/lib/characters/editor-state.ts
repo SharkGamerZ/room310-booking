@@ -102,6 +102,7 @@ export type BannerKind =
   | 'repo-default-changed'
   | 'saved'
   | 'reset'
+  | 'swapped'
   | 'conflict'
   | 'invalid'
   | 'rate-limited'
@@ -192,7 +193,7 @@ export interface EditorState {
 }
 
 export type EditorEvent =
-  | { type: 'edit'; update: (draft: Look) => void }
+  | { type: 'edit'; update: (draft: Look) => void; notice?: () => EditorBanner | null }
   | { type: 'undo' }
   | { type: 'redo' }
   | { type: 'reset-all' }
@@ -297,6 +298,33 @@ export function resetCategoryLook(
   }
 }
 
+/**
+ * After a category reset, take off the worn parts of other categories that do not fit with what the
+ * reset put back (a default hair under a hat chosen since). Returns the part that caused it, for the notice.
+ */
+export function dropConflictsAfterReset(
+  look: Look,
+  categoryId: EditorCategoryId,
+  index: SlimIndex
+): { restored: SlimPart | null; dropped: SlimPart[] } {
+  const slots = new Set<Slot>(editorCategory(categoryId).slots);
+  const dropped: SlimPart[] = [];
+  let restored: SlimPart | null = null;
+  for (const slot of slots) {
+    const item = look.wear[slot];
+    const part = item ? index.parts[item.id] : undefined;
+    if (!part) continue;
+    for (const other of conflictingWorn(look, part, index)) {
+      const otherSlot = wornSlot(look, other);
+      if (!otherSlot || slots.has(otherSlot)) continue;
+      delete look.wear[otherSlot];
+      dropped.push(other);
+      restored ??= part;
+    }
+  }
+  return { restored, dropped };
+}
+
 // ---------------------------------------------------------------- parts
 
 export function isPartWorn(look: Look, part: SlimPart): boolean {
@@ -313,8 +341,29 @@ export function wornSlot(look: Look, part: SlimPart): Slot | null {
   return null;
 }
 
-function setWorn(look: Look, part: SlimPart, slot: Slot, index: SlimIndex, item: WornItem): void {
+/** True when `a` or `b` lists the other (by id or `tag:<name>`) in its `conflicts`; the same rule as validateLook. */
+function conflictsWith(a: SlimPart, b: SlimPart): boolean {
+  const hit = (from: SlimPart, other: SlimPart) =>
+    (from.conflicts ?? []).some(
+      (entry) => entry === other.id || (entry.startsWith('tag:') && (other.tags ?? []).includes(entry.slice(4)))
+    );
+  return hit(a, b) || hit(b, a);
+}
+
+/** The worn parts that cannot be worn together with `part` (round 1212: hats and hair that do not fit). */
+export function conflictingWorn(look: Look, part: SlimPart, index: SlimIndex): SlimPart[] {
+  const found: SlimPart[] = [];
+  for (const item of Object.values(look.wear)) {
+    const other = item ? index.parts[item.id] : undefined;
+    if (other && other.id !== part.id && conflictsWith(part, other) && !found.includes(other)) found.push(other);
+  }
+  return found;
+}
+
+/** Worn parts that `part` cannot join, removed by the swap in `togglePart`: filled by setWorn. */
+function setWorn(look: Look, part: SlimPart, slot: Slot, index: SlimIndex, item: WornItem): SlimPart[] {
   const targets = new Set<Slot>([slot, ...(part.occupies ?? [])]);
+  const dropped = conflictingWorn(look, part, index);
   for (const [worn, current] of Object.entries(look.wear) as [Slot, WornItem | undefined][]) {
     if (!current) continue;
     if (targets.has(worn)) {
@@ -324,19 +373,22 @@ function setWorn(look: Look, part: SlimPart, slot: Slot, index: SlimIndex, item:
     // A one-piece already filling the target slot has to come off too.
     const currentPart = index.parts[current.id];
     if (currentPart?.occupies?.some((extra) => targets.has(extra))) delete look.wear[worn];
+    // A part that does not fit with the new one comes off (a tall hair under a new hat).
+    else if (dropped.some((other) => other.id === current.id)) delete look.wear[worn];
   }
   look.wear[slot] = item;
+  return dropped;
 }
 
 /**
  * Toggle a part on or off: place it in its first slot, removing whatever sat
  * there (and a one-piece occupying it), or remove every slot wearing it.
  */
-export function togglePart(look: Look, part: SlimPart, index: SlimIndex): void {
+export function togglePart(look: Look, part: SlimPart, index: SlimIndex): SlimPart[] {
   if (part.category === 'head') {
     // Head parts are selected through body.head, never a wear slot.
     look.body.head = part.id as Look['body']['head'];
-    return;
+    return [];
   }
   if (part.category === 'tattoo') {
     const tattoos = look.tattoos ?? [];
@@ -347,16 +399,28 @@ export function togglePart(look: Look, part: SlimPart, index: SlimIndex): void {
       const side = part.options?.side?.[0] as 'left' | 'right' | undefined;
       look.tattoos = [...tattoos, { id: part.id, ...(side ? { side } : {}), color: DEFAULT_TATTOO_COLOR }];
     }
-    return;
+    return [];
   }
-  if (part.slots.length === 0) return;
+  if (part.slots.length === 0) return [];
   if (isPartWorn(look, part)) {
     for (const [slot, item] of Object.entries(look.wear) as [Slot, WornItem | undefined][]) {
       if (item?.id === part.id) delete look.wear[slot];
     }
-    return;
+    return [];
   }
-  setWorn(look, part, part.slots[0], index, { id: part.id });
+  return setWorn(look, part, part.slots[0], index, { id: part.id });
+}
+
+/** The notice for a part that came off because the new one does not fit with it. */
+export function swapNotice(part: SlimPart, dropped: SlimPart[]): EditorBanner | null {
+  if (dropped.length === 0) return null;
+  const names = dropped.map((other) => other.name).join(' and ');
+  return {
+    kind: 'swapped',
+    tone: 'info',
+    message: `${part.name} does not fit with ${names}, so ${names} came off. Undo to bring it back.`,
+    actions: []
+  };
 }
 
 /** Change one option of the worn item, keeping its colours. */
@@ -443,7 +507,7 @@ export function editorReduce(state: EditorState, event: EditorEvent): EditorStat
     case 'edit': {
       const draft = clone(state.look);
       event.update(draft);
-      return commit(state, draft);
+      return commit(state, draft, event.notice?.() ?? null);
     }
     case 'undo': {
       if (state.history.length === 0) return state;
@@ -466,7 +530,8 @@ export function editorReduce(state: EditorState, event: EditorEvent): EditorStat
     case 'reset-category': {
       const draft = clone(state.look);
       resetCategoryLook(draft, state.repoDefault, event.category);
-      return commit(state, draft);
+      const { restored, dropped } = dropConflictsAfterReset(draft, event.category, state.index);
+      return commit(state, draft, restored ? swapNotice(restored, dropped) : null);
     }
     case 'revert-saved':
       return commit(state, clone(state.saved ?? state.repoDefault));

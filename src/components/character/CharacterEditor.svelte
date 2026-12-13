@@ -44,6 +44,7 @@
     repoLookFileName,
     repoLookJson,
     setPartOption,
+    swapNotice,
     togglePart,
     wornSlot,
     type EditorCategoryId,
@@ -147,7 +148,14 @@
   }
 
   function toggle(part: SlimPart): void {
-    dispatch({ type: 'edit', update: (draft) => togglePart(draft, part, index) });
+    let dropped: SlimPart[] = [];
+    dispatch({
+      type: 'edit',
+      update: (draft) => {
+        dropped = togglePart(draft, part, index);
+      },
+      notice: () => swapNotice(part, dropped)
+    });
   }
 
   function chooseOption(name: string, value: string): void {

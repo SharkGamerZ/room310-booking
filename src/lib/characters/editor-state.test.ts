@@ -3,7 +3,9 @@ import { BASE_LOOK } from './fixtures/looks';
 import { FIXTURE_INDEX } from './fixtures/slim-index';
 import {
   DEFAULT_TATTOO_COLOR,
+  conflictingWorn,
   createEditorState,
+  dropConflictsAfterReset,
   editorReduce,
   isPartWorn,
   partsForCategory,
@@ -11,6 +13,7 @@ import {
   repoLookFileName,
   resetCategoryLook,
   setPartOption,
+  swapNotice,
   togglePart,
   wornSlot,
   type EditorEvent,
@@ -311,6 +314,129 @@ describe('editor state: parts and categories', () => {
     togglePart(draft, tee, FIXTURE_INDEX);
     expect(draft.wear.bottom).toBeUndefined();
     expect(draft.wear.top).toEqual({ id: 'tee-crew' });
+  });
+
+  it('takes off a worn part that does not fit with the new one and says so (round 1212)', () => {
+    const draft = stored();
+    draft.wear.hair = { id: 'swept-back-bun' };
+    const hat = FIXTURE_INDEX.parts['top-hat'];
+    expect(conflictingWorn(draft, hat, FIXTURE_INDEX).map((part) => part.id)).toEqual(['swept-back-bun']);
+    const dropped = togglePart(draft, hat, FIXTURE_INDEX);
+    expect(dropped.map((part) => part.id)).toEqual(['swept-back-bun']);
+    expect(draft.wear.hair).toBeUndefined();
+    expect(draft.wear.hat).toEqual({ id: 'top-hat' });
+    const notice = swapNotice(hat, dropped);
+    expect(notice?.kind).toBe('swapped');
+    expect(notice?.message).toContain('Top hat');
+    expect(notice?.message).toContain('Swept back with bun');
+    expect(swapNotice(hat, [])).toBeNull();
+  });
+
+  it('shows the swap notice in the banner and undo brings the part back', () => {
+    const state = start();
+    const base = send(state, {
+      type: 'edit',
+      update: (draft) => {
+        draft.wear.hair = { id: 'swept-back-bun' };
+      }
+    });
+    const hat = FIXTURE_INDEX.parts['top-hat'];
+    let dropped: ReturnType<typeof togglePart> = [];
+    const next = send(base, {
+      type: 'edit',
+      update: (draft) => {
+        dropped = togglePart(draft, hat, FIXTURE_INDEX);
+      },
+      notice: () => swapNotice(hat, dropped)
+    });
+    expect(next.look.wear.hair).toBeUndefined();
+    expect(next.banner.kind).toBe('swapped');
+    const undone = send(next, { type: 'undo' });
+    expect(undone.look.wear.hair).toEqual({ id: 'swept-back-bun' });
+    expect(undone.look.wear.hat).toBeUndefined();
+  });
+
+  it('picking a hair that does not fit with the worn hat takes the hat off', () => {
+    const draft = stored();
+    draft.wear.hat = { id: 'top-hat' };
+    const bun = FIXTURE_INDEX.parts['swept-back-bun'];
+    const dropped = togglePart(draft, bun, FIXTURE_INDEX);
+    expect(dropped.map((part) => part.id)).toEqual(['top-hat']);
+    expect(draft.wear.hat).toBeUndefined();
+    expect(draft.wear.hair).toEqual({ id: 'swept-back-bun' });
+    expect(swapNotice(bun, dropped)?.message).toBe(
+      'Swept back with bun does not fit with Top hat, so Top hat came off. Undo to bring it back.'
+    );
+  });
+
+  it('a part that fits drops nothing and shows no swap banner', () => {
+    const draft = stored();
+    draft.wear.hat = { id: 'top-hat' };
+    const crop = FIXTURE_INDEX.parts['short-crop'];
+    expect(togglePart(draft, crop, FIXTURE_INDEX)).toEqual([]);
+    expect(draft.wear.hat).toEqual({ id: 'top-hat' });
+  });
+
+  it('the swap banner is an info banner that the next edit, undo, redo and dismiss clear; redo repeats the swap', () => {
+    const hat = FIXTURE_INDEX.parts['top-hat'];
+    const base = send(start(), {
+      type: 'edit',
+      update: (draft) => {
+        draft.wear.hair = { id: 'swept-back-bun' };
+      }
+    });
+    let dropped: ReturnType<typeof togglePart> = [];
+    const swapped = send(base, {
+      type: 'edit',
+      update: (draft) => {
+        dropped = togglePart(draft, hat, FIXTURE_INDEX);
+      },
+      notice: () => swapNotice(hat, dropped)
+    });
+    expect(swapped.banner).toMatchObject({ kind: 'swapped', tone: 'info' });
+    expect(swapped.banner.message).not.toContain('\u2014');
+    expect(swapped.validation.ok).toBe(true);
+    expect(send(swapped, { type: 'dismiss-banner' }).banner.kind).not.toBe('swapped');
+    expect(editHairColor(swapped).banner.kind).not.toBe('swapped');
+    const undone = send(swapped, { type: 'undo' });
+    expect(undone.banner.kind).not.toBe('swapped');
+    expect(undone.look.wear.hair).toEqual({ id: 'swept-back-bun' });
+    expect(undone.look.wear.hat).toBeUndefined();
+    const redone = send(undone, { type: 'redo' });
+    expect(redone.look.wear.hair).toBeUndefined();
+    expect(redone.look.wear.hat).toEqual({ id: 'top-hat' });
+  });
+
+  it('a category reset takes off a worn part that does not fit with the restored default', () => {
+    const repoDefault = stored();
+    repoDefault.wear.hair = { id: 'swept-back-bun' };
+    const state = send(start({ repoDefault, look: repoDefault }), {
+      type: 'edit',
+      update: (draft) => {
+        draft.wear.hair = { id: 'short-crop' };
+        draft.wear.hat = { id: 'top-hat' };
+      }
+    });
+    expect(state.validation.ok).toBe(true);
+    const reset = send(state, { type: 'reset-category', category: 'hair' });
+    expect(reset.look.wear.hair).toEqual({ id: 'swept-back-bun' });
+    expect(reset.look.wear.hat).toBeUndefined();
+    expect(reset.validation.ok).toBe(true);
+    expect(reset.banner.kind).toBe('swapped');
+    expect(send(reset, { type: 'undo' }).look.wear.hat).toEqual({ id: 'top-hat' });
+    const draft = stored();
+    expect(dropConflictsAfterReset(draft, 'body', FIXTURE_INDEX).dropped).toEqual([]);
+  });
+
+  it('opening a saved look that already wears a blocked pair keeps both parts and reports the conflict', () => {
+    const saved = stored();
+    saved.wear.hair = { id: 'swept-back-bun' };
+    saved.wear.hat = { id: 'top-hat' };
+    const state = start({ look: saved, saved });
+    expect(state.look.wear.hair).toEqual({ id: 'swept-back-bun' });
+    expect(state.look.wear.hat).toEqual({ id: 'top-hat' });
+    expect(state.validation.ok).toBe(false);
+    expect(state.banner.kind).not.toBe('swapped');
   });
 
   it('toggles tattoos and changes options on a worn part', () => {
