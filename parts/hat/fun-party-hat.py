@@ -1,12 +1,13 @@
-"""Party hat: a striped cone leaning to the right with a pom-pom, perched on top of the hair.
+"""Party hat: an upright striped cone with a pom-pom, standing on top of the hair.
 
-Four stacked cone steps in two colours, base 21 cm wide, 10 cm long, tilted 26 degrees (the tilt keeps it inside the 16 cm headwear limit and makes it read as a cone, not a saucer). It does not hide the hair (the cone is
-narrower than the head, so the hair shows round it). Round 1212 (W20): the cone stands 2 cm higher (on the hair, not
-in it); bulky hair that still swallows it is listed in `conflicts`. Channel `main` and `stripe` are the two cone colours, `pom`
-the ball at the tip.
+Round 1212 (W21): the cone is 18 cm wide at the base and 12 cm tall, with the pom 15.6 cm over the skull (the check caps
+headwear at 16 cm). Four colour bands of 3 cm each (cone, stripe, cone, stripe; the pink base shows on blond hair, a yellow one did not) so at least two bands read at room size,
+an eight-sided cone so the silhouette is a clean triangle from every side, no tilt. It does not hide the hair: the
+base sits 1 cm over the skull (on the hair dome; on a bald head it nearly touches the crown) and the cone is narrower
+than the head, so the hair shows round it. Hair that still swallows or crowds it (bulk, buns, spikes, crests) is listed in
+`conflicts`. Channel `main` and `stripe` are the two cone colours, `pom` the ball on the tip.
 """
 
-from mathutils import Matrix
 from lib.hairfit import PARTY
 
 META = dict(
@@ -17,17 +18,19 @@ META = dict(
               'pom': dict(label='Pom-pom', default='#3fb6e8', family='cloth')},
 )
 
+R0, R1 = 9.6, 1.8                    # radius at the base and at the tip
+BANDS = [(3.0, 'main'), (3.0, 'stripe'), (3.0, 'main'), (3.0, 'stripe')]
+
 
 def build(ctx):
     h1 = ctx.h1
     M = ctx.M_head
     head = ctx.part('head')
-    c = (-3.5, -0.5, h1 + 3.8)
-    # the whole cone is built upright round `c` and leaned to the right, so the tip ends above the crown
-    Mt = M @ Matrix.Translation(c) @ Matrix.Rotation(0.45, 4, 'Y')
-    steps = [(10.6, 7.2, 'main'), (7.2, 4.8, 'stripe'), (4.8, 2.6, 'main'), (2.6, 0.9, 'stripe')]
-    z = 0.0
-    for k, (r0, r1, col) in enumerate(steps):
-        head.cyl('cone%d' % k, (0.0, 0.0, z), r0, 2.5, ctx.channel(col), M=Mt, seg=8, r2=r1)
-        z += 2.5
-    head.box('pom', (-2.3, -2.3, z - 0.4), (2.3, 2.3, z + 2.6), ctx.channel('pom'), M=Mt, rv=0.8, rt=0.8, seg=1)
+    total = sum(h for h, _ in BANDS)
+    z = h1 + 1.0
+    for k, (hb, col) in enumerate(BANDS):
+        r_lo = R0 + (R1 - R0) * (z - (h1 + 1.0)) / total
+        r_hi = R0 + (R1 - R0) * (z + hb - (h1 + 1.0)) / total
+        head.cyl('cone%d' % k, (0.0, -0.5, z), r_lo, hb, ctx.channel(col), M=M, seg=8, r2=r_hi)
+        z += hb
+    head.box('pom', (-2.6, -3.1, z - 1.2), (2.6, 2.1, z + 2.6), ctx.channel('pom'), M=M, rv=0.9, rt=0.9, seg=1)

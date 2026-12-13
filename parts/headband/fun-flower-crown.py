@@ -1,13 +1,13 @@
 """Flower crown: a thin leafy ring round the forehead with big flowers, each with a bright centre.
 
-The ring sits 4.4 cm off the skull above the brows (round 1212, W20: the hair stays under it; at 2.4 cm the back of the wreath sank into the hair), the flowers are 6.4 cm squares that
+The ring sits 2 cm off the skull over the brows and 3.6 cm at the back, where the hair swells (round 1212, W21: a constant 4.4 cm
+floated off a bald or buzzed head; deep hair still covers the leaves at the back, the flowers stay), the flowers are 6.4 cm squares that
 face out in six places round the head. Does not hide hair. Channel `leaf` is the ring, `bloom` and `bloom2` the
 petals (alternating), `heart` the centres.
 """
 
 import math
 
-from lib.bands import rrect_band
 from lib.hair import rrect_azimuth
 from lib.hairfit import BAND
 
@@ -21,17 +21,50 @@ META = dict(
 )
 
 
+# gap of the ring from the skull by |angle from the face| (deg): close over the brow and the temples, a little
+# more behind the ears, where the hair swells (a constant 4.4 floated off a bald or buzzed head)
+GAP = [(0, 2.0), (60, 2.3), (90, 2.7), (135, 3.3), (180, 3.6)]
+
+
+def gap_at(deg):
+    for k in range(len(GAP) - 1):
+        a0, g0 = GAP[k]
+        a1, g1 = GAP[k + 1]
+        if deg <= a1:
+            return g0 + (g1 - g0) * (deg - a0) / (a1 - a0)
+    return GAP[-1][1]
+
+
 def build(ctx):
     hw, hd, h1, shh = ctx.hw, ctx.hd, ctx.h1, ctx.shh
     M = ctx.M_head
     head = ctx.part('head')
-    g = 4.4
     z0, z1 = h1 - 15.0, h1 - 11.0
-    a, b, r = hw / 2 + g, hd / 2 + g, 9.5 * shh + g - 2.0
-    rrect_band(head, 'ring', M, ctx.channel('leaf'), a, b, r, z0, z1, lip=0, n=16)
     zc = (z0 + z1) / 2
+    rows = [(z0, 0.0), (z1, 0.0)]
+
+    def shape(az):
+        """(a, b, r) of the ring outline at azimuth `az` (rad, 0 = +x, pi/2 = the face)."""
+        g = gap_at(abs((math.degrees(az) - 90 + 180) % 360 - 180))
+        return hw / 2 + g, hd / 2 + g, 9.5 * shh + g - 2.0
+
+    n = 16
+    verts, faces = [], []
+    for j in range(n):
+        az = 2 * math.pi * j / n
+        a, b, r = shape(az)
+        for z, _ in rows:
+            x, y = rrect_azimuth(az, a, b, r)
+            verts.append((x, y, z))
+    m = len(rows)
+    for j in range(n):
+        j1 = (j + 1) % n
+        for i in range(m - 1):
+            faces.append((j * m + i, j1 * m + i, j1 * m + i + 1, j * m + i + 1))
+    head.mesh('ring', verts, faces, ctx.channel('leaf'), M=M)
     for k, az in enumerate((55, 90, 125, 235, 270, 305)):
         th = math.radians(az)
+        a, b, r = shape(th)
         x, y = rrect_azimuth(th, a, b, r)
         c = ctx.channel('bloom' if k % 2 == 0 else 'bloom2')
         # a square flower facing out along the dominant axis of its place on the ring

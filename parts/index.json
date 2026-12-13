@@ -495,7 +495,7 @@
         "seated": 432,
         "stand": 432
       },
-      "source_hash": "ee7240b62bc3da967e5a579383e252e79dfb96371d47c8df91ef5c06f8121d99",
+      "source_hash": "e755774d6dbf0ea77917f032ce15adf98cf1f3da5f0ff6d9ae5994e7a2bc76d2",
       "bytes": 12144
     },
     "beard-trim": {
@@ -1977,7 +1977,7 @@
         "seated": 176,
         "stand": 176
       },
-      "source_hash": "63c688a23750be922b1cae88be50d212e6cb0a40282259f77315caae63ebaf8b",
+      "source_hash": "35c5207d16ca7373bbce319d0a50cbe5991483ec63823bf5e3607f815dfc06ee",
       "bytes": 5828
     },
     "cardigan": {
@@ -5171,7 +5171,7 @@
         "seated": 164,
         "stand": 164
       },
-      "source_hash": "331258ccdb0e817c466466a7c7606d3fe51636c536b69084168057a95a3d8120",
+      "source_hash": "cba072d72cc52bae353ee5023401f76317569bc54fd88eee293588d48a354d77",
       "bytes": 6228
     },
     "fun-beehive": {
@@ -5337,7 +5337,7 @@
         "seated": 124,
         "stand": 124
       },
-      "source_hash": "c4acbbdd740944b309215bf0c526cf9cb0d95eba1a31e1237036a6b0b5666a8f",
+      "source_hash": "4a5d6d323729710991e23a57afc95b1b2da15622bed8b6774f0e57797f2cf64e",
       "bytes": 5584
     },
     "fun-bow-tie": {
@@ -5487,7 +5487,7 @@
         "seated": 200,
         "stand": 200
       },
-      "source_hash": "1f231cc1f38371595da152f25f14ef26ba89ad99fee26641fd7e493a91048b03",
+      "source_hash": "0399c56fedae3371f91ae32c7e95a8694c7b9c2204d1d7e61cb24e5800d9aee6",
       "bytes": 7320
     },
     "fun-bun-bows": {
@@ -5735,12 +5735,12 @@
         "head": {
           "tris": 100,
           "min": [
-            -0.2698,
+            -0.2528,
             0.346,
             -0.060811
           ],
           "max": [
-            0.2698,
+            0.2528,
             0.65,
             0.060811
           ]
@@ -5754,7 +5754,7 @@
         "seated": 100,
         "stand": 100
       },
-      "source_hash": "636cf27292660e18db5a853e8a762d9494b5baa696669b89790977006c0cd06e",
+      "source_hash": "6145624715c0bad757818880189683d1dd9b592b050943981cfa0c5258a02a49",
       "bytes": 4380
     },
     "fun-chain-chunky": {
@@ -5982,7 +5982,7 @@
         "seated": 244,
         "stand": 244
       },
-      "source_hash": "2e32a74b79e86bae3f26ea2a99d3ff8a5968defa547aecab5834630e1d01d69e",
+      "source_hash": "eac74f9d4f24010f50352f90a32b799635a351c4126b6efdfe660d6a203b7f16",
       "bytes": 8252
     },
     "fun-crown": {
@@ -6058,7 +6058,7 @@
         "seated": 184,
         "stand": 184
       },
-      "source_hash": "3dd0e8ef2706a5508d16c67e097b673f277301b8ef50b6ea7fbc3c1fbc9f4875",
+      "source_hash": "a5fe3fd2dac449fc1154ce8d4320dad78d0cb5371398afa35354d52dd7a7d8d5",
       "bytes": 5848
     },
     "fun-flower-crown": {
@@ -6122,14 +6122,14 @@
         "head": {
           "tris": 176,
           "min": [
-            -0.2548,
+            -0.24069,
             0.334,
-            -0.2542
+            -0.2462
           ],
           "max": [
-            0.2548,
+            0.24069,
             0.398,
-            0.2542
+            0.2302
           ]
         }
       },
@@ -6143,8 +6143,8 @@
         "seated": 176,
         "stand": 176
       },
-      "source_hash": "b77b1579ae6a813ef466a708b466d2b0a8981c2dc91487d6b393191509202a2d",
-      "bytes": 6384
+      "source_hash": "0dfbc60f52cd2f2e3a1910d29b1bc24dc19c0fbc3a3ca8ddf7cec247c68f31e3",
+      "bytes": 6444
     },
     "fun-hawaiian-shirt": {
       "id": "fun-hawaiian-shirt",
@@ -6340,7 +6340,7 @@
           ],
           "max": [
             0.2748,
-            0.554,
+            0.54,
             0.136
           ]
         }
@@ -6353,7 +6353,7 @@
         "seated": 164,
         "stand": 164
       },
-      "source_hash": "2095f619932a3186936ef7715ab54114fe3dc6742d7c73bdd8c446ad9aba9728",
+      "source_hash": "4ad9769451a3104eedfd6a6c948ca9d508c4e143ad50875fd6f593e586f0a883",
       "bytes": 5120
     },
     "fun-heart-shades": {
@@ -6822,6 +6822,10 @@
       "conflicts": [
         "afro",
         "curls-medium",
+        "fun-liberty-spikes",
+        "tag:bun",
+        "tag:spiky",
+        "tag:crest",
         "tag:tall"
       ],
       "channels": {
@@ -6857,14 +6861,14 @@
         "head": {
           "tris": 156,
           "min": [
-            -0.053182,
-            0.491403,
-            -0.102931
+            -0.088692,
+            0.506,
+            -0.093692
           ],
           "max": [
-            0.123182,
-            0.653981,
-            0.092931
+            0.088692,
+            0.652,
+            0.083692
           ]
         }
       },
@@ -6877,8 +6881,8 @@
         "seated": 156,
         "stand": 156
       },
-      "source_hash": "57d536465cfff0c7cf8d4ebaa476ad1d593681436e3c1cd900009e086887192d",
-      "bytes": 6984
+      "source_hash": "86476eb5841443dc7e4ddcc21c831b57816273f2fc98fa7159b6d110fb088d66",
+      "bytes": 6556
     },
     "fun-poncho": {
       "id": "fun-poncho",
@@ -7711,7 +7715,7 @@
         "seated": 232,
         "stand": 232
       },
-      "source_hash": "1da3b0b81bd7a8a69a18f8066d2ffec8b3ff100be5cc47899d2bc85535b6e7c7",
+      "source_hash": "4065940033db94aac2b18bc5a72c51986699df32d5223e71fee0fc1e29eb1aab",
       "bytes": 7252
     },
     "fun-topknot-sticks": {
@@ -16910,7 +16914,7 @@
         "seated": 172,
         "stand": 172
       },
-      "source_hash": "5df5e689a2a27eaacc66716e8a1ad52b5e1cdfa75e728bdc10bf5397dc8d5333",
+      "source_hash": "ff3d8c06e9901ac524d8c066a0d80b1c1e6cbfb31782586b02fc74c454982590",
       "bytes": 6332
     },
     "sweater-cable": {

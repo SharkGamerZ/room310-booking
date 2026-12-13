@@ -5,6 +5,7 @@
  *   node scripts/characters/render-hair-hat-grid.mjs --out design-shots/round-1212/W20/before
  *   node scripts/characters/render-hair-hat-grid.mjs --out <dir> --head fun-crown,fun-beanie --hair short-round
  *   node scripts/characters/render-hair-hat-grid.mjs --out <dir> --head fun-crown --hair high-ponytail --close
+ *   node scripts/characters/render-hair-hat-grid.mjs --out <dir> --head fun-crown --stand   (standing person)
  *
  * One panel per (head part, hair part, colour, view): a neutral seated figure (plain tee, trousers, sneakers)
  * wearing the hair in one of two colours and the hat or headband in its default colours, drawn at room size
@@ -38,12 +39,14 @@ const ROOM_VIEWS = [
   { name: 'fl', kind: 'room', azimuth: 45 },
   { name: 'back', kind: 'room', azimuth: 225 }
 ];
+/** `--stand`: the same two room views with the person standing (panels named sfl and sback). */
+const STAND_VIEWS = ROOM_VIEWS.map((view) => ({ ...view, name: `s${view.name}`, pose: 'stand' }));
 /** `--close`: four head close-ups (every 90 degrees), for looking at one pair in detail. */
 const CLOSE_VIEWS = [45, 135, 225, 315].map((azimuth) => ({ name: `c${azimuth}`, kind: 'close', azimuth }));
 let VIEWS = ROOM_VIEWS;
 
 function parseArgs(argv) {
-  const args = { out: null, heads: [], hairs: [], colours: COLOURS.map(([label]) => label), close: false };
+  const args = { out: null, heads: [], hairs: [], colours: COLOURS.map(([label]) => label), close: false, stand: false };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     const value = () => {
@@ -56,9 +59,10 @@ function parseArgs(argv) {
     else if (arg === '--hair') args.hairs = value().split(',').filter(Boolean);
     else if (arg === '--colour') args.colours = value().split(',').filter(Boolean);
     else if (arg === '--close') args.close = true;
+    else if (arg === '--stand') args.stand = true;
     else throw new UserError(`Unknown option ${arg}.`);
   }
-  if (!args.out) throw new UserError('usage: render-hair-hat-grid.mjs --out <dir> [--head a,b] [--hair a,b] [--colour dark,blond] [--close]');
+  if (!args.out) throw new UserError('usage: render-hair-hat-grid.mjs --out <dir> [--head a,b] [--hair a,b] [--colour dark,blond] [--close] [--stand]');
   return args;
 }
 
@@ -133,6 +137,7 @@ async function main() {
   if (hairs.length === 0 || heads.length === 0) throw new UserError('no hair or no hat matches.');
   const colours = COLOURS.filter(([label]) => args.colours.includes(label));
   if (args.close) VIEWS = CLOSE_VIEWS;
+  else if (args.stand) VIEWS = STAND_VIEWS;
 
   const browserPath = findBrowser();
   if (!browserPath) throw new UserError('No Chrome-family browser found (set CHROME_BIN).');

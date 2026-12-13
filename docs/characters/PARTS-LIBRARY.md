@@ -54,6 +54,12 @@ hat 300, small accessory 120, bag 250; headband 200, moustache 200, tattoo 60).
   blocks `crew`, the beanie shell is 3 cm off the skull. A headwear part stays within 16 cm of the head top. The editor swaps a conflicting worn part out and says so,
   the randomizer never pairs them, `validateLook` reports `conflict` on a saved look, and the room still renders it.
   A new hair or hat: run `node scripts/characters/render-hair-hat-grid.mjs` and `hair-hat-sheets.py` and look at the cells.
+- **Bands over bald and thick hair (W21).** A part has one fixed shape for every hair, and hair is 0 cm (bald), 0.6 cm (buzz) to
+  6 cm (long, wavy) off the skull. A thin wire 5 cm off the skull floated over the bald head and a wire hugging the skull
+  vanished in the hair. The headphone and cat ear bands are therefore deep strips (1 to 5.8 cm off the skull): they touch a
+  bald head and still show their top over the hair. The flower ring follows the head 2 cm off over the brows and 3.6 cm at
+  the back. Hair over 5 cm still covers the thin ring behind (the flowers stay). The party cone is an upright 4 band
+  cone (cone, stripe, cone, stripe), 18 cm wide at the base and 13 cm tall, with a pom to 15.6 cm.
 - **The head hides the neck.** The visible neck is 2.5 cm and the head overhangs it, so anything round the neck (a
   scarf, a collar) must reach 10 cm down the chest to show from the room camera.
 - **Bags use the `legs` node.** It is the only rig node with separate seated and standing variants that neither

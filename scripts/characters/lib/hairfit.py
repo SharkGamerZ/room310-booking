@@ -39,8 +39,9 @@ SNUG_HAT = BEANIE
 # a crown or a wreath that sits on the hair: the big and tall hairs bury it, a tied-up knot is covered by it
 SUNK_BY_BULK = ['afro', 'curls-medium', 'curly-mop', 'high-ponytail', 'tag:bun', 'tag:tall']
 
-# the party cone is small: only the bulky hair swallows it
-PARTY = ['afro', 'curls-medium', 'tag:tall']
+# the party cone is small and stands on the crown: the bulky hair swallows it, buns, crests and spikes crowd it
+# (round W21: the quiff, the side shave, the ponytail knot and the clown puffs sit beside the cone and fit)
+PARTY = _list('quiff', 'fun-side-shave', 'high-ponytail', 'tag:puffs')
 
 # a thin band or wire over the hair: only the biggest curls swallow it
 BAND = ['afro', 'curls-medium']

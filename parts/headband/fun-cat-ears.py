@@ -1,6 +1,6 @@
 """Cat-ear headband: a thin band over the top of the head with two tall pyramid ears with pink tips.
 
-The band follows the skull over the crown (5 cm off it, so the hair stays under; round 1212, W20), the ears are 15 cm tall pyramids. Does not hide hair. Channel `main` is the band and the ears, `inner` the tips of the ears.
+The band follows the skull over the crown as a 4.6 cm deep strip from 1 cm to 5.6 cm off it (round 1212, W21: it touches a bald or buzzed head and still shows over the hair), the ears are 15 cm tall pyramids. Does not hide hair. Channel `main` is the band and the ears, `inner` the tips of the ears.
 """
 
 from lib.funkit import head_arc, wire
@@ -19,7 +19,7 @@ def build(ctx):
     M = ctx.M_head
     head = ctx.part('head')
     main, inner = ctx.channel('main'), ctx.channel('inner')
-    wire(head, 'band', M, main, head_arc(ctx, 5.0, h1 - 15.0, n=2), 0.9, 1.5)
+    wire(head, 'band', M, main, head_arc(ctx, 3.3, h1 - 15.0, n=2), 0.9, 2.3)
     for sx in (-1, 1):
         cx = sx * 11.5
         # an upright four-sided pyramid reads as an ear from every room direction; the tip is dipped in the second colour

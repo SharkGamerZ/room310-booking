@@ -2472,6 +2472,10 @@
       "conflicts": [
         "afro",
         "curls-medium",
+        "fun-liberty-spikes",
+        "tag:bun",
+        "tag:spiky",
+        "tag:crest",
         "tag:tall"
       ]
     },
