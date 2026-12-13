@@ -22,7 +22,7 @@
  *      DecompressionStream (no code to ship). `bytes` and every part's `offset`/`bytes` describe the uncompressed
  *      stream; `gzip` is the size of the file. The loader slices a part out and hands it to GLTFLoader.parse.
  *   3. `parts/index.room.json`: the room page's small index, the same format as `index.slim.json` but only the
- *      entries of the packed parts. The loader falls back to the full index when a saved look wears another part.
+ *      entries of the packed parts and the tattoos the looks wear (tattoos are not packed). The loader falls back to the full index when a saved look wears another part.
  *   4. `public/room3d/habbo/characters.json` from the looks of the active set (no `$schema`, key order kept), when
  *      the set folder exists, plus `default-new` from `characters/default-new.json` (the look of a new person).
  *   5. Content hashes: sha256 (first 16 hex) of every glb, the packs and the manifest; the loader adds them to its
@@ -86,6 +86,16 @@ function wornIds(look) {
     }
   }
   return ids;
+}
+
+/**
+ * Tattoo ids of a look. They are not packed (the pack stays what it was), but the room index lists them, so the
+ * room never fetches the full index for a look with a tattoo (`lookPartIds` in assemble.ts asks for them too).
+ */
+function tattooIds(look) {
+  return (Array.isArray(look.tattoos) ? look.tattoos : [])
+    .map((tattoo) => tattoo?.id)
+    .filter((id) => typeof id === 'string');
 }
 
 async function main() {
@@ -161,6 +171,10 @@ async function main() {
   // index.room.json: the full slim index without the parts the room never wears, same format and key order.
   const slim = await readJson(path.join(partsOut, 'index.slim.json'));
   const packed = new Set(ids);
+  // Tattoos worn by a built-in look are listed (not packed): they load as single files, no full index needed.
+  for (const look of looks ?? []) {
+    tattooIds(look).filter((id) => slim.parts[id]).forEach((id) => packed.add(id));
+  }
   const roomIndex = { ...slim, parts: {} };
   for (const [id, entry] of Object.entries(slim.parts)) {
     if (packed.has(id)) {

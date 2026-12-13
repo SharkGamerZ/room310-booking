@@ -463,6 +463,29 @@
         ]
       }
     },
+    "forearm-ink": {
+      "id": "forearm-ink",
+      "name": "Forearm ink",
+      "category": "tattoo",
+      "slots": [],
+      "channels": {},
+      "tris": {
+        "seated": 88,
+        "stand": 28
+      },
+      "tags": [
+        "forearm",
+        "snake",
+        "tattoo",
+        "watch"
+      ],
+      "options": {
+        "side": [
+          "left",
+          "right"
+        ]
+      }
+    },
     "full-heavy-moustache": {
       "id": "full-heavy-moustache",
       "name": "Full beard, heavy moustache",

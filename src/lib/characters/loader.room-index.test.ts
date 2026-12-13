@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { assembleCharacter } from './assemble';
+import { assembleCharacter, lookPartIds } from './assemble';
 import { HABBO_BASE, HABBO_DIR, nodeLibrary } from './assemble.fixture';
 import type { PartLibrary } from './loader';
 import type { Look, SlimIndex } from './types';
@@ -34,6 +34,14 @@ function fullIndexFetches(fetches: readonly string[]): number {
 
 function rosterLook(): Look {
   return JSON.parse(readFileSync(new URL('../../../characters/room310/chiara.json', import.meta.url), 'utf8')) as Look;
+}
+
+/** Every look the room can draw without the library: the roster of characters.json plus `default-new`. */
+function builtInLooks(): Look[] {
+  const file = JSON.parse(
+    readFileSync(new URL('../../../public/room3d/habbo/characters.json', import.meta.url), 'utf8')
+  ) as { characters: Record<string, Look> };
+  return Object.values(file.characters);
 }
 
 describe('the room part index', () => {
@@ -100,12 +108,57 @@ describe('the generated room index', () => {
     readFileSync(new URL('../../../public/room3d/habbo/parts/pack.json', import.meta.url), 'utf8')
   ) as { parts: Record<string, unknown> };
 
-  it('lists every part of the packs, with the full index version and baseTris', () => {
-    expect(Object.keys(roomIndex.parts).sort()).toEqual(Object.keys(pack.parts).sort());
+  it('lists every part of the packs plus the tattoos the looks wear, with the full index version and baseTris', () => {
+    const tattoos = new Set(builtInLooks().flatMap((look) => (look.tattoos ?? []).map((t) => t.id)));
+    expect(Object.keys(roomIndex.parts).sort()).toEqual([...new Set([...Object.keys(pack.parts), ...tattoos])].sort());
     expect(roomIndex.version).toBe(fullIndex.version);
     expect(roomIndex.baseTris).toEqual(fullIndex.baseTris);
     for (const [id, entry] of Object.entries(roomIndex.parts)) {
       expect(entry).toEqual(fullIndex.parts[id]);
     }
+  });
+});
+
+describe('every built-in look against the room index', () => {
+  const roomIndex = JSON.parse(
+    readFileSync(new URL('../../../public/room3d/habbo/parts/index.room.json', import.meta.url), 'utf8')
+  ) as SlimIndex;
+
+  it('has the head, every worn part and every tattoo of every built-in look', () => {
+    const looks = builtInLooks();
+    expect(looks.length).toBeGreaterThanOrEqual(13);
+    const missing: string[] = [];
+    for (const look of looks) {
+      for (const id of lookPartIds(look)) {
+        if (!Object.hasOwn(roomIndex.parts, id)) missing.push(`${look.id}: ${id}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('assembles all built-in looks without fetching the full index, thumbs or the library', async () => {
+    const buffers: string[] = [];
+    const { library, fetches } = roomLibrary({
+      fetchBuffer: async (url) => {
+        buffers.push(url);
+        const file = path.join(HABBO_DIR, url.slice(HABBO_BASE.length));
+        if (!existsSync(file)) return null;
+        const bytes = readFileSync(file);
+        return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+      }
+    });
+    for (const look of builtInLooks()) {
+      const person = await assembleCharacter(look, 'seated', library);
+      expect(person.missing, look.id).toEqual([]);
+      person.dispose();
+    }
+    expect(fullIndexFetches(fetches)).toBe(0);
+    expect(fetches.filter((url) => url.includes('thumbs'))).toEqual([]);
+    expect(fetches.sort()).toEqual([`${HABBO_BASE}parts/index.room.json`, `${HABBO_BASE}parts/pack.json`]);
+    // the seated pack, plus the one tattoo glb that is a single file (the pack is not changed for it)
+    expect(buffers.map((url) => url.split('?')[0]).sort()).toEqual([
+      `${HABBO_BASE}parts/pack.seated.bin`,
+      `${HABBO_BASE}parts/tattoo/forearm-ink.glb`
+    ]);
   });
 });

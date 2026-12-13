@@ -38,9 +38,24 @@ function walk(dir: string, base = ''): string[] {
 }
 
 describe('public/_headers', () => {
-  it('has no catch-all rule (its headers would be joined into the immutable ones)', () => {
-    expect(rules.map((rule) => rule.pattern)).not.toContain('/*');
+  it('has a catch-all rule only for the two security headers (a Cache-Control there would be joined into the immutable ones)', () => {
     expect(rules.length).toBeGreaterThan(0);
+    const catchAll = rules.filter((rule) => rule.pattern === '/*');
+    expect(catchAll).toHaveLength(1);
+    expect(catchAll[0].headers).toEqual([
+      'X-Content-Type-Options: nosniff',
+      'Referrer-Policy: strict-origin-when-cross-origin'
+    ]);
+  });
+
+  it('sends nosniff and a referrer policy for every path, and never a frame or content policy (the kiosk iframes /tv2d)', () => {
+    const all = (path: string) => rules.filter((rule) => matches(rule.pattern, path)).flatMap((rule) => rule.headers);
+    for (const path of ['/', '/index.html', '/tv2d', '/admin', '/assets/main-CSUvS0i6.js', '/room3d/habbo/room.glb', '/room3d/habbo/hashed/pack.3fa9c1d2.glb']) {
+      expect(all(path), path).toEqual(expect.arrayContaining(['X-Content-Type-Options: nosniff', 'Referrer-Policy: strict-origin-when-cross-origin']));
+    }
+    for (const rule of rules) {
+      for (const header of rule.headers) expect(header).not.toMatch(/^(Content-Security-Policy|X-Frame-Options)/i);
+    }
   });
 
   it('makes only the content-hashed locations immutable', () => {
@@ -49,7 +64,7 @@ describe('public/_headers', () => {
   });
 
   it('gives every immutable rule exactly one Cache-Control of a year', () => {
-    for (const rule of rules) {
+    for (const rule of rules.filter((r) => r.pattern !== '/*')) {
       expect(rule.headers).toEqual(['Cache-Control: public, max-age=31536000, immutable']);
     }
   });

@@ -414,7 +414,7 @@ function triangles(geometry: BufferGeometry): number {
 }
 
 /** Every part id a look can ask the library for: head, worn slots and tattoos. */
-function lookPartIds(look: Look): string[] {
+export function lookPartIds(look: Look): string[] {
   const ids: string[] = [look.body.head];
   for (const slot of SLOTS) {
     const item = look.wear[slot];

@@ -34,6 +34,7 @@ import {
 import { registerStatsRoutes } from './stats-routes';
 import { registerOfficeStats } from './office-stats';
 import { registerDisplayRoutes } from './display';
+import { lockedResponse, lockedSeconds, recordFailure } from './attempt-limit';
 import {
   closedDaysInRange,
   nationalHolidayOn,
@@ -88,6 +89,14 @@ import { isColorSlot, registerFighter } from './fighter';
 import { LOOKS_DEFAULTS, LOOKS_INDEX } from './looks-data';
 
 const app = new Hono<{ Bindings: Bindings }>();
+
+// Two safe security headers on every worker response (static files get them from public/_headers).
+// No Content-Security-Policy and no X-Frame-Options: the office kiosk shows /tv2d inside an iframe.
+app.use('*', async (c, next) => {
+  await next();
+  c.header('X-Content-Type-Options', 'nosniff');
+  c.header('Referrer-Policy', 'strict-origin-when-cross-origin');
+});
 
 const SESSION_COOKIE = 'room310_session';
 const ADMIN_COOKIE = 'room310_admin';
@@ -329,9 +338,13 @@ app.post('/api/join', async (c) => {
     return fail(c, 500, 'config', 'OFFICE_CODE is not configured.');
   }
 
+  const locked = await lockedSeconds(c, 'join');
+  if (locked > 0) return lockedResponse(c, locked);
+
   const body = await readBody(c);
   const code = typeof body.code === 'string' ? body.code : '';
   if (code !== c.env.OFFICE_CODE) {
+    await recordFailure(c, 'join');
     return fail(c, 401, 'office_code', 'That office code is not correct.');
   }
 
@@ -1436,9 +1449,12 @@ app.post('/api/admin/login', async (c) => {
   if (!c.env.ADMIN_CODE) {
     return fail(c, 500, 'config', 'ADMIN_CODE is not configured.');
   }
+  const locked = await lockedSeconds(c, 'admin');
+  if (locked > 0) return lockedResponse(c, locked);
   const body = await readBody(c);
   const code = typeof body.code === 'string' ? body.code : '';
   if (code !== c.env.ADMIN_CODE) {
+    await recordFailure(c, 'admin');
     return fail(c, 401, 'admin_code', 'That admin code is not correct.');
   }
   const token = await adminToken(c.env);
