@@ -6,11 +6,11 @@ hair does not fit and is listed in `conflicts`. The fringe stays under the brim.
 `accent` the button and the brim's edge. Layer 2.
 """
 
-from lib.hairfit import TALL_HAIR
+from lib.hairfit import CAP
 
 META = dict(
     id='cap-baseball', name='Baseball cap', category='hat', tags=['cap', 'casual'],
-    author='room310', licence='CC0-1.0', layer=2, conflicts=TALL_HAIR,
+    author='room310', licence='CC0-1.0', layer=2, conflicts=CAP,
     channels={'main': dict(label='Cap', default='#2f5d8a', family='cloth'),
               'accent': dict(label='Button and edge', default='#e8e6de', family='cloth')},
 )

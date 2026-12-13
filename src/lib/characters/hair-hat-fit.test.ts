@@ -24,6 +24,11 @@ function looksIn(dir: string): [string, Look][] {
     .map((file) => [`${dir}/${file}`, JSON.parse(readFileSync(path.join(ROOT, dir, file), 'utf8')) as Look]);
 }
 
+function blocked(hair: string, head: string): boolean {
+  const look = { wear: { hair: { id: hair }, [index.parts[head].slots[0]]: { id: head } } } as unknown as Look;
+  return conflictingWorn(look, index.parts[head], index).length > 0;
+}
+
 describe('hair and head wear fit', () => {
   it('no hat or headband hides the hair crown any more', () => {
     const hiding = Object.values(index.parts).filter(
@@ -39,6 +44,29 @@ describe('hair and head wear fit', () => {
     expect(conflictingWorn(wear('high-ponytail', 'fun-crown'), index.parts['fun-crown'], index).length).toBe(1);
     // short-round under the bucket hat is fixed by geometry: the hair sits inside the hat, so it is not blocked
     expect(conflictingWorn(wear('short-round', 'fun-bucket-hat'), index.parts['fun-bucket-hat'], index).length).toBe(0);
+  });
+
+  it('each closed hat has its own blocked list (round W20c)', () => {
+    // the undercut's long front lock shows through every closed hat
+    for (const hat of ['cap-baseball', 'fun-bucket-hat', 'fun-cowboy-hat', 'fun-top-hat', 'fun-beanie', 'fun-beret']) {
+      expect(blocked('undercut', hat), `undercut under ${hat}`).toBe(true);
+    }
+    // these fit (checked on the contact sheets): the taller top hat and cowboy crown take the ponytail knot, the puffs and the spikes
+    const fits: [string, string][] = [
+      ['fun-top-hat', 'high-ponytail'], ['fun-top-hat', 'fun-clown-puff'], ['fun-top-hat', 'fun-liberty-spikes'],
+      ['fun-cowboy-hat', 'spiky'], ['fun-cowboy-hat', 'high-ponytail'], ['fun-cowboy-hat', 'fun-liberty-spikes'],
+      ['fun-bucket-hat', 'fun-side-shave'], ['cap-baseball', 'high-ponytail'], ['fun-beret', 'high-ponytail']
+    ];
+    for (const [hat, hair] of fits) expect(blocked(hair, hat), `${hair} under ${hat}`).toBe(false);
+    // these still poke through: the beret takes no crew cut, the cowboy no spiky anime crop, the bucket hat no spiky crop
+    const stays: [string, string][] = [
+      ['fun-beret', 'crew'], ['fun-cowboy-hat', 'fun-spiky-anime'], ['fun-bucket-hat', 'spiky'], ['fun-top-hat', 'spiky'],
+      ['fun-top-hat', 'fun-side-shave'], ['fun-cowboy-hat', 'fun-clown-puff'], ['fun-beanie', 'high-ponytail'],
+      ['fun-top-hat', 'afro'], ['cap-baseball', 'top-knot']
+    ];
+    for (const [hat, hair] of stays) {
+      if (index.parts[hair]) expect(blocked(hair, hat), `${hair} under ${hat}`).toBe(true);
+    }
   });
 
   it('every conflict entry names a real part or a tag that a part carries', () => {

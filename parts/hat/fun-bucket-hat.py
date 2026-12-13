@@ -8,11 +8,11 @@ crown. Channel `main` is the cloth, `band` the band.
 """
 
 from lib.funkit import head_box, brim
-from lib.hairfit import TALL_HAIR
+from lib.hairfit import BUCKET
 
 META = dict(
     id='fun-bucket-hat', name='Bucket hat', category='hat', tags=['bucket', 'sun', 'fun'],
-    author='room310', licence='CC0-1.0', layer=2, conflicts=TALL_HAIR,
+    author='room310', licence='CC0-1.0', layer=2, conflicts=BUCKET,
     channels={'main': dict(label='Cloth', default='#7fb26a', family='cloth'),
               'band': dict(label='Band', default='#f6f0dc', family='cloth')},
 )

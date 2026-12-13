@@ -495,7 +495,7 @@
         "seated": 432,
         "stand": 432
       },
-      "source_hash": "4e78122c5bacf39813e26e5c29b66d043b01a30fe0ab742865c88b0515c83f3b",
+      "source_hash": "ee7240b62bc3da967e5a579383e252e79dfb96371d47c8df91ef5c06f8121d99",
       "bytes": 12144
     },
     "beard-trim": {
@@ -1923,12 +1923,12 @@
         "quiff",
         "fun-side-shave",
         "fun-liberty-spikes",
-        "high-ponytail",
         "tag:bun",
         "tag:spiky",
         "tag:crest",
         "tag:tall",
-        "tag:puffs"
+        "tag:puffs",
+        "undercut"
       ],
       "channels": {
         "main": {
@@ -1977,7 +1977,7 @@
         "seated": 176,
         "stand": 176
       },
-      "source_hash": "691b8260dab6d322adcb8f825f63ff0da813636959b4bc519d018d9750629030",
+      "source_hash": "63c688a23750be922b1cae88be50d212e6cb0a40282259f77315caae63ebaf8b",
       "bytes": 5828
     },
     "cardigan": {
@@ -5151,14 +5151,14 @@
         "head": {
           "tris": 164,
           "min": [
-            -0.2608,
+            -0.2468,
             0.326,
-            -0.2422
+            -0.2282
           ],
           "max": [
-            0.2608,
-            0.652,
-            0.2422
+            0.2468,
+            0.656,
+            0.2282
           ]
         }
       },
@@ -5171,8 +5171,8 @@
         "seated": 164,
         "stand": 164
       },
-      "source_hash": "005667b9bf0476d3c466afb1a18df5c060ac44c09c799a709558893dec2db172",
-      "bytes": 6300
+      "source_hash": "331258ccdb0e817c466466a7c7606d3fe51636c536b69084168057a95a3d8120",
+      "bytes": 6228
     },
     "fun-beehive": {
       "id": "fun-beehive",
@@ -5282,13 +5282,13 @@
         "quiff",
         "fun-side-shave",
         "fun-liberty-spikes",
-        "high-ponytail",
         "tag:bun",
         "tag:spiky",
         "tag:crest",
         "tag:tall",
         "tag:puffs",
-        "undercut"
+        "undercut",
+        "crew"
       ],
       "channels": {
         "main": {
@@ -5324,7 +5324,7 @@
           ],
           "max": [
             0.2548,
-            0.645142,
+            0.65071,
             0.2362
           ]
         }
@@ -5337,7 +5337,7 @@
         "seated": 124,
         "stand": 124
       },
-      "source_hash": "f47f47c7442b043bee154478919843b284b8b063290dcf0b88df2016b04aae14",
+      "source_hash": "c4acbbdd740944b309215bf0c526cf9cb0d95eba1a31e1237036a6b0b5666a8f",
       "bytes": 5584
     },
     "fun-bow-tie": {
@@ -5431,14 +5431,14 @@
         "afro",
         "curls-medium",
         "quiff",
-        "fun-side-shave",
         "fun-liberty-spikes",
         "high-ponytail",
         "tag:bun",
         "tag:spiky",
         "tag:crest",
         "tag:tall",
-        "tag:puffs"
+        "tag:puffs",
+        "undercut"
       ],
       "channels": {
         "main": {
@@ -5487,7 +5487,7 @@
         "seated": 200,
         "stand": 200
       },
-      "source_hash": "6e72040e9c0c81b658761aa4385823f5114ef776aff94b2a84588a7e4820e449",
+      "source_hash": "1f231cc1f38371595da152f25f14ef26ba89ad99fee26641fd7e493a91048b03",
       "bytes": 7320
     },
     "fun-bun-bows": {
@@ -5754,7 +5754,7 @@
         "seated": 100,
         "stand": 100
       },
-      "source_hash": "d24100118c0330ea251034ae39ad534f058e54cfeb47033f74ba26be933853df",
+      "source_hash": "636cf27292660e18db5a853e8a762d9494b5baa696669b89790977006c0cd06e",
       "bytes": 4380
     },
     "fun-chain-chunky": {
@@ -5928,13 +5928,12 @@
         "curls-medium",
         "quiff",
         "fun-side-shave",
-        "fun-liberty-spikes",
-        "high-ponytail",
         "tag:bun",
-        "tag:spiky",
         "tag:crest",
         "tag:tall",
-        "tag:puffs"
+        "tag:puffs",
+        "fun-spiky-anime",
+        "undercut"
       ],
       "channels": {
         "main": {
@@ -5944,7 +5943,7 @@
         },
         "band": {
           "label": "Band",
-          "default": "#c8a24e",
+          "default": "#e9d08a",
           "family": "cloth"
         }
       },
@@ -5970,21 +5969,21 @@
           ],
           "max": [
             0.3308,
-            0.604,
+            0.636,
             0.2922
           ]
         }
       },
       "materials": {
-        "ch:band": "#c8a24e",
+        "ch:band": "#e9d08a",
         "ch:main": "#4a3d36"
       },
       "tris": {
         "seated": 244,
         "stand": 244
       },
-      "source_hash": "7a07c9bc612ebc79db32d6a3e706de074fb6898405419dc1d297def726faf071",
-      "bytes": 8220
+      "source_hash": "2e32a74b79e86bae3f26ea2a99d3ff8a5968defa547aecab5834630e1d01d69e",
+      "bytes": 8252
     },
     "fun-crown": {
       "id": "fun-crown",
@@ -6059,7 +6058,7 @@
         "seated": 184,
         "stand": 184
       },
-      "source_hash": "91b963ef74973d62c583fdb49f371e401d2ac76a0806b3b55ea8b8beeeb8f53b",
+      "source_hash": "3dd0e8ef2706a5508d16c67e097b673f277301b8ef50b6ea7fbc3c1fbc9f4875",
       "bytes": 5848
     },
     "fun-flower-crown": {
@@ -6144,7 +6143,7 @@
         "seated": 176,
         "stand": 176
       },
-      "source_hash": "a5f08fae3c19eb7c0210a4992ad5ed671b182b700786bab583f802836a926f59",
+      "source_hash": "b77b1579ae6a813ef466a708b466d2b0a8981c2dc91487d6b393191509202a2d",
       "bytes": 6384
     },
     "fun-hawaiian-shirt": {
@@ -6354,7 +6353,7 @@
         "seated": 164,
         "stand": 164
       },
-      "source_hash": "47cdf543f280887c39e3405797eb552e4d85554df3798377e4228a1a579ca6fb",
+      "source_hash": "2095f619932a3186936ef7715ab54114fe3dc6742d7c73bdd8c446ad9aba9728",
       "bytes": 5120
     },
     "fun-heart-shades": {
@@ -6878,7 +6877,7 @@
         "seated": 156,
         "stand": 156
       },
-      "source_hash": "faecf78113124ce4b4178da7b0fa1e6405fac7abb818215049d602b559c89760",
+      "source_hash": "57d536465cfff0c7cf8d4ebaa476ad1d593681436e3c1cd900009e086887192d",
       "bytes": 6984
     },
     "fun-poncho": {
@@ -7659,13 +7658,11 @@
         "curls-medium",
         "quiff",
         "fun-side-shave",
-        "fun-liberty-spikes",
-        "high-ponytail",
         "tag:bun",
         "tag:spiky",
         "tag:crest",
         "tag:tall",
-        "tag:puffs"
+        "undercut"
       ],
       "channels": {
         "main": {
@@ -7696,12 +7693,12 @@
           "tris": 232,
           "min": [
             -0.198,
-            0.481,
+            0.521,
             -0.184
           ],
           "max": [
             0.198,
-            0.632,
+            0.656,
             0.184
           ]
         }
@@ -7714,8 +7711,8 @@
         "seated": 232,
         "stand": 232
       },
-      "source_hash": "93b50531e5552886811aaf271de0158a1932dd0d4555478ac61bf4cf850f78fa",
-      "bytes": 7468
+      "source_hash": "1da3b0b81bd7a8a69a18f8066d2ffec8b3ff100be5cc47899d2bc85535b6e7c7",
+      "bytes": 7252
     },
     "fun-topknot-sticks": {
       "id": "fun-topknot-sticks",
@@ -16913,7 +16910,7 @@
         "seated": 172,
         "stand": 172
       },
-      "source_hash": "afda8cecc4a00025b198b575889a47d32467a53278ee83b4cef669e151164715",
+      "source_hash": "5df5e689a2a27eaacc66716e8a1ad52b5e1cdfa75e728bdc10bf5397dc8d5333",
       "bytes": 6332
     },
     "sweater-cable": {

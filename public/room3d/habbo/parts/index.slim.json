@@ -700,12 +700,12 @@
         "quiff",
         "fun-side-shave",
         "fun-liberty-spikes",
-        "high-ponytail",
         "tag:bun",
         "tag:spiky",
         "tag:crest",
         "tag:tall",
-        "tag:puffs"
+        "tag:puffs",
+        "undercut"
       ]
     },
     "cardigan": {
@@ -1827,13 +1827,13 @@
         "quiff",
         "fun-side-shave",
         "fun-liberty-spikes",
-        "high-ponytail",
         "tag:bun",
         "tag:spiky",
         "tag:crest",
         "tag:tall",
         "tag:puffs",
-        "undercut"
+        "undercut",
+        "crew"
       ]
     },
     "fun-bow-tie": {
@@ -1897,14 +1897,14 @@
         "afro",
         "curls-medium",
         "quiff",
-        "fun-side-shave",
         "fun-liberty-spikes",
         "high-ponytail",
         "tag:bun",
         "tag:spiky",
         "tag:crest",
         "tag:tall",
-        "tag:puffs"
+        "tag:puffs",
+        "undercut"
       ]
     },
     "fun-bun-bows": {
@@ -2083,7 +2083,7 @@
           "label": "Felt"
         },
         "band": {
-          "default": "#c8a24e",
+          "default": "#e9d08a",
           "family": "cloth",
           "label": "Band"
         }
@@ -2103,13 +2103,12 @@
         "curls-medium",
         "quiff",
         "fun-side-shave",
-        "fun-liberty-spikes",
-        "high-ponytail",
         "tag:bun",
-        "tag:spiky",
         "tag:crest",
         "tag:tall",
-        "tag:puffs"
+        "tag:puffs",
+        "fun-spiky-anime",
+        "undercut"
       ]
     },
     "fun-crown": {
@@ -2776,13 +2775,11 @@
         "curls-medium",
         "quiff",
         "fun-side-shave",
-        "fun-liberty-spikes",
-        "high-ponytail",
         "tag:bun",
         "tag:spiky",
         "tag:crest",
         "tag:tall",
-        "tag:puffs"
+        "undercut"
       ]
     },
     "fun-topknot-sticks": {

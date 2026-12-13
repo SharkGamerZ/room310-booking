@@ -49,7 +49,9 @@ hat 300, small accessory 120, bag 250; headband 200, moustache 200, tattoo 60).
   looking dome. The hair dome stands about 2 cm (up to 3.4 cm with puff) off the skull, so a hat shell is built 4.4 cm off
   it with boxy corners (`head_box(..., extra=-3.5)`) and the hair sits inside. Hair that is still too tall or too wide is
   listed in the hat's `conflicts` from `lib/hairfit.py` (ids and `tag:` entries, so a new hair with the tag `bun`, `spiky`,
-  `crest`, `tall` or `puffs` is blocked without touching the hats). The editor swaps a conflicting worn part out and says so,
+  `crest`, `tall` or `puffs` is blocked without touching the hats). Each closed hat has its own list (W20c): they all block the
+  `undercut`, the top hat and the cowboy hat (crowns 4 cm and 3 cm higher) take the ponytail knot and the liberty spikes, the beret
+  blocks `crew`, the beanie shell is 3 cm off the skull. A headwear part stays within 16 cm of the head top. The editor swaps a conflicting worn part out and says so,
   the randomizer never pairs them, `validateLook` reports `conflict` on a saved look, and the room still renders it.
   A new hair or hat: run `node scripts/characters/render-hair-hat-grid.mjs` and `hair-hat-sheets.py` and look at the cells.
 - **The head hides the neck.** The visible neck is 2.5 cm and the head overhangs it, so anything round the neck (a

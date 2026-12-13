@@ -7,11 +7,11 @@ dome. Channel `main` is the knit, `cuff` the turned-up band, `pom` the pom-pom.
 """
 
 from lib.funkit import head_box
-from lib.hairfit import SNUG_HAT
+from lib.hairfit import BEANIE
 
 META = dict(
     id='fun-beanie', name='Pom-pom beanie', category='hat', tags=['beanie', 'winter', 'fun'],
-    author='room310', licence='CC0-1.0', layer=2, conflicts=SNUG_HAT,
+    author='room310', licence='CC0-1.0', layer=2, conflicts=BEANIE,
     channels={'main': dict(label='Knit', default='#d8423d', family='cloth'),
               'cuff': dict(label='Cuff', default='#f3efe6', family='cloth'),
               'pom': dict(label='Pom-pom', default='#f3efe6', family='cloth')},
@@ -22,6 +22,6 @@ def build(ctx):
     h1 = ctx.h1
     M = ctx.M_head
     head = ctx.part('head')
-    head_box(ctx, head, 'dome', M, ctx.channel('main'), 4.4, h1 - 12.0, h1 + 9.0, extra=-3.5)
-    head_box(ctx, head, 'cuff', M, ctx.channel('cuff'), 5.0, h1 - 17.0, h1 - 8.8, seg=1, top=False, extra=-3.5)
-    head.box('pom', (-4.6, -5.6, h1 + 7.4), (4.6, 3.6, h1 + 15.6), ctx.channel('pom'), M=M, rv=2.4, rt=2.4, seg=1)
+    head_box(ctx, head, 'dome', M, ctx.channel('main'), 3.0, h1 - 12.0, h1 + 9.0, extra=-3.5)
+    head_box(ctx, head, 'cuff', M, ctx.channel('cuff'), 3.6, h1 - 17.0, h1 - 8.8, seg=1, top=False, extra=-3.5)
+    head.box('pom', (-4.6, -5.6, h1 + 8.0), (4.6, 3.6, h1 + 16.0), ctx.channel('pom'), M=M, rv=2.4, rt=2.4, seg=1)
