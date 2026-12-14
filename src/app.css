@@ -746,6 +746,33 @@ h2 {
   transform: translateX(-50%);
 }
 
+.room-name.room-free {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  background: #f2b441;
+  color: #1e2229;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 21px;
+  text-align: center;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .85);
+}
+
+.room-name.room-free::after {
+  background: #f2b441;
+}
+
+.room-name.room-board {
+  background: rgba(255, 255, 255, .9);
+  color: #1e2229;
+}
+
+.room-name.room-board::after {
+  background: rgba(255, 255, 255, .9);
+}
+
 .room-hover-tag {
   position: absolute;
   z-index: 3;

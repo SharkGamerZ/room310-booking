@@ -1,6 +1,6 @@
 <script lang="ts">
   /**
-   * "Choose your fighter": the sign-in screen after the office code. Every character is
+   * "Who are you?": the sign-in screen after the office code ("Choose your fighter" stays as the flavour line). Every character is
    * shown all the time (claimed or not), so one person can sign in from several devices;
    * visitors never appear (the server does not send them). Each tile is a small picture of
    * the 3D character (public/fighters/<key>.png). The tapped fighter turns around on a live
@@ -11,7 +11,6 @@
   import { figureFor, portraitUrl, SILVIO_KEY, type FighterFigure } from '../../lib/fighter/keys';
   import { colorSlot, initials } from '../../lib/people-colors';
   import FighterStage from './FighterStage.svelte';
-  import { openEditorAfterJoin } from '../../lib/characters/editor-open'; // CUSTOM-E4 (21/22)
 
   let {
     code,
@@ -49,7 +48,7 @@
   );
   let overrides = $derived(new Map(characters.filter((entry) => entry.color !== null).map((entry) => [entry.name, entry.color as number])));
   let slot = $derived(adding ? colorSlot(newName.trim() || 'Silvio') : chosen ? colorSlot(chosen.name, overrides) : 4);
-  let stageLabel = $derived(adding ? 'The default look, turning around' : chosen ? `${chosen.name}, turning around` : 'Pick a fighter');
+  let stageLabel = $derived(adding ? 'The default look, turning around' : chosen ? `${chosen.name}, turning around` : 'Pick your name');
 
   onMount(() => {
     try {
@@ -107,7 +106,6 @@
       const result = await api.addCharacter(code, newName);
       const session = await api.me();
       remember(result.person.id);
-      openEditorAfterJoin(); // CUSTOM-E4 (22/22): a new character opens the editor first (editor flag only)
       onJoined(session);
     } catch (caught) {
       handle(caught);
@@ -131,9 +129,9 @@
 
 <main class="fs">
   <header class="head">
-    <p class="eyebrow"><span>Room 310</span> · Player select</p>
-    <h1>Choose your fighter</h1>
-    <p class="lede">Every character stays open, so you can sign in from all your devices.</p>
+    <p class="eyebrow"><span>Room 310</span> · Choose your fighter</p>
+    <h1>Who are you?</h1>
+    <p class="lede">Tap your name. This device remembers you for 400 days.</p>
   </header>
 
   {#if notice}
@@ -176,12 +174,12 @@
           onclick={() => pick(NEW)}
         >
           <span class="pic"><i class="plus" aria-hidden="true">+</i></span>
-          <span class="plate">Add character</span>
+          <span class="plate">Add me</span>
         </button>
       </li>
     </ul>
 
-    <aside class="side" aria-label="Your fighter">
+    <aside class="side" class:idle={!chosen && !adding} aria-label="Your character">
       <div class="view">
         {#if figure !== null && figure.kind === 'initials'}
           <div class="bigini" style:--pc={`var(--pc${slot})`} aria-hidden="true"><i>{initials(chosen?.name ?? '')}</i></div>
@@ -199,7 +197,7 @@
           }}
         >
           <label class="field">
-            <span>Name your fighter</span>
+            <span>Your name</span>
             <input
               bind:this={nameInput}
               type="text"
@@ -211,15 +209,15 @@
               placeholder="Name (1-24 characters)"
             />
           </label>
-          <p class="small">New fighters start with the default look. You can change it later in the character editor.</p>
+          <p class="small">You start with a default look. You can change it later from the menu.</p>
           <button class="button button-wide go" type="submit" disabled={busy || newName.trim() === ''}>
-            {busy ? 'Creating…' : 'Create and enter'}
+            {busy ? 'Adding…' : 'Add me and enter'}
           </button>
         </form>
       {:else}
         <div class="act">
           <p class="nameline">
-            {#if chosen}<b>{chosen.name}</b><span>This device will sign in as {chosen.name}.</span>{:else}<b>Pick a fighter</b><span>Tap a character to see them turn around.</span>{/if}
+            {#if chosen}<b>{chosen.name}</b><span>This device will sign in as {chosen.name}.</span>{:else}<b>Pick your name</b><span>Tap your name in the list.</span>{/if}
           </p>
           <button class="button button-wide go" type="button" disabled={busy || !chosen} onclick={() => void enter()}>
             {busy ? 'Entering…' : chosen ? `Enter the room as ${chosen.name}` : 'Enter the room'}
@@ -232,7 +230,8 @@
 
   <p class="foot">
     <button type="button" class="ui-link" onclick={onChangeCode}>Use another office code</button>
-    <span>No password, no account. This device stays signed in for 400 days.</span>
+    <a class="ui-link" href="/help.html">How it works</a>
+    <span>No password, no account.</span>
   </p>
 </main>
 
@@ -288,8 +287,12 @@
     background: var(--page);
     box-shadow: 0 8px 18px -12px rgba(58, 42, 26, 0.35);
   }
+  /* Phone, nothing picked yet: the names come first, the stage and the button appear after a tap. */
+  .side.idle {
+    display: none;
+  }
   .view {
-    height: 184px;
+    height: 150px;
     border-radius: 18px;
     overflow: hidden;
     box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgba(58, 42, 26, 0.06);
@@ -486,7 +489,17 @@
     color: var(--muted);
   }
 
+  .go:disabled {
+    background: var(--surface-2);
+    border-color: var(--line-strong);
+    color: var(--muted);
+    transition: none;
+  }
+
   @media (min-width: 700px) {
+    .side.idle {
+      display: block;
+    }
     .fs {
       padding: 36px 24px 40px;
     }

@@ -18,7 +18,7 @@
       // The device was unlinked or the cookie is gone: back to Join, with a reason.
       if (view !== 'main') return;
       session = null;
-      joinNotice = 'You were signed out. Pick your fighter to continue.';
+      joinNotice = 'You were signed out. Tap your name to continue.';
       view = 'join';
     });
     void start();

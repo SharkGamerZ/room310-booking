@@ -8,6 +8,7 @@
    * editor and the dev page can drop the component in as is.
    */
   import { onMount, untrack } from 'svelte';
+  import { devMode } from '../../lib/characters/dev-flag';
   import type {
     CharacterPreview as PreviewController,
     PreviewArtPixel,
@@ -15,6 +16,8 @@
     PreviewPose
   } from '../../lib/room3d/preview-mount';
   import type { Look } from '../../lib/characters/types';
+
+  const dev = devMode();
 
   let {
     look,
@@ -275,6 +278,7 @@
         </button>
       </div>
 
+      {#if dev}
       <div class="group segmented" role="group" aria-label="Art pixel size">
         <button type="button" class:on={currentArtPixel === 2} aria-pressed={currentArtPixel === 2} onclick={() => chooseArtPixel(2)}>
           2 px
@@ -283,6 +287,7 @@
           3 px
         </button>
       </div>
+      {/if}
 
       {#if !reduced}
         <button type="button" class="ctl spin" class:on={spin} aria-pressed={spin} onclick={toggleSpin}>

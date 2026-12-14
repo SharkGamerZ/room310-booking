@@ -45,7 +45,7 @@ export function seatMapLabel(view: SeatViewData): string {
     case 'mine-fixed':
       return 'Yours';
     case 'released':
-      return 'Released';
+      return 'Away';
     case 'partial': {
       const range = seatFreeRange(view);
       return range ? `Free ${range}` : 'Part-free';
@@ -78,7 +78,7 @@ export function seatAccessibleLabel(
       state = 'your fixed seat';
       break;
     case 'released':
-      state = 'released, free';
+      state = 'away, free';
       break;
     case 'partial': {
       const ranges = (view.freeRanges ?? []).map(fullRange);

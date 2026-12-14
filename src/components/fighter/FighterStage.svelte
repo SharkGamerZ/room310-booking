@@ -126,7 +126,7 @@
 <div class="stage" bind:this={box} style:--glow={`var(--pc${slot})`} role="img" aria-label={label}>
   <canvas bind:this={canvas} class:on={ready && !failed} aria-hidden="true"></canvas>
   {#if figure === null}
-    <p class="hint">Tap a fighter</p>
+    <p class="hint">Tap your name</p>
   {:else if (failed || !ready) && still}
     <!-- No WebGL, or the model is still loading: the small picture stands in. -->
     <img class="still" class:wait={loading && !failed} src={still} alt={failed ? label : ''} width="240" height="320" />

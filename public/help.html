@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Help · Room 310</title>
+<style>
+  :root { --page:#EDE8E1; --surface:#FFFDFA; --ink:#241F20; --muted:#5F5750; --line:#E1D9CE; --accent:#822433; --on-accent:#fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --page:#1B1819; --surface:#252122; --ink:#F1EBE4; --muted:#B9AFA5; --line:#3A3335; --accent:#E7A3AE; --on-accent:#1B1819; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { margin: 8px 0 4px; font: 650 28px/1.2 "Charter", "Iowan Old Style", Georgia, serif; }
+  .lede { margin: 0 0 20px; color: var(--muted); }
+  nav.top { display: flex; gap: 12px; flex-wrap: wrap; margin: 0 0 8px; }
+  a { color: var(--accent); }
+  a.back, a.replay { display: inline-block; min-height: 44px; line-height: 44px; font-weight: 650; }
+  section { margin: 0 0 12px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+  h2 { margin: 0 0 6px; font-size: 17px; line-height: 1.3; }
+  p, ol, ul { margin: 0 0 6px; }
+  ol, ul { padding-left: 22px; }
+  li { margin: 2px 0; }
+  p:last-child, ol:last-child, ul:last-child { margin-bottom: 0; }
+  a:focus-visible { outline: 3px solid #1D5C8C; outline-offset: 2px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <nav class="top"><a class="back" href="/">&larr; Back to the room</a></nav>
+  <h1>How room 310 works</h1>
+  <p class="lede">Book a seat for a day or a week. Most things take two taps.</p>
+
+  <section id="today">
+    <h2>Book a seat today</h2>
+    <ol>
+      <li>Tap a free chair. A free chair shows a <b>+</b>. On the Plan view, a white seat is free.</li>
+      <li>Pick your hours (the whole day is already picked).</li>
+      <li>Read the line above the button, then tap <b>Book</b>.</li>
+    </ol>
+    <p>A message confirms it, with an <b>Undo</b> button for a few seconds.</p>
+  </section>
+
+  <section id="week">
+    <h2>Book the week</h2>
+    <p>Pick the seat and hours, then switch on <b>Every day this week</b>. Each day is a small button: tap a day to leave it out. Days that cannot be booked are crossed out and say why.</p>
+  </section>
+
+  <section id="cancel">
+    <h2>Cancel</h2>
+    <p>Tap your own seat and tap <b>Cancel</b> (the button shows your hours). This cancels one day. To cancel another day, pick that day in the bar at the bottom first.</p>
+  </section>
+
+  <section id="away">
+    <h2>I have a fixed seat</h2>
+    <p>Tap your seat and choose <b>I'm away</b>. The seat opens for others for those hours. Switch on <b>Every day this week</b> to be away on several days. If you come back early, tap your seat and choose <b>I'm back</b>.</p>
+  </section>
+
+  <section id="who">
+    <h2>Who is in?</h2>
+    <p>Names show over the people in the room. Use the hour strip at the bottom to see another hour, and the day buttons for another day. The numbers on the strip are how many seats are taken. Open <b>Week</b> and then <b>People</b> for a list.</p>
+  </section>
+
+  <section id="views">
+    <h2>Room or Plan</h2>
+    <p>Room is the 3D office: drag to look around, pinch to zoom, use the arrows to turn it. Plan is a flat map of the same room. The switch remembers your choice.</p>
+  </section>
+
+  <section id="board">
+    <h2>Whiteboard</h2>
+    <p>Look for the <b>Whiteboard</b> label on the wall. Tap the board to draw. Everyone in the office sees the same board.</p>
+  </section>
+
+  <section id="character">
+    <h2>My character</h2>
+    <p>Open the menu (your name, top right) and choose <b>Edit my character</b>.</p>
+  </section>
+
+  <section id="install">
+    <h2>Install on the phone</h2>
+    <p>Open the menu and choose <b>Install the app</b>. If it is not there, use your browser's &ldquo;Add to Home screen&rdquo;.</p>
+  </section>
+
+  <section id="code">
+    <h2>The office code</h2>
+    <p>You need it once on each new device. Ask someone in the office. No password, no account.</p>
+  </section>
+
+  <section id="faq">
+    <h2>Quick answers</h2>
+    <ul>
+      <li><b>I booked the wrong seat.</b> Tap it, cancel, and book the right one. Or use Undo right after booking.</li>
+      <li><b>The code is refused.</b> Check for a typo, then ask in the office: the code may have changed.</li>
+      <li><b>A day says Closed.</b> The office is shut that day. Nothing can be booked or changed.</li>
+      <li><b>I cannot book a day.</b> It may have passed, or you already have a seat that day (one seat per person per day).</li>
+    </ul>
+  </section>
+
+  <p><a class="replay" href="/?intro=1">Show the short intro again</a></p>
+</main>
+</body>
+</html>

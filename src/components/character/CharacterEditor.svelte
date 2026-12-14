@@ -29,6 +29,7 @@
    * The `slots={...}` note in the store is not a Svelte `<slot>`: snippets are
    * the Svelte 5 replacement and keep both tasks in separate files.
    */
+  import { devMode } from '../../lib/characters/dev-flag';
   import { onDestroy, onMount, untrack } from 'svelte';
   import type { Snippet } from 'svelte';
   import CategoryTabs from './CategoryTabs.svelte';
@@ -74,6 +75,8 @@
     type Slot
   } from '../../lib/characters/types';
   import type { ResetResult, SaveResult } from '../../lib/characters/store';
+
+  const dev = devMode();
 
   let {
     index,
@@ -381,7 +384,7 @@
             <div class="banner-actions">
               {#each state.banner.actions as action}
                 <button type="button" class="ui-btn" disabled={state.saving} onclick={() => runBannerAction(action)}>
-                  {action === 'keep-mine' ? 'Keep mine' : action === 'use-new-default' ? 'Use the new default' : 'Use theirs'}
+                  {action === 'keep-mine' ? 'Keep mine' : action === 'use-new-default' ? 'Use the new starting look' : 'Use theirs'}
                 </button>
               {/each}
             </div>
@@ -529,8 +532,8 @@
         <div class="links">
           <button type="button" class="ui-link" disabled={!state.dirty || state.saving} onclick={() => dispatch({ type: 'revert-saved' })}>Revert to saved</button>
           <button type="button" class="ui-link" disabled={state.saving} onclick={() => dispatch({ type: 'reset-category', category })}>Reset {currentCategory.label.toLowerCase()}</button>
-          <button type="button" class="ui-link" disabled={state.saving} onclick={() => dispatch({ type: 'reset-all' })}>Reset to default</button>
-          <button type="button" class="ui-link" onclick={() => (copyOpen = true)}>Copy as repo file</button>
+          <button type="button" class="ui-link" disabled={state.saving} onclick={() => dispatch({ type: 'reset-all' })}>Reset to starting look</button>
+          {#if dev}<button type="button" class="ui-link" onclick={() => (copyOpen = true)}>Copy as repo file</button>{/if}
         </div>
       </div>
     </div>
@@ -538,7 +541,7 @@
     <footer class="foot">
       <p class="status" class:bad={!state.validation.ok} aria-live="polite">
         {#if state.validation.ok}
-          {state.validation.bytes} / 4096 bytes · {state.validation.tris} / 3600 triangles
+          {#if dev}{state.validation.bytes} / 4096 bytes · {state.validation.tris} / 3600 triangles{/if}
         {:else}
           {firstValidationMessage(state)}
         {/if}

@@ -10,11 +10,14 @@
     name,
     showName = true,
     onSignOut,
+    admin = true,
     items = []
   }: {
     name: string;
     showName?: boolean;
     onSignOut: () => void;
+    /** Show the Admin link (not on phones: it is a desk job). */
+    admin?: boolean;
     /** Extra actions above the theme switch: share, calendar, install, shortcuts. */
     items?: Array<{ label: string; run: () => void }>;
   } = $props();
@@ -86,7 +89,7 @@
       <button class="mi" type="button" role="menuitem" onclick={() => theme.toggle()}>
         {theme.scheme === 'dark' ? 'Light theme' : 'Dark theme'}
       </button>
-      <a class="mi" role="menuitem" href="/admin">Admin</a>
+      {#if admin}<a class="mi" role="menuitem" href="/admin">Admin</a>{/if}
       {#if !confirmOut}
         <button class="mi out" type="button" role="menuitem" onclick={() => (confirmOut = true)}>Sign out</button>
       {:else}

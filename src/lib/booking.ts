@@ -5,7 +5,7 @@
  * thing a tap on it would act on, or null when the cell cannot be picked
  * (taken by someone else, an hour that has passed, a read-only day).
  *   free      a free hour: book it
- *   present   the owner's own fixed seat, owner in: release it ("I'm away")
+ *   present   the owner's own fixed seat, owner in: mark it away ("I'm away")
  *   released  the owner's own released hour, nobody booked it: take it back
  *   own:<id>  one of your own bookings: cancel it (always the whole booking)
  * A selection never crosses groups, so a range stops at the first taken hour.
@@ -444,7 +444,7 @@ export function seatCells(
             ...base,
             kind: 'released',
             group: open ? 'released' : null,
-            label: `${range}: released, free`
+            label: `${range}: away, free`
           };
         }
         return { ...base, kind: 'free', group: open ? 'free' : null, label: `${range}: free` };
@@ -626,7 +626,7 @@ export function whyOf(code: RuleCode): string {
 }
 
 /**
- * Which weekdays of this week a "Repeat Mon–Fri" would book (or release) with
+ * Which weekdays of this week "Every day this week" would book (or mark away) with
  * the same hours, and why a day would be skipped. Same rules as the server.
  * With several ranges a day counts only when every one of them works there.
  */
