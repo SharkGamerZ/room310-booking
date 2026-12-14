@@ -27,6 +27,7 @@ import {
 } from './db';
 import { addDays, hourInRome, startOfWeek, todayInRome } from './rules';
 import { buildPiPayload } from './tv-pi';
+import { latestBoardVersion } from './whiteboard';
 import { recordCodeFailure } from './events';
 import type { TvData } from '../src/tv/summary';
 
@@ -334,7 +335,8 @@ export function registerDisplayRoutes(
     } catch {
       // Older database without the looks table: nobody has a saved look.
     }
-    return c.json(buildPiPayload({ now, version: await deps.version(db), data, savedLooks }));
+    const board = await latestBoardVersion(db);
+    return c.json(buildPiPayload({ now, version: await deps.version(db), data, savedLooks, board }));
   });
 
   // ---- the admin side ------------------------------------------------------

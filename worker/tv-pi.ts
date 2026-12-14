@@ -92,6 +92,12 @@ export interface PiPayload {
    * screens show them); empty when there is no next day or it is today (then `roster` has them).
    */
   nextRoster: PiStretch[];
+  /**
+   * Version of the shared whiteboard (the id of the newest save, the number GET /api/whiteboard calls
+   * `version`) or null while nobody has drawn. /tv2d fetches the picture only when this number changes;
+   * the Pi client ignores it.
+   */
+  board: number | null;
 }
 
 export function buildPiPayload(input: {
@@ -99,6 +105,7 @@ export function buildPiPayload(input: {
   version: number;
   data: TvData;
   savedLooks?: ReadonlySet<string>;
+  board?: number | null;
 }): PiPayload {
   const { now, version, data } = input;
   const rome = romeNow(now.getTime());
@@ -125,7 +132,8 @@ export function buildPiPayload(input: {
     next,
     open: [DAY_START_HOUR, DAY_END_HOUR],
     roster,
-    nextRoster
+    nextRoster,
+    board: input.board ?? null
   };
 }
 

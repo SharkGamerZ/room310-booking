@@ -9,6 +9,7 @@
 import { OfficeClock, parseAtOverride } from './clock';
 import { Director } from './director';
 import { loadArt } from './art';
+import { BoardSync, fetchBoardPicture, boardGeometry, pixelateBoard } from './board';
 import { Scene } from './render';
 import { NIGHT_POLL_SECONDS, POLL_SECONDS, phaseAt, type PiPayload } from './schedule';
 
@@ -28,6 +29,7 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
   let destroyed = false;
   let scene: Scene | null = null;
   let director: Director | null = null;
+  let board: BoardSync<ImageBitmap | HTMLImageElement, HTMLCanvasElement> | null = null;
   let lastPayload: PiPayload | null = null;
   let stage: Stage = 'boot';
   let failures = 0;
@@ -95,6 +97,7 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
       const payload = (await response.json()) as PiPayload;
       failures = 0;
       lastPayload = payload;
+      board?.update(payload.board);
       director?.setPayload(payload);
       director?.setOffline(false);
       setStage('run');
@@ -135,6 +138,24 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
       if (destroyed) return;
       sizeCanvas();
       scene = new Scene(art, canvas);
+      const readyScene = scene;
+      const geometry = boardGeometry(art.layout);
+      // The whiteboard of the site, drawn on the board in the room picture: one fetch per new version,
+      // one redraw when it lands (no timer of its own, no popup).
+      board = new BoardSync(
+        fetchBoardPicture,
+        (picture) => {
+          const sprite = pixelateBoard(picture, geometry);
+          if ('close' in picture) picture.close();
+          return sprite;
+        },
+        (sprite) => {
+          if (destroyed) return;
+          readyScene.setBoard(sprite);
+          director?.invalidateView();
+          wake();
+        }
+      );
       director = new Director({
         clock,
         painter: scene,
@@ -146,7 +167,10 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
           void fetchPayload();
         }
       });
-      if (lastPayload) director.setPayload(lastPayload);
+      if (lastPayload) {
+        director.setPayload(lastPayload);
+        board.update(lastPayload.board);
+      }
       director.tick();
       wake();
       void fetchPayload();
@@ -171,6 +195,7 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
   const handle: Tv2dHandle = {
     destroy() {
       destroyed = true;
+      board?.destroy();
       clearTimers();
       window.removeEventListener('resize', onResize);
     },
