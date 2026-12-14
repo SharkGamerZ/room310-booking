@@ -515,6 +515,19 @@ describe('PUT /api/me/look', () => {
     expect(detail).toMatchObject({ slug: 'matteo', before: { rev: 0 }, after: { rev: 1 } });
     expect(detail.changed).toContain('body');
   });
+
+  it('logs a short diff of what changed on the next save, not the whole look', async () => {
+    const w = withPeople();
+    await w.call('p1', 'PUT', '/api/me/look', storedBase(), IF0);
+    const next = storedBase();
+    next.body.height = 1.77;
+    await w.call('p1', 'PUT', '/api/me/look', next, { 'if-match': '1' });
+    const rows = w.db.prepare("SELECT detail FROM events WHERE action = 'look_saved' ORDER BY rowid").all();
+    expect(rows).toHaveLength(2);
+    const detail = JSON.parse(String(rows[1].detail));
+    expect(detail.diff).toEqual(['body.height: 1.75 > 1.77']);
+    expect(String(rows[1].detail).length).toBeLessThan(300);
+  });
 });
 
 describe('stale overrides', () => {

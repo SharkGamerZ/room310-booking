@@ -20,7 +20,8 @@ import type { Context, Hono } from 'hono';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import { ACTOR_ADMIN, deviceHint, eventStatement, isVisitorRow, type PersonRow } from './db';
 import type { Bindings } from './env';
-import { lockedResponse, lockedSeconds, recordFailure } from './attempt-limit';
+import { lockedResponse, lockedSeconds } from './attempt-limit';
+import { recordWrongCode } from './events';
 
 type AppContext = Context<{ Bindings: Bindings }>;
 
@@ -82,7 +83,7 @@ export function registerFighter(app: Hono<{ Bindings: Bindings }>, deps: Fighter
     const body = await readBody(c);
     const code = typeof body.code === 'string' ? body.code : '';
     if (code !== c.env.OFFICE_CODE) {
-      await recordFailure(c, 'join');
+      await recordWrongCode(c, 'join');
       return err(c, 401, 'office_code', 'That office code is not correct.');
     }
     const rows = await c.env.DB.prepare(

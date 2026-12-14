@@ -16,11 +16,14 @@
     pages: number;
     subjects: Array<{ id: string; name: string }>;
     groups: Array<{ key: string; label: string }>;
+    kinds: Array<{ kind: string; label: string; n: number }>;
+    codeFailures: { join: number; admin: number; display: number; windowMinutes: number };
   };
 
-  const PAGE_SIZE = 50;
+  const PAGE_SIZE = 100;
 
   let person = $state('');
+  let actor = $state('');
   let kind = $state('');
   /** Which date the range below means: when the change was made, or the day it is about. */
   let dateMode = $state<'logged' | 'booking'>('logged');
@@ -30,6 +33,7 @@
   let data = $state<Page | null>(null);
   let subjects = $state<Array<{ id: string; name: string }>>([]);
   let groups = $state<Array<{ key: string; label: string }>>([]);
+  let kinds = $state<Array<{ kind: string; label: string; n: number }>>([]);
   let loading = $state(true);
   let error = $state('');
   let open = $state<string | null>(null);
@@ -38,6 +42,7 @@
   function query(withPage: boolean): string {
     const params = new URLSearchParams();
     if (person) params.set('person', person);
+    if (actor) params.set('actor', actor);
     if (kind) params.set('action', kind);
     if (from) params.set(dateMode === 'logged' ? 'from' : 'dateFrom', from);
     if (to) params.set(dateMode === 'logged' ? 'to' : 'dateTo', to);
@@ -65,6 +70,7 @@
       page = body.page;
       subjects = body.subjects;
       groups = body.groups;
+      kinds = body.kinds ?? [];
     } catch (caught) {
       if (mine !== requestId) return;
       error = caught instanceof Error ? caught.message : 'The history could not be loaded.';
@@ -81,6 +87,7 @@
 
   function resetFilters(): void {
     person = '';
+    actor = '';
     kind = '';
     from = '';
     to = '';
@@ -121,8 +128,11 @@
   /** Who did it, only when that is not the person it is about. */
   function byLine(event: HistoryEvent): string {
     const parts: string[] = [];
-    if (event.actorName && event.actorName !== event.personName) parts.push(`by ${event.actorName}`);
+    // "admin ..." and "the app ..." sentences already say who did it.
+    const named = event.personName === null && (event.actor === 'admin' || event.actor === 'system');
+    if (!named && event.actorName && event.actorName !== event.personName) parts.push(`by ${event.actorName}`);
     if (event.device) parts.push(event.device);
+    parts.push(event.kind);
     return parts.join(' · ');
   }
 
@@ -136,9 +146,16 @@
   <div class="ah-head">
     <h2 id="admin-history-title">History</h2>
     <p class="ah-copy">
-      Every booking, cancellation, away mark, sign-in and admin action, newest first. The log is
-      never edited or deleted, also when a person is renamed, merged or removed.
+      Every booking, cancellation, freed day, sign-in, character edit, whiteboard save, display pairing
+      and admin action, newest first. Wrong codes are counted, never stored. The log is never edited or
+      deleted, also when a person is renamed, merged or removed.
     </p>
+    {#if data}
+      <p class="ah-codes" aria-label="Wrong codes now">
+        Wrong codes in the last {data.codeFailures.windowMinutes} minutes:
+        office {data.codeFailures.join}, admin {data.codeFailures.admin}, display {data.codeFailures.display}.
+      </p>
+    {/if}
   </div>
 
   <form
@@ -149,9 +166,20 @@
     }}
   >
     <label class="field">
-      <span>Person</span>
+      <span>About</span>
       <select bind:value={person} onchange={applyFilters}>
         <option value="">Everybody</option>
+        {#each subjects as subject (subject.id)}
+          <option value={subject.id}>{subject.name}</option>
+        {/each}
+      </select>
+    </label>
+    <label class="field">
+      <span>Done by</span>
+      <select bind:value={actor} onchange={applyFilters}>
+        <option value="">Anybody</option>
+        <option value="admin">Admin</option>
+        <option value="system">The app</option>
         {#each subjects as subject (subject.id)}
           <option value={subject.id}>{subject.name}</option>
         {/each}
@@ -161,16 +189,23 @@
       <span>Kind</span>
       <select bind:value={kind} onchange={applyFilters}>
         <option value="">Everything</option>
-        {#each groups as group (group.key)}
-          <option value={group.key}>{group.label}</option>
-        {/each}
+        <optgroup label="Groups">
+          {#each groups as group (group.key)}
+            <option value={group.key}>{group.label}</option>
+          {/each}
+        </optgroup>
+        <optgroup label="One kind">
+          {#each kinds as item (item.kind)}
+            <option value={item.kind}>{item.label} ({item.n})</option>
+          {/each}
+        </optgroup>
       </select>
     </label>
     <label class="field">
       <span>Dates mean</span>
       <select bind:value={dateMode} onchange={() => (from || to) && applyFilters()}>
-        <option value="logged">When it was done</option>
-        <option value="booking">The booked day</option>
+        <option value="logged">Logged on</option>
+        <option value="booking">Booked for</option>
       </select>
     </label>
     <label class="field">
@@ -248,6 +283,12 @@
   }
   .ah-head h2 {
     margin: 0 0 2px;
+  }
+  .ah-codes {
+    margin: 0 0 12px;
+    color: var(--muted, #666);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
   }
   .ah-copy,
   .ah-count,

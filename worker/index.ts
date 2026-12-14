@@ -34,7 +34,8 @@ import {
 import { registerStatsRoutes } from './stats-routes';
 import { registerOfficeStats } from './office-stats';
 import { registerDisplayRoutes } from './display';
-import { lockedResponse, lockedSeconds, recordFailure } from './attempt-limit';
+import { lockedResponse, lockedSeconds } from './attempt-limit';
+import { recordAdminSession, recordWrongCode } from './events';
 import {
   closedDaysInRange,
   nationalHolidayOn,
@@ -344,7 +345,7 @@ app.post('/api/join', async (c) => {
   const body = await readBody(c);
   const code = typeof body.code === 'string' ? body.code : '';
   if (code !== c.env.OFFICE_CODE) {
-    await recordFailure(c, 'join');
+    await recordWrongCode(c, 'join');
     return fail(c, 401, 'office_code', 'That office code is not correct.');
   }
 
@@ -1454,7 +1455,7 @@ app.post('/api/admin/login', async (c) => {
   const body = await readBody(c);
   const code = typeof body.code === 'string' ? body.code : '';
   if (code !== c.env.ADMIN_CODE) {
-    await recordFailure(c, 'admin');
+    await recordWrongCode(c, 'admin');
     return fail(c, 401, 'admin_code', 'That admin code is not correct.');
   }
   const token = await adminToken(c.env);
@@ -1466,10 +1467,13 @@ app.post('/api/admin/login', async (c) => {
     path: '/',
     maxAge: ADMIN_MAX_AGE
   });
+  await recordAdminSession(c, 'auth.admin_login');
   return c.json({ ok: true });
 });
 
-app.post('/api/admin/logout', (c) => {
+app.post('/api/admin/logout', async (c) => {
+  // Only a real admin session is logged: a stray POST without the cookie writes nothing.
+  if (await isAdmin(c)) await recordAdminSession(c, 'auth.admin_logout');
   deleteCookie(c, ADMIN_COOKIE, { path: '/' });
   return c.json({ ok: true });
 });

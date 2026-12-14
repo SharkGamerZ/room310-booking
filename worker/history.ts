@@ -7,14 +7,17 @@
  *
  * Both are admin only. Nothing here writes. Filters (all optional, all combine):
  *   person    subject person id          actor     person id, 'admin' or 'system'
- *   action    names or groups, comma separated (`book,cancel`, `bookings`, see ACTION_GROUPS)
+ *   action    names, kinds or groups, comma separated (`book,cancel`, `booking.create`, `booking.*`, `bookings`,
+ *             `plugin.*`; see ACTION_GROUPS and src/lib/event-kinds.ts). `kind` is an alias.
  *   from, to  the day the event was logged (Europe/Rome), YYYY-MM-DD, both ends included
  *   dateFrom, dateTo  the booking or away date the event is about, YYYY-MM-DD, both ends included
  *   page, pageSize    1-based page, 1..200 rows (default 50)
  */
 import type { Context, Hono } from 'hono';
 import type { Bindings } from './env';
-import { describeEvent, expandActions, ACTION_GROUPS, type HistoryEvent } from '../src/lib/history-text';
+import { describeEvent, expandFilter, ACTION_GROUPS, type HistoryEvent } from '../src/lib/history-text';
+import { kindOf, KIND_LABELS } from '../src/lib/event-kinds';
+import { currentFailureCounts } from './events';
 import { addDays, hourInRome, parseDate, todayInRome } from './rules';
 
 type AppContext = Context<{ Bindings: Bindings }>;
@@ -78,13 +81,22 @@ function buildFilters(c: AppContext): FilterResult {
     clauses.push(`${ACTOR_SQL} = ?`);
     params.push(actor);
   }
-  const action = c.req.query('action');
+  const action = c.req.query('action') ?? c.req.query('kind');
   if (action) {
-    const names = expandActions(action).slice(0, 60);
+    const match = expandFilter(action);
+    const names = match.names.slice(0, 60);
+    const prefixes = match.prefixes.slice(0, 10);
+    const parts: string[] = [];
     if (names.length > 0) {
-      clauses.push(`e.action IN (${names.map(() => '?').join(', ')})`);
+      parts.push(`e.action IN (${names.map(() => '?').join(', ')})`);
       params.push(...names);
     }
+    for (const prefix of prefixes) {
+      // A range, not LIKE, so the (action, at) index is used; '/' is the character after '.'.
+      parts.push('(e.action >= ? AND e.action < ?)');
+      params.push(prefix, `${prefix.slice(0, -1)}/`);
+    }
+    if (parts.length > 0) clauses.push(`(${parts.join(' OR ')})`);
   }
 
   const from = dateParam(c, 'from');
@@ -175,6 +187,7 @@ function toEvent(row: EventRow): HistoryEvent {
     personId: row.person_id,
     personName: row.person_name,
     action: row.action,
+    kind: kindOf(row.action),
     seat: row.seat,
     date: row.date,
     startHour: row.start_hour,
@@ -205,6 +218,7 @@ const CSV_HEADER = [
   'logged_at_rome',
   'actor',
   'person',
+  'kind',
   'action',
   'date',
   'seat',
@@ -243,6 +257,7 @@ export function eventsToCsv(events: HistoryEvent[]): string {
         romeStamp(event.at),
         event.actorName,
         event.personName ?? '',
+        event.kind,
         event.action,
         event.date ?? '',
         event.seat ?? '',
@@ -298,6 +313,11 @@ export function registerHistoryRoutes(app: Hono<{ Bindings: Bindings }>, deps: H
       )
       .all<{ id: string; name: string | null }>();
 
+    // The kinds the log holds (the picker offers those), also plugin kinds nobody has listed anywhere.
+    const kindsInLog = await db
+      .prepare('SELECT action, COUNT(*) AS n FROM events GROUP BY action')
+      .all<{ action: string; n: number }>();
+
     c.header('Cache-Control', 'no-store');
     return c.json({
       events: rows.results.map(toEvent),
@@ -306,7 +326,11 @@ export function registerHistoryRoutes(app: Hono<{ Bindings: Bindings }>, deps: H
       pageSize,
       pages,
       subjects: subjects.results.map((row) => ({ id: row.id, name: row.name ?? row.id })),
-      groups: ACTION_GROUPS.map((group) => ({ key: group.key, label: group.label }))
+      groups: ACTION_GROUPS.map((group) => ({ key: group.key, label: group.label })),
+      kinds: kindsInLog.results
+        .map((row) => ({ kind: kindOf(row.action), label: KIND_LABELS[kindOf(row.action)] ?? kindOf(row.action), n: Number(row.n) }))
+        .sort((a, b) => a.kind.localeCompare(b.kind)),
+      codeFailures: await currentFailureCounts(db)
     });
   });
 
