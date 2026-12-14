@@ -76,3 +76,15 @@ export function sheetSummary(input: SummaryInput): string {
       return `Your booking will be cancelled: seat ${seat}, ${when}.`;
   }
 }
+
+/** "Every day this week" only makes sense when booking or going away, never when cancelling or coming back. */
+export const repeatAllowed = (kind: SummaryInput['kind'] | 'none'): boolean => kind === 'book' || kind === 'away';
+
+/** Days that will really be used: allowed by the rules and not switched off by the person. */
+export function includedDays(preview: Array<{ date: string; ok: boolean }>, skipped: string[]): string[] {
+  return preview.filter((day) => day.ok && !skipped.includes(day.date)).map((day) => day.date);
+}
+
+/** Tap on a day chip: leave the day out, or put it back. */
+export const toggleSkipped = (skipped: string[], date: string): string[] =>
+  skipped.includes(date) ? skipped.filter((entry) => entry !== date) : [...skipped, date];

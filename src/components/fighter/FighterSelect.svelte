@@ -230,6 +230,7 @@
 
   <p class="foot">
     <button type="button" class="ui-link" onclick={onChangeCode}>Use another office code</button>
+    <a class="ui-link" href="/help.html">How it works</a>
     <span>No password, no account.</span>
   </p>
 </main>

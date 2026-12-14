@@ -40,7 +40,7 @@
   } from '../lib/booking';
   import { dayNumber, weekdayShort } from '../lib/dates';
   import { shortRange, type PlanSeat } from '../lib/plan';
-  import { sheetSummary } from '../lib/seat-copy';
+  import { includedDays, repeatAllowed, sheetSummary, toggleSkipped } from '../lib/seat-copy';
   import HourPicker from './HourPicker.svelte';
 
   let {
@@ -173,7 +173,7 @@
   }
 
   /* ---------- derived facts about the selection ---------- */
-  let canRepeat = $derived(action.kind === 'book' || action.kind === 'away');
+  let canRepeat = $derived(repeatAllowed(action.kind));
   let canGuest = $derived(action.kind === 'book');
   /** "All day": the largest span of what the selection is about (an owner's present or released hours). */
   let freeSpan = $derived(
@@ -196,7 +196,7 @@
       : []
   );
   /** The days that will really be used: allowed by the rules and not switched off. */
-  let included = $derived(preview.filter((day) => day.ok && !skipped.includes(day.date)).map((day) => day.date));
+  let included = $derived(includedDays(preview, skipped));
   let repeatDays = $derived(included.length);
   let skips = $derived(preview.filter((day) => !day.ok));
   let repeating = $derived(repeat && canRepeat && sel !== null);
@@ -219,7 +219,7 @@
   });
 
   function toggleDay(day: string): void {
-    skipped = skipped.includes(day) ? skipped.filter((entry) => entry !== day) : [...skipped, day];
+    skipped = toggleSkipped(skipped, day);
   }
   let ownBooking = $derived(
     action.kind === 'cancel' ? (status.bookings.find((booking) => booking.id === action.bookingId) ?? null) : null

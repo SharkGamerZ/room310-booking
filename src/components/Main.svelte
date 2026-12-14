@@ -11,6 +11,7 @@
   import { bookAll, bookAllError, toRoomState } from '../lib/booking';
   import { addDays, dayNumber, isWeekday, mediumDate, sameWeekday, shortDate, weekdayShort } from '../lib/dates';
   import { openingHoursText } from '../lib/hours-text';
+  import { introDue } from '../lib/intro';
   import { awayText, bookedText, cancelledText, movedText } from '../lib/seat-copy';
   import { seats } from '../lib/layout';
   import type { SeatViewData } from '../lib/seat-view';
@@ -206,6 +207,19 @@
   let phoneToggle = $derived(SHOW_ROOM_3D && webgl2Available());
   /** The phone is showing the 3D room (not only waiting for it). */
   let phoneRoomOn = $derived(phone && showRoom && roomComponent !== null);
+
+  /** First-run intro: a lazy chunk, fetched only on a first visit, once the room (or plan) is on screen. */
+  let IntroView = $state<Component<{ phone: boolean; seat: number | null; onClose: () => void }> | null>(null);
+  let introGone = $state(false);
+  $effect(() => {
+    if (introGone || IntroView || !week || (phoneRoomOn && !roomReady) || sheetSeat !== null || weekSheet || showHelp) return;
+    if (!introDue(location.search, browserStorage())) {
+      introGone = true;
+      return;
+    }
+    const timer = setTimeout(() => void import('./Intro.svelte').then((module) => (IntroView = module.default as unknown as typeof IntroView)), 600);
+    return () => clearTimeout(timer);
+  });
 
   async function ensureRoom(): Promise<void> {
     if (!SHOW_ROOM_3D || roomComponent || roomLoading || roomFailed) return;
@@ -1799,6 +1813,10 @@
       {/if}
     </div>
   </div>
+{/if}
+
+{#if IntroView}
+  <IntroView {phone} seat={session.person.fixedSeat} onClose={() => { IntroView = null; introGone = true; }} />
 {/if}
 
 {#if showHelp}

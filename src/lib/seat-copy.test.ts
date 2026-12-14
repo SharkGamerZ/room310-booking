@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { awayText, bookedText, cancelledText, daysPhrase, hoursPhrase, movedText, sheetSummary } from './seat-copy';
+import { awayText, bookedText, cancelledText, daysPhrase, hoursPhrase, includedDays, movedText, repeatAllowed, sheetSummary, toggleSkipped } from './seat-copy';
 
 const ALL_DAY = [{ startHour: 8, endHour: 19 }];
 
@@ -66,5 +66,37 @@ describe('phrases', () => {
   it('joins hours and days with "and"', () => {
     expect(hoursPhrase([{ startHour: 9, endHour: 10 }])).toBe('09:00 to 10:00');
     expect(daysPhrase(['2026-12-14'])).toBe('Mon 14 Dec');
+  });
+});
+
+describe('Every day this week', () => {
+  const preview = [
+    { date: '2026-12-14', ok: true },
+    { date: '2026-12-15', ok: true },
+    { date: '2026-12-16', ok: false },
+    { date: '2026-12-17', ok: true }
+  ];
+
+  it('is offered for booking and away, hidden when cancelling or coming back', () => {
+    expect(repeatAllowed('book')).toBe(true);
+    expect(repeatAllowed('away')).toBe(true);
+    expect(repeatAllowed('cancel')).toBe(false);
+    expect(repeatAllowed('back')).toBe(false);
+    expect(repeatAllowed('none')).toBe(false);
+  });
+
+  it('uses every day the rules allow until the person taps one off', () => {
+    expect(includedDays(preview, [])).toEqual(['2026-12-14', '2026-12-15', '2026-12-17']);
+    expect(includedDays(preview, ['2026-12-15'])).toEqual(['2026-12-14', '2026-12-17']);
+  });
+
+  it('a tapped day chip switches off and on again', () => {
+    const off = toggleSkipped([], '2026-12-15');
+    expect(off).toEqual(['2026-12-15']);
+    expect(toggleSkipped(off, '2026-12-15')).toEqual([]);
+  });
+
+  it('never includes a day the rules refuse, even if it is not tapped off', () => {
+    expect(includedDays(preview, [])).not.toContain('2026-12-16');
   });
 });
