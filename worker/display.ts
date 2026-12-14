@@ -27,6 +27,7 @@ import {
 } from './db';
 import { addDays, hourInRome, startOfWeek, todayInRome } from './rules';
 import { buildPiPayload } from './tv-pi';
+import { recordCodeFailure } from './events';
 import type { TvData } from '../src/tv/summary';
 
 export const DISPLAY_COOKIE = 'room310_display';
@@ -225,6 +226,12 @@ export function registerDisplayRoutes(
         .prepare('DELETE FROM display_attempts WHERE at < ?')
         .bind(new Date(now.getTime() - DISPLAY_ATTEMPT_WINDOW_MS).toISOString())
         .run();
+      try {
+        // Counted in the history log (first wrong code of a streak, and the one that locks); best effort.
+        await recordCodeFailure(c, 'display', await recentFailures(db, now), DISPLAY_MAX_ATTEMPTS);
+      } catch {
+        // logging never changes the answer
+      }
       return c.json(
         { error: 'display_code', message: 'That display code is not correct.' },
         401

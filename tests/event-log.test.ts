@@ -763,7 +763,8 @@ describe('GET /api/admin/history', () => {
     expect((await get(`?person=${sara.id}&action=book`)).map((event) => event.text)).toEqual([
       'Sara booked seat 6 on Wed 16 Dec, 9-12'
     ]);
-    expect((await get('?actor=admin')).map((event) => event.action)).toEqual(['admin_demo_clear']);
+    // the admin sign-in of this test is a row of its own (auth.admin_login)
+    expect((await get('?actor=admin')).map((event) => event.action)).toEqual(['admin_demo_clear', 'auth.admin_login']);
     expect((await get('?action=color')).map((event) => event.text)).toEqual(['Sara changed colour to lime']);
     expect((await get('?action=bookings')).map((event) => event.action)).toEqual(['book', 'book']);
     expect((await get('?action=color,admin_demo_clear')).map((event) => event.action).sort()).toEqual([
@@ -839,7 +840,7 @@ describe('GET /api/admin/history', () => {
     expect(response.headers.get('content-disposition')).toBe('attachment; filename="room310-history-2026-12-10.csv"');
     const lines = (await response.text()).trimEnd().split('\r\n');
     expect(lines[0]).toBe(
-      'logged_at_utc,logged_at_rome,actor,person,action,date,seat,start_hour,end_hour,guest,device,summary,detail'
+      'logged_at_utc,logged_at_rome,actor,person,kind,action,date,seat,start_hour,end_hour,guest,device,summary,detail'
     );
     expect(lines).toHaveLength(2);
     expect(lines[1]).toContain("'=cmd|calc");

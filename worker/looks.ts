@@ -47,6 +47,7 @@ import {
   type EventInput,
   type PersonRow
 } from './db';
+import { lookDiff } from './look-diff';
 import type { Bindings, D1PreparedStatement } from './env';
 
 type AppContext = Context<{ Bindings: Bindings }>;
@@ -451,6 +452,7 @@ export function registerLooks(app: Hono<{ Bindings: Bindings }>, deps: LooksDeps
             before: { rev: expectedRev },
             after: { rev: next },
             changed: changedFields(old?.look_json ?? null, look),
+            diff: lookDiff(old?.look_json ?? defaultFor(slug) ?? null, JSON.parse(canonicalJson(look))),
             ...log.extra
           }
         },

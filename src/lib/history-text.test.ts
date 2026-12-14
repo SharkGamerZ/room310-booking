@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ACTION_GROUPS, describeEvent, expandActions, type HistoryEventInput } from './history-text';
+import { ACTION_GROUPS, describeEvent, expandActions, expandFilter, type HistoryEventInput } from './history-text';
 
 function event(partial: Partial<HistoryEventInput> & { action: string }): HistoryEventInput {
   return {
@@ -121,5 +121,52 @@ describe('expandActions', () => {
     expect(expandActions('away, color,,')).toEqual(['away', 'color']);
     expect(expandActions('book,bookings')).toEqual(['book', 'move', 'cancel', 'admin_cancel']);
     expect(ACTION_GROUPS.map((group) => group.key)).toContain('looks');
+  });
+});
+
+describe('namespaced kinds and the new events', () => {
+  it('reads a wrong-code count and a lock in plain words', () => {
+    expect(describeEvent(event({ action: 'auth.code_failed', personId: null, detail: { scope: 'join', failures: 1 } }))).toBe(
+      'Wrong office code'
+    );
+    expect(
+      describeEvent(event({ action: 'auth.code_failed', personId: null, detail: { scope: 'admin', failures: 10, locked: true } }))
+    ).toBe('10 wrong admin codes in a row, that connection is locked for a few minutes');
+  });
+
+  it('reads admin sign-in and sign-out', () => {
+    expect(describeEvent(event({ action: 'auth.admin_login', personId: null }))).toBe('admin signed in');
+    expect(describeEvent(event({ action: 'auth.admin_logout', personId: null }))).toBe('admin signed out');
+  });
+
+  it('shows the short look diff in the sentence, three lines at most', () => {
+    expect(
+      describeEvent(
+        event({
+          action: 'look_saved',
+          personId: 'p1',
+          actor: 'p1',
+          personName: 'Matteo',
+          detail: { slug: 'matteo', changed: ['wear'], diff: ['wear.head: cap > beanie', 'face.eyes: round > wide'] }
+        })
+      )
+    ).toBe('Matteo saved their character look (wear.head: cap > beanie; face.eyes: round > wide)');
+    expect(
+      describeEvent(event({ action: 'look_saved', personId: 'p1', actor: 'p1', personName: 'Matteo', detail: { diff: ['a', 'b', 'c', 'd', 'e'] } }))
+    ).toBe('Matteo saved their character look (a; b; c; +2 more)');
+  });
+
+  it('writes plugin events with the plugin text, or a generic line', () => {
+    expect(describeEvent(event({ action: 'plugin.tea.brewed', personId: null, actor: 'system', detail: { text: 'Tea brewed' } }))).toBe(
+      'Tea brewed'
+    );
+    expect(describeEvent(event({ action: 'plugin.tea.brewed', personName: 'Marco', detail: { cups: 2 } }))).toBe(
+      'tea (Marco): brewed'
+    );
+  });
+
+  it('expands kinds, namespaces and plugin prefixes', () => {
+    expect(expandFilter('booking.create, plugin.*')).toEqual({ names: ['book'], prefixes: ['plugin.'] });
+    expect(expandFilter('plugins').prefixes).toEqual(['plugin.']);
   });
 });

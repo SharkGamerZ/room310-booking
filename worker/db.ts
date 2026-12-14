@@ -1,6 +1,7 @@
 import type { Booking, Person, RoomState } from './rules';
 import type { D1Database, D1PreparedStatement } from './env';
 import { closedDaysInRange, type ClosedDayRow } from './holidays';
+import { capPayload } from '../src/lib/event-kinds';
 
 export interface PersonRow {
   id: string;
@@ -140,9 +141,9 @@ export function whenBookingExists(id: string): EventGuard {
 /** Event that is written only if the statement just before it in the batch changed a row. */
 export const WHEN_PREVIOUS_CHANGED: EventGuard = { sql: 'changes() > 0', params: [] };
 
+/** The payload as stored: JSON, cut to EVENT_PAYLOAD_MAX_CHARS so one row can never grow the log by much. */
 function detailText(detail: EventInput['detail']): string | null {
-  if (detail === undefined || detail === null) return null;
-  return typeof detail === 'string' ? detail : JSON.stringify(detail);
+  return capPayload(detail);
 }
 
 export function eventStatement(

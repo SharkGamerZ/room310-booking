@@ -6,6 +6,7 @@
  */
 import { mediumDate } from './dates';
 import { PERSON_COLOR_NAMES } from './people-colors';
+import { isPluginKind, kindOf, matchKind } from './event-kinds';
 
 /** One row of the history as the admin endpoint returns it. */
 export interface HistoryEvent {
@@ -22,6 +23,8 @@ export interface HistoryEvent {
   personId: string | null;
   personName: string | null;
   action: string;
+  /** The namespaced kind of the action: `booking.create`, `look.save`, `plugin.<id>.<name>` (docs/event-log.md). */
+  kind: string;
   seat: number | null;
   /** The booking or away date, YYYY-MM-DD. */
   date: string | null;
@@ -36,20 +39,28 @@ export interface HistoryEvent {
   text: string;
 }
 
-export type HistoryEventInput = Omit<HistoryEvent, 'text' | 'seq' | 'id' | 'actorName'> &
-  Partial<Pick<HistoryEvent, 'seq' | 'id' | 'actorName'>>;
+export type HistoryEventInput = Omit<HistoryEvent, 'text' | 'seq' | 'id' | 'actorName' | 'kind'> &
+  Partial<Pick<HistoryEvent, 'seq' | 'id' | 'actorName' | 'kind'>>;
 
 /** Filter groups for the History view: action names that belong together. */
-export const ACTION_GROUPS: ReadonlyArray<{ key: string; label: string; actions: readonly string[] }> = [
+export const ACTION_GROUPS: ReadonlyArray<{
+  key: string;
+  label: string;
+  actions: readonly string[];
+  /** Action prefixes that belong to the group (plugin events). */
+  prefixes?: readonly string[];
+}> = [
   { key: 'bookings', label: 'Bookings', actions: ['book', 'move', 'cancel', 'admin_cancel'] },
   { key: 'away_hours', label: 'Away hours', actions: ['away', 'undo_away'] },
+  {
+    key: 'signins',
+    label: 'Sign-ins and wrong codes',
+    actions: ['join', 'link', 'logout', 'auth.code_failed', 'auth.admin_login', 'auth.admin_logout']
+  },
   {
     key: 'people',
     label: 'People and devices',
     actions: [
-      'join',
-      'link',
-      'logout',
       'color',
       'admin_rename',
       'admin_fixed_seat',
@@ -71,25 +82,39 @@ export const ACTION_GROUPS: ReadonlyArray<{ key: string; label: string; actions:
     label: 'Office display',
     actions: ['admin_display_code_set', 'admin_display_off', 'display_login', 'display_logout']
   },
-  { key: 'demo', label: 'Demo data', actions: ['admin_demo_seed', 'admin_demo_clear'] }
+  { key: 'demo', label: 'Demo data', actions: ['admin_demo_seed', 'admin_demo_clear'] },
+  { key: 'plugins', label: 'Plugins', actions: [], prefixes: ['plugin.'] }
 ];
 
 const GROUP_BY_KEY = new Map(ACTION_GROUPS.map((group) => [group.key, group]));
 
-/** `book,cancel` or a group key (`bookings`) or a mix: the action names behind a filter value. */
-export function expandActions(value: string): string[] {
-  const out = new Set<string>();
+/**
+ * A filter value to the stored action names and prefixes behind it. Tokens (comma separated, any mix):
+ * a group key (`bookings`), a flat action name (`book`), a namespaced kind (`booking.create`), a namespace
+ * (`booking.*`) or a plugin namespace (`plugin.*`, `plugin.tea.*`).
+ */
+export function expandFilter(value: string): { names: string[]; prefixes: string[] } {
+  const names = new Set<string>();
+  const prefixes = new Set<string>();
   for (const part of value.split(',')) {
     const token = part.trim();
     if (token === '') continue;
     const group = GROUP_BY_KEY.get(token);
     if (group) {
-      for (const action of group.actions) out.add(action);
+      for (const action of group.actions) names.add(action);
+      for (const prefix of group.prefixes ?? []) prefixes.add(prefix);
     } else {
-      out.add(token);
+      const match = matchKind(token);
+      for (const name of match.names) names.add(name);
+      for (const prefix of match.prefixes) prefixes.add(prefix);
     }
   }
-  return [...out];
+  return { names: [...names], prefixes: [...prefixes] };
+}
+
+/** The exact action names behind a filter value (prefixes left out). */
+export function expandActions(value: string): string[] {
+  return expandFilter(value).names;
 }
 
 function record(value: unknown): Record<string, unknown> {
@@ -176,8 +201,15 @@ export function describeEvent(event: HistoryEventInput): string {
     }
     case 'look_saved': {
       const changed = Array.isArray(detail.changed) ? detail.changed.map(String) : [];
+      const diff = Array.isArray(detail.diff) ? detail.diff.map(String) : [];
       const slug = str(detail.slug);
-      const part = changed.length > 0 ? ` (${changed.join(', ')})` : '';
+      // The short diff when the row has one (wear.head: cap > beanie), else the names of the changed fields.
+      const part =
+        diff.length > 0
+          ? ` (${diff.slice(0, 3).join('; ')}${diff.length > 3 ? `; +${diff.length - 3} more` : ''})`
+          : changed.length > 0
+            ? ` (${changed.join(', ')})`
+            : '';
       if (event.actor === 'admin' || event.personId === null) {
         return `admin saved the look of ${slug ?? 'a character'}${part}`;
       }
@@ -263,11 +295,30 @@ export function describeEvent(event: HistoryEventInput): string {
     }
     case 'admin_display_off':
       return 'admin turned the office display off';
+    case 'auth.code_failed': {
+      const scope = str(detail.scope);
+      const failures = num(detail.failures);
+      const place = scope === 'admin' ? 'admin' : scope === 'display' ? 'display' : 'office';
+      if (detail.locked === true) {
+        return `${failures ?? 'Many'} wrong ${place} codes in a row, that connection is locked for a few minutes`;
+      }
+      return `Wrong ${place} code${failures !== null && failures > 1 ? ` (${failures} in a row)` : ''}`;
+    }
+    case 'auth.admin_login':
+      return 'admin signed in';
+    case 'auth.admin_logout':
+      return 'admin signed out';
     case 'display_login':
       return 'An office display signed in';
     case 'display_logout':
       return 'An office display signed out';
     default: {
+      if (isPluginKind(event.action)) {
+        const [, pluginId = 'plugin', ...rest] = event.action.split('.');
+        const said = str(detail.text);
+        const by = event.personName ?? (event.actor === 'admin' ? 'admin' : event.actor === 'system' ? 'the app' : null);
+        return said ?? `${pluginId}${by ? ` (${by})` : ''}: ${rest.join('.')}`;
+      }
       const actor = event.actor === 'admin' ? 'admin' : event.actor === 'system' ? 'the app' : who;
       const date = event.date ? ` on ${when(event.date, event.startHour, event.endHour)}` : '';
       return `${actor}: ${event.action}${date}${legacyNote(plain)}`;
@@ -281,3 +332,6 @@ export function guessActor(row: { action: string; personId: string | null }): st
   if (row.personId === null && row.action.startsWith('look_')) return 'admin';
   return row.personId ?? 'system';
 }
+
+/** The namespaced kind of a row, for callers that only have the action. */
+export { kindOf };

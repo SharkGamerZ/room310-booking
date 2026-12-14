@@ -36,7 +36,7 @@ export function clientAddress(c: AttemptContext): string {
   return `${groups.slice(0, 4).join(':')}::/64`;
 }
 
-async function addressKey(c: AttemptContext): Promise<string> {
+export async function addressKey(c: AttemptContext): Promise<string> {
   return sha256Hex(`room310-auth:${clientAddress(c)}`);
 }
 
