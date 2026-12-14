@@ -30,7 +30,6 @@
     pickGroup,
     prunePick,
     rangesText,
-    repeatCount,
     repeatPreview,
     seatCells,
     selHours,
@@ -41,6 +40,7 @@
   } from '../lib/booking';
   import { dayNumber, weekdayShort } from '../lib/dates';
   import { shortRange, type PlanSeat } from '../lib/plan';
+  import { sheetSummary } from '../lib/seat-copy';
   import HourPicker from './HourPicker.svelte';
 
   let {
@@ -65,7 +65,6 @@
     onClose,
     onBook,
     onBookRanges,
-    onBookWeek,
     onMove,
     onCancel,
     onAway,
@@ -103,11 +102,11 @@
      * Resolves to the reason when it failed (nothing stays booked), else null.
      */
     onBookRanges: (ranges: HourRange[], days: string[] | null, guest: boolean, guestName: string) => Promise<string | null>;
-    onBookWeek: (range: HourRange, guest: boolean, guestName: string) => void;
     onMove: (fromId: string, range: HourRange) => void;
     onCancel: (booking: Booking) => void;
     onAway: (range: HourRange) => void;
-    onAwayWeek: (range: HourRange) => void;
+    /** "I'm away" on several days (the dates the person left switched on). */
+    onAwayWeek: (range: HourRange, days: string[]) => void;
     onUndoAway: (range: HourRange) => void;
   } = $props();
 
@@ -130,6 +129,8 @@
     )
   );
   let repeat = $state(false);
+  /** Days of "Every day this week" the person switched off. */
+  let skipped = $state<string[]>([]);
   let guest = $state(false);
   let guestName = $state('');
   let confirming = $state(false);
@@ -194,8 +195,32 @@
         })
       : []
   );
-  let repeatDays = $derived(repeatCount(preview));
+  /** The days that will really be used: allowed by the rules and not switched off. */
+  let included = $derived(preview.filter((day) => day.ok && !skipped.includes(day.date)).map((day) => day.date));
+  let repeatDays = $derived(included.length);
   let skips = $derived(preview.filter((day) => !day.ok));
+  let repeating = $derived(repeat && canRepeat && sel !== null);
+  /** The selection already covers the whole span "All day" would pick. */
+  let isAllDay = $derived(
+    freeSpan !== null && sel !== null && !multi && sel.start === freeSpan.start && sel.end === freeSpan.end
+  );
+  /** One plain line before the button: which seat, which day, which hours. */
+  let summary = $derived.by((): string => {
+    const kind = action.kind;
+    if (!sel || kind === 'none') return '';
+    return sheetSummary({
+      kind,
+      seat: status.seat,
+      date,
+      days: repeating ? included : null,
+      slots: ranges.map((range) => ({ startHour: range.start, endHour: range.end })),
+      guest: guest && canGuest
+    });
+  });
+
+  function toggleDay(day: string): void {
+    skipped = skipped.includes(day) ? skipped.filter((entry) => entry !== day) : [...skipped, day];
+  }
   let ownBooking = $derived(
     action.kind === 'cancel' ? (status.bookings.find((booking) => booking.id === action.bookingId) ?? null) : null
   );
@@ -209,7 +234,7 @@
   );
 
   let note = $derived.by((): string => {
-    if (closedLabel !== null) return `Closed · ${closedLabel}. Nothing can be booked or released.`;
+    if (closedLabel !== null) return `Closed · ${closedLabel}. Nothing can be booked or changed.`;
     if (past) return 'Past days are read-only: you can look, not book.';
     if (closedToday) return "Today's hours have passed. Pick another day to book.";
     if (!groups.some((entry) => entry !== null)) {
@@ -240,7 +265,7 @@
           tone: 'primary'
         };
       case 'away':
-        if (repeat) return { label: `Away ${days} · ${text}`, disabled: repeatDays === 0, tone: 'primary' };
+        if (repeat) return { label: `I'm away ${days} · ${text}`, disabled: repeatDays === 0, tone: 'primary' };
         return {
           label: awayAll ? (date === today ? "I'm away today" : "I'm away all day") : `I'm away ${text}`,
           disabled: false,
@@ -263,16 +288,14 @@
       case 'book':
         if (!repeat && !guest && others.length > 0) {
           confirming = true;
-        } else if (multi) {
-          void bookMany(list, repeat ? preview.filter((day) => day.ok).map((day) => day.date) : null, guest, guestName);
-        } else if (repeat) {
-          onBookWeek(range, guest, guestName);
+        } else if (multi || repeat) {
+          void bookMany(list, repeat ? included : null, guest, guestName);
         } else {
           onBook(range, guest, guestName);
         }
         break;
       case 'away':
-        if (repeat) onAwayWeek(range);
+        if (repeat) onAwayWeek(range, included);
         else onAway(range);
         break;
       case 'back':
@@ -310,7 +333,7 @@
     if (status.owner) {
       parts.push(isOwner ? 'Your seat' : `${status.owner.name}'s seat`);
       if (status.awayRanges.length > 0) {
-        parts.push(`Released ${status.awayRanges.map((range) => shortRange([range.startHour, range.endHour])).join(', ')}`);
+        parts.push(`Away ${status.awayRanges.map((range) => shortRange([range.startHour, range.endHour])).join(', ')}`);
       }
     }
     const booked = status.bookings.map(
@@ -332,7 +355,7 @@
   let skipText = $derived(
     skips.length === 0
       ? ''
-      : `Skips ${skips.map((day) => `${weekdayShort(day.date)} (${day.why})`).join(', ')}.`
+      : `Not ${skips.map((day) => `${weekdayShort(day.date)} (${day.why})`).join(', ')}.`
   );
   let hint = $derived.by((): { text: string; tone: 'info' | 'warn' | 'error' } | null => {
     if (failure) return { text: failure, tone: 'error' };
@@ -407,41 +430,49 @@
       </div>
     {:else}
       <div class="opts">
-        <label class="sw" class:off={!canRepeat || busy}>
-          <input type="checkbox" role="switch" bind:checked={repeat} disabled={!canRepeat || busy} />
-          <i aria-hidden="true"></i>
-          <span>Repeat Mon–Fri</span>
-        </label>
+        {#if canRepeat}
+          <label class="sw" class:off={busy}>
+            <input type="checkbox" role="switch" bind:checked={repeat} disabled={busy} />
+            <i aria-hidden="true"></i>
+            <span>Every day this week</span>
+          </label>
+        {/if}
         <span class="grow"></span>
-        <button class="ui-link link" type="button" disabled={!freeSpan || busy} onclick={pickAllDay}>All day</button>
-        <button class="ui-link link" type="button" aria-pressed={guest} disabled={!canGuest || busy}
-          onclick={() => (guest = !guest)}>{guest ? 'Just me' : 'For a guest'}</button>
+        {#if freeSpan && !isAllDay}
+          <button class="ui-link link" type="button" disabled={busy} onclick={pickAllDay}>All day</button>
+        {/if}
+        {#if canGuest}
+          <button class="ui-link link" type="button" aria-pressed={guest} disabled={busy}
+            onclick={() => (guest = !guest)}>{guest ? 'Just me' : 'For a guest'}</button>
+        {/if}
       </div>
 
       <div class="info" aria-live="polite">
         {#if hint && hint.tone === 'error'}
           <p class="msg error" role="alert">{hint.text}</p>
-        {:else if repeat && canRepeat && sel}
-          <div class="days" role="list" aria-label="Days this would book">
+        {:else if repeating}
+          <div class="days" role="group" aria-label="Days to include">
             {#each preview as day}
-              <span
+              {@const on = day.ok && !skipped.includes(day.date)}
+              <button
+                type="button"
                 class="chip"
-                class:ok={day.ok}
+                class:ok={on}
                 class:here={day.date === date}
-                role="listitem"
-                title={day.ok ? `${weekdayShort(day.date)} ${dayNumber(day.date)}: yes` : `${weekdayShort(day.date)} ${dayNumber(day.date)}: skipped, ${day.why}`}
-                aria-label={day.ok
-                  ? `${weekdayShort(day.date)} ${dayNumber(day.date)}: will be ${action.kind === 'away' ? 'released' : 'booked'}`
-                  : `${weekdayShort(day.date)} ${dayNumber(day.date)}: skipped, ${day.why}`}
+                aria-pressed={on}
+                disabled={!day.ok || busy}
+                title={day.ok ? `${weekdayShort(day.date)} ${dayNumber(day.date)}` : `${weekdayShort(day.date)} ${dayNumber(day.date)}: not possible, ${day.why}`}
+                aria-label={`${weekdayShort(day.date)} ${dayNumber(day.date)}: ${day.ok ? (on ? 'included' : 'left out') : `not possible, ${day.why}`}`}
+                onclick={() => toggleDay(day.date)}
               >
                 <b>{weekdayShort(day.date).slice(0, 2)}</b>
                 <svg viewBox="0 0 12 12" aria-hidden="true">
-                  {#if day.ok}<path d="m2.5 6.4 2.3 2.3 4.7-5" />{:else}<path d="M3 3l6 6M9 3 3 9" />{/if}
+                  {#if on}<path d="m2.5 6.4 2.3 2.3 4.7-5" />{:else}<path d="M3 3l6 6M9 3 3 9" />{/if}
                 </svg>
-              </span>
+              </button>
             {/each}
           </div>
-          <p class="msg">{skipText || `All ${repeatDays} days work.`}</p>
+          <p class="msg">{skipText || 'Tap a day to leave it out.'}</p>
         {:else if hint}
           <p class="msg warn">{hint.text}</p>
         {:else if guest && canGuest}
@@ -454,6 +485,8 @@
           <p class="msg">This is your booking. Cancel it, or tap another hour.</p>
         {/if}
       </div>
+
+      <p class="sum">{summary}</p>
 
       <button class="ui-btn btn big {primary.tone}" type="button" disabled={primary.disabled} onclick={submit}>{primary.label}</button>
     {/if}
@@ -597,7 +630,7 @@
   /* the area under the strip never changes height */
   .lower {
     margin-top: 6px;
-    height: 148px;
+    height: 192px;
     flex: none;
     display: flex;
     flex-direction: column;
@@ -729,8 +762,12 @@
     flex: none;
   }
   .chip {
-    width: 32px;
+    width: 38px;
     height: 40px;
+    padding: 0;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
     border-radius: 8px;
     display: grid;
     place-items: center;
@@ -760,6 +797,24 @@
   .chip:not(.ok) b {
     text-decoration: line-through;
     text-decoration-thickness: 1px;
+  }
+  .chip:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .chip:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 1px;
+  }
+  .sum {
+    margin: 0;
+    flex: none;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: var(--ink);
+    font: 600 13px/18px var(--font-sans);
   }
   .chip.here {
     outline: 2px solid var(--ink);

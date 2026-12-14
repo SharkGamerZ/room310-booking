@@ -11,6 +11,7 @@
   import { bookAll, bookAllError, toRoomState } from '../lib/booking';
   import { addDays, dayNumber, isWeekday, mediumDate, sameWeekday, shortDate, weekdayShort } from '../lib/dates';
   import { openingHoursText } from '../lib/hours-text';
+  import { awayText, bookedText, cancelledText, movedText } from '../lib/seat-copy';
   import { seats } from '../lib/layout';
   import type { SeatViewData } from '../lib/seat-view';
   import { SHOW_ROOM_3D } from '../lib/features';
@@ -668,7 +669,7 @@
       celebrateSeat(seat);
       haptics.success();
       showToast(
-        `Seat ${seat} booked for ${shortDate(date)}, ${formatHourRange(range.startHour, range.endHour)}.`,
+        bookedText(seat, [date], [range], guest),
         async () => {
           await api.cancel(result.booking.id);
           showToast('Booking undone.');
@@ -705,6 +706,7 @@
     const items = dates.flatMap((date) => ranges.map((range) => ({ date, startHour: range.startHour, endHour: range.endHour })));
     const label = (item: { date: string; startHour: number; endHour: number }): string =>
       `${formatHourRange(item.startHour, item.endHour)}${dates.length > 1 ? ` on ${shortDate(item.date)}` : ''}`;
+    const slots = ranges.map((range) => ({ startHour: range.startHour, endHour: range.endHour }));
     busy = true;
     error = '';
     let failure: string | null = null;
@@ -718,9 +720,8 @@
         celebrateSeat(seat);
         haptics.success();
         sheetSeat = null;
-        const slots = ranges.map((range) => formatHourRange(range.startHour, range.endHour)).join(' + ');
         showToast(
-          `Seat ${seat} booked ${dates.length > 1 ? `on ${dates.length} days` : `for ${shortDate(dates[0])}`}: ${slots}.`,
+          bookedText(seat, dates, slots, guest),
           async () => {
             for (const id of result.ids) await api.cancel(id);
             showToast('Bookings undone.');
@@ -834,33 +835,13 @@
     }, 400);
   });
 
-  async function bookWholeWeek(range: HourRange, guest: boolean, guestName: string): Promise<void> {
-    if (sheetSeat === null) return;
-    const seat = sheetSeat;
-    await act(async () => {
-      const result = await api.bookWeek({
-        start: weekStart,
-        seat,
-        startHour: range.startHour,
-        endHour: range.endHour,
-        guest,
-        guestName: guest ? guestName.trim() || null : null
-      });
-      showToast(
-        `${result.booked.length} day${result.booked.length === 1 ? '' : 's'} booked on seat ${seat}.${skipSummary(result.skipped)}`
-      );
-    });
-  }
-
   async function moveSeat(fromId: string, range: HourRange): Promise<void> {
     if (sheetSeat === null) return;
     const seat = sheetSeat;
     const date = selectedDate;
     await act(async () => {
       const result = await api.move({ fromId, date, seat, startHour: range.startHour, endHour: range.endHour });
-      showToast(
-        `Moved from seat ${result.from.seat} to seat ${seat}, ${formatHourRange(range.startHour, range.endHour)}.`
-      );
+      showToast(movedText(seat, date, [range]));
     });
   }
 
@@ -870,7 +851,9 @@
       // Undo books the freed hours again (for a booking that was only cut, just the cut-off part).
       const from = result.cutAtHour ?? booking.startHour;
       showToast(
-        result.cutAtHour !== undefined ? `Booking ended at ${formatHour(result.cutAtHour)}.` : 'Booking cancelled.',
+        result.cutAtHour !== undefined
+          ? `Booking ended at ${formatHour(result.cutAtHour)}.`
+          : cancelledText(booking.seat, booking.date, [booking]),
         async () => {
           await api.book({
             date: booking.date,
@@ -887,21 +870,34 @@
   }
 
   async function markAway(range: HourRange): Promise<void> {
-    const date = selectedDate;
-    await act(async () => {
-      await api.away(date, range.startHour, range.endHour, true);
-      showToast(`Seat released ${formatHourRange(range.startHour, range.endHour)} on ${shortDate(date)}.`, async () => {
-        await api.away(date, range.startHour, range.endHour, false);
-        showToast('Release undone.');
-      });
-    });
+    await markAwayDays(range, [selectedDate]);
   }
 
-  async function markAwayWeek(range: HourRange): Promise<void> {
+  /** "I'm away" on one day or on the days left switched on in "Every day this week". */
+  async function markAwayDays(range: HourRange, dates: string[]): Promise<void> {
+    const seat = sheetSeat;
+    if (dates.length === 0 || seat === null) return;
     await act(async () => {
-      const result = await api.awayWeek(weekStart, range.startHour, range.endHour);
+      const done: string[] = [];
+      const skipped: Array<{ date: string; reason: string }> = [];
+      for (const date of dates) {
+        try {
+          await api.away(date, range.startHour, range.endHour, true);
+          done.push(date);
+        } catch (caught) {
+          skipped.push({ date, reason: messageOf(caught).replace(/\.$/, '') });
+        }
+      }
       showToast(
-        `Seat released ${formatHourRange(range.startHour, range.endHour)} on ${result.booked.length} day${result.booked.length === 1 ? '' : 's'}.${skipSummary(result.skipped)}`
+        done.length === 0
+          ? `Nothing changed.${skipSummary(skipped)}`
+          : `${awayText(seat, done, [range])}${skipSummary(skipped)}`,
+        done.length === 0
+          ? undefined
+          : async () => {
+              for (const date of done) await api.away(date, range.startHour, range.endHour, false);
+              showToast('Away undone.');
+            }
       );
     });
   }
@@ -916,9 +912,9 @@
               .map((entry) => formatHourRange(entry.startHour, entry.endHour))
               .join(', ')} because those hours are booked.`
           : '';
-      showToast(`Hours taken back.${kept}`, async () => {
+      showToast(`You are back, hours taken back.${kept}`, async () => {
         await api.away(date, range.startHour, range.endHour, true);
-        showToast('Released again.');
+        showToast('Away again.');
       });
     });
   }
@@ -1242,11 +1238,10 @@
         onClose={closeSeat}
         onBook={bookSeat}
         onBookRanges={bookRanges}
-        onBookWeek={bookWholeWeek}
         onMove={moveSeat}
         onCancel={cancelBooking}
         onAway={markAway}
-        onAwayWeek={markAwayWeek}
+        onAwayWeek={markAwayDays}
         onUndoAway={undoAway}
       />
     {/key}
@@ -1447,7 +1442,7 @@
                 onfocus={() => (keyOpen = true)}
                 onblur={() => (keyOpen = false)}>?</button
               >
-              {#if keyOpen}<span class="keytip" role="tooltip">White: free · Grey: taken, with the name · Dashed: released by its owner · {yoursWord}: yours</span>{/if}
+              {#if keyOpen}<span class="keytip" role="tooltip">White: free · Grey: taken, with the name · Dashed: away (the owner is out) · {yoursWord}: yours</span>{/if}
             </span>
           </div>
         </section>
@@ -1463,7 +1458,7 @@
               <h2 class="side-title">{closedLabel !== null ? `Closed · ${closedLabel}` : past ? 'Past day' : 'Pick a seat'}</h2>
               <p class="lead">
                 {closedLabel !== null
-                  ? 'The office is closed. Nothing can be booked or released.'
+                  ? 'The office is closed. Nothing can be booked or changed.'
                   : past
                     ? 'Read-only. Select a seat to see its hours.'
                     : 'Select a seat, then drag across its hours to book.'}

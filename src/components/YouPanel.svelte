@@ -233,7 +233,7 @@
         {/each}
       </svg>
       {#if isOwner}
-        <p class="cap">Your fixed seat counts like a normal day: {formatHour(OWNER_DAY_START)} to {formatHour(OWNER_DAY_END)} ({OWNER_DAY_END - OWNER_DAY_START} h) on each office day up to today, minus the hours you released. Closed days do not count.</p>
+        <p class="cap">Your fixed seat counts like a normal day: {formatHour(OWNER_DAY_START)} to {formatHour(OWNER_DAY_END)} ({OWNER_DAY_END - OWNER_DAY_START} h) on each office day up to today, minus the hours you were away. Closed days do not count.</p>
       {/if}
     </section>
 
@@ -300,7 +300,7 @@
         </div>
       </div>
     {:else if isOwner && seatHint}
-      <p class="note">{seatHint} is yours. {releasedHours} {releasedHours === 1 ? 'hour' : 'hours'} released this week. Your pattern appears after three days in the room.</p>
+      <p class="note">{seatHint} is yours. {releasedHours} {releasedHours === 1 ? 'hour' : 'hours'} away this week. Your pattern appears after three days in the room.</p>
     {:else}
       <p class="note">Your pattern appears after three days in the room.</p>
     {/if}

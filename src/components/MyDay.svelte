@@ -51,7 +51,7 @@
       </span>
     {:else if info.kind === 'owner'}
       <span class="md-text">
-        <b>{dayText}: seat {info.seat} is yours</b>{#if info.awayRanges.length}<span class="md-sub">&nbsp;· released {info.awayRanges.map(shortRange).join(', ')}</span>{/if}
+        <b>{dayText}: seat {info.seat} is yours</b>{#if info.awayRanges.length}<span class="md-sub">&nbsp;· away {info.awayRanges.map(shortRange).join(', ')}</span>{/if}
       </span>
       <span class="md-acts">
         <button type="button" class="ui-btn" onclick={() => onOpenSeat(info.seat)}>Open seat</button>
