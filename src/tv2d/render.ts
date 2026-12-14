@@ -33,6 +33,7 @@ import {
   twinkleStep,
   type IdleTrack
 } from './anim';
+import { boardGeometry, type BoardGeometry } from './board';
 import { placeChips, type ChipBox } from './chips';
 import type { Painter, View, WalkerPose } from './director';
 import {
@@ -657,6 +658,9 @@ export class Scene implements Painter {
   private chipCache = new Map<string, Canvas>();
   private tabs: { area: Rect; snapshot: Canvas }[] = [];
   private lastRects: Rect[] = [];
+  private boardSprite: Canvas | null = null;
+  private boardGeo: BoardGeometry;
+  private boardShot: { key: string; canvas: Canvas } | null = null;
   placed: Placed[] = [];
   hour = 12;
   ui!: Ui;
@@ -668,6 +672,7 @@ export class Scene implements Painter {
     this.visible = canvas;
     this.ctx = context(canvas, true);
     this.animated = animated;
+    this.boardGeo = boardGeometry(art.layout);
     this.bbox = this.measureRoom();
     this.resize(canvas.width || 1280, canvas.height || 1024);
     this.ctx = context(canvas, true);
@@ -733,6 +738,7 @@ export class Scene implements Painter {
     this.back = canvasOf(this.m.width, this.m.height);
     this.backCtx = context(this.back, true);
     this.wallCanvas = null;
+    this.boardShot = null;
     this.bgs.clear();
     this.sheets.clear();
     this.treeSheet = null;
@@ -838,6 +844,38 @@ export class Scene implements Painter {
     return { surface: this.treeSheet.screenFrame(rect), at: december.at };
   }
 
+  // ---- the shared whiteboard ----------------------------------------------------------------
+  /** Put the site's whiteboard drawing (a sprite from pixelateBoard) on the wall, or null for the painted board. */
+  setBoard(sprite: Canvas | null): void {
+    this.boardSprite = sprite;
+    this.boardShot = null;
+  }
+
+  /** The drawing at screen size and lit like the hour: rebuilt only when the light or the scale moves. */
+  private boardPatch(hour: number): Canvas | null {
+    const sprite = this.boardSprite;
+    if (!sprite) return null;
+    const tint = this.layout.tintAt(hour);
+    const key = `${this.m.k}|${tint.map((v) => v.toFixed(3)).join(',')}`;
+    if (this.boardShot && this.boardShot.key === key) return this.boardShot.canvas;
+    let lit: Canvas = sprite;
+    if (tint.some((value) => Math.abs(value - 1) > 1e-3)) {
+      lit = canvasOf(sprite.width, sprite.height);
+      const lctx = context(lit);
+      lctx.drawImage(sprite, 0, 0);
+      lctx.globalCompositeOperation = 'multiply';
+      lctx.fillStyle = `rgb(${tint.map((v) => Math.min(255, Math.round(255 * v))).join(',')})`;
+      lctx.fillRect(0, 0, lit.width, lit.height);
+      lctx.globalCompositeOperation = 'destination-in';
+      lctx.drawImage(sprite, 0, 0);
+    }
+    const k = this.m.k;
+    const canvas =
+      k === 1 ? lit : scaleCrisp(lit, lit.width, lit.height, Math.max(1, Math.round(lit.width * k)), Math.max(1, Math.round(lit.height * k)));
+    this.boardShot = { key, canvas };
+    return canvas;
+  }
+
   // ---- the picture --------------------------------------------------------------------------
   toPanel(artX: number, artY: number): [number, number] {
     return [this.m.artX + artX * this.m.k, this.m.artY + artY * this.m.k];
@@ -869,6 +907,11 @@ export class Scene implements Painter {
         const [x, y] = this.toPanel(near.at[0], near.at[1]);
         this.blend(ctx, near.surface, other ? other.surface : null, mix, [Math.round(x), Math.round(y)]);
       }
+    }
+    const board = this.boardPatch(hour);
+    if (board) {
+      const [bx, by] = this.toPanel(this.boardGeo.x, this.boardGeo.y);
+      ctx.drawImage(board, Math.round(bx), Math.round(by));
     }
     if (dim) {
       ctx.globalCompositeOperation = 'multiply';

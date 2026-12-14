@@ -1,12 +1,15 @@
 /**
- * Rules for the shared whiteboard image. Pure functions, no database: the
- * routes in index.ts call them and the Vitest tests exercise them directly.
+ * Rules for the shared whiteboard image. Pure functions (the one database read,
+ * latestBoardVersion, is a single query): the routes in index.ts call them and
+ * the Vitest tests exercise them directly.
  *
  * The board is one picture for the whole room. It is stored at a fixed size
  * that matches the real board (152 x 98 cm), so the 3D room can map it onto
  * the board without stretching. Only PNG and WebP are accepted, and the file
  * is checked by its bytes, not by what the client says it is.
  */
+
+import type { D1Database } from './env';
 
 /** Pixel size of a saved board. 1024 / 660 = 1.5515, the board is 152 / 98 = 1.551. */
 export const BOARD_WIDTH = 1024;
@@ -29,6 +32,19 @@ export function parseBaseVersion(value: string | null | undefined): number | nul
   if (value === null || value === undefined || value.trim() === '') return undefined;
   if (!/^\d{1,15}$/.test(value.trim())) return null;
   return Number.parseInt(value.trim(), 10);
+}
+
+/**
+ * The live board version for the office display: the newest save id, or null while nobody has drawn.
+ * One indexed query (MAX of the primary key). An older database without the table counts as empty.
+ */
+export async function latestBoardVersion(db: D1Database): Promise<number | null> {
+  try {
+    const row = await db.prepare('SELECT MAX(id) AS id FROM whiteboard_saves').first<{ id: number | null }>();
+    return row && typeof row.id === 'number' && row.id > 0 ? row.id : null;
+  } catch {
+    return null;
+  }
 }
 
 export type BoardMime = 'image/png' | 'image/webp';

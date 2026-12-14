@@ -25,6 +25,8 @@ export interface PiPayload {
   open: [number, number];
   roster: Stretch[];
   nextRoster: Stretch[];
+  /** Version of the site's whiteboard (newest save id), null while nobody has drawn; absent on an older server. */
+  board?: number | null;
 }
 
 export type Phase = 'open' | 'before' | 'after' | 'closed';
