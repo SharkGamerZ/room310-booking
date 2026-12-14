@@ -127,7 +127,7 @@ const REPO_DEFAULT_BANNER: EditorBanner = {
 const SAVED_OVERRIDE_BANNER: EditorBanner = {
   kind: 'saved-override',
   tone: 'info',
-  message: 'You changed this look',
+  message: 'This is your saved look',
   actions: []
 };
 

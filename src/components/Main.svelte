@@ -2298,7 +2298,7 @@
   .seat-card {
     padding: 18px 20px 20px;
     /* the idle state and every seat have the same height, so the card below never moves */
-    height: 344px;
+    height: 372px;
     overflow: hidden;
   }
   .idle {

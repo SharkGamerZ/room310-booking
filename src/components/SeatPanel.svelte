@@ -806,6 +806,12 @@
     outline: 3px solid var(--focus);
     outline-offset: 1px;
   }
+  .compact .lower {
+    height: 172px;
+  }
+  .compact .sum {
+    height: 24px;
+  }
   .sum {
     margin: 0;
     flex: none;

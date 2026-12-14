@@ -20,7 +20,7 @@
   let top = $derived(rect !== null && rect.y + rect.h / 2 > innerHeight / 2);
 
   function place(): void {
-    const element = step.target ? document.querySelector(step.target) : null;
+    const element = step.target?.map((selector) => document.querySelector(selector)).find(Boolean);
     const box = element?.getBoundingClientRect();
     rect = box && box.width > 0 && box.height > 0 ? { x: box.left - 6, y: box.top - 6, w: box.width + 12, h: box.height + 12 } : null;
   }
