@@ -27,6 +27,8 @@ export interface PiPayload {
   nextRoster: Stretch[];
   /** Version of the site's whiteboard (newest save id), null while nobody has drawn; absent on an older server. */
   board?: number | null;
+  /** The deployed build (the sha of dist/version.json); empty on a server with no stamp, absent on an older one. */
+  build?: string;
 }
 
 export type Phase = 'open' | 'before' | 'after' | 'closed';

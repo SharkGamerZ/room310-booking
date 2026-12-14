@@ -11,6 +11,8 @@ import { Director } from './director';
 import { loadArt } from './art';
 import { BoardSync, fetchBoardPicture, boardGeometry, pixelateBoard } from './board';
 import { Scene } from './render';
+import { BUILD_SHA } from '../lib/build-info';
+import { BuildWatch, isTyping } from './reload';
 import { NIGHT_POLL_SECONDS, POLL_SECONDS, phaseAt, type PiPayload } from './schedule';
 
 export type Stage = 'boot' | 'pair' | 'run';
@@ -23,6 +25,14 @@ export interface Tv2dHandle {
   destroy: () => void;
   retry: () => void;
   refresh: () => void;
+}
+
+function safeSessionStorage(): Storage | null {
+  try {
+    return window.sessionStorage;
+  } catch {
+    return null;
+  }
 }
 
 export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2dHandle {
@@ -38,6 +48,18 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
   let pollTimer = 0;
   let artTimer = 0;
   let frameTimer = 0;
+
+  // After a deploy the poll reports a new build: reload once (see reload.ts for the guards).
+  const buildWatch = new BuildWatch({
+    own: BUILD_SHA,
+    storage: safeSessionStorage(),
+    now: () => Date.now(),
+    random: Math.random,
+    reload: () => window.location.reload(),
+    isTyping: () => isTyping(document, stage === 'pair'),
+    setTimer: (fn, ms) => window.setTimeout(fn, ms),
+    clearTimer: (id) => window.clearTimeout(id)
+  });
 
   const clock = new OfficeClock(() => performance.now());
   const pinned = parseAtOverride(new URLSearchParams(window.location.search).get('at'));
@@ -102,6 +124,7 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
       director?.setOffline(false);
       setStage('run');
       schedulePoll(payload);
+      buildWatch.check(payload.build);
       wake();
     } catch {
       failures += 1;
@@ -197,6 +220,7 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
       destroyed = true;
       board?.destroy();
       clearTimers();
+      buildWatch.destroy();
       window.removeEventListener('resize', onResize);
     },
     retry() {
