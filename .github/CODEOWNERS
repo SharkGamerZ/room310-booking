@@ -1,0 +1,17 @@
+# The owner reviews every change. With "Require review from Code Owners" on in the branch protection of main
+# (docs/DEPLOY.md), nothing merges, and so nothing goes live, without this review.
+# The last matching line wins, so the lines below are only here to make the sensitive paths easy to find.
+
+*                       @SharkGamerZ
+
+# What can put code on the live site, or change who may do it
+/.github/               @SharkGamerZ
+/scripts/deploy.mjs     @SharkGamerZ
+/scripts/verify-live.mjs @SharkGamerZ
+/scripts/ci/            @SharkGamerZ
+/scripts/lib/           @SharkGamerZ
+/wrangler.jsonc         @SharkGamerZ
+/package.json           @SharkGamerZ
+/package-lock.json      @SharkGamerZ
+/migrations/            @SharkGamerZ
+/worker/                @SharkGamerZ

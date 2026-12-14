@@ -59,3 +59,51 @@ describe('scripts/deploy.mjs refuses before running anything', () => {
     expect(result.stderr).toContain('origin/main');
   });
 });
+
+describe('scripts/deploy.mjs --ci (GitHub Actions mode) refuses before building', () => {
+  const run = (cwd: string, args: string[], env: NodeJS.ProcessEnv = process.env) =>
+    spawnSync('node', [DEPLOY, ...args], { cwd, encoding: 'utf8', env });
+  const headOf = (cwd: string) => execFileSync('git', ['rev-parse', 'HEAD'], { cwd, encoding: 'utf8' }).trim();
+  const noSecrets = { ...process.env, CLOUDFLARE_API_TOKEN: '', CLOUDFLARE_ACCOUNT_ID: '' };
+
+  it('needs the full sha it is allowed to deploy', () => {
+    const dir = makeRepo('main');
+    const result = run(dir, ['--ci', '--dry-run']);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('--expect');
+    expect(result.stdout).not.toContain('vite build');
+  });
+
+  it('refuses a HEAD that is not the approved commit', () => {
+    const dir = makeRepo('main');
+    const result = run(dir, ['--ci', '--dry-run', '--expect', '0'.repeat(40)]);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('not the approved commit');
+  });
+
+  it('refuses a dirty tree', () => {
+    const dir = makeRepo('main');
+    writeFileSync(path.join(dir, 'file.txt'), 'changed\n');
+    const result = run(dir, ['--ci', '--dry-run', '--expect', headOf(dir)]);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('not clean');
+  });
+
+  it('accepts a detached HEAD at the approved commit, then wants the Cloudflare secrets for a real deploy', () => {
+    const dir = makeRepo('main');
+    const sha = headOf(dir);
+    git(dir, 'checkout', '--quiet', '--detach');
+    const result = run(dir, ['--ci', '--expect', sha], noSecrets);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('CLOUDFLARE_API_TOKEN');
+    expect(result.stderr).not.toContain('not the approved commit');
+    expect(result.stdout).not.toContain('vite build');
+  });
+
+  it('keeps --expect and --reuse-build for CI mode only', () => {
+    const dir = makeRepo('main');
+    const result = run(dir, ['--reuse-build']);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('--ci');
+  });
+});

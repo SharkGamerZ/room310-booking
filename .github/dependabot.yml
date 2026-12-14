@@ -1,0 +1,12 @@
+# Keeps the pinned GitHub Actions in .github/workflows up to date: one pull request a week, with the new commit sha.
+# The owner reviews and merges it like any other change. No npm updates here on purpose: they change what the
+# site ships, so they are done by hand.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: 'chore(ci)'
+    open-pull-requests-limit: 3

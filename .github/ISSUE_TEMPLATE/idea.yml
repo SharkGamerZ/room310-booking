@@ -1,0 +1,26 @@
+name: Idea
+description: Something that would make the room or the app better
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What would you like, in your own words. Say who would use it and when.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What is hard or missing today?
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you build it?
+      options:
+        - No, I only have the idea
+        - Yes, I will open a pull request
+        - Maybe, with some help
+    validations:
+      required: true

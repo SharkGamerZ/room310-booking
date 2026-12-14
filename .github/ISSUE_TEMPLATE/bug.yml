@@ -1,0 +1,32 @@
+name: Bug
+description: Something does not work, looks wrong, or shows the wrong thing
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for telling us. Do not write codes, passwords or other people's private details here: this page is public.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you got instead. A screenshot helps (no photos of people).
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The page, for example the room, the plan, a booking sheet, the character editor, /tv, /admin.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPhone, Safari / laptop, Firefox
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The small "v1234567" at the bottom of the page, or the address /version.json.
