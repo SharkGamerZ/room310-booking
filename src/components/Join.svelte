@@ -1,8 +1,8 @@
 <script lang="ts">
   /**
    * Sign-in in two steps. 1) The office code, once per device (it is remembered on the device,
-   * so signing out and in again does not ask for it twice). 2) "Choose your fighter": every
-   * character is on screen, you tap yours and enter; or you add a new one.
+   * so signing out and in again does not ask for it twice). 2) "Who are you?": every
+   * character is on screen, you tap your name and enter; or you add yourself.
    */
   import { onMount } from 'svelte';
   import { openingHoursText } from '../lib/hours-text';
@@ -167,7 +167,7 @@
           </label>
 
           <button class="button button-wide" type="submit" disabled={busy || code === ''}>
-            {busy ? 'Checking…' : 'Choose your fighter'}
+            {busy ? 'Checking…' : 'Continue'}
           </button>
 
           {#if error}
@@ -176,7 +176,7 @@
         </form>
 
         <p class="fine-print">
-          No password, no account. The code is asked once on each device.
+          Ask someone in the office for the code. No password, no account. The code is asked once on each device.
         </p>
       </section>
     </div>

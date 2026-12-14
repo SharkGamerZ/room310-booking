@@ -1,6 +1,8 @@
 import { get } from 'svelte/store';
 import { describe, expect, it } from 'vitest';
-import { characterEditorOpen, characterMenuItems, openCharacterEditor, openEditorAfterJoin, takeOpenAfterJoin } from './editor-open';
+import { readFileSync } from 'node:fs';
+import * as editorOpen from './editor-open';
+import { characterEditorOpen, characterMenuItems, openCharacterEditor } from './editor-open';
 import { noteWeekLooks } from './room-looks';
 import { SHOW_CHARACTER_EDITOR } from '../features';
 
@@ -16,9 +18,13 @@ describe('character editor entry points without a browser', () => {
     expect(get(characterEditorOpen)).toBe(false);
   });
 
-  it('"Add character" leaves nothing behind for the editor', () => {
-    openEditorAfterJoin();
-    expect(takeOpenAfterJoin()).toBe(false);
+  it('a new person does not land in the editor after joining (no auto-open)', () => {
+    expect('openEditorAfterJoin' in editorOpen).toBe(false);
+    expect('takeOpenAfterJoin' in editorOpen).toBe(false);
+    const select = readFileSync('src/components/fighter/FighterSelect.svelte', 'utf8');
+    expect(select).not.toContain('openEditorAfterJoin');
+    const host = readFileSync('src/components/character/CharacterEditorHost.svelte', 'utf8');
+    expect(host).not.toContain('takeOpenAfterJoin');
   });
 
   it('the week looksRev is harmless', () => {

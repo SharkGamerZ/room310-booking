@@ -20,26 +20,3 @@ export function openCharacterEditor(): void {
 export const characterMenuItems: Array<{ label: string; run: () => void }> = SHOW_CHARACTER_EDITOR
   ? [{ label: 'Edit my character', run: openCharacterEditor }]
   : [];
-
-const AFTER_JOIN_KEY = 'room310.openEditor';
-
-/** "Add character" on the sign-in screen: open the editor as soon as the app shell shows. */
-export function openEditorAfterJoin(): void {
-  if (!SHOW_CHARACTER_EDITOR) return;
-  try {
-    sessionStorage.setItem(AFTER_JOIN_KEY, '1');
-  } catch {
-    // Private mode: the person finds the editor in the menu.
-  }
-}
-
-/** True once after `openEditorAfterJoin()`; clears itself. */
-export function takeOpenAfterJoin(): boolean {
-  try {
-    const wanted = sessionStorage.getItem(AFTER_JOIN_KEY) === '1';
-    if (wanted) sessionStorage.removeItem(AFTER_JOIN_KEY);
-    return wanted;
-  } catch {
-    return false;
-  }
-}

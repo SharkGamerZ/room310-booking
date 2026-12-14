@@ -4,21 +4,15 @@
    * editor, the 3D preview and the colour picker come from CharacterEditorMount.svelte, fetched the
    * first time the editor opens. Renders nothing while the SHOW_CHARACTER_EDITOR flag is off.
    */
-  import { onMount } from 'svelte';
   import type { Component } from 'svelte';
   import { SHOW_CHARACTER_EDITOR } from '../../lib/features';
-  import { characterEditorOpen, takeOpenAfterJoin } from '../../lib/characters/editor-open';
+  import { characterEditorOpen } from '../../lib/characters/editor-open';
 
   let { name }: { name: string } = $props();
 
   type MountProps = { name: string; onClose: () => void };
   let Mount = $state<Component<MountProps> | null>(null);
   let failed = $state(false);
-
-  onMount(() => {
-    // Added a character on the sign-in screen: the editor is the first thing they see.
-    if (SHOW_CHARACTER_EDITOR && takeOpenAfterJoin()) characterEditorOpen.set(true);
-  });
 
   $effect(() => {
     if (!SHOW_CHARACTER_EDITOR || !$characterEditorOpen || Mount) return;
