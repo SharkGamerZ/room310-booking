@@ -336,7 +336,8 @@ export function registerDisplayRoutes(
       // Older database without the looks table: nobody has a saved look.
     }
     const board = await latestBoardVersion(db);
-    return c.json(buildPiPayload({ now, version: await deps.version(db), data, savedLooks, board }));
+    const build = (c.env as { GIT_SHA?: string }).GIT_SHA ?? '';
+    return c.json(buildPiPayload({ now, version: await deps.version(db), data, savedLooks, board, build }));
   });
 
   // ---- the admin side ------------------------------------------------------

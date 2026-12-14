@@ -98,6 +98,12 @@ export interface PiPayload {
    * the Pi client ignores it.
    */
   board: number | null;
+  /**
+   * The deployed build (Worker var GIT_SHA, the sha of dist/version.json) or "" when the Worker has no stamp
+   * (local dev). /tv2d reloads itself when this differs from the build it was loaded with; the Pi client
+   * ignores it.
+   */
+  build: string;
 }
 
 export function buildPiPayload(input: {
@@ -106,6 +112,7 @@ export function buildPiPayload(input: {
   data: TvData;
   savedLooks?: ReadonlySet<string>;
   board?: number | null;
+  build?: string;
 }): PiPayload {
   const { now, version, data } = input;
   const rome = romeNow(now.getTime());
@@ -133,7 +140,8 @@ export function buildPiPayload(input: {
     open: [DAY_START_HOUR, DAY_END_HOUR],
     roster,
     nextRoster,
-    board: input.board ?? null
+    board: input.board ?? null,
+    build: input.build ?? ''
   };
 }
 
