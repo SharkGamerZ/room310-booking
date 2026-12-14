@@ -11,7 +11,7 @@
   const fmt = (value: number): string => (Number.isInteger(value) ? String(value) : value.toFixed(1));
 </script>
 
-<StatCard title="Busy hours" note="People in the room" headline={heatHeadline(history)}>
+<StatCard title="Busy hours" note="Number = people in" headline={heatHeadline(history)}>
   <div class="grid" role="img" aria-label={heatAria(history)}>
     <div class="row axis" aria-hidden="true">
       <span></span>

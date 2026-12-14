@@ -100,6 +100,8 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   // The office display (/tv) is a separate page that must always be live: never cached here.
   if (url.pathname === '/tv' || url.pathname.startsWith('/tv/')) return;
+  // The static help page is plain HTML: it must not replace the cached app shell.
+  if (url.pathname === '/help.html') return;
   if (request.mode === 'navigate') {
     event.respondWith(pageFirst(request));
   } else if (KEPT_API.includes(url.pathname)) {

@@ -120,21 +120,21 @@ export interface EditorBanner {
 const REPO_DEFAULT_BANNER: EditorBanner = {
   kind: 'repo-default',
   tone: 'info',
-  message: 'Using the repo default',
+  message: 'Using the starting look',
   actions: []
 };
 
 const SAVED_OVERRIDE_BANNER: EditorBanner = {
   kind: 'saved-override',
   tone: 'info',
-  message: 'Your saved look overrides the repo default',
+  message: 'You changed this look',
   actions: []
 };
 
 const STALE_BANNER: EditorBanner = {
   kind: 'repo-default-changed',
   tone: 'warning',
-  message: 'The repo default changed since you saved',
+  message: 'The starting look was updated since you saved',
   actions: ['keep-mine', 'use-new-default']
 };
 
@@ -482,7 +482,7 @@ function resetResultState(state: EditorState, result: ResetResult): EditorState 
     const notice: EditorBanner = {
       kind: 'reset',
       tone: 'success',
-      message: 'Your character is back to the repo default.',
+      message: 'Your character is back to the starting look.',
       actions: []
     };
     const moved = !sameLook(state.look, look);

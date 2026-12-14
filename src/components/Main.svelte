@@ -1195,6 +1195,7 @@
     { label: phone && typeof navigator !== 'undefined' && typeof navigator.share === 'function' ? 'Share this view' : 'Copy link to this view', run: () => void shareView() },
     ...(myWeekBookings.length > 0 ? [{ label: 'Add to calendar', run: exportCalendar }] : []),
     ...(net.installPrompt ? [{ label: 'Install the app', run: () => void installApp() }] : []),
+    { label: 'Help', run: () => window.location.assign('/help.html') },
     ...(!phone ? [{ label: 'Keyboard shortcuts', run: () => (showHelp = true) }] : []),
     ...characterMenuItems // CUSTOM-E4 (16/22): "Edit my character", editor flag only
   ]);
@@ -1551,6 +1552,7 @@
     <footer class="foot">
       <span>Room 310 · {openingHoursText()}, Monday to Friday · Rome time</span>
       <button type="button" class="kbhint" onclick={() => (showHelp = true)}>Keyboard shortcuts <kbd>?</kbd></button>
+      <a href="/help.html">Help</a>
       <a href="/admin">Admin</a>
       <VersionStamp />
     </footer>
@@ -1585,7 +1587,7 @@
           {#if net.offline}<span class="now closed" role="status">Offline</span>{:else if nowChip}<span class="now" class:closed={nowChip.text !== 'Now'} title={nowChip.text === 'Closed now' ? `The room is open ${openingHoursText()}, Monday to Friday` : undefined}>{nowChip.text}</span>{/if}
         </div>
       {/if}
-      <AccountMenu name={session.person.name} showName={false} items={menuItems} onSignOut={() => void signOut()} />
+      <AccountMenu name={session.person.name} showName={false} admin={false} items={menuItems} onSignOut={() => void signOut()} />
     </header>
 
     {#if error && sheetSeat === null}
@@ -1673,7 +1675,7 @@
     <nav class="dock" class:under={sheetSeat !== null && sheetStatus !== null} aria-label="Day and hour">
       {#if tall}
         <div class="cap" aria-hidden="true">
-          <span><b>{weekdayShort(selectedDate)} {dayNumber(selectedDate)}</b> · people in, by hour</span>
+          <span><b>{weekdayShort(selectedDate)} {dayNumber(selectedDate)}</b> · seats taken at each hour</span>
           <span>{#if !week}Loading…{:else if presenceNote}{headCount === 0 ? 'Nobody in · all yours' : 'Full house'}{:else}<b>{headCount}</b> of 10 seats at {hourLabel(hour)}{/if}</span>
         </div>
       {/if}

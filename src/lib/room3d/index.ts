@@ -14,6 +14,7 @@ import {
   MeshBasicMaterial,
   RingGeometry,
   Scene,
+  Vector3,
   type Object3D
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -112,6 +113,8 @@ export interface RoomMountOptions {
    * it the room loads `room3d/habbo/characters.json` (repo defaults).
    */
   looks?: AvatarLooks;
+  /** Hint chips for the app: a "+" over each bookable empty chair and a "Whiteboard" label. Off for the wall display. */
+  hints?: boolean;
   /** Optional extra layer, built after the room (see RoomExtras). */
   extras?: (context: RoomExtrasContext) => RoomExtras;
 }
@@ -362,6 +365,26 @@ export async function mountRoom(
   let boardClickHandler: (() => void) | null = null;
   let boardRun = 0;
 
+  // Hint chips: "+" over a bookable empty chair (hidden once a seat is selected), "Whiteboard" over the board.
+  const hintSpots = spec.seats.map((seat) => {
+    const { position, height } = room.seatAnchor(seat.number);
+    return { n: seat.number, at: new Vector3(position.x, (height ?? 0.5) + 0.25, position.z) };
+  });
+  const boardSpot = new Vector3(1.23, 2.0, 0.08);
+  function hintAnchors(): NameAnchor[] {
+    const out: NameAnchor[] = [];
+    if (selected === null) {
+      for (const { n, at } of hintSpots) {
+        const state = seatStates.get(n) ?? 'free';
+        if (!avatars.has(n) && (state === 'free' || state === 'released' || state === 'partial')) {
+          out.push({ id: `free-${n}`, text: '+', position: at, kind: 'free' });
+        }
+      }
+    }
+    if (board.active()) out.push({ id: 'board', text: 'Whiteboard', position: boardSpot, kind: 'board' });
+    return out;
+  }
+
   function applySeat(n: number): void {
     room.setSeatState(n, seatStates.get(n) ?? 'free', selected === n);
   }
@@ -517,12 +540,8 @@ export async function mountRoom(
     // Chips fade out while the room turns and back in when it settles.
     labels.setDimmed?.(renderer.isTurning());
     const extraAnchors = extras?.nameAnchors?.();
-    labels.update(
-      camera,
-      extraAnchors && extraAnchors.length > 0
-        ? [...avatars.nameAnchors(), ...extraAnchors]
-        : avatars.nameAnchors()
-    );
+    const hints = options.hints ? hintAnchors() : [];
+    labels.update(camera, [...avatars.nameAnchors(), ...(extraAnchors ?? []), ...hints]);
   });
   const timeScale = options.timeScale && options.timeScale > 0 ? options.timeScale : 1;
   renderer.startIdle((rawSeconds) => {

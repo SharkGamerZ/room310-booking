@@ -23,6 +23,8 @@ export interface NameAnchor {
   text: string;
   /** Top of the head in world space, metres, y up. */
   position: Vector3;
+  /** Hint chips for the app (a "+" over a free chair, the whiteboard label); plain name chips leave it out. */
+  kind?: 'free' | 'board';
 }
 
 export interface ScreenPoint {
@@ -194,6 +196,7 @@ export function createNameChipLayer(canvas: HTMLCanvasElement): NameChipLayer {
       let chip = chips.get(anchor.id);
       if (!chip) {
         chip = createChip();
+        if (anchor.kind) chip.element.classList.add(`room-${anchor.kind}`);
         chips.set(anchor.id, chip);
       }
       if (chip.element.textContent !== anchor.text) {

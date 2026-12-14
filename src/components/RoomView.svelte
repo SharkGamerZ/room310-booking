@@ -326,6 +326,7 @@
           view: startView,
           zoom: startZoom,
           phoneBandPx: phone ? PHONE_STAGE_BAND_PX : 0,
+          hints: true,
           ...roomLooks // CUSTOM-E4 (11/22)
         });
         if (cancelled || seq !== mountSeq) {

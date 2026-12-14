@@ -60,7 +60,7 @@ describe('editor state: draft, undo and redo', () => {
     expect(state.validation.ok).toBe(true);
     expect(state.dirty).toBe(false);
     expect(state.banner.kind).toBe('repo-default');
-    expect(state.banner.message).toBe('Using the repo default');
+    expect(state.banner.message).toBe('Using the starting look');
     expect(state.history).toHaveLength(0);
   });
 
