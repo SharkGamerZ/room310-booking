@@ -183,12 +183,12 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set -euo pipefail
-          npx wrangler d1 execute room310 --remote --json --command "SELECT name FROM d1_migrations ORDER BY id" > applied.json
+          npx wrangler d1 execute room310 --remote --json --command "SELECT name FROM d1_migrations ORDER BY id" > "$RUNNER_TEMP/applied.json"
 
       - name: Plan the migrations (stops here unless every pending file is additive)
         if: steps.fresh.outputs.current == 'true'
         id: migrations
-        run: node scripts/ci/plan-migrations.mjs --applied applied.json
+        run: node scripts/ci/plan-migrations.mjs --applied "$RUNNER_TEMP/applied.json"
 
       - name: Back up the database (encrypted) before migrating
         if: steps.fresh.outputs.current == 'true' && steps.migrations.outputs.pending != '0'
@@ -204,20 +204,20 @@ jobs:
             echo "::error::BACKUP_PASSPHRASE is not set, so the backup cannot be stored safely. Set it (docs/DEPLOY.md) or apply the migration by hand."
             exit 1
           fi
-          npx wrangler d1 export room310 --remote --output backup.sql
-          test -s backup.sql
-          grep -q 'CREATE TABLE' backup.sql
+          npx wrangler d1 export room310 --remote --output "$RUNNER_TEMP/backup.sql"
+          test -s "$RUNNER_TEMP/backup.sql"
+          grep -q 'CREATE TABLE' "$RUNNER_TEMP/backup.sql"
           printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --symmetric --cipher-algo AES256 \
-            --passphrase-fd 0 --output "d1-backup-${SHA}.sql.gpg" backup.sql
-          rm -f backup.sql
-          ls -l "d1-backup-${SHA}.sql.gpg"
+            --passphrase-fd 0 --output "$RUNNER_TEMP/d1-backup-${SHA}.sql.gpg" "$RUNNER_TEMP/backup.sql"
+          rm -f "$RUNNER_TEMP/backup.sql"
+          ls -l "$RUNNER_TEMP/d1-backup-${SHA}.sql.gpg"
 
       - name: Keep the encrypted backup
         if: steps.fresh.outputs.current == 'true' && steps.migrations.outputs.pending != '0'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: d1-backup-${{ needs.plan.outputs.sha }}
-          path: d1-backup-*.sql.gpg
+          path: ${{ runner.temp }}/d1-backup-*.sql.gpg
           if-no-files-found: error
           retention-days: 30
 
@@ -239,8 +239,8 @@ jobs:
           set -euo pipefail
           echo "Applying: $PENDING"
           npx wrangler d1 migrations apply room310 --remote
-          npx wrangler d1 execute room310 --remote --json --command "SELECT name FROM d1_migrations ORDER BY id" > applied-after.json
-          node scripts/ci/plan-migrations.mjs --applied applied-after.json --expect-none
+          npx wrangler d1 execute room310 --remote --json --command "SELECT name FROM d1_migrations ORDER BY id" > "$RUNNER_TEMP/applied-after.json"
+          node scripts/ci/plan-migrations.mjs --applied "$RUNNER_TEMP/applied-after.json" --expect-none
 
       - name: Deploy the Worker
         if: steps.fresh.outputs.current == 'true'
