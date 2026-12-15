@@ -58,6 +58,9 @@ import {
   ON_ACCENT,
   OUT,
   PAGE,
+  SLEEP_TINT,
+  SLEEP_WASH,
+  SLEEP_WASH_ALPHA,
   SURFACE,
   TAB_INK,
   TAB_MUTED,
@@ -662,6 +665,9 @@ export class Scene implements Painter {
   private boardGeo: BoardGeometry;
   private boardShot: { key: string; canvas: Canvas } | null = null;
   placed: Placed[] = [];
+  /** The night look over the whole picture: 0 = none, 1 = full (see applyDim). */
+  private dim = 0;
+  private painting = false;
   hour = 12;
   ui!: Ui;
   ambient!: Ambient;
@@ -1324,15 +1330,45 @@ export class Scene implements Painter {
     }
   }
 
+  setDim(level: number): void {
+    this.dim = Math.min(1, Math.max(0, level));
+  }
+
+  /**
+   * The night look of the monitor that never switches off (burn-in): the whole picture, clock and table
+   * included, multiplied towards a deep blue-grey and washed with a flat dark colour, which also takes the
+   * contrast down. The clock stays readable.
+   */
+  private applyDim(): void {
+    if (this.dim <= 0.002) return;
+    const level = this.dim;
+    const ctx = this.ctx;
+    const tint = SLEEP_TINT.map((v) => Math.round(255 - (255 - v) * level));
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = `rgb(${tint[0]},${tint[1]},${tint[2]})`;
+    ctx.fillRect(0, 0, this.m.width, this.m.height);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = css(SLEEP_WASH, SLEEP_WASH_ALPHA * level);
+    ctx.fillRect(0, 0, this.m.width, this.m.height);
+  }
+
   paintFull(walkers: readonly WalkerPose[]): void {
     this.ctx.drawImage(this.base, 0, 0);
     this.ambient.draw(this.ctx, this.hour);
     this.restoreOverlays([makeRect(0, 0, this.m.width, this.m.height)]);
     this.lastRects = [];
+    this.painting = true;
     this.paint([], walkers);
+    this.painting = false;
+    this.applyDim();
   }
 
   paint(dirty: readonly Rect[], walkers: readonly WalkerPose[]): Rect[] {
+    if (this.dim > 0.002 && !this.painting) {
+      // A partial repaint cannot know which pixels the dim already covers: repaint the picture.
+      this.paintFull(walkers);
+      return [makeRect(0, 0, this.m.width, this.m.height)];
+    }
     const area = makeRect(0, 0, this.m.width, this.m.height);
     const drawn: { rect: Rect; surface: Canvas; pose: WalkerPose['pose']; name: string }[] = [];
     const regions: Rect[] = [...dirty, ...this.lastRects];

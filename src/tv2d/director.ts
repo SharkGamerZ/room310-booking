@@ -10,6 +10,7 @@ import { chooseSeat, dueVisit, visitsForDate, type Visit as EggVisit } from '../
 import {
   Entrance,
   lightHour,
+  planEveningLeave,
   planTransitions,
   presentMap,
   trackFor,
@@ -20,7 +21,18 @@ import { OfficeClock, longDate } from './clock';
 import { DIM_DAY, DIM_NIGHT } from './palette';
 import type { Layout } from './layout';
 import type { Rect } from './rect';
-import { closedScreen, phaseAt, rosterFor, secondsToPhaseChange, type Phase, type PiPayload, type Stretch } from './schedule';
+import {
+  closedScreen,
+  dimmedAt,
+  isLeaveTime,
+  phaseAt,
+  rosterFor,
+  secondsToDimChange,
+  secondsToPhaseChange,
+  type Phase,
+  type PiPayload,
+  type Stretch
+} from './schedule';
 import { freeSeatCount, whoIsIn } from './summary';
 import { Visit, type Pose } from './walk';
 
@@ -69,6 +81,8 @@ export interface Painter {
   nextIdleDue(t: number): number | null;
   paint(dirty: readonly Rect[], walkers: readonly WalkerPose[]): void;
   paintFull(walkers: readonly WalkerPose[]): void;
+  /** The night look laid over everything painted from now on: 0 = none, 1 = fully dimmed. */
+  setDim(level: number): void;
   forgetWalkers(): void;
   message(title: string, lines: readonly string[]): void;
 }
@@ -77,6 +91,9 @@ export interface Painter {
 export const WALK_FPS = 12;
 /** Seated idle loops (and the December snow/lights) redraw at most this often. */
 export const IDLE_FPS = 6;
+/** The night dim fades in or out over this long, in at most this many full repaints a second. */
+export const DIM_FADE_SECONDS = 4;
+export const DIM_FPS = 8;
 
 interface Run {
   key: string;
@@ -138,6 +155,17 @@ export class Director {
   private visitsDate = '';
   private visits: EggVisit[] = [];
   private startedVisits = new Set<string>();
+  /** The night look: where it is (0..1), where it fades to, and the fade's start. */
+  private dimLevel = 0;
+  private dimGoal = 0;
+  private dimFrom = 0;
+  private dimT0 = 0;
+  private nextDimFrame = 0;
+  private dimInit = false;
+  /** The screen is in its dimmed state (the room is empty and the night look is on or fading in). */
+  private sleeping = false;
+  /** The evening walk-out is due (LEAVE_HOUR passed on an office day). */
+  private evening = false;
   /** Public only for tests: number of full (base) paints and partial paints. */
   fullPaints = 0;
   partialPaints = 0;
@@ -177,7 +205,8 @@ export class Director {
   animating(): boolean {
     if (this.drawnState === 'none') return false;
     if (this.queue.length > 0 || this.walkers.length > 0) return true;
-    if (!this.animate) return false;
+    if (this.dimLevel !== this.dimGoal) return true;
+    if (!this.animate || this.sleeping) return false;
     const t = this.now() - this.animEpoch;
     return this.painter.nextIdleDue(t) !== null || this.painter.ambientNextDue(t) !== null;
   }
@@ -195,6 +224,8 @@ export class Director {
       }
       const toPhase = secondsToPhaseChange(this.payload, seconds);
       if (toPhase !== null) wanted.push(now + toPhase + 0.05);
+      wanted.push(now + secondsToDimChange(seconds) + 0.05);
+      if (!this.sleeping && this.evening && this.stageEmpty()) wanted.push(now);
       if (this.phase === 'open' && this.drawnState !== 'none') {
         const visit = this.nextVisit(seconds);
         if (visit !== null) wanted.push(now + Math.max(0, visit.startMinute * 60 - seconds));
@@ -202,7 +233,8 @@ export class Director {
     }
     for (const item of this.queue) wanted.push(item.due);
     for (const walker of this.walkers) wanted.push(walker.nextFrame);
-    if (this.animate && this.drawnState !== 'none') {
+    if (this.dimLevel !== this.dimGoal) wanted.push(Math.max(now, this.nextDimFrame));
+    if (this.animate && !this.sleeping && this.drawnState !== 'none') {
       const t = now - this.animEpoch;
       const idle = this.painter.nextIdleDue(t);
       if (idle !== null) wanted.push(now + Math.max(idle, this.lastIdlePaint + 1 / IDLE_FPS - now));
@@ -231,6 +263,12 @@ export class Director {
       this.onNeedFetch?.(); // a new day: the roster in memory is yesterday's
     }
     this.drawRoom(date, seconds, hour, phase);
+    // The last person just walked out: the same tick moves on to the dimmed room.
+    if (!this.sleeping && this.evening && this.stageEmpty()) this.drawRoom(date, seconds, hour, phase);
+  }
+
+  private stageEmpty(): boolean {
+    return this.shown.size === 0 && this.queue.length === 0 && this.walkers.length === 0;
   }
 
   private drawPlain(): void {
@@ -250,12 +288,23 @@ export class Director {
     let state: string;
     let key: string;
     let make: (present: readonly Stretch[]) => View;
-    if (phase === 'open') {
+    // The evening walk-out and the night dim (LEAVE_HOUR to WAKE_HOUR, weekends, closed days): the display's
+    // own schedule, apart from the booking hours.
+    const evening = isLeaveTime(this.payload, date, seconds);
+    const wantDim = dimmedAt(this.payload, date, seconds);
+    const sleeping = wantDim && !(evening && !this.stageEmpty());
+    if (this.sleeping && !sleeping) this.onNeedFetch?.(); // the morning: take today's roster at once
+    this.sleeping = sleeping;
+    this.evening = evening;
+    this.setDimGoal(sleeping ? 1 : 0, this.now());
+    // The walk-out can run after the office hours of the booking day have ended (they may end at 19:00).
+    const dayScreen = (phase === 'open' || evening) && !sleeping;
+    if (dayScreen) {
       const roster = rosterFor(this.payload, date) ?? [];
       const tableHour = Math.min(closes - 1, Math.max(opens, hour));
-      desired = whoIsIn(roster, tableHour);
+      desired = evening ? [] : whoIsIn(roster, tableHour);
       state = 'day';
-      key = JSON.stringify([date, clockText, tableHour, this.offline, this.dataRev, this.painter.width, this.painter.height, december, state]);
+      key = JSON.stringify([date, clockText, tableHour, this.offline, this.dataRev, this.painter.width, this.painter.height, december, state, evening]);
       make = (present) => ({
         date,
         hour: tableHour,
@@ -276,10 +325,10 @@ export class Director {
         light
       });
     } else {
-      const info = closedScreen(this.payload, date, seconds);
+      const info = closedScreen(this.payload, date, seconds, evening && sleeping);
       desired = [];
       state = info.kind;
-      key = JSON.stringify([date, clockText, hour, this.offline, this.dataRev, this.painter.width, this.painter.height, december, state, info.title, info.pill, info.ribbon]);
+      key = JSON.stringify([date, clockText, hour, this.offline, this.dataRev, this.painter.width, this.painter.height, december, state, info.title, info.pill, info.ribbon, sleeping]);
       make = (present) => ({
         date,
         hour,
@@ -293,7 +342,7 @@ export class Director {
         title: info.title,
         pill: info.pill,
         ribbon: info.ribbon,
-        dim: info.night ? DIM_NIGHT : DIM_DAY,
+        dim: sleeping ? null : info.night ? DIM_NIGHT : DIM_DAY,
         firstHour: opens,
         endHour: closes,
         showNow: false,
@@ -303,21 +352,22 @@ export class Director {
 
     const now = this.now();
     if (key !== this.viewKey) {
-      this.syncTarget(desired, phase, now);
+      this.syncTarget(desired, (phase === 'open' || evening) && !(sleeping && !evening), now, evening);
       const view = make([...this.shown.values()]);
       this.painter.buildBase(view);
       this.painter.tickIdle(now - this.animEpoch, this.layout.screenFrames, this.layout.screenStep);
       this.viewKey = key;
       this.drawnState = state;
-      if (phase !== 'open') this.walkers = [];
+      if (phase !== 'open' && !evening) this.walkers = [];
       this.walkerSig = null;
       this.painter.forgetWalkers();
+      this.painter.setDim(this.dimLevel);
       const poses = this.collectPoses(now);
       this.painter.paintFull(poses.poses);
       this.fullPaints += 1;
       this.arrived = [];
     }
-    if (phase === 'open') {
+    if (phase === 'open' && !wantDim) {
       const tableHour = Math.min(closes - 1, Math.max(opens, hour));
       this.updateVisits(date, seconds, tableHour);
     }
@@ -325,11 +375,11 @@ export class Director {
   }
 
   // ---- people arriving and leaving ---------------------------------------------------------------
-  private syncTarget(desired: readonly Stretch[], phase: Phase, now: number): void {
+  private syncTarget(desired: readonly Stretch[], animated: boolean, now: number, evening: boolean): void {
     const next = presentMap(desired as Entry[]);
     const previous = this.target;
     this.target = next;
-    if (previous === null || !this.animate || phase !== 'open') {
+    if (previous === null || !this.animate || !animated) {
       this.shown = new Map(next);
       this.queue = [];
       this.walkers = this.walkers.filter((walker) => walker.move === undefined);
@@ -338,7 +388,7 @@ export class Director {
     this.queue = this.queue.filter(
       (item) => item.tr.kind === 'leave' || next.get(item.tr.seat)?.name === item.tr.entry.name
     );
-    for (const tr of planTransitions(previous, next)) {
+    for (const tr of evening ? planEveningLeave(previous) : planTransitions(previous, next)) {
       if (tr.kind === 'arrive') {
         if (tr.animated) this.queue.push({ due: now + tr.delay, tr });
         else this.shown.set(tr.seat, tr.entry);
@@ -473,6 +523,7 @@ export class Director {
     const t = now - this.animEpoch;
     const dueWalk = this.walkers.some((walker) => now >= walker.nextFrame);
     let dirty: Rect[] = this.processQueue(now);
+    const fading = this.stepDim(now);
     let poses: WalkerPose[] = [];
     let walkersChanged = false;
     if (dueWalk) {
@@ -484,7 +535,7 @@ export class Director {
       this.arrived = [];
       dirty.push(...this.painter.setPeople([...this.shown.values()]));
     }
-    if (this.animate) {
+    if (this.animate && !this.sleeping) {
       if (now >= this.lastIdlePaint + 1 / IDLE_FPS) {
         dirty.push(...this.painter.tickIdle(t, this.layout.screenFrames, this.layout.screenStep));
         this.lastIdlePaint = now;
@@ -494,10 +545,43 @@ export class Director {
         this.lastAmbientPaint = now;
       }
     }
+    if (fading) {
+      // The whole picture changes with the dim: one full repaint per fade step.
+      if (poses.length === 0 && this.walkers.length > 0) poses = this.collectPoses(now).poses;
+      this.painter.paintFull(poses);
+      this.fullPaints += 1;
+      return;
+    }
     if (dirty.length === 0 && !walkersChanged) return;
     if (poses.length === 0 && this.walkers.length > 0) poses = this.collectPoses(now).poses;
     this.painter.paint(dirty, poses);
     this.partialPaints += 1;
+  }
+
+  // ---- the night dim -----------------------------------------------------------------------------
+  private setDimGoal(goal: number, now: number): void {
+    if (!this.dimInit || !this.animate) {
+      // The first picture (page load, late load after LEAVE_HOUR) and tests: no fade.
+      this.dimInit = true;
+      this.dimLevel = this.dimGoal = this.dimFrom = goal;
+      return;
+    }
+    if (goal === this.dimGoal) return;
+    this.dimFrom = this.dimLevel;
+    this.dimGoal = goal;
+    this.dimT0 = now;
+    this.nextDimFrame = now;
+  }
+
+  /** Moves the fade on when a step is due; true when the picture has to be repainted in full. */
+  private stepDim(now: number): boolean {
+    if (this.dimLevel === this.dimGoal || now < this.nextDimFrame) return false;
+    const x = Math.min(1, Math.max(0, (now - this.dimT0) / DIM_FADE_SECONDS));
+    const eased = x * x * (3 - 2 * x);
+    this.dimLevel = x >= 1 ? this.dimGoal : this.dimFrom + (this.dimGoal - this.dimFrom) * eased;
+    this.nextDimFrame = now + 1 / DIM_FPS;
+    this.painter.setDim(this.dimLevel);
+    return true;
   }
 
 }

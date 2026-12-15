@@ -86,6 +86,11 @@ class FakePainter implements Painter {
     this.lastWalkers = [];
   }
 
+  dim = 0;
+  setDim(level: number): void {
+    this.dim = level;
+  }
+
   message(): void {
     this.messages += 1;
   }
