@@ -265,6 +265,24 @@ export function planTransitions(old: ReadonlyMap<number, Entry>, next: ReadonlyM
   return plan;
 }
 
+export const EVENING_STAGGER_SECONDS = 1.3; // between two people leaving at LEAVE_HOUR
+
+/**
+ * Everyone in the room walks out at LEAVE_HOUR: nobody is skipped (no MAX_WALKS cut-off), seat order with a
+ * little per-person jitter, so it reads as people leaving one after another and not as one wave.
+ */
+export function planEveningLeave(old: ReadonlyMap<number, Entry>): Transition[] {
+  return [...old.entries()]
+    .sort(([a], [b]) => a - b)
+    .map(([seat, entry], i) => ({
+      kind: 'leave' as const,
+      seat,
+      entry,
+      delay: i * EVENING_STAGGER_SECONDS + (hashText(entry.name) % 60) / 100,
+      animated: true
+    }));
+}
+
 /** One person walking between the door and a seat: a Visit played one way only. */
 export class Entrance {
   readonly kind: 'arrive' | 'leave';

@@ -74,10 +74,11 @@ export interface ClosedScreen {
  * clock, the day the table lists (the next working day: today itself before opening time) with its
  * roster, and whether the room is lit as by day or as by night. The monitor stays on.
  */
-export function closedScreen(payload: PiPayload, date: string, seconds: number): ClosedScreen {
+export function closedScreen(payload: PiPayload, date: string, seconds: number, evening = false): ClosedScreen {
   const [opens, closes] = payload.open;
   const hour = Math.trunc(seconds / 3600);
-  const phase = phaseAt(payload, date, hour);
+  // `evening`: the room has emptied at LEAVE_HOUR before the office closes; show the after-hours screen.
+  const phase = evening ? 'after' : phaseAt(payload, date, hour);
   const label = date === payload.date ? payload.closed : null;
   let kind: ScreenKind;
   let ribbon: string;
@@ -126,8 +127,44 @@ export function closedScreen(payload: PiPayload, date: string, seconds: number):
     roster: roster ?? [],
     known: roster !== null,
     target,
-    night: hour < opens || hour >= closes
+    night: evening || hour < opens || hour >= closes
   };
+}
+
+/**
+ * The display's own evening and morning, separate from the booking hours (DAY_START_HOUR..DAY_END_HOUR):
+ * at LEAVE_HOUR everyone still in the room walks out and the screen dims; it stays dim until WAKE_HOUR.
+ * The monitor is never switched off, so this protects it from burn-in.
+ */
+export const LEAVE_HOUR = 19;
+export const WAKE_HOUR = 7;
+
+/** Rome seconds since midnight at which the room empties. */
+export const LEAVE_SECONDS = LEAVE_HOUR * 3600;
+
+/**
+ * The evening walk-out applies: any open or booked day, at or after LEAVE_HOUR (the booking day may end
+ * at 19:00 or later, so the phase of the day does not matter; only closed days have nobody to send out).
+ */
+export function isLeaveTime(payload: PiPayload | null, date: string, seconds: number): boolean {
+  return phaseAt(payload, date, Math.trunc(seconds / 3600)) !== 'closed' && seconds >= LEAVE_SECONDS;
+}
+
+/**
+ * Should the screen be dimmed (once the last person is out): all day on a weekend or closed day, from
+ * LEAVE_HOUR to WAKE_HOUR on any other day.
+ */
+export function dimmedAt(payload: PiPayload | null, date: string, seconds: number): boolean {
+  if (phaseAt(payload, date, Math.trunc(seconds / 3600)) === 'closed') return true;
+  return seconds < WAKE_HOUR * 3600 || seconds >= LEAVE_SECONDS;
+}
+
+/** Seconds until dimmedAt changes (LEAVE_HOUR or WAKE_HOUR of the same clock day), or null. */
+export function secondsToDimChange(seconds: number): number {
+  const wake = WAKE_HOUR * 3600;
+  if (seconds < wake) return wake - seconds;
+  if (seconds < LEAVE_SECONDS) return LEAVE_SECONDS - seconds;
+  return 86400 - seconds + wake;
 }
 
 export const POLL_SECONDS = 15;

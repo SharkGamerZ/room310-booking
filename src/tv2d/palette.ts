@@ -35,6 +35,11 @@ export const FLAKE_SHADE: Rgb = [170, 192, 222];
 export const DIM_NIGHT: Rgb = [112, 120, 160];
 export const DIM_DAY: Rgb = [178, 176, 190];
 
+/** The sleeping screen (LEAVE_HOUR to WAKE_HOUR, weekends, closed days): multiply by this, then wash with SLEEP_WASH. */
+export const SLEEP_TINT: Rgb = [66, 68, 92];
+export const SLEEP_WASH: Rgb = [14, 8, 18];
+export const SLEEP_WASH_ALPHA = 0.32;
+
 /** Table geometry, in u. */
 export const HEAT = {
   nameW: 108,

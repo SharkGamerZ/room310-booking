@@ -13,7 +13,7 @@ import { BoardSync, fetchBoardPicture, boardGeometry, pixelateBoard } from './bo
 import { Scene } from './render';
 import { BUILD_SHA } from '../lib/build-info';
 import { BuildWatch, isTyping } from './reload';
-import { NIGHT_POLL_SECONDS, POLL_SECONDS, phaseAt, type PiPayload } from './schedule';
+import { NIGHT_POLL_SECONDS, POLL_SECONDS, dimmedAt, phaseAt, type PiPayload } from './schedule';
 
 export type Stage = 'boot' | 'pair' | 'run';
 
@@ -89,8 +89,11 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
   }
 
   function pollDelay(payload: PiPayload): number {
-    const phase = phaseAt(payload, payload.date, Math.trunc(payload.seconds / 3600));
-    return (phase === 'open' ? POLL_SECONDS : NIGHT_POLL_SECONDS) * 1000;
+    const [date, seconds] = clock.known ? clock.now() : [payload.date, payload.seconds];
+    const phase = phaseAt(payload, date, Math.trunc(seconds / 3600));
+    // The dimmed screen has nothing to refresh: poll rarely (the morning fetches by itself).
+    const idle = phase !== 'open' || dimmedAt(payload, date, seconds);
+    return (idle ? NIGHT_POLL_SECONDS : POLL_SECONDS) * 1000;
   }
 
   function schedulePoll(payload: PiPayload | null, retryMs = 0): void {
