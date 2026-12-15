@@ -144,6 +144,22 @@ export function deployProblems(state) {
 }
 
 /**
+ * Deploy preconditions for the GitHub Actions deploy (`deploy.mjs --ci --expect <sha>`). The checkout there is a
+ * detached HEAD at the commit the workflow chose, so the branch and origin/main checks do not apply: the workflow
+ * itself already checked that the commit is on main and that CI passed on it. What must still hold is that the
+ * tree is clean and that HEAD is exactly the commit that was approved. `state` is { clean, head }.
+ */
+export function ciDeployProblems(state, expectedSha) {
+  const problems = [];
+  if (!/^[0-9a-f]{40}$/.test(expectedSha ?? '')) problems.push('--expect needs the full 40 character commit sha.');
+  if (!state.clean) problems.push('The working tree is not clean.');
+  if (expectedSha && state.head !== expectedSha) {
+    problems.push(`HEAD (${state.head.slice(0, 7)}) is not the approved commit (${expectedSha.slice(0, 7)}).`);
+  }
+  return problems;
+}
+
+/**
  * Compare what a live site reports with the repo.
  * `api` is the /api/version body, `file` is /version.json, `expectedSha` the commit it should be (or null).
  */

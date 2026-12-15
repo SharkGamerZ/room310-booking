@@ -96,6 +96,10 @@ equals `origin/main`, and every check above passes. It builds, stamps the commit
 `/api/version`, then runs `wrangler deploy`. `node scripts/deploy.mjs --dry-run` runs every gate and prints the
 deploy command without deploying. New migrations are applied by hand (step 3) before a deploy that needs them.
 
+The original office deploys automatically: merging to `main` runs
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml). Setup, migrations and roll back:
+[docs/DEPLOY.md](docs/DEPLOY.md). How to send a change: [CONTRIBUTING.md](CONTRIBUTING.md).
+
 `scripts/backup.sh` exports the remote database into `backups/` (git-ignored). Run it from a timer if you want
 backups.
 

@@ -35,6 +35,7 @@ export function stampSha(info: GitInfo): string;
 export function buildVersion(info: GitInfo, distDir: string): VersionFile;
 export function workerVars(version: VersionFile): Record<string, string>;
 export function deployProblems(state: RepoState): string[];
+export function ciDeployProblems(state: { clean: boolean; head: string }, expectedSha: string | null | undefined): string[];
 export function compareVersions(
   api: Record<string, unknown> | null,
   file: Record<string, unknown> | null,

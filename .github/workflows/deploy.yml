@@ -1,0 +1,277 @@
+name: Deploy
+
+# Merging to main puts the site live. Read docs/DEPLOY.md before you change anything here.
+#
+# How it stays safe:
+# - It starts only after the CI workflow finished green on a push to main of THIS repository (never on a pull
+#   request, never on a fork), or when the owner starts it by hand from main.
+# - Job 1 (plan) has no secrets. It checks that the commit is in main's history and that every required CI job
+#   passed on exactly that commit.
+# - Job 2 (deploy) is the only job that sees the Cloudflare secrets, and only in the steps that talk to Cloudflare:
+#   the install and build steps run without them. It uses the GitHub Environment "production", so the owner can
+#   add a required approval click and restrict it to main in the repository settings.
+# - It never deploys an older commit over a newer main, and it runs one deploy at a time.
+# - Database migrations: applied here only when every pending file is additive, after an encrypted backup.
+#   Anything else stops the run before the live site is touched, and the owner applies it by hand.
+# - It never uses pull_request_target and never checks out code from a pull request.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Full 40 character sha of a commit on main to deploy (a roll back). Empty means the tip of main.
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  LIVE_URL: https://room310-booking.room310.workers.dev
+
+jobs:
+  plan:
+    name: Plan (no secrets)
+    # head_repository and event rule out a fork's pull request whose branch is also called main.
+    if: >-
+      github.ref == 'refs/heads/main' && (
+        github.event_name == 'workflow_dispatch' || (
+          github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.event == 'push' &&
+          github.event.workflow_run.head_branch == 'main' &&
+          github.event.workflow_run.head_repository.full_name == github.repository
+        )
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      checks: read
+    outputs:
+      sha: ${{ steps.pick.outputs.sha }}
+    steps:
+      - name: Check out main (only for the helper scripts)
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Pick the commit and check that it is on main
+        id: pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+          INPUT_SHA: ${{ inputs.sha }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            sha="${INPUT_SHA:-}"
+            if [ -z "$sha" ]; then
+              sha="$(gh api "repos/$REPO/commits/main" --jq .sha)"
+            fi
+          else
+            sha="$RUN_SHA"
+          fi
+          if ! printf '%s' "$sha" | grep -Eq '^[0-9a-f]{40}$'; then
+            echo "::error::The sha must be a full 40 character commit sha (lower case)."
+            exit 1
+          fi
+          status="$(gh api "repos/$REPO/compare/$sha...main" --jq .status)"
+          case "$status" in
+            identical|ahead) echo "Commit $sha is in the history of main ($status)." ;;
+            *)
+              echo "::error::Commit $sha is not in the history of main (compare status: $status). Only commits on main are deployed."
+              exit 1
+              ;;
+          esac
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Every required CI job is green on that commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ steps.pick.outputs.sha }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$REPO/commits/$SHA/check-runs?per_page=100" --jq '.check_runs[]' \
+            | node scripts/ci/check-ci.mjs
+
+  deploy:
+    name: Deploy to Cloudflare
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # One deploy at a time, and a waiting deploy is replaced by a newer one. This is on the job, not on the
+    # workflow, so a run that the plan job skipped never takes the place of a real deploy.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    environment:
+      name: production
+      url: ${{ env.LIVE_URL }}
+    permissions:
+      contents: read
+    env:
+      SHA: ${{ needs.plan.outputs.sha }}
+    steps:
+      - name: The Cloudflare secrets exist
+        env:
+          HAS_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+          HAS_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          if [ "$HAS_TOKEN" != "true" ] || [ "$HAS_ACCOUNT" != "true" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID are not set. See docs/DEPLOY.md, one-time steps."
+            exit 1
+          fi
+
+      - name: Is this still the commit to deploy?
+        id: fresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          INPUT_SHA: ${{ inputs.sha }}
+        run: |
+          set -euo pipefail
+          # A commit the owner named by hand is deployed as asked. Otherwise only the tip of main goes live:
+          # a slower CI run for an older commit must never replace a newer deploy.
+          if [ "$EVENT" = "workflow_dispatch" ] && [ -n "${INPUT_SHA:-}" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          tip="$(gh api "repos/$REPO/commits/main" --jq .sha)"
+          if [ "$tip" = "$SHA" ]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "current=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Skipped: main moved on to ${tip:0:7}, so ${SHA:0:7} is not deployed. The newer commit has its own deploy."
+            echo "Skipped ${SHA:0:7}: main moved on to ${tip:0:7}." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Check out the commit
+        if: steps.fresh.outputs.current == 'true'
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ needs.plan.outputs.sha }}
+          persist-credentials: false
+
+      - name: Set up Node
+        if: steps.fresh.outputs.current == 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version-file: .nvmrc
+
+      # No Cloudflare secrets in this step or the next one: install scripts and the build never see them.
+      - name: Install dependencies
+        if: steps.fresh.outputs.current == 'true'
+        run: npm ci
+
+      - name: Build and check the bundle budgets (nothing is deployed yet)
+        if: steps.fresh.outputs.current == 'true'
+        run: node scripts/deploy.mjs --ci --expect "$SHA" --dry-run
+
+      - name: Read the applied database migrations
+        if: steps.fresh.outputs.current == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          npx wrangler d1 execute room310 --remote --json --command "SELECT name FROM d1_migrations ORDER BY id" > applied.json
+
+      - name: Plan the migrations (stops here unless every pending file is additive)
+        if: steps.fresh.outputs.current == 'true'
+        id: migrations
+        run: node scripts/ci/plan-migrations.mjs --applied applied.json
+
+      - name: Back up the database (encrypted) before migrating
+        if: steps.fresh.outputs.current == 'true' && steps.migrations.outputs.pending != '0'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          # The repository is public and anyone signed in to GitHub can download its artifacts, so the backup is
+          # never uploaded in the clear. Without a passphrase the run stops here, before the database changes.
+          if [ -z "$BACKUP_PASSPHRASE" ]; then
+            echo "::error::BACKUP_PASSPHRASE is not set, so the backup cannot be stored safely. Set it (docs/DEPLOY.md) or apply the migration by hand."
+            exit 1
+          fi
+          npx wrangler d1 export room310 --remote --output backup.sql
+          test -s backup.sql
+          grep -q 'CREATE TABLE' backup.sql
+          printf '%s' "$BACKUP_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --symmetric --cipher-algo AES256 \
+            --passphrase-fd 0 --output "d1-backup-${SHA}.sql.gpg" backup.sql
+          rm -f backup.sql
+          ls -l "d1-backup-${SHA}.sql.gpg"
+
+      - name: Keep the encrypted backup
+        if: steps.fresh.outputs.current == 'true' && steps.migrations.outputs.pending != '0'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: d1-backup-${{ needs.plan.outputs.sha }}
+          path: d1-backup-*.sql.gpg
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Note the D1 Time Travel bookmark (a second way back)
+        if: steps.fresh.outputs.current == 'true' && steps.migrations.outputs.pending != '0'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler d1 time-travel info room310
+
+      - name: Apply the additive migrations
+        if: steps.fresh.outputs.current == 'true' && steps.migrations.outputs.pending != '0'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PENDING: ${{ steps.migrations.outputs.names }}
+        run: |
+          set -euo pipefail
+          echo "Applying: $PENDING"
+          npx wrangler d1 migrations apply room310 --remote
+          npx wrangler d1 execute room310 --remote --json --command "SELECT name FROM d1_migrations ORDER BY id" > applied-after.json
+          node scripts/ci/plan-migrations.mjs --applied applied-after.json --expect-none
+
+      - name: Deploy the Worker
+        if: steps.fresh.outputs.current == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/deploy.mjs --ci --expect "$SHA" --reuse-build
+
+      # The first check right after a deploy can lag behind (the character hash), so it is tried a few times.
+      - name: Check that the live site is this commit
+        if: steps.fresh.outputs.current == 'true'
+        run: |
+          set -uo pipefail
+          for attempt in 1 2 3 4 5 6 7 8; do
+            echo "--- attempt $attempt"
+            if node scripts/verify-live.mjs "$LIVE_URL" --expect "$SHA"; then
+              echo "Live is ${SHA:0:7}. Migrations applied: ${{ steps.migrations.outputs.pending }}." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::The live site does not report ${SHA:0:7} after 8 tries."
+          exit 1
+
+      - name: What to do after a failure
+        if: failure()
+        run: |
+          {
+            echo "### The deploy did not finish cleanly"
+            echo
+            echo "Commit ${SHA:0:7}. Read the first red step above, then docs/DEPLOY.md:"
+            echo "- stopped at the migration plan: apply the migration by hand, then run Deploy again;"
+            echo "- failed after the Worker was uploaded: check $LIVE_URL, and roll back if it is broken."
+          } >> "$GITHUB_STEP_SUMMARY"
