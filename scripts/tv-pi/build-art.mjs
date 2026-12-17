@@ -46,7 +46,7 @@ const PEOPLE = [
   ['lorenzo', 'Lorenzo', false],
   ['matteo', 'Matteo', false],
   ['chiara', 'Chiara', false],
-  ['ciz', 'Francesco', false],
+  ['ciz', 'Ciz', false],
   ['vladimiro', 'Vladimiro', false],
   ['elia', 'Elia', false],
   ['marco', 'Marco', false],

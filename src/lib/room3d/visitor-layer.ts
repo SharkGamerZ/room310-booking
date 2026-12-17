@@ -28,6 +28,7 @@ import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
 import { applyThemeMaterials } from './materials';
 import { idleParams, idlePose, scaleHeadNode, type AvatarIdleParams } from './avatar';
 import type { PartLibrary } from '../characters/loader';
+import { renderHash } from '../characters/hash';
 import type { Look } from '../characters/types';
 import type { NameAnchor } from './labels';
 import type { RoomExtras, RoomExtrasContext } from './index';
@@ -47,6 +48,11 @@ export interface VisitorStart {
   id: string;
   /** Avatar key: the standing glb file stem. */
   key: string;
+  /**
+   * The look to draw (the sprite baker passes the look the site shows); without it the repo default of
+   * `key` from room3d/habbo/characters.json is used. The template is then cached under the look's hash.
+   */
+  look?: Look;
   /** Text on the name chip. */
   name: string;
   plan: VisitPlan;
@@ -197,16 +203,17 @@ export function createVisitorLayer(context: RoomExtrasContext): VisitorLayer {
     return assets;
   }
 
-  function loadTemplate(key: string): Promise<Object3D | null> {
-    const cached = templates.get(key);
+  function loadTemplate(key: string, given?: Look): Promise<Object3D | null> {
+    const cacheKey = given ? `${key}#${renderHash(given)}` : key;
+    const cached = templates.get(cacheKey);
     if (cached) return cached;
     const promise = (async () => {
       try {
         if (theme === 'habbo') {
           const loaded = await loadAssets();
-          const look = loaded && Object.prototype.hasOwnProperty.call(loaded.looks, key)
+          const look = given ?? (loaded && Object.prototype.hasOwnProperty.call(loaded.looks, key)
             ? loaded.looks[key]
-            : null;
+            : null);
           if (!loaded || !look) return null;
           const person = await loaded.assembleCharacter(look, 'stand', loaded.library);
           applyThemeMaterials(person.scene, theme);
@@ -219,7 +226,7 @@ export function createVisitorLayer(context: RoomExtrasContext): VisitorLayer {
         return null;
       }
     })();
-    templates.set(key, promise);
+    templates.set(cacheKey, promise);
     return promise;
   }
 
@@ -231,7 +238,7 @@ export function createVisitorLayer(context: RoomExtrasContext): VisitorLayer {
 
   async function start(visit: VisitorStart): Promise<boolean> {
     if (disposed) return false;
-    const template = await loadTemplate(visit.key);
+    const template = await loadTemplate(visit.key, visit.look);
     if (!template || disposed) return false;
 
     const body = cloneSkeleton(template);
