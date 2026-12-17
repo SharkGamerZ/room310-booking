@@ -9,11 +9,11 @@
  * and today's roster as stretches ("Lorenzo, seat 1, from 8 to 17"). The Pi works out who is in now
  * and what changes next from those stretches, the same way src/tv/summary.ts does for the browser.
  *
- * `sprite` is the art the Pi draws for that person: a person with a known pre-rendered look and no
- * saved look of their own, else `guest`. A saved look (a row in character_looks) means the person
- * changed their character, and the Pi has no art for that.
+ * `sprite` is the pre-rendered art closest to the look the site shows for that person (their saved look,
+ * else their default; `guest` only for a guest or a name with no look at all), and `skin` names an entry
+ * of `skins` when that look has colours the art does not: the pairs /tv2d repaints the art with
+ * (worker/tv-skin.ts). The Pi console client ignores `skin` and draws the pre-rendered art as it is.
  */
-import { compactName } from '../src/lib/characters/roster';
 import { romeNow } from '../src/tv/clock';
 import {
   asWeek,
@@ -25,6 +25,10 @@ import {
   type TvData
 } from '../src/tv/summary';
 import { DAY_END_HOUR, DAY_START_HOUR } from './rules';
+import { LOOKS_DEFAULTS, LOOKS_INDEX } from './looks-data';
+import { SkinBook, type PiLooks, type PiSkin } from './tv-skin';
+
+export type { PiLooks, PiSkin } from './tv-skin';
 
 export const PI_PAYLOAD_VERSION = 1;
 
@@ -43,28 +47,13 @@ export const PI_SPRITES = [
   'guest'
 ] as const;
 
-const KNOWN = new Set<string>(PI_SPRITES);
-/** Names that do not equal their art key (same table as avatarKey in src/lib/room3d/avatar.ts). */
-const ALIASES: Record<string, string> = { francesco: 'ciz' };
-
-export function spriteFor(
-  name: string,
-  isGuest: boolean,
-  savedLooks: ReadonlySet<string> = new Set()
-): string {
-  if (isGuest) return 'guest';
-  const compact = compactName(name);
-  const key = ALIASES[compact] ?? compact;
-  if (!KNOWN.has(key) || key === 'guest') return 'guest';
-  // A saved look is stored under the person's slug: the key itself, or the compact name.
-  if (savedLooks.has(key) || savedLooks.has(compact)) return 'guest';
-  return key;
-}
-
 export interface PiStretch {
   seat: number;
   name: string;
+  /** Pre-rendered art key (always drawable). */
   sprite: string;
+  /** Key into the payload's `skins` when the person's look has colours of its own; absent otherwise. */
+  skin?: string;
   /** Whole hours: from <= hour < to. */
   from: number;
   to: number;
@@ -92,6 +81,8 @@ export interface PiPayload {
    * screens show them); empty when there is no next day or it is today (then `roster` has them).
    */
   nextRoster: PiStretch[];
+  /** Repaints for the people whose look differs from the art, by id (a stretch's `skin`); absent when none do. */
+  skins?: Record<string, PiSkin>;
   /**
    * Version of the shared whiteboard (the id of the newest save, the number GET /api/whiteboard calls
    * `version`) or null while nobody has drawn. /tv2d fetches the picture only when this number changes;
@@ -110,21 +101,28 @@ export function buildPiPayload(input: {
   now: Date;
   version: number;
   data: TvData;
-  savedLooks?: ReadonlySet<string>;
+  /** The looks the site shows (defaults and saved looks); the repo defaults alone when omitted. */
+  looks?: PiLooks;
   board?: number | null;
   build?: string;
 }): PiPayload {
   const { now, version, data } = input;
   const rome = romeNow(now.getTime());
   const phase = phaseAt(data, rome.date, rome.hour);
+  const looks = input.looks ?? { effective: LOOKS_DEFAULTS, defaults: LOOKS_DEFAULTS, index: LOOKS_INDEX };
+  const book = new SkinBook(looks, PI_SPRITES);
   const stretches = (date: string): PiStretch[] =>
-    dayRoster(asWeek(data), date).map((entry) => ({
-      seat: entry.seat,
-      name: entry.name,
-      sprite: spriteFor(entry.name, isGuestEntry(data, entry.name, entry.seat, date), input.savedLooks),
-      from: entry.startHour,
-      to: entry.endHour
-    }));
+    dayRoster(asWeek(data), date).map((entry) => {
+      const found = book.resolve(entry.name, isGuestEntry(data, entry.name, entry.seat, date));
+      return {
+        seat: entry.seat,
+        name: entry.name,
+        sprite: found.sprite,
+        ...(found.skin ? { skin: found.skin } : {}),
+        from: entry.startHour,
+        to: entry.endHour
+      };
+    });
   const roster = phase === 'closed' ? [] : stretches(rome.date);
   const next = nextOpenDay(data, rome.date, rome.hour);
   const nextRoster = next !== null && next !== rome.date ? stretches(next) : [];
@@ -140,6 +138,7 @@ export function buildPiPayload(input: {
     open: [DAY_START_HOUR, DAY_END_HOUR],
     roster,
     nextRoster,
+    ...(Object.keys(book.skins).length > 0 ? { skins: book.skins } : {}),
     board: input.board ?? null,
     build: input.build ?? ''
   };

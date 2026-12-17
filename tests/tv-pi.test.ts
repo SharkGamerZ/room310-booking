@@ -1,7 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import app from '../worker/index';
 import type { Bindings } from '../worker/env';
-import { PI_SPRITES, spriteFor } from '../worker/tv-pi';
+import { PI_SPRITES } from '../worker/tv-pi';
+import { LOOKS_DEFAULTS } from '../worker/looks-data';
 import { createDb, type TestDb } from './helpers/d1';
 
 // Thursday 10 December 2026, 10:00 in Rome. Only Date is faked.
@@ -81,29 +82,7 @@ async function fetchPi(cookie: string): Promise<Pi> {
   return (await response.json()) as Pi;
 }
 
-describe('spriteFor', () => {
-  it('maps known names, aliases and accents to the art key', () => {
-    expect(spriteFor('Lorenzo', false)).toBe('lorenzo');
-    expect(spriteFor('Francesco', false)).toBe('ciz');
-    expect(spriteFor('  Ciz ', false)).toBe('ciz');
-    expect(spriteFor('ELIA', false)).toBe('elia');
-  });
-
-  it('falls back to the guest art for guests and unknown names', () => {
-    expect(spriteFor('Lorenzo', true)).toBe('guest');
-    expect(spriteFor('Zoe', false)).toBe('guest');
-    expect(spriteFor('', false)).toBe('guest');
-    // Visitors have art only as walkers, never for a seat.
-    expect(spriteFor('De Sensi', false)).toBe('guest');
-  });
-
-  it('falls back to the guest art for a person with a saved look', () => {
-    expect(spriteFor('Marco', false, new Set(['marco']))).toBe('guest');
-    expect(spriteFor('Francesco', false, new Set(['ciz']))).toBe('guest');
-    expect(spriteFor('Francesco', false, new Set(['francesco']))).toBe('guest');
-    expect(spriteFor('Elia', false, new Set(['marco']))).toBe('elia');
-  });
-
+describe('the art the Pi has', () => {
   it('lists the art the build script renders', () => {
     expect([...PI_SPRITES].sort()).toEqual(
       ['andrea', 'chiara', 'ciz', 'elia', 'guest', 'lorenzo', 'marco', 'matteo', 'saverio', 'taha', 'vladimiro']
@@ -162,7 +141,76 @@ describe('GET /api/tv/pi', () => {
     expect(JSON.stringify(body).length).toBeLessThan(4000);
   });
 
-  it('gives a person with a saved look the guest art', async () => {
+  it('draws a person with a saved look as that look, with a repaint of the closest art', async () => {
+    const look = structuredClone(LOOKS_DEFAULTS['default-new']);
+    look.id = 'leyla';
+    look.name = 'Leyla';
+    look.wear.hair!.colors = { main: '#d9a521' };
+    const francesco = structuredClone(LOOKS_DEFAULTS['default-new']);
+    francesco.id = 'francesco';
+    francesco.name = 'Francesco';
+    francesco.body.skin = '#7a4a30';
+    db.raw
+      .prepare(
+        `INSERT INTO character_looks (slug, look_json, schema_version, rev, base_hash, updated_at, updated_by)
+         VALUES (?, ?, 1, 1, NULL, 'x', 'admin')`
+      )
+      .run('leyla', JSON.stringify(look));
+    db.raw
+      .prepare(
+        `INSERT INTO character_looks (slug, look_json, schema_version, rev, base_hash, updated_at, updated_by)
+         VALUES (?, ?, 1, 1, NULL, 'x', 'admin')`
+      )
+      .run('francesco', JSON.stringify(francesco));
+    db.raw.exec(`
+      INSERT INTO people (id, name, name_key, fixed_seat, created_at, visitor)
+        VALUES ('p-leyla', 'Leyla', 'leyla', NULL, 'x', 0);
+      INSERT INTO bookings (id, person_id, date, seat, start_hour, end_hour, is_guest, guest_name, created_at)
+        VALUES ('b1', 'p-leyla', '2026-12-10', 3, 9, 17, 0, NULL, 'x');
+    `);
+    const body = await fetchPi(await pairedCookie());
+    const stretch = (name: string) => body.roster.find((entry) => entry.name === name) as
+      | { sprite: string; skin?: string }
+      | undefined;
+    // Leyla is not in the repo list: she is drawn from the closest art, repainted with her hair colour.
+    const leyla = stretch('Leyla')!;
+    expect(leyla.sprite).toBe('guest');
+    expect(leyla.skin).toMatch(/^guest~/);
+    const skins = (body as unknown as { skins: Record<string, { t: string; c: unknown[][] }> }).skins;
+    expect(skins[leyla.skin!].t).toBe('guest');
+    expect(skins[leyla.skin!].c).toContainEqual(['#2e1d14', '#d9a521']);
+    // Francesco's own look (a row under his own slug) is the one drawn, not the old alias art.
+    const fr = stretch('Francesco')!;
+    expect(fr.skin).toMatch(/^guest~/);
+    expect(skins[fr.skin!].c).toContainEqual(['#c98a5c', '#7a4a30']);
+    // Everyone without a saved look keeps the plain pre-rendered art and no skin.
+    expect(stretch('Lorenzo')).toMatchObject({ sprite: 'lorenzo' });
+    expect(stretch('Lorenzo')!.skin).toBeUndefined();
+    expect(JSON.stringify(body).length).toBeLessThan(6000);
+  });
+
+  it('draws a saved look that is only the starting suit as the guest art, with no skin', async () => {
+    const look = structuredClone(LOOKS_DEFAULTS['default-new']);
+    look.id = 'leyla';
+    look.name = 'Leyla';
+    db.raw
+      .prepare(
+        `INSERT INTO character_looks (slug, look_json, schema_version, rev, base_hash, updated_at, updated_by)
+         VALUES ('leyla', ?, 1, 1, NULL, 'x', 'admin')`
+      )
+      .run(JSON.stringify(look));
+    db.raw.exec(`
+      INSERT INTO people (id, name, name_key, fixed_seat, created_at, visitor)
+        VALUES ('p-leyla', 'Leyla', 'leyla', NULL, 'x', 0);
+      INSERT INTO bookings (id, person_id, date, seat, start_hour, end_hour, is_guest, guest_name, created_at)
+        VALUES ('b1', 'p-leyla', '2026-12-10', 3, 9, 17, 0, NULL, 'x');
+    `);
+    const body = (await fetchPi(await pairedCookie())) as Pi & { skins?: unknown };
+    expect(body.roster.find((entry) => entry.name === 'Leyla')).toMatchObject({ sprite: 'guest' });
+    expect(body.skins).toBeUndefined();
+  });
+
+  it('ignores a saved look that is not a look and falls back to the default art', async () => {
     db.raw.exec(`
       INSERT INTO people (id, name, name_key, fixed_seat, created_at, visitor)
         VALUES ('p-marco', 'Marco', 'marco', NULL, 'x', 0);
@@ -172,7 +220,7 @@ describe('GET /api/tv/pi', () => {
         VALUES ('marco', '{}', 1, 1, NULL, 'x', 'admin');
     `);
     const body = await fetchPi(await pairedCookie());
-    expect(body.roster.find((entry) => entry.name === 'Marco')?.sprite).toBe('guest');
+    expect(body.roster.find((entry) => entry.name === 'Marco')?.sprite).toBe('marco');
     expect(body.roster.find((entry) => entry.name === 'Lorenzo')?.sprite).toBe('lorenzo');
   });
 

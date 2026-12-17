@@ -4,7 +4,7 @@
  */
 
 import { Layout, type LayoutData } from './layout';
-import type { Art } from './render';
+import type { Art, ArtImage } from './render';
 
 const BASE = '/tv-pi/';
 
@@ -33,7 +33,7 @@ export async function loadArt(): Promise<Art> {
   if (!response.ok) throw new Error(`layout.json ${response.status}`);
   const layout = new Layout((await response.json()) as LayoutData);
   const names = artFiles(layout);
-  const images = new Map<string, HTMLImageElement>();
+  const images = new Map<string, ArtImage>();
   await Promise.all(
     names.map(async (name) => {
       images.set(name, await decodeImage(`${BASE}${name}`));

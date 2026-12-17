@@ -106,8 +106,13 @@ Parts:
   frames of De Sensi and Pontarelli, December tree patch, occlusion map, `layout.json`, `manifest.json` with sha256).
   The Pi downloads the manifest at start and once a day and fetches only changed files (separate from the program update).
 - `GET /api/tv/pi` (`worker/tv-pi.ts`): compact JSON for the Pi, same display cookie as `/tv`, no extra data model:
-  Rome date and seconds, phase, next open day and today's seat stretches with a sprite key (`guest` for guests, unknown
-  names and people with a saved character look).
+  Rome date and seconds, phase, next open day and today's seat stretches with a sprite key: the pre-rendered look closest
+  to the look the site shows for that person (`guest` only for guests and names with no look at all). When the person's
+  look has colours the art lacks, the stretch also has a `skin` id and the payload a `skins` map of colour pairs
+  (`worker/tv-skin.ts`). `/tv2d` repaints the two atlases of that pre-rendered look with the pairs once per skin
+  (`src/tv2d/skin.ts`, `skin-book.ts`), so a changed look shows within one poll (15 s) without a reload. Colours of the
+  parts both looks share are exact; a part the art does not have (another hair style, a hat) is not drawn. The Pi
+  console client ignores `skin` and draws the pre-rendered art as it is.
 - Visitors use the same seeded schedule as `src/tv/easter-eggs.ts`, ported to `tv-pi/tvpi/eggs.py`. Parity is tested
   (`tests/tv-pi-parity.test.ts` against `tv-pi/tests/golden-visits.json`; regenerate with `npm run tv-pi:golden` after
   changing the TypeScript schedule).

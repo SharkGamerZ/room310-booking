@@ -146,6 +146,29 @@ describe('Director: what is on screen', () => {
   });
 });
 
+describe('Director: a person whose look changes', () => {
+  it('draws the same person with the new art at their seat, without a walk-out and walk-in', () => {
+    const { director, painter, advance } = makeDirector(payload());
+    director.tick();
+    expect(painter.lastView?.present.map((p) => p.sprite)).toEqual(['lorenzo', 'matteo']);
+
+    // The next poll: Lorenzo changed his character, his repaint is ready (a skin id is just another art key).
+    advance(15_000);
+    const changed: Stretch[] = [{ ...ROSTER[0], sprite: 'lorenzo~abc', skin: 'lorenzo~abc' }, ROSTER[1]];
+    director.setPayload(payload({ roster: changed }));
+    director.tick();
+    expect(painter.lastView?.present.map((p) => `${p.name}:${p.sprite}`)).toEqual(['Lorenzo:lorenzo~abc', 'Matteo:matteo']);
+    expect(director.animating()).toBe(true); // idle loops only: nobody is walking
+    expect(painter.lastWalkers).toEqual([]);
+
+    // And back to the art when the repaint goes away.
+    advance(15_000);
+    director.setPayload(payload());
+    director.tick();
+    expect(painter.lastView?.present.map((p) => p.sprite)).toEqual(['lorenzo', 'matteo']);
+  });
+});
+
 describe('Director: the frame budget', () => {
   it('redraws nothing while the screen is still', () => {
     // A June night: no people, no snow, no tree, no walkers. Only the clock changes, once a minute.

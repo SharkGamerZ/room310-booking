@@ -83,9 +83,12 @@ import {
   type Rect
 } from './rect';
 
+/** A picture the scene can cut from: a loaded PNG, or the canvas a recoloured copy of one was painted on. */
+export type ArtImage = HTMLImageElement | HTMLCanvasElement;
+
 export interface Art {
   layout: Layout;
-  images: Map<string, HTMLImageElement>;
+  images: Map<string, ArtImage>;
 }
 
 type Canvas = HTMLCanvasElement;
@@ -182,14 +185,14 @@ function pixelLine(ctx: Ctx, color: string, x0: number, y0: number, x1: number, 
 
 /** A picture kept as a palette-cut frame. Tinting for the light of the hour only touches the frame. */
 class Sheet {
-  readonly image: HTMLImageElement;
+  readonly image: ArtImage;
   k: number;
   private tintKey = '';
   private tint: readonly [number, number, number] | null = null;
   private artFrames = new Map<string, Canvas>();
   private screenFrames = new Map<string, Canvas>();
 
-  constructor(image: HTMLImageElement, k: number) {
+  constructor(image: ArtImage, k: number) {
     this.image = image;
     this.k = k;
   }
@@ -777,7 +780,7 @@ export class Scene implements Painter {
     this.occH = this.m.artH;
   }
 
-  image(name: string): HTMLImageElement {
+  image(name: string): ArtImage {
     const image = this.art.images.get(name);
     if (!image) throw new Error(`art file not loaded: ${name}`);
     return image;
@@ -828,6 +831,12 @@ export class Scene implements Painter {
     ctx.globalCompositeOperation = 'source-over';
     this.bgs.set(nearest, out);
     return out;
+  }
+
+  /** Let go of what was cut from an art file that is gone (a recoloured person nobody wears any more). */
+  forgetAtlas(atlas: string): void {
+    this.sheets.delete(atlas);
+    this.composites.clear();
   }
 
   sheet(atlas: string, hour: number): Sheet {
@@ -1019,7 +1028,9 @@ export class Scene implements Painter {
   private place(entries: readonly View['present'][number][]): void {
     const bySeat = new Map<number, Placed>();
     for (const entry of entries) {
-      const old = this.placed.find((p) => p.seat === entry.seat && p.name === entry.name);
+      const art = entry.sprite in this.layout.people ? entry.sprite : 'guest';
+      // The same person is kept only while they wear the same art (a changed look is drawn at once).
+      const old = this.placed.find((p) => p.seat === entry.seat && p.name === entry.name && p.art === art);
       const placed = old ?? this.makePlaced(entry);
       if (placed) bySeat.set(entry.seat, placed);
     }
