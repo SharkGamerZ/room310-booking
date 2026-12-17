@@ -400,8 +400,13 @@ export class Director {
     }
     const leaving = new Set(this.queue.filter((item) => item.tr.kind === 'leave').map((item) => item.tr.seat));
     for (const seat of [...this.shown.keys()]) {
-      if (!leaving.has(seat) && this.shown.get(seat)!.name !== next.get(seat)?.name) {
+      const shown = this.shown.get(seat)!;
+      const wanted = next.get(seat);
+      if (!leaving.has(seat) && shown.name !== wanted?.name) {
         this.shown.delete(seat);
+      } else if (wanted && shown.name === wanted.name && shown.sprite !== wanted.sprite) {
+        // The same person with another look (they changed their character, or its repaint just got ready).
+        this.shown.set(seat, wanted);
       }
     }
   }

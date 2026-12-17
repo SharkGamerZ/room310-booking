@@ -3,11 +3,21 @@
  */
 
 import { DAY_NAMES, weekdayIndex } from './clock';
+import type { SkinPair } from './skin';
+
+/** A look whose colours the pre-rendered art lacks: the art look to start from and the repaint (worker/tv-skin.ts). */
+export interface SkinSpec {
+  t: string;
+  c: SkinPair[];
+}
 
 export interface Stretch {
   seat: number;
   name: string;
+  /** Pre-rendered art key; always drawable. */
   sprite: string;
+  /** Key into the payload's `skins`; the screen draws that repaint in place of `sprite` once it is painted. */
+  skin?: string;
   from: number;
   to: number;
 }
@@ -25,6 +35,8 @@ export interface PiPayload {
   open: [number, number];
   roster: Stretch[];
   nextRoster: Stretch[];
+  /** Repaints by id (a stretch's `skin`); absent when nobody's look differs from the art or on an older server. */
+  skins?: Record<string, SkinSpec>;
   /** Version of the site's whiteboard (newest save id), null while nobody has drawn; absent on an older server. */
   board?: number | null;
   /** The deployed build (the sha of dist/version.json); empty on a server with no stamp, absent on an older one. */

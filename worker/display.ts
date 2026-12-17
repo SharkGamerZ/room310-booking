@@ -27,9 +27,26 @@ import {
 } from './db';
 import { addDays, hourInRome, startOfWeek, todayInRome } from './rules';
 import { buildPiPayload } from './tv-pi';
+import { LOOKS_DEFAULTS, LOOKS_INDEX } from './looks-data';
+import type { Look } from '../src/lib/characters/types';
 import { latestBoardVersion } from './whiteboard';
 import { recordCodeFailure } from './events';
 import type { TvData } from '../src/tv/summary';
+
+/** A saved look from its stored JSON, or null for anything that is not an object. */
+function parseSavedLook(json: string): Look | null {
+  try {
+    const value: unknown = JSON.parse(json);
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) return null;
+    const look = value as Partial<Look>;
+    // The shape the recolouring reads; the looks API validated the rest when it was saved.
+    return typeof look.id === 'string' && look.body && look.face && look.wear && typeof look.wear === 'object'
+      ? (look as Look)
+      : null;
+  } catch {
+    return null;
+  }
+}
 
 export const DISPLAY_COOKIE = 'room310_display';
 /** Long-lived on purpose: the display is paired once and runs for months. */
@@ -328,16 +345,31 @@ export function registerDisplayRoutes(
       rangeEnd: addDays(start, 13),
       ...view
     };
-    let savedLooks = new Set<string>();
+    // What the site shows: the repo defaults with the saved looks laid over them (src/lib/characters/store.ts).
+    const effective: Record<string, Look> = { ...LOOKS_DEFAULTS };
     try {
-      const rows = await db.prepare('SELECT slug FROM character_looks').all<{ slug: string }>();
-      savedLooks = new Set((rows.results ?? []).map((row) => row.slug));
+      const rows = await db
+        .prepare('SELECT slug, look_json FROM character_looks')
+        .all<{ slug: string; look_json: string }>();
+      for (const row of rows.results ?? []) {
+        const look = parseSavedLook(row.look_json);
+        if (look) effective[row.slug] = look;
+      }
     } catch {
       // Older database without the looks table: nobody has a saved look.
     }
     const board = await latestBoardVersion(db);
     const build = (c.env as { GIT_SHA?: string }).GIT_SHA ?? '';
-    return c.json(buildPiPayload({ now, version: await deps.version(db), data, savedLooks, board, build }));
+    return c.json(
+      buildPiPayload({
+        now,
+        version: await deps.version(db),
+        data,
+        looks: { effective, defaults: LOOKS_DEFAULTS, index: LOOKS_INDEX },
+        board,
+        build
+      })
+    );
   });
 
   // ---- the admin side ------------------------------------------------------
