@@ -113,6 +113,30 @@ Parts:
   (`src/tv2d/skin.ts`, `skin-book.ts`), so a changed look shows within one poll (15 s) without a reload. Colours of the
   parts both looks share are exact; a part the art does not have (another hair style, a hat) is not drawn. The Pi
   console client ignores `skin` and draws the pre-rendered art as it is.
+- **Baked sprites (exactly the look the site shows).** A repaint cannot add parts the art lacks (a crop top, a bob, cat
+  ears, a backpack). So a browser WITH WebGL draws the person once and uploads the picture; `/tv2d` then shows it.
+  - `src/lib/tvbake/stage.ts` is the render of `npm run tv-pi:art` (the room at the fixed view, one still at a time),
+    shared by `scripts/tv-pi/render.ts` and the website. `bake.ts` draws one look: the person seated on each of the 10
+    seats and a walker in 8 headings x 4 poses, cut out of the empty room (`cut.ts`, a port of `pack_art.py`).
+    The result is two RGBA PNG atlases with a fixed layout (`geometry.ts`; `geometry.data.ts` is generated from
+    `public/tv-pi/layout.json` by `node scripts/tv-pi/bake-geometry.mjs`, a test fails when it is stale).
+  - The key is `bakeHash(look)`: a hash of what the site draws (body, face, wear, tattoos, mug) and `BAKE_VERSION`.
+    Bump `BAKE_VERSION` when the room art or the camera changes: every sprite is then drawn again.
+  - Worker (`worker/tv-sprites.ts`, migration `0010_tv_sprites.sql`): `GET /api/tv/sprites/missing` lists the current looks
+    without a complete sprite (empty unless signed in), `GET /api/tv/sprite/<hash>/seat|walk` serves a PNG (public, cached
+    a year), `PUT` stores one. A PUT needs a signed-in person (the device cookie), a real 8-bit RGBA PNG of exactly the
+    atlas size (at most 600 KB seat, 300 KB walk, pixel data inflated and measured), and a hash that a look has right now
+    (the defaults with the saved looks laid over them, minus the looks the pre-rendered art already is). The first upload
+    of an atlas wins; a person may start 12 new rows an hour; rows of looks nobody wears are dropped after 30 days.
+  - When it runs: the room page, 6 s after it is drawn and when the browser is idle (at most every 10 minutes per browser,
+    not on a metered connection), asks `missing` and bakes up to 2 looks per visit; and right after someone saves their own
+    look in the editor. Each bake is about 45 renders (10 seats + 32 walker frames + the empty room) of a hidden canvas at
+    1292 x 1120: a few seconds on a GPU. The code is a lazy chunk (`tvbake/run`); the main chunk only holds `schedule.ts`.
+  - `/api/tv/pi` gives a stretch `bake` (the hash) once both atlases are stored. `/tv2d` (`src/tv2d/bake-book.ts`) downloads
+    them (cached by hash), registers a person and a walker for the hash and draws them in place of the repaint. The order is:
+    baked sprite, else the repaint (`skin`), else the pre-rendered look, else the guest. A new sprite shows within the 15 s
+    poll, no reload. A baked person is drawn still (no idle breathing, head turns or live monitor frames).
+  - `scripts/tv-pi/build-art.mjs` renders the people by their roster name (`ciz` is drawn as "Ciz").
 - Visitors use the same seeded schedule as `src/tv/easter-eggs.ts`, ported to `tv-pi/tvpi/eggs.py`. Parity is tested
   (`tests/tv-pi-parity.test.ts` against `tv-pi/tests/golden-visits.json`; regenerate with `npm run tv-pi:golden` after
   changing the TypeScript schedule).

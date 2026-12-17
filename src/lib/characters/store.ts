@@ -18,6 +18,7 @@
  */
 
 import { get, writable, type Readable } from 'svelte/store';
+import { bakeAfterSave } from '../tvbake/schedule';
 import {
   createLooksApi,
   LooksApiError,
@@ -73,6 +74,8 @@ export interface LooksStoreOptions {
   defaults?: Readonly<Record<string, Look>>;
   /** Where the repo defaults live. */
   defaultsUrl?: string;
+  /** Called with the look the server stored after the signed-in person saved their own look. */
+  onSaved?: (look: Look) => void;
 }
 
 export const DEFAULTS_URL = '/room3d/habbo/characters.json';
@@ -273,6 +276,7 @@ export function createLooksStore(options: LooksStoreOptions = {}): LooksStore {
       try {
         const saved = await api.saveMyLook(toStoredLook(look), rev);
         applySaved(saved);
+        if (saved.look) options.onSaved?.(saved.look);
         return { ok: true, slug: saved.slug, look: saved.look, rev: saved.rev };
       } catch (error) {
         if (error instanceof LooksApiError && error.isConflict) {
@@ -350,4 +354,5 @@ export function createLooksStore(options: LooksStoreOptions = {}): LooksStore {
 }
 
 /** The app-wide store. Tests make their own with `createLooksStore`. */
-export const looks: LooksStore = createLooksStore();
+// A saved look is drawn for the office screen right away (src/lib/tvbake/schedule.ts: lazy, idle).
+export const looks: LooksStore = createLooksStore({ onSaved: bakeAfterSave });

@@ -8,7 +8,7 @@ import type { Art, ArtImage } from './render';
 
 const BASE = '/tv-pi/';
 
-function decodeImage(url: string): Promise<HTMLImageElement> {
+export function decodeImage(url: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const image = new Image();
     image.decoding = 'async';
