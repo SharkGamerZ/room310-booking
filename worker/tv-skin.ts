@@ -15,6 +15,7 @@
  * colours are ignored and the closest look is used. Colours of the parts both looks share are exact.
  */
 import { canonicalJson, hashString, renderHash } from '../src/lib/characters/hash';
+import { bakeHash } from '../src/lib/tvbake/geometry';
 import { GUEST_SLUG, compactName, rosterFromLooks, slugFromName } from '../src/lib/characters/roster';
 import type { Look, Slot, SlimIndex, WornItem } from '../src/lib/characters/types';
 
@@ -45,13 +46,18 @@ export interface PiSprite {
   sprite: string;
   /** Key into the payload's `skins`, or null: draw the pre-rendered person as it is. */
   skin: string | null;
+  /**
+   * Hash of the look when the screen has no pre-rendered art of it (src/lib/tvbake): a browser that can draw it
+   * bakes the sprite and the payload then names it. Null for guests and for looks the art already is.
+   */
+  bake: string | null;
 }
 
 /** Names that do not equal their art key; used only when no look matches the name at all. */
 const LEGACY_ALIASES: Record<string, string> = { francesco: 'ciz' };
 
 /** The two visitors have art only as walkers, never for a seat. */
-const WALKERS_ONLY = new Set(['desensi', 'pontarelli']);
+export const WALKERS_ONLY = new Set(['desensi', 'pontarelli']);
 
 /** Most pairs one skin carries (the payload stays small; a look has about this many colours). */
 const MAX_PAIRS = 28;
@@ -195,28 +201,31 @@ export class SkinBook {
   }
 
   resolve(name: string, isGuest: boolean): PiSprite {
-    if (isGuest) return { sprite: GUEST_SLUG, skin: null };
+    if (isGuest) return { sprite: GUEST_SLUG, skin: null, bake: null };
     const look = lookFor(name, this.looks);
     if (look === null) {
       const alias = LEGACY_ALIASES[compactName(name)];
-      return { sprite: alias && this.templates.some(([key]) => key === alias) ? alias : GUEST_SLUG, skin: null };
+      return { sprite: alias && this.templates.some(([key]) => key === alias) ? alias : GUEST_SLUG, skin: null, bake: null };
     }
-    if (WALKERS_ONLY.has(look.id)) return { sprite: GUEST_SLUG, skin: null };
+    if (WALKERS_ONLY.has(look.id)) return { sprite: GUEST_SLUG, skin: null, bake: null };
     const own = look.id;
     const hash = renderHash(look);
+    // A pre-rendered look that is exactly this one needs no repaint and no bake (prefer the person's own key).
+    const exact = this.templates.filter(([, template]) => renderHash(template) === hash);
+    if (exact.length > 0) return { sprite: (exact.find(([key]) => key === own) ?? exact[0])[0], skin: null, bake: null };
     let best: { key: string; look: Look; score: number } | null = null;
     for (const [key, template] of this.templates) {
       // The person's own pre-rendered look first, the new-person suit look second, then the rest in file order.
       const score = similarity(template, look, this.looks.index) + (key === own ? 0.4 : 0) + (key === GUEST_SLUG ? 0.1 : 0);
       if (!best || score > best.score) best = { key, look: template, score };
     }
-    if (!best) return { sprite: GUEST_SLUG, skin: null };
-    if (renderHash(best.look) === hash) return { sprite: best.key, skin: null };
+    if (!best) return { sprite: GUEST_SLUG, skin: null, bake: null };
+    const bake = bakeHash(look);
     const pairs = colorPairs(best.look, look, this.looks.index);
-    if (pairs.every(([from, to]) => from === to)) return { sprite: best.key, skin: null };
+    if (pairs.every(([from, to]) => from === to)) return { sprite: best.key, skin: null, bake };
     const skin: PiSkin = { t: best.key, c: pairs };
     const id = `${best.key}~${hashString(canonicalJson(skin)).slice(0, 10)}`;
     this.skins[id] = skin;
-    return { sprite: best.key, skin: id };
+    return { sprite: best.key, skin: id, bake };
   }
 }

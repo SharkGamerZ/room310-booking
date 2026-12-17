@@ -12,7 +12,9 @@
  * `sprite` is the pre-rendered art closest to the look the site shows for that person (their saved look,
  * else their default; `guest` only for a guest or a name with no look at all), and `skin` names an entry
  * of `skins` when that look has colours the art does not: the pairs /tv2d repaints the art with
- * (worker/tv-skin.ts). The Pi console client ignores `skin` and draws the pre-rendered art as it is.
+ * (worker/tv-skin.ts). `bake` names a sprite a browser baked from that look (worker/tv-sprites.ts), the exact look the
+ * site shows; /tv2d prefers it, then `skin`, then `sprite`. The Pi console client ignores both and draws the
+ * pre-rendered art as it is.
  */
 import { romeNow } from '../src/tv/clock';
 import {
@@ -54,6 +56,11 @@ export interface PiStretch {
   sprite: string;
   /** Key into the payload's `skins` when the person's look has colours of its own; absent otherwise. */
   skin?: string;
+  /**
+   * Hash of a baked sprite of the person's look (GET /api/tv/sprite/<hash>/seat and /walk) when a browser has
+   * drawn one; absent until then. /tv2d draws it in place of `skin` and `sprite`.
+   */
+  bake?: string;
   /** Whole hours: from <= hour < to. */
   from: number;
   to: number;
@@ -103,6 +110,8 @@ export function buildPiPayload(input: {
   data: TvData;
   /** The looks the site shows (defaults and saved looks); the repo defaults alone when omitted. */
   looks?: PiLooks;
+  /** Hashes that have both baked atlases (worker/tv-sprites.ts bakedHashes); none when omitted. */
+  baked?: ReadonlySet<string>;
   board?: number | null;
   build?: string;
 }): PiPayload {
@@ -119,6 +128,7 @@ export function buildPiPayload(input: {
         name: entry.name,
         sprite: found.sprite,
         ...(found.skin ? { skin: found.skin } : {}),
+        ...(found.bake && input.baked?.has(found.bake) ? { bake: found.bake } : {}),
         from: entry.startHour,
         to: entry.endHour
       };

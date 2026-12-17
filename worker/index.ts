@@ -34,6 +34,7 @@ import {
 import { registerStatsRoutes } from './stats-routes';
 import { registerOfficeStats } from './office-stats';
 import { registerDisplayRoutes } from './display';
+import { registerTvSprites } from './tv-sprites';
 import { lockedResponse, lockedSeconds } from './attempt-limit';
 import { recordAdminSession, recordWrongCode } from './events';
 import {
@@ -591,6 +592,9 @@ registerDisplayRoutes(app, {
     };
   }
 });
+
+// Baked sprites of the office screen (own file: worker/tv-sprites.ts).
+registerTvSprites(app, { currentPerson });
 
 // Insights, stats and badges (own file: worker/stats-routes.ts)
 registerStatsRoutes(app, async (c) => {

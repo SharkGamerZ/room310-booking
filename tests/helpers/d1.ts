@@ -10,7 +10,7 @@ import type { D1Database, D1PreparedStatement } from '../../worker/env';
 
 const MIGRATIONS = join(__dirname, '..', '..', 'migrations');
 
-type Param = string | number | null;
+type Param = string | number | null | Uint8Array;
 
 class Statement implements D1PreparedStatement {
   constructor(
@@ -20,7 +20,12 @@ class Statement implements D1PreparedStatement {
   ) {}
 
   bind(...values: unknown[]): D1PreparedStatement {
-    return new Statement(this.db, this.sql, values as Param[]);
+    // D1 binds an ArrayBuffer as a BLOB; node:sqlite wants a Uint8Array.
+    return new Statement(
+      this.db,
+      this.sql,
+      values.map((value) => (value instanceof ArrayBuffer ? new Uint8Array(value) : value)) as Param[]
+    );
   }
 
   async first<T = unknown>(colName?: string): Promise<T | null> {
