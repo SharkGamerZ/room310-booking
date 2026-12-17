@@ -9,46 +9,23 @@ import {
   FloatType,
   MeshDepthMaterial,
   NearestFilter,
-  OrthographicCamera,
   RGBAFormat,
   Vector3,
   WebGLRenderTarget,
   WebGLRenderer,
-  type Mesh,
-  type Scene
+  type Mesh
 } from 'three';
 import type { Occupant } from '../../src/lib/occupancy';
-import { mountRoom, type RoomHandle } from '../../src/lib/room3d/index';
-import { createVisitorLayer, type VisitorLayer } from '../../src/lib/room3d/visitor-layer';
-import { idleParams } from '../../src/lib/room3d/avatar';
 import { roomSpec } from '../../src/lib/room3d/spec';
 import { LIGHTS, treeLightPosition } from '../../src/lib/room3d/life';
-import { planVisit, visitPose, type VisitPose, type Point } from '../../src/lib/room3d/walk';
-import { WALK_SPEED, STRIDE } from '../../src/lib/room3d/walk';
+import { planVisit, visitPose, type Point } from '../../src/lib/room3d/walk';
+import { STRIDE } from '../../src/lib/room3d/walk';
+import { createStage, STAGE_HEIGHT, STAGE_WIDTH, type SeatedFrame, type Stage, type WalkerSpec } from '../../src/lib/tvbake/stage';
 
-const WIDTH = 646;
-const HEIGHT = 560;
+const WIDTH = STAGE_WIDTH;
+const HEIGHT = STAGE_HEIGHT;
 
-let room: RoomHandle | null = null;
-let visitors: VisitorLayer | null = null;
-let scene: Scene | null = null;
-let camera: OrthographicCamera | null = null;
-let walkerSerial = 0;
-
-const frames = (count = 3): Promise<void> =>
-  new Promise((resolve) => {
-    const step = (left: number): void => {
-      if (left <= 0) resolve();
-      else requestAnimationFrame(() => step(left - 1));
-    };
-    step(count);
-  });
-
-const settle = async (): Promise<void> => {
-  await frames(3);
-  await new Promise((resolve) => setTimeout(resolve, 120));
-  await frames(2);
-};
+let stage: Stage | null = null;
 
 function toBase64(bytes: Uint8Array): string {
   let text = '';
@@ -59,48 +36,24 @@ function toBase64(bytes: Uint8Array): string {
   return btoa(text);
 }
 
+const need = (): Stage => {
+  if (!stage) throw new Error('init first');
+  return stage;
+};
+
 async function init(date: string): Promise<void> {
   const canvas = document.getElementById('room') as HTMLCanvasElement;
-  room = await mountRoom(canvas, {
-    theme: 'habbo',
-    view: 0,
-    zoom: 1,
-    quality: 'low',
-    // ?dpr=2 draws on a grid twice as fine (the art pixel is 2 device px); the page is still 646 x 560 CSS px.
-    maxPixelRatio: Number(new URLSearchParams(location.search).get('dpr') ?? 1) || 1,
-    controlReservePx: 0,
-    reducedMotion: true,
-    extras: (context) => {
-      scene = context.scene;
-      // The last camera a render used: the fixed view everything is measured against.
-      context.scene.onBeforeRender = (_renderer, _scene, used) => {
-        camera = used as OrthographicCamera;
-      };
-      visitors = createVisitorLayer(context);
-      return visitors;
-    }
-  });
-  room.setDate(date);
-  room.setHour(12);
-  await room.setOccupants(new Map());
-  await settle();
+  // ?dpr=2 draws on a grid twice as fine (the art pixel is 2 device px); the page is still 646 x 560 CSS px.
+  const pixelRatio = Number(new URLSearchParams(location.search).get('dpr') ?? 1) || 1;
+  stage = await createStage({ canvas, pixelRatio });
+  stage.setDate(date);
+  stage.room.setHour(12);
+  await stage.room.setOccupants(new Map());
+  await stage.settle();
 }
 
 async function bg(hour: number): Promise<void> {
-  if (!room) throw new Error('init first');
-  visitors?.clear();
-  room.setHour(hour);
-  await room.setOccupants(new Map());
-  await settle();
-}
-
-/** The idle pose of one frame (rest when omitted) and the second of the live screens (0 when omitted). */
-interface SeatedFrame {
-  torsoScaleY?: number;
-  headYaw?: number;
-  armLX?: number;
-  armRX?: number;
-  screenSeconds?: number;
+  await need().bg(hour);
 }
 
 async function seated(
@@ -110,32 +63,18 @@ async function seated(
   hour: number,
   frame: SeatedFrame = {}
 ): Promise<void> {
-  if (!room) throw new Error('init first');
-  visitors?.clear();
-  room.setHour(hour);
   const occupant: Occupant = { name, isGuest, personId: isGuest ? null : name.toLowerCase() };
-  await room.setOccupants(new Map([[seat, occupant]]));
-  room.holdPose(
-    { torsoScaleY: frame.torsoScaleY ?? 1, headYaw: frame.headYaw ?? 0, armLX: frame.armLX ?? 0, armRX: frame.armRX ?? 0 },
-    frame.screenSeconds ?? 0
-  );
-  await settle();
+  await need().seated(occupant, seat, hour, frame);
 }
 
 /** Same person, another idle pose and/or second of the live screens (no new avatar: much faster). */
 async function repose(frame: SeatedFrame): Promise<void> {
-  if (!room) throw new Error('init first');
-  room.holdPose(
-    { torsoScaleY: frame.torsoScaleY ?? 1, headYaw: frame.headYaw ?? 0, armLX: frame.armLX ?? 0, armRX: frame.armRX ?? 0 },
-    frame.screenSeconds ?? 0
-  );
-  await settle();
+  await need().repose(frame);
 }
 
 /** The December tree as the room's life places its lights: pot centre and base from the glb. */
 function tree(): { cx: number; base: number; cz: number; lights: Array<[number, number]> } | null {
-  if (!scene) return null;
-  const node = scene.getObjectByName('tree');
+  const node = need().scene().getObjectByName('tree');
   if (!node) return null;
   node.updateWorldMatrix(true, true);
   const min = new Vector3(Infinity, Infinity, Infinity);
@@ -163,57 +102,27 @@ function tree(): { cx: number; base: number; cz: number; lights: Array<[number, 
   const lights: Array<[number, number]> = [];
   for (let i = 0; i < LIGHTS; i += 1) {
     const at = treeLightPosition(i, cx, min.y, cz);
-    lights.push(project(at.x, at.y, at.z) ?? [0, 0]);
+    lights.push(need().project(at.x, at.y, at.z) ?? [0, 0]);
   }
   return { cx, base: min.y, cz, lights };
 }
 
-interface WalkerSpec {
-  key: string;
-  x: number;
-  z: number;
-  yaw: number;
-  /** Walk cycle phase in radians; null stands (legs together). */
-  phase: number | null;
-  /** true: the talking gesture is up. */
-  gesture?: boolean;
-}
-
 async function walker(spec: WalkerSpec): Promise<void> {
-  if (!room || !visitors) throw new Error('init first');
-  visitors.clear();
-  const id = `art-${walkerSerial++}`;
-  const plan = { pathIn: [{ x: spec.x, z: spec.z }, { x: spec.x, z: spec.z }], pathOut: [], look: { x: spec.x, z: spec.z + 1 }, stay: 1e6, speed: WALK_SPEED };
-  const started = await visitors.start({ id, key: spec.key, name: spec.key, plan });
-  if (!started) throw new Error(`no standing glb for ${spec.key}`);
-  const walking = spec.phase !== null;
-  const typing = idleParams(`${spec.key}-visit`).typingPhase;
-  const pose: VisitPose = {
-    state: walking ? 'walking-in' : 'standing',
-    x: spec.x,
-    z: spec.z,
-    yaw: spec.yaw,
-    walking,
-    phase: spec.phase ?? 0,
-    scale: 1,
-    // Inside the first 2.2 s of the 6 s cycle the right hand is up: aim for the middle.
-    standFor: spec.gesture ? (((1.1 - typing) % 6) + 6) % 6 : (((4.2 - typing) % 6) + 6) % 6
-  };
-  visitors.hold(id, pose, 0);
-  await settle();
+  await need().walker(spec);
 }
 
 /** Where a world point lands in the canvas, pixels (the camera of the last render). */
 function project(x: number, y: number, z: number): [number, number] | null {
-  if (!camera) return null;
-  const point = new Vector3(x, y, z).project(camera);
-  return [((point.x + 1) / 2) * WIDTH, ((1 - point.y) / 2) * HEIGHT];
+  return need().project(x, y, z);
 }
 
 /** What hides what: per pixel the footprint distance a = (x + z) / sqrt 2 of the nearest surface, in 4 cm steps, and its height. */
 function depthMap(): { g: string; h: string; scale: number } {
-  if (!scene || !camera || !room) throw new Error('init first');
-  visitors?.clear();
+  const { visitors, room } = need();
+  const scene = need().scene();
+  const camera = need().camera();
+  if (!camera || !room) throw new Error('init first');
+  visitors.clear();
   const renderer = new WebGLRenderer({ antialias: false });
   renderer.setSize(WIDTH, HEIGHT, false);
   renderer.setPixelRatio(1);
@@ -287,7 +196,7 @@ Object.assign(window, {
     walker,
     depthMap,
     plans,
-    setDate: (date: string) => room?.setDate(date),
+    setDate: (date: string) => need().setDate(date),
     seats: () => roomSpec().seats.map((seat) => ({ number: seat.number, x: seat.x / 100, z: seat.y / 100 })),
     project,
     stride: STRIDE,

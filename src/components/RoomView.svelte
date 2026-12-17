@@ -4,6 +4,7 @@
   import { occupantsAt } from '../lib/occupancy';
   import WhiteboardOverlay from './WhiteboardOverlay.svelte'; // WHITEBOARD (1/5)
   import { noteWeekLooks, roomLooksOptions } from '../lib/characters/room-looks'; // CUSTOM-E4 (9/22)
+  import { scheduleBake } from '../lib/tvbake/schedule'; // office screen sprites: drawn later, when idle
   import type { RoomHandle } from '../lib/room3d/index';
   import { PHONE_STAGE_BAND_PX, type ViewIndex } from '../lib/room3d/camera';
   import {
@@ -338,6 +339,7 @@
         room = mounted;
         ready = true;
         onReady?.();
+        scheduleBake();
       } catch (error) {
         console.error('3D room failed to load', error);
         if (!cancelled && seq === mountSeq) onUnavailable();

@@ -58,6 +58,10 @@ export interface RoomRendererOptions {
   avatarScale?: number;
   /** Upper bound for the device pixel ratio (default 3). The wall display passes 1. */
   maxPixelRatio?: number;
+  /** Art tools: draw at exactly this pixel ratio whatever the device has (the sprite baker needs a fixed grid). */
+  pixelRatio?: number;
+  /** Art tools: keep the drawing buffer so the canvas can be copied after the frame (the sprite baker). */
+  preserveDrawingBuffer?: boolean;
   /** Hard cap on drawn frames per second (default: none). The wall display passes 30. */
   maxFps?: number;
   /** Bottom band kept free of the room, px (default: the app's control reserve; 0 without controls). */
@@ -140,7 +144,8 @@ export function createRoomRenderer(
     canvas,
     antialias: false,
     alpha: false,
-    powerPreference: 'high-performance'
+    powerPreference: 'high-performance',
+    preserveDrawingBuffer: options.preserveDrawingBuffer ?? false
   });
   renderer.outputColorSpace = SRGBColorSpace;
   // Vertex colours and material colours are authored linear; tone mapping
@@ -353,7 +358,8 @@ export function createRoomRenderer(
   function resize(): void {
     const width = Math.max(1, Math.floor(canvas.clientWidth || canvas.width || 1));
     const height = Math.max(1, Math.floor(canvas.clientHeight || canvas.height || 1));
-    const nextPixelRatio = Math.min(maxPixelRatio, Math.max(1, window.devicePixelRatio || 1));
+    const nextPixelRatio =
+      options.pixelRatio ?? Math.min(maxPixelRatio, Math.max(1, window.devicePixelRatio || 1));
     const artPx = artPixelCss(nextPixelRatio);
     if (
       width === viewportWidth &&

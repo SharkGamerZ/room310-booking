@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { LOOKS_DEFAULTS, LOOKS_INDEX } from '../worker/looks-data';
 import { PI_SPRITES } from '../worker/tv-pi';
 import { SkinBook, colorPairs, type PiLooks } from '../worker/tv-skin';
+import { bakeHash } from '../src/lib/tvbake/geometry';
 import type { Look } from '../src/lib/characters/types';
 
 const DEFAULTS = LOOKS_DEFAULTS;
@@ -30,29 +31,50 @@ const pair = (skin: { c: Array<readonly unknown[]> }, from: string) => skin.c.fi
 describe('what the office screen draws for a person', () => {
   it('draws the pre-rendered look as it is for a person with no saved look', () => {
     const b = book();
-    expect(b.resolve('Lorenzo', false)).toEqual({ sprite: 'lorenzo', skin: null });
-    expect(b.resolve('  Ciz ', false)).toEqual({ sprite: 'ciz', skin: null });
-    expect(b.resolve('ELIA', false)).toEqual({ sprite: 'elia', skin: null });
+    expect(b.resolve('Lorenzo', false)).toEqual({ sprite: 'lorenzo', skin: null, bake: null });
+    expect(b.resolve('  Ciz ', false)).toEqual({ sprite: 'ciz', skin: null, bake: null });
+    expect(b.resolve('ELIA', false)).toEqual({ sprite: 'elia', skin: null, bake: null });
     expect(Object.keys(b.skins)).toEqual([]);
   });
 
   it('keeps the old Francesco alias while nobody has a look under that name', () => {
-    expect(book().resolve('Francesco', false)).toEqual({ sprite: 'ciz', skin: null });
+    expect(book().resolve('Francesco', false)).toEqual({ sprite: 'ciz', skin: null, bake: null });
   });
 
   it('draws the guest art for a guest and for a name with no look at all', () => {
     const b = book();
-    expect(b.resolve('Lorenzo', true)).toEqual({ sprite: 'guest', skin: null });
-    expect(b.resolve('Zoe', false)).toEqual({ sprite: 'guest', skin: null });
-    expect(b.resolve('', false)).toEqual({ sprite: 'guest', skin: null });
+    expect(b.resolve('Lorenzo', true)).toEqual({ sprite: 'guest', skin: null, bake: null });
+    expect(b.resolve('Zoe', false)).toEqual({ sprite: 'guest', skin: null, bake: null });
+    expect(b.resolve('', false)).toEqual({ sprite: 'guest', skin: null, bake: null });
     // The visitors have art only as walkers, never for a seat.
-    expect(b.resolve('De Sensi', false)).toEqual({ sprite: 'guest', skin: null });
+    expect(b.resolve('De Sensi', false)).toEqual({ sprite: 'guest', skin: null, bake: null });
   });
 
   it('draws a new person who kept the starting suit look as the guest art (it is the same look)', () => {
     // A person who is not in the repo list (Leyla) has the default-new look saved as their own on sign-up.
     const leyla = saved('default-new', 'leyla', 'Leyla');
-    expect(book(leyla).resolve('Leyla', false)).toEqual({ sprite: 'guest', skin: null });
+    expect(book(leyla).resolve('Leyla', false)).toEqual({ sprite: 'guest', skin: null, bake: null });
+  });
+
+  it('names the bake hash of a look the art does not have, and none for a look the art is', () => {
+    // Parts the art lacks (a crop top, a bob, cat ears): no repaint can draw them, a baked sprite can.
+    const francesco = saved('default-new', 'francesco', 'Francesco', (look) => {
+      look.wear.top = { id: 'crop' };
+      look.wear.hair = { id: 'bob', colors: { main: '#e8e6de' } };
+      look.wear.headband = { id: 'fun-cat-ears' };
+    });
+    const found = book(francesco).resolve('Francesco', false);
+    expect(found.bake).toBe(bakeHash(francesco));
+    // The hash follows the look, not the name: a person who changes nothing keeps it.
+    expect(bakeHash(saved('default-new', 'zed', 'Zed', (look) => Object.assign(look, structuredClone(francesco), { id: 'zed', name: 'Zed' })))).toBe(
+      bakeHash(francesco)
+    );
+    // Guests, names with no look, visitors and looks the art already is have none.
+    const b = book(francesco);
+    expect(b.resolve('Francesco', true).bake).toBeNull();
+    expect(b.resolve('Nobody', false).bake).toBeNull();
+    expect(b.resolve('De Sensi', false).bake).toBeNull();
+    expect(b.resolve('Lorenzo', false).bake).toBeNull();
   });
 
   it('repaints a new person who changed their colours, from the closest look', () => {
@@ -97,12 +119,12 @@ describe('what the office screen draws for a person', () => {
     expect(found.sprite).toBe('ciz');
     expect(pair(b.skins[found.skin!], '#dcdbd3')).toEqual(['#dcdbd3', '#d04040']);
     // And nobody else gets it.
-    expect(b.resolve('Lorenzo', false)).toEqual({ sprite: 'lorenzo', skin: null });
+    expect(b.resolve('Lorenzo', false)).toEqual({ sprite: 'lorenzo', skin: null, bake: null });
   });
 
   it('draws the pre-rendered look when a saved look renders the same as it', () => {
     const same = saved('lorenzo', 'lorenzo', 'Lorenzo');
-    expect(book(same).resolve('Lorenzo', false)).toEqual({ sprite: 'lorenzo', skin: null });
+    expect(book(same).resolve('Lorenzo', false)).toEqual({ sprite: 'lorenzo', skin: null, bake: null });
   });
 
   it('picks the closest pre-rendered look by parts, not by name', () => {

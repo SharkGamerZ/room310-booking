@@ -8,8 +8,9 @@
 
 import { OfficeClock, parseAtOverride } from './clock';
 import { Director } from './director';
-import { loadArt } from './art';
+import { decodeImage, loadArt } from './art';
 import { SkinBook } from './skin-book';
+import { BakeBook } from './bake-book';
 import { BoardSync, fetchBoardPicture, boardGeometry, pixelateBoard } from './board';
 import { Scene } from './render';
 import { BUILD_SHA } from '../lib/build-info';
@@ -43,6 +44,7 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
   let board: BoardSync<ImageBitmap | HTMLImageElement, HTMLCanvasElement> | null = null;
   let lastPayload: PiPayload | null = null;
   let skins: SkinBook | null = null;
+  let bakes: BakeBook | null = null;
   let stage: Stage = 'boot';
   let failures = 0;
   let fetching = false;
@@ -67,16 +69,27 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
   const pinned = parseAtOverride(new URLSearchParams(window.location.search).get('at'));
   if (pinned) clock.pinTo(pinned.date, pinned.seconds);
 
+  /** The payload as the screen draws it: baked sprites over repainted looks over the pre-rendered art. */
+  function show(payload: PiPayload): PiPayload {
+    let view = payload;
+    if (skins) view = skins.view(view);
+    if (bakes) view = bakes.view(view);
+    return view;
+  }
+
   /**
-   * Paint the repaints this payload names (src/tv2d/skin-book.ts), then show the payload again with them. The payload
-   * is shown at once with the pre-rendered art; a look that changed is painted while the screen keeps drawing.
+   * Paint the repaints and load the baked sprites this payload names (src/tv2d/skin-book.ts, bake-book.ts), then show
+   * the payload again with them. The payload is shown at once with the pre-rendered art; a look that changed is painted
+   * and its baked sprite is downloaded while the screen keeps drawing.
    */
-  function paintSkins(book: SkinBook, payload: PiPayload): void {
-    void book.prepare(payload.skins).then((changed) => {
+  function prepareArt(payload: PiPayload): void {
+    const again = (changed: boolean): void => {
       if (destroyed || !changed || lastPayload === null || !director) return;
-      director.setPayload(book.view(lastPayload));
+      director.setPayload(show(lastPayload));
       wake();
-    });
+    };
+    if (skins) void skins.prepare(payload.skins).then(again);
+    if (bakes) void bakes.prepare(BakeBook.named(payload)).then(again);
   }
 
   function setStage(next: Stage): void {
@@ -137,8 +150,8 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
       failures = 0;
       lastPayload = payload;
       board?.update(payload.board);
-      director?.setPayload(skins ? skins.view(payload) : payload);
-      if (skins) paintSkins(skins, payload);
+      director?.setPayload(show(payload));
+      prepareArt(payload);
       director?.setOffline(false);
       setStage('run');
       schedulePoll(payload);
@@ -181,6 +194,7 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
       scene = new Scene(art, canvas);
       const readyScene = scene;
       skins = new SkinBook(art, undefined, (file) => readyScene.forgetAtlas(file));
+      bakes = new BakeBook(art, decodeImage, (file) => readyScene.forgetAtlas(file));
       const geometry = boardGeometry(art.layout);
       // The whiteboard of the site, drawn on the board in the room picture: one fetch per new version,
       // one redraw when it lands (no timer of its own, no popup).
@@ -210,8 +224,8 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
         }
       });
       if (lastPayload) {
-        director.setPayload(lastPayload);
-        paintSkins(skins, lastPayload);
+        director.setPayload(show(lastPayload));
+        prepareArt(lastPayload);
         board.update(lastPayload.board);
       }
       director.tick();

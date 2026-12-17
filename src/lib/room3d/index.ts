@@ -95,6 +95,10 @@ export interface RoomMountOptions {
   timeScale?: number;
   /** Cap on the device pixel ratio (the wall display passes 1). Default 3. */
   maxPixelRatio?: number;
+  /** Art tools (scripts/tv-pi, src/lib/tvbake): draw at exactly this pixel ratio, whatever the device has. */
+  pixelRatio?: number;
+  /** Art tools: keep the drawing buffer so the canvas can be copied after a frame. */
+  preserveDrawingBuffer?: boolean;
   /** Cap on drawn frames per second (the wall display passes 30). Default none. */
   maxFps?: number;
   /** Art-grid refinement of the people: 1 draws them once on the room grid (cheaper). Default: the theme's. */
@@ -272,6 +276,8 @@ export async function mountRoom(
     snapPalette: false,
     avatarScale: options.avatarScale ?? config.avatarScale,
     maxPixelRatio: options.maxPixelRatio,
+    pixelRatio: options.pixelRatio,
+    preserveDrawingBuffer: options.preserveDrawingBuffer,
     maxFps: options.maxFps,
     controlReservePx: options.controlReservePx,
     phoneBandPx: options.phoneBandPx

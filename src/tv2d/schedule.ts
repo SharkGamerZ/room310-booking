@@ -18,6 +18,11 @@ export interface Stretch {
   sprite: string;
   /** Key into the payload's `skins`; the screen draws that repaint in place of `sprite` once it is painted. */
   skin?: string;
+  /**
+   * Hash of a baked sprite of this person's look (GET /api/tv/sprite/<hash>/seat and /walk), when a browser has drawn
+   * one; the screen draws it in place of `skin` and `sprite` once it has loaded (src/tv2d/bake-book.ts).
+   */
+  bake?: string;
   from: number;
   to: number;
 }

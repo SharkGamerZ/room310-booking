@@ -53,7 +53,7 @@
    "size": 30374
   },
   "layout.json": {
-   "sha256": "466fbd50a94b15c33b91e06222c2a3fcabcb81758d422007479d6cb64f127205",
+   "sha256": "79dfd76fa08fcb753040d4e070fee9ba5546f9e8c40d4945beeb625c4e79395c",
    "size": 71490
   },
   "occ.png": {
@@ -69,8 +69,8 @@
    "size": 78707
   },
   "seat-ciz.png": {
-   "sha256": "5678482fbea4ed0bad3082f0c9cba64da4967ff96ca9c6afc2b93b4a381f7a2f",
-   "size": 63143
+   "sha256": "b51992169ed29e51ed4a4abc5445172fe0ead2a59aede2ec521abd40c29dbb91",
+   "size": 68934
   },
   "seat-elia.png": {
    "sha256": "bfb3a8fadc2836485b3fc5e7569084f80350bc204fa22d3cc9d74f52661e6761",
@@ -162,5 +162,5 @@
   }
  },
  "schema": 1,
- "version": "3121e45d1f5a"
+ "version": "205bc5a48c4c"
 }
