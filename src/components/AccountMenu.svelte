@@ -1,24 +1,21 @@
 <script lang="ts">
   /**
-   * One small account menu instead of loose Sign out, Admin and theme buttons.
+   * The account menu holds only things about you: your character, office detection and Sign out
+   * (which is also how you switch to another person). Theme and Help live in the page itself.
    * Sign out asks once more inside the menu so a stray tap cannot lose the login.
    */
   import { tick } from 'svelte';
-  import { theme } from '../lib/theme.svelte';
 
   let {
     name,
     showName = true,
     onSignOut,
-    admin = true,
     items = []
   }: {
     name: string;
     showName?: boolean;
     onSignOut: () => void;
-    /** Show the Admin link (not on phones: it is a desk job). */
-    admin?: boolean;
-    /** Extra actions above the theme switch: share, calendar, install, shortcuts. */
+    /** Account actions above Sign out. */
     items?: Array<{ label: string; run: () => void }>;
   } = $props();
 
@@ -86,15 +83,11 @@
       {#each items as item}
         <button class="mi" type="button" role="menuitem" onclick={() => { close(false); item.run(); }}>{item.label}</button>
       {/each}
-      <button class="mi" type="button" role="menuitem" onclick={() => theme.toggle()}>
-        {theme.scheme === 'dark' ? 'Light theme' : 'Dark theme'}
-      </button>
-      {#if admin}<a class="mi" role="menuitem" href="/admin">Admin</a>{/if}
       {#if !confirmOut}
         <button class="mi out" type="button" role="menuitem" onclick={() => (confirmOut = true)}>Sign out</button>
       {:else}
         <div class="sure" role="group" aria-label="Confirm sign out">
-          <p>Sign out of this device? Your other devices stay signed in.</p>
+          <p>Sign out of this device? Then you can sign in as someone else. Your other devices stay signed in.</p>
           <div class="row">
             <button class="mi stay" type="button" role="menuitem" onclick={() => (confirmOut = false)}>Stay signed in</button>
             <button class="mi go" type="button" role="menuitem" onclick={onSignOut}>Sign out</button>

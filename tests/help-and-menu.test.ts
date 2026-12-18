@@ -33,19 +33,34 @@ describe('static help page', () => {
   });
 });
 
-describe('menu', () => {
+describe('menu, theme and help', () => {
   const main = read('src/components/Main.svelte');
   const menu = read('src/components/AccountMenu.svelte');
 
-  it('has a Help item for everybody and the footer links it', () => {
-    expect(main).toMatch(/label: 'Help', run: \(\) => window\.location\.assign\('\/help\.html'\)/);
-    expect(main).toContain('<a href="/help.html">Help</a>');
+  it('keeps only account things in the menu', () => {
+    const items = main.slice(main.indexOf('let menuItems = $derived(['), main.indexOf('function dayChipLabel'));
+    expect(items).toContain('Detect me in the office');
+    expect(items).toContain('characterMenuItems');
+    for (const gone of ['Help', 'Keyboard shortcuts', 'Add to calendar', 'Install the app', 'Copy link', 'Share this view']) {
+      expect(items).not.toContain(gone);
+    }
+    expect(menu).not.toMatch(/theme|Admin/);
+    expect(menu).toContain('Sign out');
   });
 
-  it('drops Admin on the phone menu only', () => {
-    expect(menu).toContain('{#if admin}<a class="mi" role="menuitem" href="/admin">Admin</a>{/if}');
-    expect(main).toMatch(/showName=\{false\} admin=\{false\}/);
-    expect(main).toMatch(/<AccountMenu name=\{session\.person\.name\} items=/);
+  it('shows Help and the theme switch in the page on both layouts', () => {
+    expect(main).toContain('<a class="helplink" href="/help.html">Help</a>');
+    expect(main).toContain('class="help-q" href="/help.html"');
+    expect(main.match(/<ThemeSwitch \/>/g)?.length).toBe(2);
+    expect(main).not.toContain('<a href="/help.html">Help</a>');
+    expect(main).toContain('<a href="/admin">Admin</a>');
+  });
+
+  it('puts share on the seat sheet and calendar and install in You', () => {
+    expect(read('src/components/SeatPanel.svelte')).toContain('onclick={onShare}');
+    const you = read('src/components/YouPanel.svelte');
+    expect(you).toContain('Add to calendar');
+    expect(you).toContain('Install the app');
   });
 });
 
