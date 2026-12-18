@@ -58,6 +58,10 @@ New kinds are stored under their dotted name directly. To add a kind to the app:
 `NATIVE_KINDS` and `KIND_LABELS` in `src/lib/event-kinds.ts`, write the row, and add a sentence in
 `src/lib/history-text.ts`. No migration is needed: `action` is free text.
 
+Admin bookings (worker/admin-bookings.ts): when the admin books, edits, cancels or marks away for someone, the row uses the
+same kind as the person's own action (`book`, `move`, `admin_cancel`, `away`, `undo_away`) with `actor = 'admin'`, the
+affected person as `person_id`, and `by: 'admin'` in the payload. The History tab shows "by admin" for them.
+
 ## Writing an event
 
 Inside the same D1 batch as the change (the app's own mutations), so a row exists exactly when the change happened:

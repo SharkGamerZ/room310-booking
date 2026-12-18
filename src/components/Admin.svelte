@@ -18,6 +18,7 @@
   import { colorSlot, PERSON_COLOR_COUNT, PERSON_COLOR_NAMES } from '../lib/people-colors';
   import AdminCharacters from './AdminCharacters.svelte'; // CUSTOM-E4 (19/22)
   import AdminHistory from './AdminHistory.svelte';
+  import AdminBookings from './AdminBookings.svelte';
 
   const SEAT_OPTIONS = Array.from({ length: 10 }, (_, index) => index + 1);
 
@@ -149,6 +150,7 @@
     drafts = {};
     mergeFrom = '';
     mergeTo = '';
+    editBooking = null;
   }
 
   async function refreshAfterFailure(): Promise<void> {
@@ -243,6 +245,18 @@
       error = messageOf(caught);
     } finally {
       busy = false;
+    }
+  }
+
+  /** The booking the "Bookings and away hours" section is editing (set by the Edit button of the table). */
+  let editBooking = $state<BookingView | null>(null);
+
+  async function bookingsChanged(message: string): Promise<void> {
+    showNotice(message);
+    try {
+      applyData(await api.adminData());
+    } catch (caught) {
+      error = messageOf(caught);
     }
   }
 
@@ -621,6 +635,13 @@
           </ul>
         </section>
 
+        <AdminBookings
+          {data}
+          editing={editBooking}
+          onchanged={bookingsChanged}
+          onclose={() => (editBooking = null)}
+        />
+
         <AdminCharacters /> <!-- CUSTOM-E4 (20/22): character looks, editor flag only -->
 
         <AdminHistory />
@@ -786,7 +807,7 @@
         <section class="panel admin-section" aria-labelledby="admin-bookings-title">
           <div class="admin-section-head">
             <h2 id="admin-bookings-title">Upcoming bookings</h2>
-            <p class="admin-copy">Cancel any booking in the booking window.</p>
+            <p class="admin-copy">Edit the seat or hours of any booking in the booking window, or cancel it. To add bookings, see "Bookings and away hours" above.</p>
           </div>
           {#if data.bookings.length === 0}
             <p class="admin-empty">No upcoming bookings.</p>
@@ -825,6 +846,12 @@
                         </span>
                       </td>
                       <td class="table-action booking-action" data-label="Action">
+                        <button
+                          class="button button-tiny button-secondary"
+                          type="button"
+                          disabled={busy}
+                          onclick={() => (editBooking = booking)}>Edit</button
+                        >
                         <button
                           class="button button-tiny button-danger"
                           type="button"
@@ -1328,6 +1355,10 @@
     white-space: nowrap;
   }
 
+  .booking-table .booking-action .button + .button {
+    margin-left: 6px;
+  }
+
   .booking-person {
     display: flex;
     min-width: 0;
@@ -1603,7 +1634,8 @@
     }
 
     .booking-table td.booking-action {
-      display: block;
+      display: flex;
+      gap: 8px;
       padding-top: 10px;
     }
 
@@ -1616,7 +1648,8 @@
     }
 
     .booking-table td.booking-action .button {
-      width: 100%;
+      flex: 1 1 0;
+      width: auto;
     }
 
     .booking-person {
