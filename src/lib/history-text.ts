@@ -178,6 +178,12 @@ export function describeEvent(event: HistoryEventInput): string {
     case 'move': {
       const before = record(detail.before);
       const from = num(before.seat);
+      const wasStart = num(before.startHour);
+      const wasEnd = num(before.endHour);
+      if (from !== null && from === event.seat && wasStart !== null && wasEnd !== null) {
+        // The admin edit can change the hours only: same seat, new hours.
+        return `${who} changed the hours of ${seat}${guest} on ${when(event.date, event.startHour, event.endHour)} (was ${hours(wasStart, wasEnd)})`;
+      }
       return `${who} moved ${from !== null ? `from seat ${from} ` : ''}to ${seat} on ${when(event.date, event.startHour, event.endHour)}`;
     }
     case 'cancel': {

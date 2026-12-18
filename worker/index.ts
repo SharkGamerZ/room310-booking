@@ -34,6 +34,7 @@ import {
 import { registerStatsRoutes } from './stats-routes';
 import { registerOfficeStats } from './office-stats';
 import { registerDisplayRoutes } from './display';
+import { registerAdminBookings } from './admin-bookings';
 import { registerTvSprites } from './tv-sprites';
 import { lockedResponse, lockedSeconds } from './attempt-limit';
 import { recordAdminSession, recordWrongCode } from './events';
@@ -2315,6 +2316,9 @@ registerHistoryRoutes(app, { isAdmin });
 registerFighter(app, { currentPerson, isAdmin });
 
 registerLooks(app, { currentPerson, isAdmin, index: LOOKS_INDEX, defaults: LOOKS_DEFAULTS });
+
+// Admin: book, edit, cancel and away hours on behalf of anyone (own file: worker/admin-bookings.ts).
+registerAdminBookings(app, { isAdmin });
 
 app.all('/api/*', (c) => fail(c, 404, 'not_found', 'Not found.'));
 
