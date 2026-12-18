@@ -39,7 +39,7 @@ describe('menu, theme and help', () => {
 
   it('keeps only account things in the menu', () => {
     const items = main.slice(main.indexOf('let menuItems = $derived(['), main.indexOf('function dayChipLabel'));
-    expect(items).toContain('Detect me in the office');
+    expect(items).not.toMatch(/^\s*\{ label: 'Detect me in the office'/m); // presence is off for now
     expect(items).toContain('characterMenuItems');
     for (const gone of ['Help', 'Keyboard shortcuts', 'Add to calendar', 'Install the app', 'Copy link', 'Share this view']) {
       expect(items).not.toContain(gone);

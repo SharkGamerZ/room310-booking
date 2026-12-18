@@ -1228,7 +1228,8 @@
 
   /** Only things about you. Share lives on the seat sheet, calendar and install in You, theme and Help in the page. */
   let menuItems = $derived([
-    { label: 'Detect me in the office', run: () => void import('./PresencePanel.svelte').then((m) => (PresenceView = m.default as unknown as PanelComponent)) },
+    // Presence is off (2026-12-18: the Pi is not on the office VLAN). To bring it back, restore:
+    // { label: 'Detect me in the office', run: () => void import('./PresencePanel.svelte').then((m) => (PresenceView = m.default as unknown as PanelComponent)) },
     ...characterMenuItems // CUSTOM-E4 (16/22): "Edit my character", editor flag only
   ]);
 

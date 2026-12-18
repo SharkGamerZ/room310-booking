@@ -20,7 +20,8 @@
   const data = $derived(admin.data!);
   const colours = $derived(colorOverridesOf(data.people));
   const board = $derived(seatBoard(data.today, data.people, data.bookings, data.releases));
-  const presence = $derived(admin.presence?.available ? admin.presence : null);
+  // Shown only once someone has enrolled a laptop (presence is off since 2026-12-18: the Pi is not on the office VLAN).
+  const presence = $derived(admin.presence?.available && admin.presence.enrolled.length > 0 ? admin.presence : null);
   const seenNames = $derived(new Set(presence?.seen.map((row) => row.name) ?? []));
   const enrolledNames = $derived(new Set(presence?.enrolled.map((row) => row.name) ?? []));
 
@@ -177,6 +178,7 @@
       {/if}
     </section>
 
+    {#if presence}
     <section class="adm-card" aria-labelledby="td-seen">
       <div class="adm-card-head">
         <div>
@@ -205,6 +207,7 @@
         {/if}
       {/if}
     </section>
+    {/if}
   </div>
 </div>
 
