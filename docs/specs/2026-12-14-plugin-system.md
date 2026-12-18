@@ -2,7 +2,7 @@
 
 Round 1214, stream W26. A study only: no app code, no schema change. It answers one owner question:
 "Can colleagues personalise Room 310 (their own corner, room objects, widgets, effects, character
-extras, small games, bots that react to bookings) without changing the source for everyone? Ciz
+extras, small games, bots that react to bookings) without changing the source for everyone? Francesco
 suggested Lua. Does that make sense?"
 
 Short answer: **yes to a plugin system, no to Lua as the first step.** Start with reviewed plugin
@@ -157,7 +157,7 @@ of instantiating a 130 KB wasm VM against a 10 ms free CPU budget is **unmeasure
 large part of the budget on a cold start. It would also run inside the Worker's isolate with access to
 `env.DB` unless wrapped very carefully. Not recommended on the free plan.
 
-**Fun to write:** high for Ciz, and Lua is a very small language to learn. Fewer examples on the web than
+**Fun to write:** high for Francesco, and Lua is a very small language to learn. Fewer examples on the web than
 JavaScript, so AI-assisted writing (which the office already uses for characters) is weaker.
 
 ### 4.2 Plain JavaScript or TypeScript
@@ -332,7 +332,7 @@ One file, `plugins/<id>/plugin.json`. Strict JSON, no comments, size cap 4 KB, v
   "name": "Friday confetti",
   "version": "1.0.0",
   "apiVersion": 1,
-  "author": "ciz",
+  "author": "francesco",
   "description": "Confetti over the seat when somebody books a Friday.",
   "license": "CC0-1.0",
   "tier": "declarative",
@@ -548,7 +548,7 @@ the plugin code is absent from the first-paint request list when nothing is enab
 1. **Who may add plugins?** Options: only pull requests you merge, or also code pasted in the admin page.
    Recommendation: pull requests only for phases 1 and 2. Admin-pasted code only in phase 3, because then
    the sandbox is the only guard.
-2. **Lua.** Do you want Lua at all, and for what? Recommendation: not in phases 1 and 2. Ask Ciz what he
+2. **Lua.** Do you want Lua at all, and for what? Recommendation: not in phases 1 and 2. Ask Francesco what he
    wants to build in Lua. If it is a bot, the phase 3 feed lets him write it in Lua on his own machine, with
    no limit from Cloudflare. If it is a widget in the app, a lazy Lua option can be added in phase 3 after one
    prototype measures the download, the kill behaviour and the cost.

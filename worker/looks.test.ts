@@ -74,7 +74,7 @@ function repoDefault(id: string, name: string, extra: Partial<Look> = {}): Look 
 const DEFAULTS: Record<string, Look> = {
   matteo: repoDefault('matteo', 'Matteo'),
   lorenzo: repoDefault('lorenzo', 'Lorenzo'),
-  ciz: repoDefault('ciz', 'Ciz', { aliases: ['Francesco'] }),
+  francesco: repoDefault('francesco', 'Francesco'),
   guest: repoDefault('guest', 'Guest')
 };
 
@@ -158,7 +158,7 @@ describe('slugForPerson', () => {
   it('maps names and aliases of the active set to their slug', () => {
     expect(slugForPerson(roster, { id: 'p1', name: 'Matteo' })).toBe('matteo');
     expect(slugForPerson(roster, { id: 'p1', name: ' MATTEO ' })).toBe('matteo');
-    expect(slugForPerson(roster, { id: 'p1', name: 'Francesco' })).toBe('ciz');
+    expect(slugForPerson(roster, { id: 'p1', name: 'Francesco' })).toBe('francesco');
   });
 
   it('gives people outside the roster their own slug, never the guest slug', () => {
@@ -270,7 +270,7 @@ describe('PUT /api/me/look', () => {
   it('maps an alias to the roster slug', async () => {
     const w = withPeople();
     w.addPerson('p4', 'Francesco');
-    expect((await json(await w.call('p4', 'PUT', '/api/me/look', storedBase(), IF0))).slug).toBe('ciz');
+    expect((await json(await w.call('p4', 'PUT', '/api/me/look', storedBase(), IF0))).slug).toBe('francesco');
   });
 
   it('falls back to the slug as name when the sign-in name is not allowed in a look', async () => {

@@ -120,7 +120,7 @@
       "items": {
         "$ref": "#/definitions/name"
       },
-      "description": "Other names that map to this character (Francesco for ciz)."
+      "description": "Other names that map to this character (Franci for francesco)."
     },
     "github": {
       "type": "string",

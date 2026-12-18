@@ -26,9 +26,8 @@ describe('avatar keys', () => {
     expect(avatarKey('  Taha  ')).toBe('taha');
   });
 
-  it('maps Francesco to the Ciz avatar', () => {
-    expect(avatarKey('Francesco')).toBe('ciz');
-    expect(avatarKey('Ciz')).toBe('ciz');
+  it('maps Francesco to his avatar', () => {
+    expect(avatarKey('Francesco')).toBe('francesco');
   });
 
   it('guests and unknown names use the guest avatar', () => {
@@ -42,8 +41,8 @@ describe('avatar keys', () => {
 
 describe('avatar idle', () => {
   it('has deterministic parameters per key', () => {
-    expect(idleParams('ciz')).toEqual(idleParams('ciz'));
-    expect(idleParams('ciz')).not.toEqual(idleParams('matteo'));
+    expect(idleParams('francesco')).toEqual(idleParams('francesco'));
+    expect(idleParams('francesco')).not.toEqual(idleParams('matteo'));
     expect(idleParams('guest').headTurns).not.toEqual(
       idleParams('desensi').headTurns
     );

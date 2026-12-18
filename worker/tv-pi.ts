@@ -39,7 +39,7 @@ export const PI_SPRITES = [
   'lorenzo',
   'matteo',
   'chiara',
-  'ciz',
+  'francesco',
   'vladimiro',
   'elia',
   'marco',

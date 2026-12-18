@@ -449,7 +449,7 @@
       "options": {
         "fit": [
           "scaled",
-          "ciz"
+          "francesco"
         ]
       }
     },
@@ -976,58 +976,6 @@
         ]
       }
     },
-    "ciz-glasses": {
-      "id": "ciz-glasses",
-      "name": "Champagne rectangle glasses",
-      "category": "eyewear",
-      "slots": [
-        "eyewear"
-      ],
-      "channels": {
-        "frame": {
-          "default": "#a6967a",
-          "family": "frame",
-          "label": "Frame"
-        }
-      },
-      "tris": {
-        "seated": 376,
-        "stand": 376
-      },
-      "tags": [
-        "glasses",
-        "metal",
-        "rectangle"
-      ]
-    },
-    "ciz-studs": {
-      "id": "ciz-studs",
-      "name": "Pale face studs",
-      "category": "piercing",
-      "slots": [
-        "lip-piercing"
-      ],
-      "channels": {
-        "metal": {
-          "default": "#e8e6de",
-          "family": "frame",
-          "label": "Metal"
-        }
-      },
-      "tris": {
-        "seated": 56,
-        "stand": 56
-      },
-      "occupies": [
-        "brow-piercing"
-      ],
-      "tags": [
-        "brow",
-        "jewellery",
-        "lip",
-        "piercing"
-      ]
-    },
     "clogs": {
       "id": "clogs",
       "name": "Clogs",
@@ -1553,6 +1501,58 @@
           "right"
         ]
       }
+    },
+    "francesco-glasses": {
+      "id": "francesco-glasses",
+      "name": "Champagne rectangle glasses",
+      "category": "eyewear",
+      "slots": [
+        "eyewear"
+      ],
+      "channels": {
+        "frame": {
+          "default": "#a6967a",
+          "family": "frame",
+          "label": "Frame"
+        }
+      },
+      "tris": {
+        "seated": 376,
+        "stand": 376
+      },
+      "tags": [
+        "glasses",
+        "metal",
+        "rectangle"
+      ]
+    },
+    "francesco-studs": {
+      "id": "francesco-studs",
+      "name": "Pale face studs",
+      "category": "piercing",
+      "slots": [
+        "lip-piercing"
+      ],
+      "channels": {
+        "metal": {
+          "default": "#e8e6de",
+          "family": "frame",
+          "label": "Metal"
+        }
+      },
+      "tris": {
+        "seated": 56,
+        "stand": 56
+      },
+      "occupies": [
+        "brow-piercing"
+      ],
+      "tags": [
+        "brow",
+        "jewellery",
+        "lip",
+        "piercing"
+      ]
     },
     "fringe-bob": {
       "id": "fringe-bob",
@@ -3940,7 +3940,7 @@
       ],
       "options": {
         "fit": [
-          "ciz"
+          "francesco"
         ]
       },
       "patterns": [
@@ -4610,7 +4610,7 @@
       "options": {
         "fit": [
           "scaled",
-          "ciz"
+          "francesco"
         ]
       },
       "patterns": [
@@ -5026,7 +5026,7 @@
       "options": {
         "style": [
           "elia",
-          "ciz"
+          "francesco"
         ]
       }
     },

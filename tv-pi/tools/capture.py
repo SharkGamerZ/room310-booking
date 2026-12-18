@@ -24,7 +24,7 @@ ROSTER = [
     {"seat": 1, "name": "Lorenzo", "sprite": "lorenzo", "from": 8, "to": 17},
     {"seat": 2, "name": "Chiara", "sprite": "chiara", "from": 8, "to": 13},
     {"seat": 3, "name": "Elia", "sprite": "elia", "from": 10, "to": 18},
-    {"seat": 4, "name": "Francesco", "sprite": "ciz", "from": 9, "to": 18},
+    {"seat": 4, "name": "Francesco", "sprite": "francesco", "from": 9, "to": 18},
     {"seat": 5, "name": "Vladimiro", "sprite": "vladimiro", "from": 8, "to": 19},
     {"seat": 6, "name": "Matteo", "sprite": "matteo", "from": 9, "to": 14},
     {"seat": 8, "name": "Taha", "sprite": "taha", "from": 10, "to": 19},
@@ -32,7 +32,7 @@ ROSTER = [
 ]
 MONDAY = [
     {"seat": 1, "name": "Lorenzo", "sprite": "lorenzo", "from": 9, "to": 17},
-    {"seat": 4, "name": "Francesco", "sprite": "ciz", "from": 8, "to": 16},
+    {"seat": 4, "name": "Francesco", "sprite": "francesco", "from": 8, "to": 16},
     {"seat": 5, "name": "Vladimiro", "sprite": "vladimiro", "from": 8, "to": 19},
     {"seat": 7, "name": "Marco", "sprite": "marco", "from": 10, "to": 15},
 ]

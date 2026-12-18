@@ -77,8 +77,8 @@ G = {
     # (owner 2026-12-10: a darker, natural deep red-brown, not copper)
     'h-chi': ('#8A4430', '#6E3424', '#4A2218', '#240F09'),
     'h-chi-r': ('#964C36', '#7A3A2A', '#552819', '#2A110A'),
-    'h-ciz': ('#3B2F33', '#2C2326', '#211A1C', '#0D0A0B'),
-    # Lighter chestnut than the dark-haired group (Lorenzo, Matteo, Elia, Ciz,
+    'h-francesco': ('#3B2F33', '#2C2326', '#211A1C', '#0D0A0B'),
+    # Lighter chestnut than the dark-haired group (Lorenzo, Matteo, Elia, Francesco,
     # Saverio): at room size the hair value is what tells him apart.
     'h-vla': ('#916747', '#7C5638', '#64442C', '#352316'),
     'h-eli': ('#3A2B24', '#2C201B', '#211814', '#0E0A08'),
@@ -209,7 +209,7 @@ G = {
 # A second, darker tone for the same hair colour. The mockup paints hair
 # strands and curls with the dark tone of the group; the exported meshes use
 # these groups for the raised strand geometry (no image textures).
-for _hair in ('h-lor', 'h-mat', 'h-chi', 'h-ciz', 'h-vla', 'h-eli', 'h-mar', 'h-and', 'b-and',
+for _hair in ('h-lor', 'h-mat', 'h-chi', 'h-francesco', 'h-vla', 'h-eli', 'h-mar', 'h-and', 'b-and',
               'h-tah', 'h-des', 'h-des2', 'h-sav', 'h-pon', 'h-pon-b', 'g-hair'):
     _light, _mid, _dark, _outline = G[_hair]
     G[_hair + '-d'] = (_mid, _dark, _dark, _outline)
@@ -229,8 +229,8 @@ G['glasses'] = ('#C2A672', '#A88B58', '#85693F', '#4A3820')
 G['glasses-grey'] = ('#C2A27A', '#A68559', '#83663F', '#4A3A24')
 # Marco: thin silver, near rimless; darker than any skin tone.
 G['glasses-silver'] = ('#B4B0AB', '#9A9590', '#7C7873', '#46433F')
-# Ciz: light champagne metal, wide rectangles.
-G['glasses-ciz'] = ('#C1B193', '#A6967A', '#84765E', '#4A4234')
+# Francesco: light champagne metal, wide rectangles.
+G['glasses-francesco'] = ('#C1B193', '#A6967A', '#84765E', '#4A4234')
 # De Sensi: dark-brown acetate, medium weight like his photo (a thick rim
 # merged with the eye and beard into one dark patch at room size).
 G['glasses-des'] = ('#4A372D', '#382820', '#271C16', '#0E0A08')
@@ -243,7 +243,7 @@ G['glasses-tah'] = ('#5A4030', '#3E2A1E', '#2B1C13', '#120C08')
 # so they never win a room pixel over an eye.
 G['glasses-pad'] = ('#ECE8E0', '#DCD6CB', '#C4BEB2', '#7E7970')
 G['glint'] = ('#FFFFFF', '#F4F8FA', '#DCE6EA', '#9FB0B8')
-GLASSES_DETAIL_GROUPS = {'glasses', 'glasses-grey', 'glasses-silver', 'glasses-ciz',
+GLASSES_DETAIL_GROUPS = {'glasses', 'glasses-grey', 'glasses-silver', 'glasses-francesco',
                          'glasses-des', 'glasses-warm', 'glasses-tah'}
 
 # Hair groups get a `hair-` material prefix. The app's pixel pass reads it to

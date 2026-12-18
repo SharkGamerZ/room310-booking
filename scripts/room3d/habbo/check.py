@@ -52,9 +52,9 @@ CHARACTERS_DIR = os.path.join(ROOT, "characters")
 PACK_GZIP_LIMIT = 600 * 1024
 NEW_CHARACTER_SLUG = 'default-new'
 
-KEYS = ['lorenzo', 'matteo', 'chiara', 'ciz', 'vladimiro', 'elia', 'marco', 'andrea', 'taha',
+KEYS = ['lorenzo', 'matteo', 'chiara', 'francesco', 'vladimiro', 'elia', 'marco', 'andrea', 'taha',
         'desensi', 'pontarelli', 'saverio', 'guest']
-HEIGHTS = {'lorenzo': 1.75, 'matteo': 1.75, 'chiara': 1.50, 'ciz': 1.88, 'vladimiro': 1.75,
+HEIGHTS = {'lorenzo': 1.75, 'matteo': 1.75, 'chiara': 1.50, 'francesco': 1.88, 'vladimiro': 1.75,
            'elia': 1.75, 'marco': 1.75, 'andrea': 1.75, 'taha': 1.78, 'desensi': 1.98,
            'pontarelli': 1.80, 'saverio': 1.75, 'guest': 1.75}
 # Standing variants: every key once, the six mug poses and De Sensi pointing.

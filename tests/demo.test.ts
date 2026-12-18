@@ -179,11 +179,6 @@ describe('demo planner', () => {
   it('knows which roster names are missing', () => {
     expect(missingRosterNames(people)).toEqual([]);
     expect(missingRosterNames(people.filter((person) => person.name !== 'Elia'))).toEqual(['Elia']);
-    expect(
-      missingRosterNames([
-        { id: 'c', name: 'Ciz', fixedSeat: 4 },
-        ...people.filter((person) => person.name !== 'Francesco')
-      ])
-    ).toEqual([]);
+    expect(missingRosterNames(people.filter((person) => person.name !== 'Francesco'))).toEqual(['Francesco']);
   });
 });

@@ -50,7 +50,7 @@ export const LINEUP_PEOPLE: [string, string][] = [
   ['lorenzo', 'Lorenzo'],
   ['matteo', 'Matteo'],
   ['chiara', 'Chiara'],
-  ['ciz', 'Ciz'],
+  ['francesco', 'Francesco'],
   ['vladimiro', 'Vladimiro'],
   ['elia', 'Elia'],
   ['marco', 'Marco'],

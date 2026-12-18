@@ -91,7 +91,7 @@ G = {
     'h-lor': ('#4A362C', '#3A2A23', '#2C201B', '#140E0B'),
     'h-mat': ('#4E372C', '#3D2B23', '#2E201A', '#150E0B'),
     'h-chi': ('#8A5E40', '#724C33', '#5C3C28', '#321F13'),
-    'h-ciz': ('#3B2F33', '#2C2326', '#211A1C', '#0D0A0B'),
+    'h-francesco': ('#3B2F33', '#2C2326', '#211A1C', '#0D0A0B'),
     'h-vla': ('#6E4C34', '#5A3D2A', '#483021', '#271910'),
     'h-eli': ('#3A2B24', '#2C201B', '#211814', '#0E0A08'),
     'h-mar': ('#6E5038', '#5A412D', '#483323', '#271A10'),
@@ -157,7 +157,7 @@ PATTERNS = {
     'k-tee': ['print'],
     'bandana': ['paisley'],
     'h-mat': ['curly'], 'h-lor': ['curly'], 'h-vla': ['curly'], 'h-sav': ['curly'], 'h-eli': ['curly'],
-    'h-and': ['strands'], 'h-chi': ['strands'], 'h-mar': ['strands'], 'h-ciz': ['strands'],
+    'h-and': ['strands'], 'h-chi': ['strands'], 'h-mar': ['strands'], 'h-francesco': ['strands'],
     'stubble': ['stubble', '#CDA083'],
 }
 MATS = {}
@@ -1047,7 +1047,7 @@ def hair_chiara(key, M, p, c, geo):
     parting(key, M, p, geo, '#4A3020', 2.5)
 
 
-def hair_ciz(key, M, p, c, geo):
+def hair_francesco(key, M, p, c, geo):
     # messy ear-length mop, middle fringe, uneven bottom edge
     hw, hd, h0, hh, h1, shh = geo['hw'], geo['hd'], geo['h0'], geo['hh'], geo['h1'], geo['shh']
     hair_shell(key, M, p, c, geo, o=2.2, top=4, back_z=0.30, front_z=0.80, side_z=0.70, side_y=0.25, crown=12)
@@ -1174,7 +1174,7 @@ def torso_chiara(key, M, lo, hi, p, geo):
     box(key + 'belt', (lo[0] - 0.2, lo[1] - 0.2, lo[2]), (hi[0] + 0.2, hi[1] + 0.2, lo[2] + 2.5), 'c-pants', p, M, rv=3, seg=2)
 
 
-def torso_ciz(key, M, lo, hi, p, geo):
+def torso_francesco(key, M, lo, hi, p, geo):
     n = 8
     hz = (hi[2] - lo[2]) / n
     for k in range(n):
@@ -1267,7 +1267,7 @@ def torso_saverio(key, M, lo, hi, p, geo):
 
 
 # extras -------------------------------------------------------------
-def ciz_extras(key, M, ph, phair, pb, geo):
+def francesco_extras(key, M, ph, phair, pb, geo):
     pass
 
 
@@ -1279,8 +1279,8 @@ LOOKS = {
     'chiara': dict(name='Chiara', torso=torso_chiara, pants='c-pants', shoe='vans', sole='sneak', sleeve='c-tee', cuff='skin',
                    hair='h-chi', hairfn=hair_chiara, glasses='round', gcol='#A0763A', brow='#5C3C28', blush=True,
                    mouth='#B5605A', lash=True, cargo='c-pants', earring=[]),
-    'ciz': dict(name='Ciz', torso=torso_ciz, pants='z-pants', shoe='boot', sole='boot-y', sleeve='z-white', cuff='z-navy',
-                hair='h-ciz', hairfn=hair_ciz, glasses='square', brow='#211A1C', piercings=True, mouth='#8A4A40', ecol='#E8E6DE'),
+    'francesco': dict(name='Francesco', torso=torso_francesco, pants='z-pants', shoe='boot', sole='boot-y', sleeve='z-white', cuff='z-navy',
+                hair='h-francesco', hairfn=hair_francesco, glasses='square', brow='#211A1C', piercings=True, mouth='#8A4A40', ecol='#E8E6DE'),
     'vladimiro': dict(name='Vladimiro', torso=torso_vladimiro, pants='v-khaki', shoe='grey-shoe', sole='sneak', sleeve='v-black',
                       hair='h-vla', hairfn=hair_vladimiro, beard='stubble', beardfull=False, stache=False, brow='#483021',
                       skin='skin-o', mouth='#8F4A3A'),
@@ -1297,9 +1297,9 @@ LOOKS = {
     'saverio': dict(name='Saverio', torso=torso_saverio, pants='s-pants', shoe='sneak', sole='sole', sleeve='s-tee', hair='h-sav',
                     hairfn=hair_saverio, glasses='round', beard='h-sav', brow='#241A16', mouth='#7C4D39'),
 }
-HEIGHTS = {'lorenzo': 1.75, 'matteo': 1.75, 'chiara': 1.50, 'ciz': 1.88, 'vladimiro': 1.75, 'elia': 1.75, 'marco': 1.75,
+HEIGHTS = {'lorenzo': 1.75, 'matteo': 1.75, 'chiara': 1.50, 'francesco': 1.88, 'vladimiro': 1.75, 'elia': 1.75, 'marco': 1.75,
            'andrea': 1.75, 'taha': 1.78, 'desensi': 1.98, 'saverio': 1.75}
-ORDER = ['lorenzo', 'matteo', 'chiara', 'ciz', 'vladimiro', 'elia', 'marco', 'andrea', 'taha', 'desensi', 'saverio']
+ORDER = ['lorenzo', 'matteo', 'chiara', 'francesco', 'vladimiro', 'elia', 'marco', 'andrea', 'taha', 'desensi', 'saverio']
 
 
 def look_for(key, seated):
@@ -1311,7 +1311,7 @@ def look_for(key, seated):
         lk['earring'] = [(-hw / 2 - 0.5, 0.5, 0)]  # z filled below
     if key == 'chiara':
         lk['earring'] = [(-hw / 2 - 0.5, 0.5, 0), (hw / 2 + 0.5, 0.5, 0)]
-    if key == 'ciz':
+    if key == 'francesco':
         lk['earring'] = [(-hw / 2 - 0.5, 0.5, 0), (hw / 2 + 0.5, 0.5, 0)]
     # earring z: lobe height, relative to the head base
     if lk.get('earring'):
@@ -1328,7 +1328,7 @@ DY = 25  # chair centre to desk edge when someone sits at it
 if MODE == 'room':
     SEATS = {
         1: (45, 110 - DY, 90, 'lorenzo'), 2: (125, 110 - DY, 90, 'matteo'), 3: (402, 110 - DY, 90, 'chiara'),
-        4: (482, 110 - DY, 90, 'ciz'), 5: (560, 110 - DY, 90, 'vladimiro'),
+        4: (482, 110 - DY, 90, 'francesco'), 5: (560, 110 - DY, 90, 'vladimiro'),
         6: (45, 270 + DY, 270, 'elia'), 7: (125, 270 + DY, 270, 'marco'), 8: (402, 270 + DY, 270, 'andrea'),
         9: (485, 270 + 44, 255, None), 10: (560, 270 + DY, 270, 'taha'),
     }

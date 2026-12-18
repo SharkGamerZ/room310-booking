@@ -13,7 +13,7 @@ const FULL_ROSTER = [
   { seat: 1, name: 'Lorenzo', sprite: 'lorenzo' },
   { seat: 2, name: 'Chiara', sprite: 'chiara' },
   { seat: 3, name: 'Elia', sprite: 'elia' },
-  { seat: 4, name: 'Francesco', sprite: 'ciz' },
+  { seat: 4, name: 'Francesco', sprite: 'francesco' },
   { seat: 5, name: 'Vladimiro', sprite: 'vladimiro' },
   { seat: 6, name: 'Matteo', sprite: 'matteo' },
   { seat: 7, name: 'Marco', sprite: 'marco' },

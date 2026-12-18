@@ -57,7 +57,7 @@ describe('BakeBook', () => {
     expect(layout.walkerFrame(HASH, 3, 'w1')!.rect).toEqual([3 * cw, 2 * ch, cw, ch]);
     expect(layout.walkerFrame(HASH, 11, 'talk')!.rect).toEqual([3 * cw, 0, cw, ch]);
     // The registered art is its own: the pre-rendered people are untouched.
-    expect(layout.people.ciz.atlas).toBe('seat-ciz.png');
+    expect(layout.people.francesco.atlas).toBe('seat-francesco.png');
   });
 
   it('puts the cell where the pre-rendered frames of the same foot are', () => {

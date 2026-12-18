@@ -1,9 +1,9 @@
-"""Plain straight pants baked for Ciz's tall body: thighs and shins seated, full legs standing, no hem band.
+"""Plain straight pants baked for Francesco's tall body: thighs and shins seated, full legs standing, no hem band.
 
-The same legacy trousers as `pants-plain` (Lorenzo's `l-pants`; Elia's and Ciz's are the same code in other
-colours), but baked for one tall body: Ciz is 1.88 m, and the assembler's seated leg scale does not reproduce
+The same legacy trousers as `pants-plain` (Lorenzo's `l-pants`; Elia's and Francesco's are the same code in other
+colours), but baked for one tall body: Francesco is 1.88 m, and the assembler's seated leg scale does not reproduce
 the absolute thigh and shin heights of `person()`, so the geometry is built on his own frame with lib/fit.py.
-The part is the tall fit only (`fit: ciz` is the single value), so a look always selects the baked variant.
+The part is the tall fit only (`fit: francesco` is the single value), so a look always selects the baked variant.
 Channel `main` is the cloth.
 """
 
@@ -15,16 +15,16 @@ META = dict(
     id='pants-plain-tall', name='Plain pants (tall fit)', category='bottom',
     tags=['pants', 'trousers', 'plain'],
     author='room310', licence='CC0-1.0', legacy=True, layer=1, patterns=['plain'],
-    options={'fit': ['ciz']},
+    options={'fit': ['francesco']},
     channels={'main': dict(label='Cloth', default='#29292e', family='cloth')},
 )
 
-CIZ = dict(height=1.88, build='average', legs='average', head='standard')
+FRANCESCO = dict(height=1.88, build='average', legs='average', head='standard')
 
 
-def build(ctx, fit='ciz'):
-    if fit == 'ciz':
-        ctx = rebody(ctx, CIZ)
+def build(ctx, fit='francesco'):
+    if fit == 'francesco':
+        ctx = rebody(ctx, FRANCESCO)
     main = ctx.channel('main')
     legs = ctx.part('legs')
     M = ctx.M_root

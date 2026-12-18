@@ -47,7 +47,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 # there), see decompress-glb.mjs
 SRC_DIR = os.path.join(os.environ.get('TOY_SRC') or os.path.join(ROOT, 'archive', 'legacy-people'), 'people')
 OUT_DIR = os.environ.get('TOY_OUT') or os.path.join(ROOT, 'public', 'room3d', 'diorama')
-KEYS = ['lorenzo', 'matteo', 'chiara', 'ciz', 'vladimiro', 'elia', 'marco', 'andrea',
+KEYS = ['lorenzo', 'matteo', 'chiara', 'francesco', 'vladimiro', 'elia', 'marco', 'andrea',
         'taha', 'desensi', 'pontarelli', 'saverio', 'guest']
 ONLY = [k for k in os.environ.get('TOY_ONLY', '').split(',') if k]
 if ONLY:

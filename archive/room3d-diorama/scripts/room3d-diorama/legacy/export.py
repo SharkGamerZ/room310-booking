@@ -1384,7 +1384,7 @@ def hair_bob(spec, c):
 
 
 def hair_ear(spec, c):
-    """Ciz: dark ear-length mop, heavy uneven fringe, curl lumps at the ends."""
+    """Francesco: dark ear-length mop, heavy uneven fringe, curl lumps at the ends."""
     rh = c['rh']
     rnd = random.Random(7)
     el = [(U(c, (0, -0.04, 0.08)), rh * 1.14, (1.05, 1.05, 0.98), False, None)]
@@ -1701,7 +1701,7 @@ def gorilla(name, parent, loc, s=1.0):
 def denim_bag(parent, loc, ang=0.0):
     denim = mat('denim', '#4F7FC0', 0.85)
     dd = mat('denim_dark', '#3A639E', 0.85)
-    bag = empty('ciz_bag', loc, ang, parent=parent)
+    bag = empty('francesco_bag', loc, ang, parent=parent)
     rbox('bag_body', (0.28, 0.08, 0.24), (0, 0, -0.15), denim, r=0.03, seg=2, parent=bag)
     rbox('bag_flap', (0.285, 0.085, 0.10), (0, 0.003, -0.08), dd, r=0.025, seg=2, parent=bag)
     for k, (gx, gz) in enumerate(((-0.09, -0.30), (0.0, -0.33), (0.09, -0.29))):
@@ -1710,12 +1710,12 @@ def denim_bag(parent, loc, ang=0.0):
     return bag
 
 
-def ciz_bag_worn(spec, c):
+def francesco_bag_worn(spec, c):
     if c['seated']:
         return
     sh = c['neck'] + V((0.11, 0, -0.03))
     hip = c['pel'] + V((-0.17, 0.0, 0.0))
-    tube('ciz_strap', [sh - c['fwd'] * 0.07, sh + c['fwd'] * 0.07, on_chest(c, 0.0, -0.05, 0.012), hip + c['fwd'] * 0.05], 0.009,
+    tube('francesco_strap', [sh - c['fwd'] * 0.07, sh + c['fwd'] * 0.07, on_chest(c, 0.0, -0.05, 0.012), hip + c['fwd'] * 0.05], 0.009,
          mat('denim', '#4F7FC0', 0.85), sides=4, parent=c['root'])
     denim_bag(c['root'], hip + V((-0.03, 0.02, 0.10)), -0.3)
 
@@ -1777,10 +1777,10 @@ ROSTER = {
                    glasses=FRAME_GOLD, top=tee('#FFFFFF'), short_sleeve=True, pockets=mat('cargo_pocket', '#2E2E33', 0.85),
                    pants=mat('cargo_black', '#232327', 0.85), shoes=mat('sneaker_sage', '#A9BDB2', 0.6), soles=SOLE,
                    brow_m=HAIR('chiara_brow', '#4A2A18')),
-    'ciz': dict(name='ciz', label='Francesco "Ciz"', real=1.88, skin=SKIN['d'], hair=hair_ear, hair_m=BLACK_HAIR, glasses=FRAME, hide_ears=True,
-                glasses_shape='rect', torso_rings=13, top=lambda c: stripes_mat('stripes_ciz', '#F7F7F4', '#1E2A5A', 14, 'Z', 0.5),
+    'francesco': dict(name='francesco', label='Francesco', real=1.88, skin=SKIN['d'], hair=hair_ear, hair_m=BLACK_HAIR, glasses=FRAME, hide_ears=True,
+                glasses_shape='rect', torso_rings=13, top=lambda c: stripes_mat('stripes_francesco', '#F7F7F4', '#1E2A5A', 14, 'Z', 0.5),
                 pants=mat('black_jeans', '#1E2230', 0.8), shoes=mat('boots', '#141414', 0.4), soles=mat('boot_sole', '#2A2A2A', 0.6),
-                extras=[piercings, ciz_bag_worn, collar('#25305C', 0.07, 0.018)]),
+                extras=[piercings, francesco_bag_worn, collar('#25305C', 0.07, 0.018)]),
     'vladimiro': dict(name='vladimiro', label='Vladimiro', real=1.75, skin=SKIN['b'], hair=hair_curly(14, 0.30, 1.13, 0.05, 33, cap=1.08, tall=0.10, fore=True, temple=True, face_w=0.62, target=1300), hair_m=HAIR('vlad', '#5A3620'), hide_ears=True,
                       beard=beard('stubble'), beard_c='#B98468', mouth_k=1.07, top=tee('#1C1C20'),
                       pants=mat('khaki', '#C9A56C', 0.8), shoes=mat('grey_shoe', '#8C929C', 0.6), soles=SOLE,
@@ -1812,15 +1812,15 @@ ROSTER = {
                     pants=mat('beige', '#DCCDAE', 0.8), shoes=mat('light_shoe', '#E9E4DA', 0.6), soles=SOLE,
                     extras=[bananas, collar('#7AA3CC', 0.068, 0.014)]),
 }
-FACES = {'lorenzo': {'es': 0.95, 'ex': 0.23, 'bt': 0.9, 'ba': 0.02, 'fw': 0.95, 'fz': 1.03, 'smile': 'closed', 'w': 1.05, 'nose': 1.2}, 'matteo': {'es': 0.92, 'ex': 0.24, 'bt': 0.9, 'ba': 0.0, 'fw': 0.98, 'smile': 'soft', 'w': 0.95, 'nose': 1.0}, 'chiara': {'es': 1.0, 'ex': 0.23, 'bt': 0.65, 'ba': 0.03, 'fw': 0.97, 'smile': 'gentle', 'nose': 0.8}, 'ciz': {'es': 0.92, 'ex': 0.24, 'bt': 0.85, 'fw': 0.95, 'fz': 1.04, 'smile': 'closed', 'w': 0.85}, 'vladimiro': {'es': 0.90, 'ex': 0.25, 'bt': 0.95, 'ba': 0.04, 'fw': 1.05, 'smile': 'soft', 'w': 1.05, 'eh': 0.95}, 'elia': {'es': 0.88, 'ex': 0.23, 'bt': 0.9, 'ba': -0.03, 'fw': 0.96, 'fz': 1.03, 'smile': 'gentle', 'w': 1.0}, 'marco': {'es': 0.95, 'ex': 0.24, 'bt': 0.85, 'ba': 0.02, 'smile': 'closed', 'w': 1.0}, 'andrea': {'es': 1.0, 'ex': 0.25, 'bt': 0.9, 'ba': 0.02, 'fw': 1.04, 'smile': 'closed', 'w': 1.0}, 'taha': {'es': 0.90, 'ex': 0.24, 'bt': 1.0, 'ba': -0.03, 'fw': 1.02, 'smile': 'closed', 'w': 0.85}, 'desensi': {'es': 0.90, 'ex': 0.24, 'bt': 0.9, 'ba': 0.02, 'fz': 1.05, 'smile': 'closed', 'w': 1.15}, 'saverio': {'es': 0.95, 'ex': 0.24, 'bt': 0.9, 'ba': 0.03, 'smile': 'soft', 'w': 0.95}}
+FACES = {'lorenzo': {'es': 0.95, 'ex': 0.23, 'bt': 0.9, 'ba': 0.02, 'fw': 0.95, 'fz': 1.03, 'smile': 'closed', 'w': 1.05, 'nose': 1.2}, 'matteo': {'es': 0.92, 'ex': 0.24, 'bt': 0.9, 'ba': 0.0, 'fw': 0.98, 'smile': 'soft', 'w': 0.95, 'nose': 1.0}, 'chiara': {'es': 1.0, 'ex': 0.23, 'bt': 0.65, 'ba': 0.03, 'fw': 0.97, 'smile': 'gentle', 'nose': 0.8}, 'francesco': {'es': 0.92, 'ex': 0.24, 'bt': 0.85, 'fw': 0.95, 'fz': 1.04, 'smile': 'closed', 'w': 0.85}, 'vladimiro': {'es': 0.90, 'ex': 0.25, 'bt': 0.95, 'ba': 0.04, 'fw': 1.05, 'smile': 'soft', 'w': 1.05, 'eh': 0.95}, 'elia': {'es': 0.88, 'ex': 0.23, 'bt': 0.9, 'ba': -0.03, 'fw': 0.96, 'fz': 1.03, 'smile': 'gentle', 'w': 1.0}, 'marco': {'es': 0.95, 'ex': 0.24, 'bt': 0.85, 'ba': 0.02, 'smile': 'closed', 'w': 1.0}, 'andrea': {'es': 1.0, 'ex': 0.25, 'bt': 0.9, 'ba': 0.02, 'fw': 1.04, 'smile': 'closed', 'w': 1.0}, 'taha': {'es': 0.90, 'ex': 0.24, 'bt': 1.0, 'ba': -0.03, 'fw': 1.02, 'smile': 'closed', 'w': 0.85}, 'desensi': {'es': 0.90, 'ex': 0.24, 'bt': 0.9, 'ba': 0.02, 'fz': 1.05, 'smile': 'closed', 'w': 1.15}, 'saverio': {'es': 0.95, 'ex': 0.24, 'bt': 0.9, 'ba': 0.03, 'smile': 'soft', 'w': 0.95}}
 for _n, _f in FACES.items():
     ROSTER[_n]['face'] = _f
-ORDER = ['lorenzo', 'matteo', 'chiara', 'ciz', 'vladimiro', 'elia', 'marco', 'andrea', 'taha', 'desensi', 'saverio']
+ORDER = ['lorenzo', 'matteo', 'chiara', 'francesco', 'vladimiro', 'elia', 'marco', 'andrea', 'taha', 'desensi', 'saverio']
 
 # ================================================================= SCENES
 SEATS = {   # seat: (x centre cm, row, person, monitor kind, red chair)
     1: (45, 'top', 'lorenzo', 'ultra', True), 2: (125, 'top', 'andrea', 'ultra', True),
-    3: (402, 'top', 'marco', 'ultra', True), 4: (485, 'top', 'ciz', 'ultra', False),
+    3: (402, 'top', 'marco', 'ultra', True), 4: (485, 'top', 'francesco', 'ultra', False),
     5: (560, 'top', 'vladimiro', 'ultra', False),
     6: (45, 'bot', 'matteo', 'ultra', True), 7: (125, 'bot', 'elia', 'laptop', True),
     8: (402, 'bot', 'chiara', 'ultra', True),
@@ -1877,7 +1877,7 @@ def build_desks_and_people():
     }
     for s, f in props.items():
         f(bpy.data.objects[f'seat_{s}'])
-    # Elia's denim? no: Ciz's denim bag hangs on chair 4
+    # Elia's denim? no: Francesco's denim bag hangs on chair 4
     ch4 = bpy.data.objects['seat_4']
     denim_bag(ch4, (0.12, -0.34, 0.80), math.pi)
 
@@ -2104,9 +2104,9 @@ WALL_T = 0.05
 SEAT_Z = 0.46
 WALL_H = 2.55
 
-EXPORT_KEYS = ["lorenzo", "matteo", "chiara", "ciz", "vladimiro", "elia",
+EXPORT_KEYS = ["lorenzo", "matteo", "chiara", "francesco", "vladimiro", "elia",
                "marco", "andrea", "taha", "desensi", "saverio", "guest"]
-SEAT_OF = {"lorenzo": 1, "andrea": 2, "marco": 3, "ciz": 4, "vladimiro": 5,
+SEAT_OF = {"lorenzo": 1, "andrea": 2, "marco": 3, "francesco": 4, "vladimiro": 5,
            "matteo": 6, "elia": 7, "chiara": 8, "taha": 10}
 
 # A neutral grey-blue guest, 1.75 m, eyes only.
@@ -2826,7 +2826,7 @@ def dx_export_room():
     BACK = ("red", "window", "right", "door")
     build_room()
     build_desks_and_people()
-    dx_drop_tree("ciz_bag")
+    dx_drop_tree("francesco_bag")
     build_objects_column()
     build_drawers_column()
     build_corners()
@@ -3027,14 +3027,14 @@ def dx_export_person(key):
                     for v in ob.data.vertices:
                         v.co.z = head_z + (v.co.z - head_z) * k
                     ob.data.update()
-    if key == "ciz":
+    if key == "francesco":
         # crisp navy/white bands: explicit ring geometry, because a procedural
         # stripe on a decimated capsule washed out at vertex-colour resolution.
-        torso = bpy.data.objects.get("ciz_torso")
+        torso = bpy.data.objects.get("francesco_torso")
         if torso is not None:
             me = torso.data
-            white = mat("ciz_stripe_w", "#F7F7F4", 0.7)
-            navy = mat("ciz_stripe_n", "#1E2A5A", 0.7)
+            white = mat("francesco_stripe_w", "#F7F7F4", 0.7)
+            navy = mat("francesco_stripe_n", "#1E2A5A", 0.7)
             me.materials.clear()
             me.materials.append(white)
             for p in me.polygons:
@@ -3053,7 +3053,7 @@ def dx_export_person(key):
                     v.co.y *= 0.82
                 bmesh.ops.rotate(bm, verts=bm.verts, matrix=quat.to_matrix())
                 bmesh.ops.translate(bm, vec=p, verts=bm.verts)
-                make(f"ciz_band{k}", bm, navy, parent=root, organic=True)
+                make(f"francesco_band{k}", bm, navy, parent=root, organic=True)
             objs = [ob for ob in bpy.data.objects if ob.parent is root and ob.type == "MESH"]
 
     def total_tris():
@@ -3069,8 +3069,8 @@ def dx_export_person(key):
         n = dx_mesh_tris(ob.data)
         for tag, cap in caps:
             if tag in ob.name and n > cap:
-                # Ciz's horizontal stripes need the torso rings, so keep them
-                if key == "ciz" and tag == "_torso":
+                # Francesco's horizontal stripes need the torso rings, so keep them
+                if key == "francesco" and tag == "_torso":
                     continue
                 dx_decimate(ob, float(cap) / n)
                 break

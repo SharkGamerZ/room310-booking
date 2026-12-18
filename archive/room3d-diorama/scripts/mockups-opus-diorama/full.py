@@ -1021,7 +1021,7 @@ def hair_bob(spec, c):
 
 
 def hair_ear(spec, c):
-    """Ciz: dark straight-to-wavy hair, ear length, heavy fringe, uneven ends."""
+    """Francesco: dark straight-to-wavy hair, ear length, heavy fringe, uneven ends."""
     rh = c['rh']
     rnd = random.Random(7)
     el = [(U(c, (0, -0.04, 0.10)), rh * 1.05, (1.05, 1.05, 1.0), False, None)]
@@ -1255,7 +1255,7 @@ def gorilla(name, parent, loc, s=1.0):
 def denim_bag(parent, loc, ang=0.0):
     denim = mat('denim', '#4F7FC0', 0.85)
     dd = mat('denim_dark', '#3A639E', 0.85)
-    bag = empty('ciz_bag', loc, ang, parent=parent)
+    bag = empty('francesco_bag', loc, ang, parent=parent)
     rbox('bag_body', (0.28, 0.08, 0.24), (0, 0, -0.15), denim, r=0.03, seg=2, parent=bag)
     rbox('bag_flap', (0.285, 0.085, 0.10), (0, 0.003, -0.08), dd, r=0.025, seg=2, parent=bag)
     for k, (gx, gz) in enumerate(((-0.09, -0.30), (0.0, -0.33), (0.09, -0.29))):
@@ -1264,12 +1264,12 @@ def denim_bag(parent, loc, ang=0.0):
     return bag
 
 
-def ciz_bag_worn(spec, c):
+def francesco_bag_worn(spec, c):
     if c['seated']:
         return
     sh = c['neck'] + V((0.11, 0, -0.03))
     hip = c['pel'] + V((-0.17, 0.0, 0.0))
-    tube('ciz_strap', [sh - c['fwd'] * 0.07, sh + c['fwd'] * 0.07, on_chest(c, 0.0, -0.05, 0.012), hip + c['fwd'] * 0.05], 0.009,
+    tube('francesco_strap', [sh - c['fwd'] * 0.07, sh + c['fwd'] * 0.07, on_chest(c, 0.0, -0.05, 0.012), hip + c['fwd'] * 0.05], 0.009,
          mat('denim', '#4F7FC0', 0.85), sides=4, parent=c['root'])
     denim_bag(c['root'], hip + V((-0.03, 0.02, 0.10)), -0.3)
 
@@ -1349,10 +1349,10 @@ ROSTER = {
                    glasses=FRAME_GOLD, top=tee('#FFFFFF'), short_sleeve=True, pockets=mat('cargo_pocket', '#2E2E33', 0.85),
                    pants=mat('cargo_black', '#232327', 0.85), shoes=mat('sneaker_sage', '#A9BDB2', 0.6), soles=SOLE,
                    brow_m=HAIR('chiara_brow', '#4A2A18')),
-    'ciz': dict(name='ciz', label='Francesco "Ciz"', real=1.88, skin=SKIN['d'], hair=hair_ear, hair_m=BLACK_HAIR, glasses=FRAME,
-                glasses_shape='rect', top=lambda c: stripes_mat('stripes_ciz', '#F2F2F0', '#25305C', 16, 'Z', 0.45),
+    'francesco': dict(name='francesco', label='Francesco', real=1.88, skin=SKIN['d'], hair=hair_ear, hair_m=BLACK_HAIR, glasses=FRAME,
+                glasses_shape='rect', top=lambda c: stripes_mat('stripes_francesco', '#F2F2F0', '#25305C', 16, 'Z', 0.45),
                 pants=mat('black_jeans', '#1E2230', 0.8), shoes=mat('boots', '#141414', 0.4), soles=mat('boot_sole', '#2A2A2A', 0.6),
-                extras=[piercings, ciz_bag_worn, collar('#25305C', 0.07, 0.018)]),
+                extras=[piercings, francesco_bag_worn, collar('#25305C', 0.07, 0.018)]),
     'vladimiro': dict(name='vladimiro', label='Vladimiro', real=1.75, skin=SKIN['b'], hair=hair_curly(13, 0.38, 1.06, 0.10, 33, cap=1.15), hair_m=HAIR('vlad', '#5A3620'),
                       beard=beard('stubble'), beard_c='#B98468', mouth_k=1.07, top=tee('#1C1C20'),
                       pants=mat('khaki', '#C9A56C', 0.8), shoes=mat('grey_shoe', '#8C929C', 0.6), soles=SOLE,
@@ -1384,15 +1384,15 @@ ROSTER = {
                     pants=mat('beige', '#DCCDAE', 0.8), shoes=mat('light_shoe', '#E9E4DA', 0.6), soles=SOLE,
                     extras=[bananas, collar('#7AA3CC', 0.068, 0.014)]),
 }
-FACES = {'lorenzo': {'es': 1.0, 'ex': 0.31, 'bt': 1.25, 'ba': 0.03, 'fw': 0.95, 'fz': 1.03, 'smile': 'grin', 'w': 1.15, 'nose': 1.45}, 'matteo': {'es': 0.95, 'ex': 0.32, 'bt': 1.1, 'ba': -0.01, 'brow_up': 1, 'fw': 0.98, 'smile': 'smirk', 'w': 1.1, 'nose': 1.15}, 'chiara': {'es': 1.14, 'ex': 0.34, 'bt': 0.7, 'ba': 0.04, 'fw': 0.97, 'smile': 'gentle', 'nose': 0.85}, 'ciz': {'es': 0.95, 'ex': 0.33, 'bt': 1.0, 'fw': 0.95, 'fz': 1.04, 'smile': 'closed', 'w': 0.9}, 'vladimiro': {'es': 0.92, 'ex': 0.35, 'bt': 1.2, 'ba': 0.05, 'fw': 1.05, 'smile': 'grin', 'w': 1.35, 'eh': 0.85}, 'elia': {'es': 0.86, 'ex': 0.32, 'bt': 1.1, 'ba': -0.045, 'fw': 0.96, 'fz': 1.03, 'smile': 'gentle', 'w': 1.1}, 'marco': {'es': 1.0, 'ex': 0.33, 'bt': 1.0, 'ba': 0.03, 'smile': 'grin', 'w': 1.2}, 'andrea': {'es': 1.05, 'ex': 0.34, 'bt': 1.1, 'ba': 0.03, 'fw': 1.04, 'smile': 'grin', 'w': 1.2}, 'taha': {'es': 0.9, 'ex': 0.33, 'bt': 1.35, 'ba': -0.05, 'fw': 1.02, 'smile': 'closed', 'w': 0.95}, 'desensi': {'es': 0.92, 'ex': 0.33, 'bt': 1.25, 'ba': 0.02, 'fz': 1.05, 'smile': 'closed', 'w': 1.35}, 'saverio': {'es': 1.0, 'ex': 0.33, 'bt': 1.1, 'ba': 0.04, 'smile': 'broad', 'w': 1.0}}
+FACES = {'lorenzo': {'es': 1.0, 'ex': 0.31, 'bt': 1.25, 'ba': 0.03, 'fw': 0.95, 'fz': 1.03, 'smile': 'grin', 'w': 1.15, 'nose': 1.45}, 'matteo': {'es': 0.95, 'ex': 0.32, 'bt': 1.1, 'ba': -0.01, 'brow_up': 1, 'fw': 0.98, 'smile': 'smirk', 'w': 1.1, 'nose': 1.15}, 'chiara': {'es': 1.14, 'ex': 0.34, 'bt': 0.7, 'ba': 0.04, 'fw': 0.97, 'smile': 'gentle', 'nose': 0.85}, 'francesco': {'es': 0.95, 'ex': 0.33, 'bt': 1.0, 'fw': 0.95, 'fz': 1.04, 'smile': 'closed', 'w': 0.9}, 'vladimiro': {'es': 0.92, 'ex': 0.35, 'bt': 1.2, 'ba': 0.05, 'fw': 1.05, 'smile': 'grin', 'w': 1.35, 'eh': 0.85}, 'elia': {'es': 0.86, 'ex': 0.32, 'bt': 1.1, 'ba': -0.045, 'fw': 0.96, 'fz': 1.03, 'smile': 'gentle', 'w': 1.1}, 'marco': {'es': 1.0, 'ex': 0.33, 'bt': 1.0, 'ba': 0.03, 'smile': 'grin', 'w': 1.2}, 'andrea': {'es': 1.05, 'ex': 0.34, 'bt': 1.1, 'ba': 0.03, 'fw': 1.04, 'smile': 'grin', 'w': 1.2}, 'taha': {'es': 0.9, 'ex': 0.33, 'bt': 1.35, 'ba': -0.05, 'fw': 1.02, 'smile': 'closed', 'w': 0.95}, 'desensi': {'es': 0.92, 'ex': 0.33, 'bt': 1.25, 'ba': 0.02, 'fz': 1.05, 'smile': 'closed', 'w': 1.35}, 'saverio': {'es': 1.0, 'ex': 0.33, 'bt': 1.1, 'ba': 0.04, 'smile': 'broad', 'w': 1.0}}
 for _n, _f in FACES.items():
     ROSTER[_n]['face'] = _f
-ORDER = ['lorenzo', 'matteo', 'chiara', 'ciz', 'vladimiro', 'elia', 'marco', 'andrea', 'taha', 'desensi', 'saverio']
+ORDER = ['lorenzo', 'matteo', 'chiara', 'francesco', 'vladimiro', 'elia', 'marco', 'andrea', 'taha', 'desensi', 'saverio']
 
 # ================================================================= SCENES
 SEATS = {   # seat: (x centre cm, row, person, monitor kind, red chair)
     1: (45, 'top', 'lorenzo', 'ultra', True), 2: (125, 'top', 'matteo', 'ultra', True), 3: (402, 'top', 'chiara', 'ultra', True),
-    4: (485, 'top', 'ciz', 'ultra', False), 5: (560, 'top', 'vladimiro', 'ultra', False),
+    4: (485, 'top', 'francesco', 'ultra', False), 5: (560, 'top', 'vladimiro', 'ultra', False),
     6: (45, 'bot', 'elia', 'ultra', True), 7: (125, 'bot', 'marco', 'laptop', True), 8: (402, 'bot', 'andrea', 'ultra', True),
     9: (485, 'bot', None, 'flat', False), 10: (560, 'bot', 'taha', 'ultra', False),
 }
@@ -1447,7 +1447,7 @@ def build_desks_and_people():
     }
     for s, f in props.items():
         f(bpy.data.objects[f'seat_{s}'])
-    # Elia's denim? no: Ciz's denim bag hangs on chair 4
+    # Elia's denim? no: Francesco's denim bag hangs on chair 4
     ch4 = bpy.data.objects['seat_4']
     denim_bag(ch4, (0.12, -0.34, 0.80), math.pi)
 

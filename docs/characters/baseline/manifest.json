@@ -201,103 +201,103 @@
       "glb": "archive/legacy-people/people/chiara.glb",
       "glbSha256": "7970a3f29b0d188c394b98f04a14ea1e3c0598aaf26c2811081d1f7f7531e2ae"
     },
-    "seated/ciz/body-back": {
+    "seated/francesco/body-back": {
       "class": "sheet",
       "width": 342,
       "height": 600,
       "bytes": 4323,
       "sha256": "c5b855bd062eb7ed7f023405ccf1d433b2b35c30bb309063e83a09c70c61c842",
-      "glb": "archive/legacy-people/people/ciz.glb",
+      "glb": "archive/legacy-people/people/francesco.glb",
       "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
     },
-    "seated/ciz/body-front": {
+    "seated/francesco/body-front": {
       "class": "sheet",
       "width": 342,
       "height": 600,
       "bytes": 4773,
       "sha256": "1b99ee5da46d9b6cceff2824a93d2acd9c14da97fa05bdac7ae0455402c8f396",
-      "glb": "archive/legacy-people/people/ciz.glb",
+      "glb": "archive/legacy-people/people/francesco.glb",
       "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
     },
-    "seated/ciz/body-side-left": {
+    "seated/francesco/body-side-left": {
       "class": "sheet",
       "width": 342,
       "height": 600,
       "bytes": 4027,
       "sha256": "b709ef64828fa8c3335f0fa08093441c3d62b63d0f723358e8b6515e9a1b710a",
-      "glb": "archive/legacy-people/people/ciz.glb",
+      "glb": "archive/legacy-people/people/francesco.glb",
       "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
     },
-    "seated/ciz/face-back": {
+    "seated/francesco/face-back": {
       "class": "sheet",
       "width": 402,
       "height": 441,
       "bytes": 3937,
       "sha256": "167395af31f61667e33c809672f0fe8cbbad7fb115f16e526f90d87901cd12db",
-      "glb": "archive/legacy-people/people/ciz.glb",
+      "glb": "archive/legacy-people/people/francesco.glb",
       "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
     },
-    "seated/ciz/face-front": {
+    "seated/francesco/face-front": {
       "class": "sheet",
       "width": 402,
       "height": 441,
       "bytes": 4590,
       "sha256": "c3cb6f3f1d3c597aecd0c58ec32ce23dcb17bc2351660902ddf856e353f082ac",
-      "glb": "archive/legacy-people/people/ciz.glb",
+      "glb": "archive/legacy-people/people/francesco.glb",
       "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
     },
-    "seated/ciz/face-front-left": {
+    "seated/francesco/face-front-left": {
       "class": "sheet",
       "width": 402,
       "height": 441,
       "bytes": 4335,
       "sha256": "833f04545522838075dbae952573ddef21dfaefa08484fadb1de575d5dbcd00d",
-      "glb": "archive/legacy-people/people/ciz.glb",
+      "glb": "archive/legacy-people/people/francesco.glb",
       "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
     },
-    "seated/ciz/face-side-left": {
+    "seated/francesco/face-side-left": {
       "class": "sheet",
       "width": 402,
       "height": 441,
       "bytes": 3872,
       "sha256": "db4a934ac62d1488723d83d5849409a331b438c8d71142d01cc2afb3e7eb7b84",
-      "glb": "archive/legacy-people/people/ciz.glb",
+      "glb": "archive/legacy-people/people/francesco.glb",
       "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
     },
-    "seated/ciz/room-135": {
+    "seated/francesco/room-135": {
       "class": "room",
       "width": 138,
       "height": 180,
       "bytes": 1525,
       "sha256": "7dd6da3dae488b84f72bd36c70366c8fe21f638966a12b89625b94e2d983f460",
-      "glb": "archive/legacy-people/people/ciz.glb",
+      "glb": "archive/legacy-people/people/francesco.glb",
       "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
     },
-    "seated/ciz/room-225": {
+    "seated/francesco/room-225": {
       "class": "room",
       "width": 138,
       "height": 180,
       "bytes": 1537,
       "sha256": "d0993b70e0421585a7988f6d22b773664e1cb86c1bfbe3ae995642f85a88db82",
-      "glb": "archive/legacy-people/people/ciz.glb",
+      "glb": "archive/legacy-people/people/francesco.glb",
       "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
     },
-    "seated/ciz/room-315": {
+    "seated/francesco/room-315": {
       "class": "room",
       "width": 138,
       "height": 180,
       "bytes": 1783,
       "sha256": "c4a680d028d6821e83983d1ea2d4ab6bcad88bc0235d25c6dc02b78773e0faed",
-      "glb": "archive/legacy-people/people/ciz.glb",
+      "glb": "archive/legacy-people/people/francesco.glb",
       "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
     },
-    "seated/ciz/room-45": {
+    "seated/francesco/room-45": {
       "class": "room",
       "width": 138,
       "height": 180,
       "bytes": 1671,
       "sha256": "fd1e3e04977d2f9e851de9cd81d4cae4a0619e1d534ab86843c2c149670eeec6",
-      "glb": "archive/legacy-people/people/ciz.glb",
+      "glb": "archive/legacy-people/people/francesco.glb",
       "glbSha256": "3c1ed23a54dba132532f419ab5e903005144865811a47d5049b14b8aba7e2aa6"
     },
     "seated/desensi/body-back": {
@@ -1686,103 +1686,103 @@
       "glb": "archive/legacy-people/standing/chiara.glb",
       "glbSha256": "01e3e5570ad90c6370877882d72e546ca52efdb18d5b2e6ebc6228f36c0404cc"
     },
-    "standing/ciz/body-back": {
+    "standing/francesco/body-back": {
       "class": "sheet",
       "width": 342,
       "height": 600,
       "bytes": 4406,
       "sha256": "bcf5bb37d7a0eda541f59945fbcc46dcbbf7efbf72fffbaa56396dc10b10cc30",
-      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glb": "archive/legacy-people/standing/francesco.glb",
       "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
     },
-    "standing/ciz/body-front": {
+    "standing/francesco/body-front": {
       "class": "sheet",
       "width": 342,
       "height": 600,
       "bytes": 4856,
       "sha256": "63cece24253d8f4731e246b4a5fe9a9c6bc0b6a02a1b7e60ea6146aaa2539216",
-      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glb": "archive/legacy-people/standing/francesco.glb",
       "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
     },
-    "standing/ciz/body-side-left": {
+    "standing/francesco/body-side-left": {
       "class": "sheet",
       "width": 342,
       "height": 600,
       "bytes": 4016,
       "sha256": "37b1fdcc13a7a4d281ce4b5155f716c652bc56034023fdeae710017749f5ab93",
-      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glb": "archive/legacy-people/standing/francesco.glb",
       "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
     },
-    "standing/ciz/face-back": {
+    "standing/francesco/face-back": {
       "class": "sheet",
       "width": 402,
       "height": 441,
       "bytes": 3988,
       "sha256": "715c541a03dc44332be4c4fbe9eefd46dfddeb15001470767b04f030e5906c39",
-      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glb": "archive/legacy-people/standing/francesco.glb",
       "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
     },
-    "standing/ciz/face-front": {
+    "standing/francesco/face-front": {
       "class": "sheet",
       "width": 402,
       "height": 441,
       "bytes": 4592,
       "sha256": "9561fab4405d3dafa058b6093effd5725813e239f99831edd26a8298676728ef",
-      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glb": "archive/legacy-people/standing/francesco.glb",
       "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
     },
-    "standing/ciz/face-front-left": {
+    "standing/francesco/face-front-left": {
       "class": "sheet",
       "width": 402,
       "height": 441,
       "bytes": 4212,
       "sha256": "a93119c87d2e075f163cb733ba7b91a32a22b63804beb817c94b9a48358b3163",
-      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glb": "archive/legacy-people/standing/francesco.glb",
       "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
     },
-    "standing/ciz/face-side-left": {
+    "standing/francesco/face-side-left": {
       "class": "sheet",
       "width": 402,
       "height": 441,
       "bytes": 3789,
       "sha256": "37f74ec78795f2cb7ae2a616f37a2d1ef57526a09ebbb19aef2077c316044d20",
-      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glb": "archive/legacy-people/standing/francesco.glb",
       "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
     },
-    "standing/ciz/room-135": {
+    "standing/francesco/room-135": {
       "class": "room",
       "width": 172,
       "height": 264,
       "bytes": 1621,
       "sha256": "d517e882bd6ea3c42b1b875fa21a5ee09e0af6feb47389c1a42248828798323f",
-      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glb": "archive/legacy-people/standing/francesco.glb",
       "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
     },
-    "standing/ciz/room-225": {
+    "standing/francesco/room-225": {
       "class": "room",
       "width": 172,
       "height": 264,
       "bytes": 1632,
       "sha256": "3205c0823e157693821b08ac5019ffb4c14beb16c11cfc9ac3f549e2c2ba9c9f",
-      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glb": "archive/legacy-people/standing/francesco.glb",
       "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
     },
-    "standing/ciz/room-315": {
+    "standing/francesco/room-315": {
       "class": "room",
       "width": 172,
       "height": 264,
       "bytes": 1866,
       "sha256": "edc5c75f3dc8f619ec37167db29ea194cfc6245c9c6ca74c7c6776982f648143",
-      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glb": "archive/legacy-people/standing/francesco.glb",
       "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
     },
-    "standing/ciz/room-45": {
+    "standing/francesco/room-45": {
       "class": "room",
       "width": 172,
       "height": 264,
       "bytes": 1842,
       "sha256": "d20ff76106cd905e299d6b4c980484f2b851aa5e40ecc973d4c4ffba3c25989b",
-      "glb": "archive/legacy-people/standing/ciz.glb",
+      "glb": "archive/legacy-people/standing/francesco.glb",
       "glbSha256": "d7841370d745da11dd425dfd81f9a86bbfae3a023330734cce4bb31c8004e930"
     },
     "standing/desensi-point/body-back": {

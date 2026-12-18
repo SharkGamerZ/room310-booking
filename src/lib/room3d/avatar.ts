@@ -43,7 +43,7 @@ export const AVATAR_KEYS = [
   'lorenzo',
   'matteo',
   'chiara',
-  'ciz',
+  'francesco',
   'vladimiro',
   'elia',
   'marco',
@@ -59,16 +59,10 @@ export type AvatarKey = (typeof AVATAR_KEYS)[number];
 
 const KNOWN_KEYS = new Set<string>(AVATAR_KEYS);
 
-/** Names that do not equal their file key. */
-const ALIASES: Record<string, AvatarKey> = {
-  francesco: 'ciz',
-  ciz: 'ciz'
-};
-
 /**
  * File key for an occupant. Lowercase, accents and punctuation removed, then
  * matched against the known people; guests and unknown names use `guest`.
- * "De Sensi" -> desensi, "Francesco" -> ciz.
+ * "De Sensi" -> desensi, "Francesco" -> francesco.
  */
 export function avatarKey(
   name: string | null | undefined,
@@ -85,8 +79,7 @@ export function avatarKey(
   if (!compact) {
     return 'guest';
   }
-  const key = ALIASES[compact] ?? compact;
-  return KNOWN_KEYS.has(key) ? (key as AvatarKey) : 'guest';
+  return KNOWN_KEYS.has(compact) ? (compact as AvatarKey) : 'guest';
 }
 
 /**

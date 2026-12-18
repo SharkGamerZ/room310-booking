@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.a
 DEFAULT_DIR = os.path.join(ROOT, "public", "room3d", "diorama")
 DIR = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_DIR
 
-PEOPLE = ["lorenzo", "matteo", "chiara", "ciz", "vladimiro", "elia",
+PEOPLE = ["lorenzo", "matteo", "chiara", "francesco", "vladimiro", "elia",
           "marco", "andrea", "taha", "desensi", "saverio", "guest"]
 ROOM_NODES = (["wall-n", "wall-e", "wall-s", "wall-w", "floor"] +
               ["desk-" + c for c in "ABCDE"] +

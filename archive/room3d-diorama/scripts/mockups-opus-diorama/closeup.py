@@ -718,7 +718,7 @@ def hair_bob(spec, c, r, root):
 
 
 def hair_straight(spec, c, r, root):
-    """Ear-length straight hair with a full straight fringe (Ciz)."""
+    """Ear-length straight hair with a full straight fringe (Francesco)."""
     def keep(u):
         face = u.y > 0.15 and u.z < 0.30
         return not face and u.z > -0.45
@@ -789,7 +789,7 @@ SPECS = {
     'chiara': dict(name='chiara', H=H(1.50), skin=SKIN[1], hair=hair_bob, hair_m=HAIR_BROWN, glasses=GOLD_FRAME,
                    top=mat('tee', (0.94, 0.93, 0.91), 0.8), short_sleeve=True,
                    pants=mat('cargo', (0.10, 0.10, 0.11), 0.85), shoes=SNEAKER, soles=SOLE_G),
-    'ciz': dict(name='ciz', H=H(1.88), skin=SKIN[3], hair=hair_straight, hair_m=HAIR_BLACK, glasses=GLASS_FRAME,
+    'francesco': dict(name='francesco', H=H(1.88), skin=SKIN[3], hair=hair_straight, hair_m=HAIR_BLACK, glasses=GLASS_FRAME,
                 top=stripes_mat('stripes', (0.92, 0.90, 0.86), (0.16, 0.20, 0.36), 9, 'Z'),
                 pants=JEANS, shoes=DARK_SHOE, extra=piercings),
     'taha': dict(name='taha', H=H(1.78), skin=SKIN[2], hair=hair_short, hair_m=HAIR_BLACK, glasses=GLASS_FRAME,
@@ -806,7 +806,7 @@ SPECS = {
 SEATS = [  # (seat, person, map x centre, facing, monitor kind, extras)
     (1, 'matteo', 45, 'A', 'ultra'),
     (2, 'chiara', 125, 'A', 'ultra'),
-    (6, 'ciz', 45, 'B', 'ultra'),
+    (6, 'francesco', 45, 'B', 'ultra'),
     (7, 'taha', 125, 'B', 'laptop'),
 ]
 for seat, who, mx, dk, kind in SEATS:
@@ -836,7 +836,7 @@ mug('mug_6', None, (0.68, -2.57, 0.75), MUG2)
 paper('papers_2', None, (1.48, -1.45, 0.75), 0.4)
 paper('papers_7', None, (1.48, -2.45, 0.75), -0.3)
 plant('plant', None, (0.10, -1.72, 0.75))
-# Ciz's denim bag on the back of chair 6, with tiny gorilla plushes
+# Francesco's denim bag on the back of chair 6, with tiny gorilla plushes
 root6 = bpy.data.objects['seat_6']
 denim = mat('denim', (0.30, 0.44, 0.62), 0.85)
 bag = empty('bag', (0.06, -0.33, 0.78), 0, parent=root6)

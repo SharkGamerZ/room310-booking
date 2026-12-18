@@ -19,8 +19,7 @@ describe('fighter keys', () => {
   it('maps names and aliases to the model keys, accents and case ignored', () => {
     expect(fighterKey('Lorenzo')).toBe('lorenzo');
     expect(fighterKey('  ELIA ')).toBe('elia');
-    expect(fighterKey('Francesco')).toBe('ciz');
-    expect(fighterKey('Ciz')).toBe('ciz');
+    expect(fighterKey('Francesco')).toBe('francesco');
     expect(fighterKey('Vladìmiro')).toBe('vladimiro');
   });
 
@@ -40,7 +39,7 @@ describe('fighter keys', () => {
 
   it('picks the figure: the roster look, the new-character look, or initials', () => {
     expect(figureFor({ name: 'Matteo' })).toEqual({ kind: 'look', key: 'matteo' });
-    expect(figureFor({ name: 'Francesco' })).toEqual({ kind: 'look', key: 'ciz' });
+    expect(figureFor({ name: 'Francesco' })).toEqual({ kind: 'look', key: 'francesco' });
     // Anybody else is drawn from the new-character look; the old marker is not read any more.
     expect(figureFor({ name: 'Gigi' })).toEqual({ kind: 'default', key: SILVIO_KEY });
     expect(figureFor({ name: 'Gigi', defaultLook: 'berlusconi' } as { name: string })).toEqual({ kind: 'default', key: SILVIO_KEY });

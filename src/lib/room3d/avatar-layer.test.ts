@@ -40,7 +40,7 @@ function fakeRoom(): { room: RoomScene; monitor: Mesh } {
 
 function template(): Group {
   const person = new Group();
-  person.name = 'person-ciz';
+  person.name = 'person-francesco';
   const head = new Mesh(
     new BoxGeometry(0.24, 0.24, 0.24),
     new MeshBasicMaterial({ color: 0xd2a94c })
@@ -276,10 +276,10 @@ describe('CUSTOM-R1 assembled hand-off', () => {
         return assembled(demoLook());
       }
     });
-    await avatars.sync(new Map([[1, { name: 'Ciz', isGuest: false, personId: 'p' }]]));
-    expect(loaded).toEqual(['/room3d/habbo/people/ciz.glb']);
+    await avatars.sync(new Map([[1, { name: 'Francesco', isGuest: false, personId: 'p' }]]));
+    expect(loaded).toEqual(['/room3d/habbo/people/francesco.glb']);
     expect(assembledCalls).toBe(0);
-    expect(avatars.seatKeys().get(1)).toBe('ciz');
+    expect(avatars.seatKeys().get(1)).toBe('francesco');
     avatars.dispose();
   });
 });

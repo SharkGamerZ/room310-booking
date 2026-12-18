@@ -32,13 +32,13 @@ describe('what the office screen draws for a person', () => {
   it('draws the pre-rendered look as it is for a person with no saved look', () => {
     const b = book();
     expect(b.resolve('Lorenzo', false)).toEqual({ sprite: 'lorenzo', skin: null, bake: null });
-    expect(b.resolve('  Ciz ', false)).toEqual({ sprite: 'ciz', skin: null, bake: null });
+    expect(b.resolve('  Francesco ', false)).toEqual({ sprite: 'francesco', skin: null, bake: null });
     expect(b.resolve('ELIA', false)).toEqual({ sprite: 'elia', skin: null, bake: null });
     expect(Object.keys(b.skins)).toEqual([]);
   });
 
-  it('keeps the old Francesco alias while nobody has a look under that name', () => {
-    expect(book().resolve('Francesco', false)).toEqual({ sprite: 'ciz', skin: null, bake: null });
+  it('still maps the old nickname onto Francesco (compatibility with stored names)', () => {
+    expect(book().resolve('Ciz', false)).toEqual({ sprite: 'francesco', skin: null, bake: null });
   });
 
   it('draws the guest art for a guest and for a name with no look at all', () => {
@@ -108,15 +108,15 @@ describe('what the office screen draws for a person', () => {
     expect(pair(b.skins[found.skin!], '#2e1d14')).toEqual(['#2e1d14', '#c9a227']);
   });
 
-  it('draws Francesco with a saved look of the roster slug ciz (named Francesco, alias or not)', () => {
-    const ciz = saved('ciz', 'ciz', 'Francesco', (look) => {
-      look.aliases = ['francesco', 'ciz'];
+  it('draws Francesco with a saved look of the roster slug francesco', () => {
+    const francesco = saved('francesco', 'francesco', 'Francesco', (look) => {
+      look.aliases = ['francesco'];
       look.wear.top!.colors = { ...look.wear.top!.colors, main: '#d04040' };
     });
-    const b = book(ciz);
+    const b = book(francesco);
     const found = b.resolve('Francesco', false);
     // The closest look is his own (same parts), with the shirt repainted.
-    expect(found.sprite).toBe('ciz');
+    expect(found.sprite).toBe('francesco');
     expect(pair(b.skins[found.skin!], '#dcdbd3')).toEqual(['#dcdbd3', '#d04040']);
     // And nobody else gets it.
     expect(b.resolve('Lorenzo', false)).toEqual({ sprite: 'lorenzo', skin: null, bake: null });

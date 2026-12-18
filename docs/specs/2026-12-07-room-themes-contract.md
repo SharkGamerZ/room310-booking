@@ -10,7 +10,7 @@ Art sources: the Opus mockups in `scripts/mockups-opus/habbo/full_scene.py` and
 ## Files per theme (`<t>` = habbo | diorama)
 - `public/room3d/<t>/room.glb`: the whole room without people.
 - `public/room3d/<t>/people/<key>.glb`: one seated person each.
-  Keys: lorenzo, matteo, chiara, ciz, vladimiro, elia, marco, andrea, taha, desensi, saverio, guest.
+  Keys: lorenzo, matteo, chiara, francesco, vladimiro, elia, marco, andrea, taha, desensi, saverio, guest.
 - `public/room3d/<t>/manifest.json`: `{ "theme": "<t>", "people": { "<key>": { "heightM": 1.75 } }, "tris": { "room": n, "people": n } }`.
 - Built by `scripts/room3d/<t>/export.py` (Blender 5.3 headless), checked by `scripts/room3d/<t>/check.py`.
 

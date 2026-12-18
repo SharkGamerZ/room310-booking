@@ -85,7 +85,7 @@ async function fetchPi(cookie: string): Promise<Pi> {
 describe('the art the Pi has', () => {
   it('lists the art the build script renders', () => {
     expect([...PI_SPRITES].sort()).toEqual(
-      ['andrea', 'chiara', 'ciz', 'elia', 'guest', 'lorenzo', 'marco', 'matteo', 'saverio', 'taha', 'vladimiro']
+      ['andrea', 'chiara', 'elia', 'francesco', 'guest', 'lorenzo', 'marco', 'matteo', 'saverio', 'taha', 'vladimiro']
     );
   });
 });
@@ -134,7 +134,7 @@ describe('GET /api/tv/pi', () => {
     expect(stretch('Visiting Ada')).toMatchObject({ seat: 7, from: 13, to: 15, sprite: 'guest' });
     // The fixed seat owners are in the roster for the whole day, with their own art.
     expect(stretch('Lorenzo')).toMatchObject({ seat: 1, sprite: 'lorenzo' });
-    expect(stretch('Francesco')).toMatchObject({ seat: 4, sprite: 'ciz' });
+    expect(stretch('Francesco')).toMatchObject({ seat: 4, sprite: 'francesco' });
     // Visitors never appear (as in /api/tv/data).
     expect(body.roster.map((entry) => entry.name)).not.toContain('Pontarelli');
     // Small: a roster of a dozen stretches stays far under 4 KB.

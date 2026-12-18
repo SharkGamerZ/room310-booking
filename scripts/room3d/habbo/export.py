@@ -2295,7 +2295,7 @@ def hair_chiara(key, M, p, c, geo):
 
 def hair_short_midpart(key, M, p, c, geo, top, edge, fringe, clumps,
                        grow=0.0, part_w=2.4, part_back=-0.22, taper=2.2):
-    """Short hair parted in the middle (Elia and Ciz only).
+    """Short hair parted in the middle (Elia and Francesco only).
 
     A close cap follows a short hairline: above the ears at the sides and
     high on the nape at the back. A thin dark groove runs up the centre line
@@ -2405,7 +2405,7 @@ def hair_short_midpart(key, M, p, c, geo, top, edge, fringe, clumps,
                    r * u, c, M=M, scale=(scx, scy, scz), rot=math.radians(rot * sx))
 
 
-def hair_ciz(key, M, p, c, geo):
+def hair_francesco(key, M, p, c, geo):
     # Short dark hair parted in the middle (the owner: much shorter now than
     # in the photo). Flatter and neater than Elia's: low on the crown, the
     # two swept locks longer and heavier, so the parting is a narrow V and
@@ -2785,7 +2785,7 @@ def beard_desensi(key, M, p, geo, c, cham):
 
 def hair_elia(key, M, p, c, geo):
     # Short dark hair parted in the middle (the owner: much shorter now, no
-    # quiff). Fuller than Ciz's: a little more height on the crown either
+    # quiff). Fuller than Francesco's: a little more height on the crown either
     # side of the parting and the swept locks shorter and higher, so a wide V
     # of forehead shows. Short over the ears and short at the back.
     hair_short_midpart(
@@ -3731,7 +3731,7 @@ def torso_chiara(key, M, lo, hi, p, geo):
           (0.6, ny + 0.8, nz0 + 1.0), 'star', M=M)
 
 
-def torso_ciz(key, M, lo, hi, p, geo):
+def torso_francesco(key, M, lo, hi, p, geo):
     n = 8
     hz = (hi[2] - lo[2]) / n
     for k in range(n):
@@ -4115,9 +4115,9 @@ LOOKS = {
                    brow='#6B4A36', browthin=True, fuller_lips=True, blush=True,
                    mouth='#C06E6C', lash=2,
                    cargo='c-cargo', earring=[], mugcol='mug-w', eye='#4E6B3A'),
-    'ciz': dict(name='Ciz', torso=torso_ciz, pants='z-pants', shoe='boot', sole='boot-y',
-                sleeve='z-white', cuff='z-navy', hair='h-ciz', hairfn=hair_ciz,
-                glasses_mesh=dict(group='glasses-ciz', lens_w=4.8, lens_h=3.3, n=4.5, dx=1.15, dz=0.1,
+    'francesco': dict(name='Francesco', torso=torso_francesco, pants='z-pants', shoe='boot', sole='boot-y',
+                sleeve='z-white', cuff='z-navy', hair='h-francesco', hairfn=hair_francesco,
+                glasses_mesh=dict(group='glasses-francesco', lens_w=4.8, lens_h=3.3, n=4.5, dx=1.15, dz=0.1,
                                   section=0.50, top_section=0.75, depth=0.80, bridge_z=0.45,
                                   arch=0.35, pads=True, glint=True, temple_section=0.44),
                 brow='#211A1C', piercings=True, mouth='#8A4A40', ecol='#E8E6DE', mugcol='mug-b',
@@ -4182,11 +4182,11 @@ LOOKS = {
                   hairfn=hair_taha, guest=True, mugcol='mug-w', eye='#3C444C'),
 }
 
-HEIGHTS = {'lorenzo': 1.75, 'matteo': 1.75, 'chiara': 1.50, 'ciz': 1.88, 'vladimiro': 1.75,
+HEIGHTS = {'lorenzo': 1.75, 'matteo': 1.75, 'chiara': 1.50, 'francesco': 1.88, 'vladimiro': 1.75,
            'elia': 1.75, 'marco': 1.75, 'andrea': 1.75, 'taha': 1.78, 'desensi': 1.98,
            'pontarelli': 1.80, 'saverio': 1.75}
 
-ORDER = ['lorenzo', 'matteo', 'chiara', 'ciz', 'vladimiro', 'elia', 'marco', 'andrea', 'taha',
+ORDER = ['lorenzo', 'matteo', 'chiara', 'francesco', 'vladimiro', 'elia', 'marco', 'andrea', 'taha',
          'desensi', 'pontarelli', 'saverio', 'guest']
 
 
@@ -4201,7 +4201,7 @@ def look_for(key):
         look['earring'] = [(-hw / 2 - 0.5, 0.5, 0)]
     if key == 'chiara':
         look['earring'] = [(-hw / 2 - 0.5, 0.5, 0), (hw / 2 + 0.5, 0.5, 0)]
-    if key == 'ciz':
+    if key == 'francesco':
         look['earring'] = [(-hw / 2 - 0.5, 0.5, 0), (hw / 2 + 0.5, 0.5, 0)]
     if look.get('earring'):
         T = 130 * s

@@ -77,7 +77,7 @@ const LEGACY_FACES: Record<string, { skin: string; face: Face; stache?: string }
       ['blush', 'lashes-long']
     )
   },
-  ciz: { skin: SKIN, face: faceOf(straight('#2c2326'), '#211a1c', smile('#8a4a40')) },
+  francesco: { skin: SKIN, face: faceOf(straight('#2c2326'), '#211a1c', smile('#8a4a40')) },
   // Vladimiro's beard turns the stripe off (`stache=False`)
   vladimiro: { skin: SKIN_O, face: faceOf(straight('#7c5638'), '#3a2a20', smile('#8f4a3a')) },
   elia: { skin: SKIN, face: faceOf(straight('#2c201b'), '#211814', smile('#9a4b3c')) },

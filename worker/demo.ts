@@ -29,7 +29,7 @@ import {
 export const DEMO_UNTIL = '2026-12-23';
 
 /**
- * The real roster. Francesco is also known as Ciz. De Sensi and Pontarelli are
+ * The real roster. De Sensi and Pontarelli are
  * visitors, not members: the demo never creates them nor books for them.
  */
 export const ROSTER_NAMES = [
@@ -45,22 +45,17 @@ export const ROSTER_NAMES = [
   'Saverio'
 ] as const;
 
-const ROSTER_KEYS: ReadonlySet<string> = new Set([
-  ...ROSTER_NAMES.map((name) => nameKey(name)),
-  'ciz'
-]);
+const ROSTER_KEYS: ReadonlySet<string> = new Set(ROSTER_NAMES.map((name) => nameKey(name)));
 
 /** People of the roster, matched by name (case-insensitive). */
 export function rosterPeople(people: Person[]): Person[] {
   return people.filter((person) => ROSTER_KEYS.has(nameKey(person.name)));
 }
 
-/** Roster names that do not exist yet in people (Francesco counts for Ciz). */
+/** Roster names that do not exist yet in people. */
 export function missingRosterNames(people: Person[]): string[] {
   const have = new Set(people.map((person) => nameKey(person.name)));
-  return ROSTER_NAMES.filter((name) => !have.has(nameKey(name))).filter(
-    (name) => !(name === 'Francesco' && have.has('ciz'))
-  );
+  return ROSTER_NAMES.filter((name) => !have.has(nameKey(name)));
 }
 
 export interface DemoBooking {
