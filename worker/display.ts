@@ -30,6 +30,7 @@ import { buildPiPayload } from './tv-pi';
 import { LOOKS_DEFAULTS, LOOKS_INDEX } from './looks-data';
 import { bakedHashes, loadEffectiveLooks } from './tv-sprites';
 import { latestBoardVersion } from './whiteboard';
+import { presentNow } from './presence';
 import { recordCodeFailure } from './events';
 import type { TvData } from '../src/tv/summary';
 
@@ -343,7 +344,8 @@ export function registerDisplayRoutes(
         looks: { effective, defaults: LOOKS_DEFAULTS, index: LOOKS_INDEX },
         baked,
         board,
-        build
+        build,
+        present: await presentNow(db, now)
       })
     );
   });

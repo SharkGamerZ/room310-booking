@@ -102,6 +102,17 @@ export interface PiPayload {
    * ignores it.
    */
   build: string;
+  /**
+   * People seen in the office in the last ten minutes (office presence, opt-in, docs/presence.md), longest in first.
+   * `since` is the ISO time of their first sighting today. Empty when nobody enrolled is in or presence is off.
+   * /tv2d marks booked people who are in and lists the others; the Pi client ignores it.
+   */
+  present: PiPresent[];
+}
+
+export interface PiPresent {
+  name: string;
+  since: string;
 }
 
 export function buildPiPayload(input: {
@@ -114,6 +125,7 @@ export function buildPiPayload(input: {
   baked?: ReadonlySet<string>;
   board?: number | null;
   build?: string;
+  present?: PiPresent[];
 }): PiPayload {
   const { now, version, data } = input;
   const rome = romeNow(now.getTime());
@@ -150,7 +162,8 @@ export function buildPiPayload(input: {
     nextRoster,
     ...(Object.keys(book.skins).length > 0 ? { skins: book.skins } : {}),
     board: input.board ?? null,
-    build: input.build ?? ''
+    build: input.build ?? '',
+    present: input.present ?? []
   };
 }
 

@@ -57,6 +57,7 @@ import {
   NOW_FILL,
   ON_ACCENT,
   OUT,
+  SUCCESS,
   PAGE,
   SLEEP_TINT,
   SLEEP_WASH,
@@ -535,6 +536,13 @@ class Ui {
       const inside = view.showNow && entry.from <= view.hour && view.hour < entry.to;
       const color: Rgb = inside || !view.showNow ? TAB_INK : [130, 108, 104];
       const size = this.scene.fitSize(entry.name, st.nameSize, nameW - this.u(6));
+      if (view.inOffice?.has(entry.name)) {
+        // in the office now (opt-in presence): a green dot before the name
+        ctx.fillStyle = css(SUCCESS);
+        ctx.beginPath();
+        ctx.arc(x - this.u(9), ry + Math.trunc(ch / 2), this.u(3.5), 0, 2 * Math.PI);
+        ctx.fill();
+      }
       this.blitText(ctx, size, entry.name, color, x, ry + Math.trunc(ch / 2), 'midleft');
       for (let c = 0; c < cols; c += 1) {
         const hour = first + c;
@@ -598,15 +606,16 @@ class Ui {
     const more = Math.max(0, rows.length - MAX_ROWS);
     rows = rows.slice(0, MAX_ROWS);
     const columns = view.endHour - view.firstHour;
+    const also = view.alsoIn?.length ? `also in: ${view.alsoIn.join(', ')}` : '';
     let w: number;
     let h: number;
     let content: number;
     if (rows.length > 0) {
       [w, h] = this.heatSize(columns, rows.length);
-      content = h + this.u(26) + (more ? this.u(22) : 0);
+      content = h + this.u(26) + (more || also ? this.u(22) : 0);
     } else {
       [w, h] = this.heatSize(columns, 3);
-      content = this.u(58);
+      content = this.u(58) + (also ? this.u(22) : 0);
     }
     const win = makeRect(0, 0, w + this.u(40), this.u(32) + this.u(2) + this.u(8) + content + this.u(10) + this.u(4));
     win.x = m;
@@ -614,12 +623,17 @@ class Ui {
     const pill = view.pill || `${view.free} free seat${view.free === 1 ? '' : 's'}`;
     const body = this.tab(ctx, win, view.title, 'today', pill);
     if (rows.length === 0) {
-      this.blitText(ctx, 22, 'Nobody booked.', TAB_MUTED, body.x + Math.trunc(body.w / 2), body.y + Math.trunc(body.h / 2) - this.u(2), 'center');
+      this.blitText(ctx, 22, 'Nobody booked.', TAB_MUTED, body.x + Math.trunc(body.w / 2), body.y + Math.trunc(body.h / 2) - this.u(also ? 14 : 2), 'center');
+      if (also) this.blitText(ctx, 17, also, TAB_MUTED, body.x + Math.trunc(body.w / 2), body.y + body.h - this.u(14), 'center');
       return;
     }
     this.heat(ctx, view, rows, body.x + this.u(18), body.y + this.u(26));
     if (more) {
       this.blitText(ctx, 17, `+ ${more} more`, TAB_MUTED, body.x + body.w - this.u(16), body.y + body.h - this.u(14), 'bottomright');
+    }
+    if (also) {
+      const room = body.w - this.u(36) - (more ? this.u(90) : 0);
+      this.blitText(ctx, this.scene.fitSize(also, 17, room), also, TAB_MUTED, body.x + this.u(18), body.y + body.h - this.u(14), 'bottomleft');
     }
   }
 

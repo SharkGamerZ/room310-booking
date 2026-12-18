@@ -33,7 +33,7 @@ import {
   type PiPayload,
   type Stretch
 } from './schedule';
-import { freeSeatCount, whoIsIn } from './summary';
+import { freeSeatCount, presenceMarks, whoIsIn } from './summary';
 import { Visit, type Pose } from './walk';
 
 export interface View {
@@ -60,6 +60,9 @@ export interface View {
   firstHour: number;
   endHour: number;
   showNow: boolean;
+  /** Booked people who are in the office now (a dot in the table), and people in with no booking ("also in"). */
+  inOffice?: ReadonlySet<string>;
+  alsoIn?: readonly string[];
   /** The hour of the light with the minutes as a fraction (0: use `hour`). */
   light: number;
 }
@@ -305,6 +308,7 @@ export class Director {
       desired = evening ? [] : whoIsIn(roster, tableHour);
       state = 'day';
       key = JSON.stringify([date, clockText, tableHour, this.offline, this.dataRev, this.painter.width, this.painter.height, december, state, evening]);
+      const marks = presenceMarks(roster, this.payload.present);
       make = (present) => ({
         date,
         hour: tableHour,
@@ -322,6 +326,7 @@ export class Director {
         firstHour: opens,
         endHour: closes,
         showNow: true,
+        ...marks,
         light
       });
     } else {

@@ -25,6 +25,8 @@ export interface Bindings {
   ASSETS: Fetcher;
   OFFICE_CODE?: string;
   ADMIN_CODE?: string;
+  /** Worker secret of the office presence feature (docs/presence.md). Without it the presence endpoints answer 503. */
+  PRESENCE_SECRET?: string;
 }
 
 export type Env = { Bindings: Bindings };

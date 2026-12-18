@@ -37,6 +37,7 @@ import { registerDisplayRoutes } from './display';
 import { registerAdminBookings } from './admin-bookings';
 import { registerTvSprites } from './tv-sprites';
 import { lockedResponse, lockedSeconds } from './attempt-limit';
+import { movePresence, registerPresence } from './presence';
 import { recordAdminSession, recordWrongCode } from './events';
 import {
   closedDaysInRange,
@@ -74,7 +75,7 @@ import {
   type PersonRow,
   type ReleaseRow
 } from './db';
-import type { D1PreparedStatement } from './env';
+import type { D1Database, D1PreparedStatement } from './env';
 import { registerHistoryRoutes } from './history';
 import {
   BOARD_HISTORY,
@@ -580,19 +581,19 @@ app.get('/api/version', async (c) => {
 
 // The office dashboard at /tv: pairing with a display code, read-only data, admin side
 // (own file: worker/display.ts).
-registerDisplayRoutes(app, {
-  isAdmin,
-  version: currentVersion,
-  rangeView: async (db, start, end) => {
-    const state = await loadStateRange(db, start, end);
-    return {
-      people: state.people,
-      bookings: stateWithNames(state),
-      away: awayViews(state),
-      closed: state.closedDays ?? []
-    };
-  }
-});
+const rangeView = async (db: D1Database, start: string, end: string) => {
+  const state = await loadStateRange(db, start, end);
+  return {
+    people: state.people,
+    bookings: stateWithNames(state),
+    away: awayViews(state),
+    closed: state.closedDays ?? []
+  };
+};
+registerDisplayRoutes(app, { isAdmin, version: currentVersion, rangeView });
+
+// Office presence, opt-in (own file: worker/presence.ts, docs/presence.md).
+registerPresence(app, { currentPerson, isAdmin, rangeView });
 
 // Baked sprites of the office screen (own file: worker/tv-sprites.ts).
 registerTvSprites(app, { currentPerson });
@@ -1960,6 +1961,7 @@ app.post('/api/admin/merge', async (c) => {
   );
 
   await db.batch(statements);
+  await movePresence(db, from.id, to.id); // laptops follow the merge (docs/presence.md), best effort
   return c.json({ ok: true });
 });
 

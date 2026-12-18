@@ -140,6 +140,8 @@
   let celebrate = $state<number | null>(null);
   let celebrateTimer: ReturnType<typeof setTimeout> | undefined;
   let showHelp = $state(false);
+  /** Office presence dialog (docs/presence.md): loaded the first time it is opened. */
+  let PresenceView = $state<PanelComponent | null>(null);
   let weekTab = $state<'week' | 'people' | 'you' | 'stats'>('week');
   let peoplePanel = $state<{ focusSearch: () => void } | null>(null);
   let PeoplePanelView = $state<PanelComponent | null>(null);
@@ -1119,7 +1121,7 @@
       else if (focusId !== null && !typingTarget(event.target)) focusId = null;
       return;
     }
-    if (phone || showHelp || event.defaultPrevented || typingTarget(event.target) || !week) return;
+    if (phone || showHelp || PresenceView || event.defaultPrevented || typingTarget(event.target) || !week) return;
     const command = commandFor(event);
     if (!command) return;
     event.preventDefault();
@@ -1229,6 +1231,7 @@
     ...(net.installPrompt ? [{ label: 'Install the app', run: () => void installApp() }] : []),
     { label: 'Help', run: () => window.location.assign('/help.html') },
     ...(!phone ? [{ label: 'Keyboard shortcuts', run: () => (showHelp = true) }] : []),
+    { label: 'Detect me in the office', run: () => void import('./PresencePanel.svelte').then((m) => (PresenceView = m.default as unknown as PanelComponent)) },
     ...characterMenuItems // CUSTOM-E4 (16/22): "Edit my character", editor flag only
   ]);
 
@@ -1853,6 +1856,10 @@
 
 {#if showHelp}
   <ShortcutHelp onClose={() => (showHelp = false)} />
+{/if}
+
+{#if PresenceView}
+  <PresenceView onClose={() => (PresenceView = null)} />
 {/if}
 
 <CharacterEditorHost name={session.person.name} /> <!-- CUSTOM-E4 (18/22): lazy editor, editor flag only -->

@@ -19,6 +19,7 @@
   import AdminCharacters from './AdminCharacters.svelte'; // CUSTOM-E4 (19/22)
   import AdminHistory from './AdminHistory.svelte';
   import AdminBookings from './AdminBookings.svelte';
+  import AdminPresence from './AdminPresence.svelte';
 
   const SEAT_OPTIONS = Array.from({ length: 10 }, (_, index) => index + 1);
 
@@ -645,6 +646,8 @@
         <AdminCharacters /> <!-- CUSTOM-E4 (20/22): character looks, editor flag only -->
 
         <AdminHistory />
+
+        <AdminPresence />
 
         <section class="panel admin-section" aria-labelledby="admin-closed-title">
           <div class="admin-section-head">
