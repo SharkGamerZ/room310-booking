@@ -142,6 +142,6 @@ admin page asks for 100).
 - `worker/events.ts`: best-effort writes, plugin API, wrong-code counts.
 - `worker/look-diff.ts`: the short look diff.
 - `worker/history.ts`: the admin endpoints and the CSV.
-- `src/components/AdminHistory.svelte`: the History tab (lazy-loaded with the admin page, never part of the room page).
+- `src/components/admin/HistorySection.svelte`: the History section of the admin page (a lazy chunk of its own, never part of the room page; opens on the last 7 days, 25 rows at a time).
 - `migrations/0008_event_log.sql`: the columns, indexes and the no-delete trigger.
 - Tests: `tests/event-log.test.ts`, `tests/event-log-full.test.ts`, `worker/look-diff.test.ts`.
