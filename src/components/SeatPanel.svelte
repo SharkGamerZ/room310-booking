@@ -77,7 +77,8 @@
     onCancel,
     onAway,
     onAwayWeek,
-    onUndoAway
+    onUndoAway,
+    onShare
   }: {
     status: SeatStatus;
     /** The seat at the hour shown on the plan (colours the seat badge). */
@@ -117,6 +118,8 @@
     onAwayWeek: (range: HourRange, days: string[]) => void;
     /** "I'm back"; `wholeDay` takes every away hour of today back, the ones already gone too. */
     onUndoAway: (range: HourRange, wholeDay?: boolean) => void;
+    /** Copy or share a link that opens this day, hour and seat. */
+    onShare: () => void;
   } = $props();
 
   let minStart = $derived(date === today ? Math.max(DAY_START_HOUR, nowHour) : DAY_START_HOUR);
@@ -434,6 +437,9 @@
       <h2 id="seat-panel-title">Seat {status.seat} <span class="day">· {dateLabel}</span>{#if closedLabel !== null}<span class="tag">Closed</span>{:else if past}<span class="tag">Past</span>{/if}</h2>
       <p title={dayLine}>{dayLine}</p>
     </div>
+    <button class="x share" type="button" aria-label="Share a link to this seat" title="Share a link to this seat" onclick={onShare}>
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7.4 10.6a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-.9.9M10.6 7.4a3 3 0 0 0-4.2 0L3.8 10a3 3 0 0 0 4.2 4.2l.9-.9" /></svg>
+    </button>
     <button class="x" type="button" aria-label="Close seat details" onclick={onClose}>
       <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" /></svg>
     </button>
@@ -660,6 +666,9 @@
     place-items: center;
     cursor: pointer;
     color: var(--muted);
+  }
+  .x.share {
+    margin: 0 -8px 0 0;
   }
   .x:hover {
     background: var(--surface-2);
@@ -904,11 +913,9 @@
     outline: 3px solid var(--focus);
     outline-offset: 1px;
   }
+  /* room for a two-line summary: "You are away: Tue 22 Dec, 10:00 to 19:00. Seat 4 opens for others." wraps on a phone */
   .compact .lower {
-    height: 172px;
-  }
-  .compact .sum {
-    height: 24px;
+    height: 190px;
   }
   .sum {
     margin: 0;

@@ -5,6 +5,8 @@
  * index.html applies the stored choice before first paint.
  */
 export type Scheme = 'light' | 'dark';
+/** What the person picked: a fixed scheme, or 'auto' to follow the device. */
+export type Mode = Scheme | 'auto';
 
 /** Not 'room310.theme': that key holds the 3D room's Pixel/3D style. */
 const KEY = 'room310.colors';
@@ -27,6 +29,7 @@ class ThemeState {
   choice = $state<Scheme | null>(typeof window === 'undefined' ? null : stored());
   systemScheme = $state<Scheme>(typeof window === 'undefined' ? 'light' : system());
   scheme = $derived<Scheme>(this.choice ?? this.systemScheme);
+  mode = $derived<Mode>(this.choice ?? 'auto');
 
   constructor() {
     if (typeof window === 'undefined') return;
@@ -45,10 +48,12 @@ class ThemeState {
     if (meta) meta.content = this.scheme === 'dark' ? '#131715' : '#EDE9E1';
   }
 
-  toggle(): void {
-    this.choice = this.scheme === 'dark' ? 'light' : 'dark';
+  /** One tap on the light / dark / auto switch. Auto forgets the stored choice and follows the device. */
+  set(mode: Mode): void {
+    this.choice = mode === 'auto' ? null : mode;
     try {
-      localStorage.setItem(KEY, this.choice);
+      if (this.choice === null) localStorage.removeItem(KEY);
+      else localStorage.setItem(KEY, this.choice);
     } catch {
       // Private mode: the choice lasts for this page only.
     }

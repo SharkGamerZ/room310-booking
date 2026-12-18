@@ -50,6 +50,7 @@
   import SeatPanel from './SeatPanel.svelte';
   import MyDay from './MyDay.svelte';
   import AccountMenu from './AccountMenu.svelte';
+  import ThemeSwitch from './ThemeSwitch.svelte';
   import { colorOverridesOf, colorSlot } from '../lib/people-colors';
   import DayBar from './DayBar.svelte';
   import Toast from './Toast.svelte';
@@ -1032,6 +1033,7 @@
     }
   }
   function stageClickCapture(event: MouseEvent): void {
+    if ((event.target as Element).closest('.corner')) return; // Help and theme are not taps on the map
     if (swallowClick) {
       swallowClick = false;
       event.stopPropagation();
@@ -1224,13 +1226,8 @@
   let keyOpen = $state(false);
 
 
+  /** Only things about you. Share lives on the seat sheet, calendar and install in You, theme and Help in the page. */
   let menuItems = $derived([
-    // The link opens exactly this day, hour and seat, so it lives with the other actions on the view, not in the You tab.
-    { label: phone && typeof navigator !== 'undefined' && typeof navigator.share === 'function' ? 'Share this view' : 'Copy link to this view', run: () => void shareView() },
-    ...(myWeekBookings.length > 0 ? [{ label: 'Add to calendar', run: exportCalendar }] : []),
-    ...(net.installPrompt ? [{ label: 'Install the app', run: () => void installApp() }] : []),
-    { label: 'Help', run: () => window.location.assign('/help.html') },
-    ...(!phone ? [{ label: 'Keyboard shortcuts', run: () => (showHelp = true) }] : []),
     { label: 'Detect me in the office', run: () => void import('./PresencePanel.svelte').then((m) => (PresenceView = m.default as unknown as PanelComponent)) },
     ...characterMenuItems // CUSTOM-E4 (16/22): "Edit my character", editor flag only
   ]);
@@ -1288,6 +1285,7 @@
         onAway={markAway}
         onAwayWeek={markAwayDays}
         onUndoAway={undoAway}
+        onShare={() => void shareView()}
       />
     {/key}
   {/if}
@@ -1329,6 +1327,7 @@
     }}
     onRepeat={() => void bookRepeat()}
     onCalendar={exportCalendar}
+    onInstall={net.installPrompt ? () => void installApp() : null}
     name={session.person.name}
     ownColor={myColor}
     autoColor={colorSlot(session.person.name)}
@@ -1369,7 +1368,11 @@
         </div>
       </div>
       {#if net.offline}<span class="off" role="status">Offline · read-only</span>{/if}
-      <AccountMenu name={session.person.name} items={menuItems} onSignOut={() => void signOut()} />
+      <div class="tools">
+        <a class="helplink" href="/help.html">Help</a>
+        <ThemeSwitch />
+        <AccountMenu name={session.person.name} items={menuItems} onSignOut={() => void signOut()} />
+      </div>
     </header>
 
     {@render awayBar()}
@@ -1598,7 +1601,6 @@
     <footer class="foot">
       <span>Room 310 · {openingHoursText()}, Monday to Friday · Rome time</span>
       <button type="button" class="kbhint" onclick={() => (showHelp = true)}>Keyboard shortcuts <kbd>?</kbd></button>
-      <a href="/help.html">Help</a>
       <a href="/admin">Admin</a>
       <VersionStamp />
     </footer>
@@ -1633,7 +1635,7 @@
           {#if net.offline}<span class="now closed" role="status">Offline</span>{:else if nowChip}<span class="now" class:closed={nowChip.text !== 'Now'} title={nowChip.text === 'Closed now' ? `The room is open ${openingHoursText()}, Monday to Friday` : undefined}>{nowChip.text}</span>{/if}
         </div>
       {/if}
-      <AccountMenu name={session.person.name} showName={false} admin={false} items={menuItems} onSignOut={() => void signOut()} />
+      <AccountMenu name={session.person.name} showName={false} items={menuItems} onSignOut={() => void signOut()} />
     </header>
 
     <div class="phone-notes">
@@ -1718,6 +1720,10 @@
           {focusName}<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 5l8 8M13 5l-8 8" /></svg>
         </button>
       {/if}
+      <div class="corner">
+        <a class="help-q" href="/help.html" aria-label="Help and tour" title="Help"><span aria-hidden="true">?</span></a>
+        <ThemeSwitch />
+      </div>
       <div class="pop" class:on={pop !== ''} aria-hidden="true">{pop}</div>
     </main>
 
@@ -2222,8 +2228,8 @@
     min-width: 0;
   }
   .wk-nav .wk-arrow {
-    width: 36px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
   .wk-text {
     font-size: 13px;
@@ -2231,6 +2237,26 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+  }
+  .helplink {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    color: var(--muted);
+    font: 600 14px/20px var(--font-sans);
+    text-decoration: none;
+  }
+  .helplink:hover {
+    color: var(--ink);
+    background: var(--surface-2);
   }
   .layout {
     max-width: var(--main-max);
@@ -2346,8 +2372,8 @@
     margin-bottom: 10px;
   }
   .view-toggle button {
-    min-height: 36px;
-    padding: 0 12px;
+    min-height: 44px;
+    padding: 0 16px;
     border-radius: 8px;
     border: 1px solid var(--line);
     background: var(--surface);
@@ -2381,7 +2407,7 @@
   }
   .fcap {
     margin: 0 0 8px;
-    font: 600 11px/14px var(--font-sans);
+    font: 600 12px/14px var(--font-sans);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--muted);
@@ -2708,6 +2734,39 @@
   }
   .map-in {
     transition: transform var(--dur-sheet) var(--ease-sheet-in);
+  }
+  /* quiet controls in the empty top corner of the room: Help and the light / auto / dark switch */
+  .corner {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .help-q {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .help-q span {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+    font: 700 15px/1 var(--font-sans);
+  }
+  .help-q:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -4px;
+    border-radius: 50%;
   }
   .pop {
     position: absolute;

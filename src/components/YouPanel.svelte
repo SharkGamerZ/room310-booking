@@ -62,6 +62,7 @@
     onUsual,
     onRepeat,
     onCalendar,
+    onInstall = null,
     name,
     ownColor,
     autoColor,
@@ -83,6 +84,8 @@
     onUsual: () => void;
     onRepeat: () => void;
     onCalendar: () => void;
+    /** Set when the browser offers to install the app. */
+    onInstall?: (() => void) | null;
     /** The viewer's name, their chosen colour slot (null = automatic) and the automatic slot. */
     name: string;
     ownColor: number | null;
@@ -144,15 +147,15 @@
 </script>
 
 <div class="you" class:compact>
-  {#if compact && (suggestion || repeatDays > 0 || hasBookings)}
+  {#if (compact && (suggestion || repeatDays > 0)) || hasBookings || onInstall}
     <div class="acts">
-      {#if suggestion}
+      {#if compact && suggestion}
         <button type="button" class="ui-btn act primary" disabled={busy} onclick={onUsual}>
           <span class="l">{suggestion.moved ? 'Book a seat like your usual' : 'Book your usual'}</span>
           <span class="s">Seat {suggestion.seat} · {rangeLabel([suggestion.startHour, suggestion.endHour])}</span>
         </button>
       {/if}
-      {#if repeatDays > 0}
+      {#if compact && repeatDays > 0}
         <button type="button" class="ui-btn act" disabled={busy} onclick={onRepeat}>
           <span class="l">Same as last week</span>
           <span class="s">{repeatDays} {repeatDays === 1 ? 'day' : 'days'}</span>
@@ -162,6 +165,12 @@
         <button type="button" class="ui-btn act" onclick={onCalendar}>
           <span class="l">Add to calendar</span>
           <span class="s">This week's bookings</span>
+        </button>
+      {/if}
+      {#if onInstall}
+        <button type="button" class="ui-btn act" onclick={onInstall}>
+          <span class="l">Install the app</span>
+          <span class="s">Open Room 310 from your home screen</span>
         </button>
       {/if}
     </div>
