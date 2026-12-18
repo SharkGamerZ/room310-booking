@@ -540,6 +540,30 @@ describe('repeat Mon-Fri preview', () => {
     expect(none.every((d) => !d.ok && d.code === 'no-fixed-seat')).toBe(true);
   });
 
+  it('closed days are left out of an away week, so the line above the button never promises them', () => {
+    const state: RoomState = {
+      ...room(),
+      closedDays: [
+        { date: '2026-12-10', label: 'Christmas closure' },
+        { date: '2026-12-11', label: 'Christmas' }
+      ]
+    };
+    const days = repeatPreview({
+      state,
+      days: DAYS,
+      mode: 'away',
+      personId: 'lorenzo',
+      seat: 1,
+      sel: { start: 8, end: 19 },
+      today: TODAY,
+      nowHour: 7,
+      guest: false
+    });
+    expect(days.map((d) => d.ok)).toEqual([true, true, true, false, false]);
+    expect(days[3]).toMatchObject({ code: 'closed', why: 'closed' });
+    expect(repeatCount(days)).toBe(3);
+  });
+
   it('a fixed seat is skipped on days its owner is in', () => {
     const days = repeatPreview({
       state: room([], [{ personId: 'lorenzo', date: '2026-12-10', hour: 10 }]),

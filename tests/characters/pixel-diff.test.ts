@@ -131,15 +131,15 @@ Example (above the heading, ignored):
 
 ## Waivers
 
-- seated/ciz/room-45: sleeve edge [x]
+- seated/francesco/room-45: sleeve edge [x]
 - standing/desensi/*: tall shoulder row [ ]
 - standing/taha/*: prefix rule [X]
 `;
 
   it('reads only the ticked lines under the heading as accepted', () => {
     const waivers = parseWaivers(text);
-    expect(waivers.map((w) => w.pattern)).toEqual(['seated/ciz/room-45', 'standing/desensi/*', 'standing/taha/*']);
-    expect(waiverFor('seated/ciz/room-45', waivers)?.ticked).toBe(true);
+    expect(waivers.map((w) => w.pattern)).toEqual(['seated/francesco/room-45', 'standing/desensi/*', 'standing/taha/*']);
+    expect(waiverFor('seated/francesco/room-45', waivers)?.ticked).toBe(true);
     expect(waiverFor('seated/chiara/room-45', waivers)).toBeNull();
     expect(waiverFor('standing/desensi/face-front', waivers)?.ticked).toBe(false);
     expect(waiverFor('standing/taha/body-back', waivers)?.ticked).toBe(true);
@@ -172,13 +172,13 @@ describe('pixel-diff command line', () => {
     const next = path.join(work, 'a/new');
     const out = path.join(work, 'a/out');
     for (const dir of [base, next]) {
-      write(dir, 'seated/ciz/room-45', image(100, 140, [FIGURE]));
-      write(dir, 'standing/ciz/face-front', image(100, 140, [FIGURE]));
+      write(dir, 'seated/francesco/room-45', image(100, 140, [FIGURE]));
+      write(dir, 'standing/francesco/face-front', image(100, 140, [FIGURE]));
     }
     const result = run([base, next, '--out', out, '--waivers', path.join(work, 'none.md')]);
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('2 panels: 2 pass, 0 waived, 0 failing');
-    expect(existsSync(path.join(out, 'ciz/seated-room-45.png'))).toBe(true);
+    expect(existsSync(path.join(out, 'francesco/seated-room-45.png'))).toBe(true);
     expect(existsSync(path.join(out, 'index.html'))).toBe(true);
     const report = JSON.parse(readFileSync(path.join(out, 'report.json'), 'utf8'));
     expect(report.summary).toEqual({ panels: 2, pass: 2, waived: 0, fail: 0 });
@@ -187,18 +187,18 @@ describe('pixel-diff command line', () => {
   it('exits 1 for a differing panel, 0 once it is waived and ticked', () => {
     const base = path.join(work, 'b/base');
     const next = path.join(work, 'b/new');
-    write(base, 'seated/ciz/room-45', image(100, 140, [FIGURE]));
-    write(next, 'seated/ciz/room-45', image(100, 140, [FIGURE, { x: 30, y: 30, w: 20, h: 1, rgb: [200, 30, 30] }]));
+    write(base, 'seated/francesco/room-45', image(100, 140, [FIGURE]));
+    write(next, 'seated/francesco/room-45', image(100, 140, [FIGURE, { x: 30, y: 30, w: 20, h: 1, rgb: [200, 30, 30] }]));
     const out = path.join(work, 'b/out');
     const none = path.join(work, 'none.md');
     expect(run([base, next, '--out', out, '--waivers', none]).status).toBe(1);
 
     const unticked = path.join(work, 'unticked.md');
-    writeFileSync(unticked, '## Waivers\n\n- seated/ciz/room-45: sleeve [ ]\n');
+    writeFileSync(unticked, '## Waivers\n\n- seated/francesco/room-45: sleeve [ ]\n');
     expect(run([base, next, '--out', out, '--waivers', unticked]).status).toBe(1);
 
     const ticked = path.join(work, 'ticked.md');
-    writeFileSync(ticked, '## Waivers\n\n- seated/ciz/room-45: sleeve [x]\n');
+    writeFileSync(ticked, '## Waivers\n\n- seated/francesco/room-45: sleeve [x]\n');
     const ok = run([base, next, '--out', out, '--waivers', ticked]);
     expect(ok.status).toBe(0);
     expect(ok.stdout).toContain('1 waived');
@@ -207,7 +207,7 @@ describe('pixel-diff command line', () => {
   it('fails a panel that has no new render and exits 2 on a missing folder', () => {
     const base = path.join(work, 'c/base');
     const next = path.join(work, 'c/new');
-    write(base, 'seated/ciz/room-45', image(100, 140, [FIGURE]));
+    write(base, 'seated/francesco/room-45', image(100, 140, [FIGURE]));
     mkdirSync(next, { recursive: true });
     expect(run([base, next, '--out', path.join(work, 'c/out'), '--waivers', path.join(work, 'none.md')]).status).toBe(1);
     expect(run([base, path.join(work, 'c/nope')]).status).toBe(2);

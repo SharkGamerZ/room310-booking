@@ -136,7 +136,7 @@ Parts:
     them (cached by hash), registers a person and a walker for the hash and draws them in place of the repaint. The order is:
     baked sprite, else the repaint (`skin`), else the pre-rendered look, else the guest. A new sprite shows within the 15 s
     poll, no reload. A baked person is drawn still (no idle breathing, head turns or live monitor frames).
-  - `scripts/tv-pi/build-art.mjs` renders the people by their roster name (`ciz` is drawn as "Ciz").
+  - `scripts/tv-pi/build-art.mjs` renders the people by their roster name (`francesco` is drawn as "Francesco").
 - Visitors use the same seeded schedule as `src/tv/easter-eggs.ts`, ported to `tv-pi/tvpi/eggs.py`. Parity is tested
   (`tests/tv-pi-parity.test.ts` against `tv-pi/tests/golden-visits.json`; regenerate with `npm run tv-pi:golden` after
   changing the TypeScript schedule).

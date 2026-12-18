@@ -15,7 +15,7 @@ from .helpers import ART_DIR
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 PEOPLE = [
-    ("lorenzo", 1), ("lorenzo", 2), ("matteo", 6), ("chiara", 7), ("ciz", 8), ("guest", 3), ("guest", 4), ("matteo", 9),
+    ("lorenzo", 1), ("lorenzo", 2), ("matteo", 6), ("chiara", 7), ("francesco", 8), ("guest", 3), ("guest", 4), ("matteo", 9),
 ]
 
 

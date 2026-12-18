@@ -56,7 +56,7 @@ they booked for the chosen day and hour. Booking itself does not change: tapping
 | Matteo | owner | seated at desk |
 | Chiara | member | seated at desk |
 | Elia | member | seated at desk |
-| Francesco "Ciz" | member | seated at desk; hidden extra: laurel wreath |
+| Francesco | member | seated at desk; hidden extra: laurel wreath |
 | Vladimiro | member | seated at desk |
 | Marco | member | seated at desk |
 | Andrea | member | seated at desk |

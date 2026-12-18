@@ -20,7 +20,7 @@ const WED = '2026-12-09';
 
 const people: Person[] = [
   { id: 'lorenzo', name: 'Lorenzo', fixedSeat: 1 },
-  { id: 'ciz', name: 'Francesco', fixedSeat: 4 },
+  { id: 'francesco', name: 'Francesco', fixedSeat: 4 },
   { id: 'vladimiro', name: 'Vladimiro', fixedSeat: 5 },
   { id: 'taha', name: 'Taha', fixedSeat: 10 },
   { id: 'andrea', name: 'Andrea', fixedSeat: null },
@@ -83,7 +83,7 @@ describe('planAt', () => {
   it('fixed owner in, away, and booked while away', () => {
     const data = week(
       [booking('b1', 'chiara', WED, 4, 14, 18)],
-      [{ personId: 'ciz', date: WED, startHour: 12, endHour: 19 }]
+      [{ personId: 'francesco', date: WED, startHour: 12, endHour: 19 }]
     );
     expect(seatAt(data, WED, 10, 4, 'matteo')).toMatchObject({
       kind: 'fixed',
@@ -121,7 +121,7 @@ describe('planAt', () => {
 describe('runs', () => {
   const data = week(
     [booking('b1', 'marco', WED, 3, 9, 13), booking('b2', 'andrea', WED, 3, 15, 18)],
-    [{ personId: 'ciz', date: WED, startHour: 7, endHour: 19 }]
+    [{ personId: 'francesco', date: WED, startHour: 7, endHour: 19 }]
   );
 
   it('runAt spans the same state around the hour', () => {
@@ -195,7 +195,7 @@ describe('helpers', () => {
   it('tileName truncates only past 10 characters', () => {
     expect(tileName('Vladimiro')).toBe('Vladimiro');
     expect(tileName('De Sensi')).toBe('De Sensi');
-    expect(tileName('Francesco Ciz')).toBe('Francesco…');
+    expect(tileName('Francesco Maria')).toBe('Francesco…');
   });
 });
 

@@ -40,7 +40,7 @@ SEATS = {   # seat: (x centre cm, row)
 }
 EDGE = {("top", "L"): 106, ("top", "C"): 110, ("top", "R"): 108,
         ("bot", "L"): 274, ("bot", "C"): 270, ("bot", "R"): 272}
-ON_SEAT = {"lorenzo": 1, "andrea": 2, "marco": 3, "ciz": 4, "vladimiro": 5,
+ON_SEAT = {"lorenzo": 1, "andrea": 2, "marco": 3, "francesco": 4, "vladimiro": 5,
            "matteo": 6, "elia": 7, "chiara": 8, "taha": 10}
 
 
@@ -209,7 +209,7 @@ def head_box(key):
 
 def main_faces():
     clear()
-    keys = ["lorenzo", "matteo", "chiara", "ciz", "vladimiro", "elia",
+    keys = ["lorenzo", "matteo", "chiara", "francesco", "vladimiro", "elia",
             "marco", "andrea", "taha", "desensi", "saverio", "guest"]
     gap = 0.66
     az = math.radians(25.0)
@@ -296,7 +296,7 @@ def main_faces():
     lem.inputs["Color"].default_value = (*linear("#3A3A44"), 1.0)
     lem.inputs["Strength"].default_value = 1.0
     lnt.links.new(lem.outputs[0], lout.inputs["Surface"])
-    labels = ["Lorenzo", "Matteo", "Chiara", "Ciz", "Vladimiro", "Elia",
+    labels = ["Lorenzo", "Matteo", "Chiara", "Francesco", "Vladimiro", "Elia",
               "Marco", "Andrea", "Taha", "De Sensi", "Saverio", "Guest"]
     for i, label in enumerate(labels):
         cu = bpy.data.curves.new("label_" + label, "FONT")

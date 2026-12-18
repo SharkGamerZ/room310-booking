@@ -20,7 +20,7 @@ from tvpi.profile import Profile
 
 from .helpers import ART_DIR
 
-PEOPLE = ["andrea", "chiara", "ciz", "elia", "lorenzo", "marco", "matteo", "saverio", "taha", "vladimiro"]
+PEOPLE = ["andrea", "chiara", "elia", "francesco", "lorenzo", "marco", "matteo", "saverio", "taha", "vladimiro"]
 ROSTER = [{"seat": i + 1, "name": p.title(), "sprite": p, "from": 8, "to": 19} for i, p in enumerate(PEOPLE)]
 PAYLOAD = {
     "v": 1, "version": 7, "serverTime": "2026-12-10T11:00:00Z", "date": "2026-12-10", "seconds": 11 * 3600,

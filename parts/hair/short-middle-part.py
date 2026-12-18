@@ -1,9 +1,9 @@
 """Short hair parted in the middle: a close cap, a dark parting groove, two swept locks and soft clumps.
 
-Wrapped from `hair_short_midpart` of the legacy export, shared by Elia and Ciz: the cap follows a short
+Wrapped from `hair_short_midpart` of the legacy export, shared by Elia and Francesco: the cap follows a short
 hairline, a thin dark groove runs up the centre line, and on each side a swept lock falls from the parting
 to the temple. Option `style` selects their two parameter sets: `elia` has a fuller, higher crown and
-shorter swept locks (a wide V of forehead); `ciz` is flatter and neater with longer, heavier locks (a
+shorter swept locks (a wide V of forehead); `francesco` is flatter and neater with longer, heavier locks (a
 narrow V above the glasses). Channels: `main` is the hair, `part` the dark groove. The cap, the groove and
 the crown clumps are the `hair-crown` sub-mesh, the swept locks the `hair-fringe` sub-mesh.
 """
@@ -20,7 +20,7 @@ META = dict(
     id='short-middle-part', name='Short middle part', category='hair',
     tags=['short', 'middle-part', 'split'],
     author='room310', licence='CC0-1.0', legacy=True, layer=1,
-    options={'style': ['elia', 'ciz']},
+    options={'style': ['elia', 'francesco']},
     channels={
         'main': dict(label='Hair', default='#2c201b', family='hair'),
         'part': dict(label='Parting', default='#211814', family='hair'),
@@ -47,7 +47,7 @@ STYLES = {
             (0.20, -0.50, 0.450, 3.8, 1.15, 0.45, 0.80, -6),
         ],
     ),
-    'ciz': dict(
+    'francesco': dict(
         top=2.4, taper=2.0, crown_count=2,
         edge=[(0, 0.920), (22.5, 0.860), (45, 0.770), (67.5, 0.650),
               (90, 0.620), (105, 0.600), (120, 0.420), (140, 0.250),

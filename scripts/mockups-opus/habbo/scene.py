@@ -617,7 +617,7 @@ def torso_chiara(M, lo, hi, p, s):
     box('c-neck', (-5 * s, hi[1] - 1, hi[2] - 5 * s), (5 * s, hi[1] + 0.3, hi[2]), 'skin', p, M)
 
 
-def torso_ciz(M, lo, hi, p, s):
+def torso_francesco(M, lo, hi, p, s):
     n = 9
     hz = (hi[2] - lo[2]) / n
     for k in range(n):
@@ -665,7 +665,7 @@ LOOKS = {
                    hair='hair-m', hairfn=hair_curly, brow='#2A1E1B'),
     'chiara': dict(torso=torso_chiara, pants='c-pants', shoe='vans', sole='sneak', sleeve='c-tee', cuff='skin',
                    hair='hair-c', hairfn=hair_shoulder, hair_o=2.6, glasses='round', brow='#4E3324', blush=True, mouth='#B5605A'),
-    'ciz': dict(torso=torso_ciz, pants='z-pants', shoe='shoe-d', sleeve='z-white', cuff='z-navy',
+    'francesco': dict(torso=torso_francesco, pants='z-pants', shoe='shoe-d', sleeve='z-white', cuff='z-navy',
                 hair='hair-z', hairfn=hair_ear, hair_o=1.3, strand='#4F4246', glasses='square', brow='#221B1D'),
     'taha': dict(torso=torso_taha, pants='t-jeans', shoe='shoe-d', sleeve='t-leather', skin='skin2',
                  hair='hair-t', hairfn=hair_short, hair_o=0.8, strand='#4A4146', glasses='square', beard='hair-t', brow='#1F1A1C', mouth='#7C4D39'),
@@ -676,13 +676,13 @@ LOOKS = {
 # ---------------------------------------------------------------- place
 CY_TOP, CY_BOT = 85, 295
 seats = {1: (45, CY_TOP, 90), 2: (125, CY_TOP, 90), 6: (45, CY_BOT, 270), 7: (125, CY_BOT, 270)}
-who = {1: ('matteo', 1.75), 2: ('chiara', 1.50), 6: ('ciz', 1.88), 7: ('taha', 1.78)}
+who = {1: ('matteo', 1.75), 2: ('chiara', 1.50), 6: ('francesco', 1.88), 7: ('taha', 1.78)}
 for n, (x, y, f) in seats.items():
     M = frame(x, y, f)
     chair(f'chair{n}', M, bag=(n == 6))
     key, hm = who[n]
     look = dict(LOOKS[key])
-    if key == 'ciz':
+    if key == 'francesco':
         s = (hm / 1.75 * 130) / 130.0
         hw, hd = 35 * s, 32 * s
         h0 = 48 + 37 * s + 0.5

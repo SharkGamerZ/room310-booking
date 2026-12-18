@@ -68,7 +68,7 @@ describe('day mockup schedule', () => {
     expect(sixteen.seated).toHaveLength(10);
     expect(sixteen.seated.find((seat) => seat.seat === 9)?.name).toBe('Saverio');
 
-    expect(planAt(19).seated).toEqual([{ seat: 4, name: 'Ciz' }]);
+    expect(planAt(19).seated).toEqual([{ seat: 4, name: 'Francesco' }]);
   });
 
   it('has De Sensi point and the mug poses on the six mug people', () => {
@@ -85,7 +85,7 @@ describe('day mockup schedule', () => {
     // Lorenzo's mug pose exists in the assets even though the schedule only
     // needs it for the other five.
     expect(poseFile('lorenzo', 'mug')).toBe('lorenzo-mug');
-    expect(poseFile('ciz', 'stand')).toBe('ciz');
+    expect(poseFile('francesco', 'stand')).toBe('francesco');
   });
 
   it('clamps unknown hours into the day', () => {
@@ -214,12 +214,12 @@ describe('day mockup people', () => {
     const desensi = fifteen.standing.find((person) => person.name === 'De Sensi');
     expect(desensi).toBeDefined();
     if (desensi) visible(desensi);
-    for (const name of ['Matteo', 'Ciz']) {
+    for (const name of ['Matteo', 'Francesco']) {
       const person = fifteen.standing.find((entry) => entry.name === name);
       expect(person).toMatchObject({ lookX: desensi!.x, lookY: desensi!.y });
       if (person) visible(person);
     }
-    expect(fifteen.standing.find((person) => person.name === 'Ciz')?.headBias).toBeGreaterThan(0);
+    expect(fifteen.standing.find((person) => person.name === 'Francesco')?.headBias).toBeGreaterThan(0);
   });
 
   it('has the two visiting professors talk at 14:00, face to face and readable', () => {

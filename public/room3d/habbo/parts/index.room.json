@@ -149,7 +149,7 @@
       "options": {
         "fit": [
           "scaled",
-          "ciz"
+          "francesco"
         ]
       }
     },
@@ -251,30 +251,6 @@
       ],
       "patterns": [
         "plain"
-      ]
-    },
-    "ciz-glasses": {
-      "id": "ciz-glasses",
-      "name": "Champagne rectangle glasses",
-      "category": "eyewear",
-      "slots": [
-        "eyewear"
-      ],
-      "channels": {
-        "frame": {
-          "default": "#a6967a",
-          "family": "frame",
-          "label": "Frame"
-        }
-      },
-      "tris": {
-        "seated": 376,
-        "stand": 376
-      },
-      "tags": [
-        "glasses",
-        "metal",
-        "rectangle"
       ]
     },
     "copper": {
@@ -485,6 +461,30 @@
           "right"
         ]
       }
+    },
+    "francesco-glasses": {
+      "id": "francesco-glasses",
+      "name": "Champagne rectangle glasses",
+      "category": "eyewear",
+      "slots": [
+        "eyewear"
+      ],
+      "channels": {
+        "frame": {
+          "default": "#a6967a",
+          "family": "frame",
+          "label": "Frame"
+        }
+      },
+      "tris": {
+        "seated": 376,
+        "stand": 376
+      },
+      "tags": [
+        "glasses",
+        "metal",
+        "rectangle"
+      ]
     },
     "full-heavy-moustache": {
       "id": "full-heavy-moustache",
@@ -744,7 +744,7 @@
       ],
       "options": {
         "fit": [
-          "ciz"
+          "francesco"
         ]
       },
       "patterns": [
@@ -1072,7 +1072,7 @@
       "options": {
         "fit": [
           "scaled",
-          "ciz"
+          "francesco"
         ]
       },
       "patterns": [
@@ -1331,7 +1331,7 @@
       "options": {
         "style": [
           "elia",
-          "ciz"
+          "francesco"
         ]
       }
     },

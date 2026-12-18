@@ -1,8 +1,8 @@
-"""Work boots: a rounded shoe block on a flat sole, one pair, built on Ciz's own body.
+"""Work boots: a rounded shoe block on a flat sole, one pair, built on Francesco's own body.
 
-Wrapped from the legacy `person()` shoe code (Ciz's `boot` upper and `boot-y` sole), seated and standing.
+Wrapped from the legacy `person()` shoe code (Francesco's `boot` upper and `boot-y` sole), seated and standing.
 The geometry is the same block as `sneakers-low`; the difference is only the colour, so the part exists
-under Ciz's id rather than sharing the low sneakers. Ciz is 1.88 m, and the assembler's seated leg scale
+under Francesco's id rather than sharing the low sneakers. Francesco is 1.88 m, and the assembler's seated leg scale
 does not reproduce the absolute shoe heights of `person()`, so the part also ships a baked `fit` variant
 built on his body (lib/fit.py). Channel `main` is the upper, `sole` the sole.
 """
@@ -14,19 +14,19 @@ from lib.mesh import rbx
 META = dict(
     id='boots-work', name='Work boots', category='shoes', tags=['boots', 'work', 'leather'],
     author='room310', licence='CC0-1.0', legacy=True, layer=1,
-    options={'fit': ['scaled', 'ciz']},
+    options={'fit': ['scaled', 'francesco']},
     channels={
         'main': dict(label='Upper', default='#211f1f', family='cloth'),
         'sole': dict(label='Sole', default='#e2c24e', family='cloth'),
     },
 )
 
-CIZ = dict(height=1.88, build='average', legs='average', head='standard')
+FRANCESCO = dict(height=1.88, build='average', legs='average', head='standard')
 
 
 def build(ctx, fit='scaled'):
-    if fit == 'ciz':
-        ctx = rebody(ctx, CIZ)
+    if fit == 'francesco':
+        ctx = rebody(ctx, FRANCESCO)
     shoe, sole = ctx.channel('main'), ctx.channel('sole')
     legs = ctx.part('legs')
     M = ctx.M_root

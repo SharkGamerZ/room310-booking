@@ -598,7 +598,7 @@
    ],
    "tris": 2882
   },
-  "people/ciz.glb": {
+  "people/francesco.glb": {
    "bounds": {
     "max": [
      0.24368,
@@ -617,7 +617,7 @@
    "images": [
     {
      "height": 128,
-     "name": "ciz",
+     "name": "francesco",
      "pixels_sha256": "53caeaf48ebf5ba9b6eda4299b61562502243780437c73c3bf8a09e73d4f4273",
      "png_sha256": "a28208482ad58e8dd6e9debb8f3d5773e4868610662fe0201da0f5bd6a1a3660",
      "width": 128
@@ -658,7 +658,7 @@
       0.19462,
       1.0
      ],
-     "name": "detail-glasses-ciz"
+     "name": "detail-glasses-francesco"
     },
     {
      "color": [
@@ -685,7 +685,7 @@
       0.01938,
       1.0
      ],
-     "name": "hair-h-ciz"
+     "name": "hair-h-francesco"
     },
     {
      "color": [
@@ -694,10 +694,10 @@
       0.01161,
       1.0
      ],
-     "name": "hair-h-ciz-d"
+     "name": "hair-h-francesco-d"
     },
     {
-     "name": "detail-ciz",
+     "name": "detail-francesco",
      "texture": 0
     },
     {
@@ -739,10 +739,10 @@
    ],
    "nodes": [
     {
-     "path": "person-ciz"
+     "path": "person-francesco"
     },
     {
-     "path": "person-ciz/arm-l",
+     "path": "person-francesco/arm-l",
      "primitives": [
       {
        "material": "habbo-z-white",
@@ -764,7 +764,7 @@
      ]
     },
     {
-     "path": "person-ciz/arm-r",
+     "path": "person-francesco/arm-r",
      "primitives": [
       {
        "material": "habbo-z-white",
@@ -786,22 +786,22 @@
      ]
     },
     {
-     "path": "person-ciz/head",
+     "path": "person-francesco/head",
      "primitives": [
       {
        "material": "habbo-skin",
        "tris": 228
       },
       {
-       "material": "hair-h-ciz",
+       "material": "hair-h-francesco",
        "tris": 640
       },
       {
-       "material": "hair-h-ciz-d",
+       "material": "hair-h-francesco-d",
        "tris": 16
       },
       {
-       "material": "detail-ciz",
+       "material": "detail-francesco",
        "tris": 2
       },
       {
@@ -816,10 +816,10 @@
      ]
     },
     {
-     "path": "person-ciz/head/glasses",
+     "path": "person-francesco/head/glasses",
      "primitives": [
       {
-       "material": "detail-glasses-ciz",
+       "material": "detail-glasses-francesco",
        "tris": 336
       },
       {
@@ -833,7 +833,7 @@
      ]
     },
     {
-     "path": "person-ciz/legs",
+     "path": "person-francesco/legs",
      "primitives": [
       {
        "material": "habbo-z-pants",
@@ -850,7 +850,7 @@
      ]
     },
     {
-     "path": "person-ciz/torso",
+     "path": "person-francesco/torso",
      "primitives": [
       {
        "material": "habbo-skin",
@@ -8649,7 +8649,7 @@
    ],
    "tris": 2674
   },
-  "standing/ciz.glb": {
+  "standing/francesco.glb": {
    "bounds": {
     "max": [
      0.24368,
@@ -8668,7 +8668,7 @@
    "images": [
     {
      "height": 128,
-     "name": "ciz",
+     "name": "francesco",
      "pixels_sha256": "53caeaf48ebf5ba9b6eda4299b61562502243780437c73c3bf8a09e73d4f4273",
      "png_sha256": "a28208482ad58e8dd6e9debb8f3d5773e4868610662fe0201da0f5bd6a1a3660",
      "width": 128
@@ -8709,7 +8709,7 @@
       0.19462,
       1.0
      ],
-     "name": "detail-glasses-ciz"
+     "name": "detail-glasses-francesco"
     },
     {
      "color": [
@@ -8736,7 +8736,7 @@
       0.01938,
       1.0
      ],
-     "name": "hair-h-ciz"
+     "name": "hair-h-francesco"
     },
     {
      "color": [
@@ -8745,10 +8745,10 @@
       0.01161,
       1.0
      ],
-     "name": "hair-h-ciz-d"
+     "name": "hair-h-francesco-d"
     },
     {
-     "name": "detail-ciz",
+     "name": "detail-francesco",
      "texture": 0
     },
     {
@@ -8790,10 +8790,10 @@
    ],
    "nodes": [
     {
-     "path": "person-ciz"
+     "path": "person-francesco"
     },
     {
-     "path": "person-ciz/arm-l",
+     "path": "person-francesco/arm-l",
      "primitives": [
       {
        "material": "habbo-z-white",
@@ -8815,7 +8815,7 @@
      ]
     },
     {
-     "path": "person-ciz/arm-r",
+     "path": "person-francesco/arm-r",
      "primitives": [
       {
        "material": "habbo-z-white",
@@ -8837,22 +8837,22 @@
      ]
     },
     {
-     "path": "person-ciz/head",
+     "path": "person-francesco/head",
      "primitives": [
       {
        "material": "habbo-skin",
        "tris": 228
       },
       {
-       "material": "hair-h-ciz",
+       "material": "hair-h-francesco",
        "tris": 640
       },
       {
-       "material": "hair-h-ciz-d",
+       "material": "hair-h-francesco-d",
        "tris": 16
       },
       {
-       "material": "detail-ciz",
+       "material": "detail-francesco",
        "tris": 2
       },
       {
@@ -8867,10 +8867,10 @@
      ]
     },
     {
-     "path": "person-ciz/head/glasses",
+     "path": "person-francesco/head/glasses",
      "primitives": [
       {
-       "material": "detail-glasses-ciz",
+       "material": "detail-glasses-francesco",
        "tris": 336
       },
       {
@@ -8884,7 +8884,7 @@
      ]
     },
     {
-     "path": "person-ciz/legs",
+     "path": "person-francesco/legs",
      "primitives": [
       {
        "material": "habbo-z-pants",
@@ -8901,7 +8901,7 @@
      ]
     },
     {
-     "path": "person-ciz/torso",
+     "path": "person-francesco/torso",
      "primitives": [
       {
        "material": "habbo-skin",

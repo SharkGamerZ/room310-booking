@@ -68,13 +68,13 @@
    "sha256": "69285d2a1d680a7d485b69ff6e37a6e1027a731a34d43562df6d3b8a04b775cc",
    "size": 78707
   },
-  "seat-ciz.png": {
-   "sha256": "b51992169ed29e51ed4a4abc5445172fe0ead2a59aede2ec521abd40c29dbb91",
-   "size": 68934
-  },
   "seat-elia.png": {
    "sha256": "bfb3a8fadc2836485b3fc5e7569084f80350bc204fa22d3cc9d74f52661e6761",
    "size": 63086
+  },
+  "seat-francesco.png": {
+   "sha256": "b51992169ed29e51ed4a4abc5445172fe0ead2a59aede2ec521abd40c29dbb91",
+   "size": 68934
   },
   "seat-guest.png": {
    "sha256": "5678482fbea4ed0bad3082f0c9cba64da4967ff96ca9c6afc2b93b4a381f7a2f",
@@ -116,10 +116,6 @@
    "sha256": "17645140d93a2c1cd8c7d7c6503d95b636e12aa097a53c983d255d2a5001b317",
    "size": 42486
   },
-  "walk-ciz.png": {
-   "sha256": "520ae6de83cf4d5b95c6bc20be417f9fd388c7f3a65b0e93fcc457be6a58a73f",
-   "size": 47945
-  },
   "walk-desensi.png": {
    "sha256": "a47f99cb3b6553495ec1cfdee80a8040339e0c003b938f6659fb12ee3736f413",
    "size": 61629
@@ -127,6 +123,10 @@
   "walk-elia.png": {
    "sha256": "c5f5c9f730311e9d7ff5eb8eafca6d128197ff3b3fc10c05e85d405fd56cf49f",
    "size": 41175
+  },
+  "walk-francesco.png": {
+   "sha256": "520ae6de83cf4d5b95c6bc20be417f9fd388c7f3a65b0e93fcc457be6a58a73f",
+   "size": 47945
   },
   "walk-guest.png": {
    "sha256": "8aca1e4a979eebac6c6c8e1788d9e9ad5d777deaa7f892e409659155c72e6933",

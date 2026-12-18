@@ -567,3 +567,85 @@ describe('sliding session', () => {
     expect(anonymous.headers.getSetCookie()).toEqual([]);
   });
 });
+
+describe('away: one day by default, and the whole day can be taken back', () => {
+  // Francesco's accident, replayed: away marked at 08:00, undone at 10:00 for "the rest of the day" left 08-10 away.
+  const hoursAway = (date: string): number[] =>
+    (db.raw.prepare('SELECT hour FROM releases WHERE date = ? ORDER BY hour').all(date) as Array<{ hour: number }>).map((row) => row.hour);
+
+  it('"from now on" leaves the hours already gone away; the whole-day undo clears them, and the log keeps both', async () => {
+    const francesco = await join('Francesco');
+    vi.setSystemTime(new Date('2026-12-10T07:00:00Z')); // 08:00 in Rome
+    const away = await call('/api/away', {
+      method: 'POST',
+      cookie: francesco,
+      body: { date: '2026-12-10', startHour: 8, endHour: 19, away: true }
+    });
+    expect(away.status).toBe(200);
+    expect(hoursAway('2026-12-10')).toEqual([8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]);
+
+    vi.setSystemTime(new Date('2026-12-10T09:00:00Z')); // 10:00 in Rome
+    const fromNow = await call('/api/away', {
+      method: 'POST',
+      cookie: francesco,
+      body: { date: '2026-12-10', startHour: 10, endHour: 19, away: false }
+    });
+    expect(fromNow.status).toBe(200);
+    expect(hoursAway('2026-12-10')).toEqual([8, 9]); // the old behaviour: the past hours stay away
+
+    // those hours cannot be undone one by one any more (they are in the past) ...
+    const past = await call('/api/away', {
+      method: 'POST',
+      cookie: francesco,
+      body: { date: '2026-12-10', startHour: 8, endHour: 10, away: false }
+    });
+    expect(past.status).toBe(400);
+    expect((await past.json()) as { error?: string }).toMatchObject({ error: 'past' });
+
+    // ... but the whole-day undo takes them back
+    const whole = await call('/api/away', {
+      method: 'POST',
+      cookie: francesco,
+      body: { date: '2026-12-10', startHour: 10, endHour: 19, away: false, wholeDay: true }
+    });
+    expect(whole.status).toBe(200);
+    expect(((await whole.json()) as { removed: unknown }).removed).toEqual([{ startHour: 8, endHour: 10 }]);
+    expect(hoursAway('2026-12-10')).toEqual([]);
+
+    // history: the away row and both undo rows stay, the whole-day one logs what it really took back
+    const rows = db.raw
+      .prepare("SELECT action, start_hour, end_hour, detail FROM events WHERE action IN ('away', 'undo_away') ORDER BY rowid")
+      .all() as Array<{ action: string; start_hour: number; end_hour: number; detail: string }>;
+    expect(rows.map((row) => row.action)).toEqual(['away', 'undo_away', 'undo_away']);
+    expect([rows[2].start_hour, rows[2].end_hour]).toEqual([8, 10]);
+    expect(JSON.parse(rows[2].detail)).toMatchObject({ wholeDay: true, removed: [{ startHour: 8, endHour: 10 }] });
+    expect(JSON.parse(rows[1].detail).wholeDay).toBeUndefined();
+  });
+
+  it('whole-day undo clears a day that is only partly in the past, and refuses someone without a fixed seat', async () => {
+    const francesco = await join('Francesco');
+    const marco = await join('Marco');
+    await call('/api/away', { method: 'POST', cookie: francesco, body: { date: '2026-12-10', startHour: 10, endHour: 19, away: true } });
+    await call('/api/away', { method: 'POST', cookie: francesco, body: { date: '2026-12-11', startHour: 7, endHour: 19, away: true } });
+    const refused = await call('/api/away', { method: 'POST', cookie: marco, body: { date: '2026-12-10', away: false, wholeDay: true } });
+    expect(refused.status).toBe(403);
+    // wholeDay needs no hours in the body
+    const today = await call('/api/away', { method: 'POST', cookie: francesco, body: { date: '2026-12-10', away: false, wholeDay: true } });
+    expect(today.status).toBe(200);
+    expect(hoursAway('2026-12-10')).toEqual([]);
+    expect(hoursAway('2026-12-11')).toHaveLength(12); // another day is not touched
+    // nothing left to take back
+    const again = await call('/api/away', { method: 'POST', cookie: francesco, body: { date: '2026-12-10', away: false, wholeDay: true } });
+    expect(again.status).toBe(400);
+  });
+
+  it('a week away is one explicit request for the week (and a single day never becomes one)', async () => {
+    const francesco = await join('Francesco');
+    const one = await call('/api/away', { method: 'POST', cookie: francesco, body: { date: '2026-12-15', startHour: 8, endHour: 19, away: true } });
+    expect(one.status).toBe(200);
+    expect(hoursAway('2026-12-14')).toEqual([]);
+    expect(hoursAway('2026-12-16')).toEqual([]);
+    const modes = (db.raw.prepare("SELECT detail FROM events WHERE action = 'away'").all() as Array<{ detail: string }>).map((row) => JSON.parse(row.detail).mode);
+    expect(modes).toEqual(['single']);
+  });
+});

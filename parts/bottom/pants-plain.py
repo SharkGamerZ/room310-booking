@@ -1,6 +1,6 @@
 """Plain straight pants: thighs and shins seated, full legs standing, no hem band.
 
-Wrapped from the legacy trousers of `person()` (Lorenzo's `l-pants`; Elia's and Ciz's are the same code
+Wrapped from the legacy trousers of `person()` (Lorenzo's `l-pants`; Elia's and Francesco's are the same code
 in other colours): thighs on the cushion and shins to the shoes seated, one leg from the hem to the hip
 standing, rounded boxes, nothing else. The `bottom` part owns the legs: nothing else draws them. Channel
 `main` is the cloth. `jeans-straight` is the same trousers with a lighter turned-up hem.

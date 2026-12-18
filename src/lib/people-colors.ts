@@ -21,7 +21,6 @@ const ROSTER: Record<string, number> = {
   andrea: 0,
   marco: 5,
   francesco: 9,
-  ciz: 9,
   vladimiro: 1,
   matteo: 10,
   elia: 3,

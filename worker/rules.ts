@@ -639,6 +639,10 @@ export interface AwayUndoPlan {
 /**
  * Plan "I'm back" for a range. Hours nobody booked can be undone; hours with a
  * booking (or one of the owner's own bookings) stay away.
+ *
+ * `includePast` (the whole-day undo): today's hours that have already gone may be
+ * taken back too, so a day marked away by mistake can be cleared completely.
+ * Marking hours away still refuses past hours; only the undo reaches back.
  */
 export function planUndoAway(
   state: RoomState,
@@ -647,7 +651,8 @@ export function planUndoAway(
   startHour: number,
   endHour: number,
   today: string,
-  nowHour = 0
+  nowHour = 0,
+  includePast = false
 ):
   | AwayUndoPlan
   | { ok: false; code: RuleCode; reason: string } {
@@ -658,7 +663,7 @@ export function planUndoAway(
     startHour,
     endHour,
     today,
-    nowHour
+    includePast ? 0 : nowHour
   );
   if (!check.ok) return check;
 

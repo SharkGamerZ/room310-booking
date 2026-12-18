@@ -81,7 +81,7 @@ const DISPLAY_NAMES: Record<string, string> = {
   lorenzo: 'Lorenzo',
   matteo: 'Matteo',
   chiara: 'Chiara',
-  ciz: 'Ciz',
+  francesco: 'Francesco',
   vladimiro: 'Vladimiro',
   elia: 'Elia',
   marco: 'Marco',

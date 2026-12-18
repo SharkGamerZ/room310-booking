@@ -1,9 +1,9 @@
 """Colourblock button shirt: eight white and navy body bands, a collar, a placket and a dark waist belt.
 
-Wrapped from `torso_ciz` and the long-sleeve arms of `person()` (Ciz's shirt). The eight horizontal bands
+Wrapped from `torso_francesco` and the long-sleeve arms of `person()` (Francesco's shirt). The eight horizontal bands
 alternate `main` (white) and `accent` (navy); the collar and the front placket are navy and white, and a
 dark `belt` band closes the waist. The sleeves are white with navy forearms and cuffs, and `skin` is the
-hands. Ciz is 1.88 m, so the seated arms do not follow the assembler's body scale exactly: the part also
+hands. Francesco is 1.88 m, so the seated arms do not follow the assembler's body scale exactly: the part also
 ships a `fit` variant built on his body through lib/fit.py.
 """
 
@@ -15,7 +15,7 @@ META = dict(
     id='shirt-colourblock', name='Colourblock button shirt', category='top',
     tags=['shirt', 'button', 'colourblock', 'stripes', 'long-sleeve'],
     author='room310', licence='CC0-1.0', legacy=True, layer=1, patterns=['plain'],
-    options={'fit': ['scaled', 'ciz']},
+    options={'fit': ['scaled', 'francesco']},
     channels={
         'main': dict(label='White cloth', default='#dcdbd3', family='cloth'),
         'accent': dict(label='Navy cloth', default='#263249', family='cloth'),
@@ -24,7 +24,7 @@ META = dict(
     },
 )
 
-CIZ = dict(height=1.88, build='average', legs='average', head='standard')
+FRANCESCO = dict(height=1.88, build='average', legs='average', head='standard')
 
 
 def torso(ctx):
@@ -75,8 +75,8 @@ def arm_standing(ctx, sx, sleeve, cuff, skin):
 
 
 def build(ctx, fit='scaled'):
-    if fit == 'ciz':
-        ctx = rebody(ctx, CIZ)
+    if fit == 'francesco':
+        ctx = rebody(ctx, FRANCESCO)
     sleeve, cuff, skin = ctx.channel('main'), ctx.channel('accent'), ctx.channel('skin')
     torso(ctx)
     for sx in (-1, 1):

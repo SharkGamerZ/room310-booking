@@ -27,7 +27,7 @@ DIR = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(ROOT, 
 ROOM_BUDGET = 110000
 PERSON_BUDGET = 8000
 SCENE_BUDGET = 190000
-PEOPLE = ["lorenzo", "matteo", "chiara", "ciz", "vladimiro", "elia",
+PEOPLE = ["lorenzo", "matteo", "chiara", "francesco", "vladimiro", "elia",
           "marco", "andrea", "taha", "desensi", "pontarelli", "saverio", "guest"]
 ROOM_NODES = (["wall-n", "wall-e", "wall-s", "wall-w", "wall-n-low", "wall-e-low",
                "wall-s-low", "wall-w-low", "floor", "tree", "plumjuice", "printer",

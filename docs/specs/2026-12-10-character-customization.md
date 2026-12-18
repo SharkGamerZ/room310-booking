@@ -49,7 +49,7 @@ Decided by the owner (not reopened here):
 - Runtime (src/lib/room3d/avatar.ts): loads `people/<key>.glb`, `applyThemeMaterials`, `batchStaticMeshes`
   (src/lib/room3d/batch.ts) per rig node, clones per seat, scales the `head` node by theme `headScale` (habbo 1.3),
   runs idle on `torso` (breathing scale.y), `head` (yaw), `arm-l`, `arm-r` (typing jitter) through idle-schedule.ts.
-  `avatarKey(name, isGuest)` maps a name to one of 13 hard-coded keys (alias francesco to ciz).
+  `avatarKey(name, isGuest)` maps a name to one of 13 hard-coded keys (no aliases: the name is the key).
 - Other consumers keyed by the 13 keys: day-mockup.ts (standing people, mug and point poses via `poseFile`),
   person-props.ts (desk items per person, manifest keyed by person), screens.ts (`SCREEN_BY_PERSON`),
   people-colors.ts (UI colour), the dev sheets (sheet.ts, lineup.ts), scripts/room3d/habbo/check.py.
@@ -124,7 +124,7 @@ $schema        string, path to the schema (repo files only, dropped when saved t
 version        1
 id             slug, equals the file name; the roster key
 name           display name shown on the name chip and in the roster
-aliases        other names that map to this character (Francesco for ciz)
+aliases        other names that map to this character (Franci for francesco)
 github         optional handle of the person (CODEOWNERS and PR author check)
 body           height (m, 1.40 to 2.10), build (slim | average | broad), legs (short | average | long),
                head (standard | soft | square), skin (#hex)
@@ -394,7 +394,7 @@ Every legacy builder function becomes a part by wrapping, not rewriting: the fun
 unchanged, its hard-coded colour group names are replaced by `ctx.channel(...)`, its per-person constants become
 channels or options. One-off geometry is kept as a general-purpose part named by shape (not by person), tagged
 `legacy`. Result: the geometry is the same, so the pixel diff can be tight. People share a part only where the
-legacy code already shared it (Elia and Ciz share `hair_short_midpart`); everything else is a separate part
+legacy code already shared it (Elia and Francesco share `hair_short_midpart`); everything else is a separate part
 even when two look alike, and a later consolidation task may merge them.
 
 ### 7.2 Per-person inventory
@@ -404,7 +404,7 @@ even when two look alike, and a later consolidation task may merge them.
 | lorenzo | hair_lorenzo (dark curls) | none | grey tee, painted shirt cells | pants, sneakers | round gold glasses, forearm tattoo (atlas) |
 | matteo | hair_matteo (curly mop) | none | track jacket (painted chevron, split sleeves, ribs, zip) | green-grey pants, sneakers | none (his laptop and koi props stay keyed to the roster) |
 | chiara | hair_chiara (auburn streaks, one piece) | none | white tee, soft neckline in a rib frame | c-pants with cargo pockets, shoes | grey glasses, two earrings, face extras (lashes, blush), body class `curvy` |
-| ciz | hair_ciz (short middle part) | none | white and navy top | khaki-like pants, boots | glasses, piercings, two earrings |
+| francesco | hair_francesco (short middle part) | none | white and navy top | khaki-like pants, boots | glasses, piercings, two earrings |
 | vladimiro | hair_vladimiro (chestnut curls) | beard_vladimiro (short) | black sweater | khaki, grey shoes | none |
 | elia | hair_elia (short middle part) | none | blazer over printed shirt | jeans, sneakers | none |
 | marco | hair_marco (long) | none | tee with print | cargo, shoes | black bandana (bandana_marco), silver glasses |

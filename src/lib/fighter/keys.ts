@@ -16,7 +16,7 @@ export const FIGHTER_KEYS = [
   'lorenzo',
   'matteo',
   'chiara',
-  'ciz',
+  'francesco',
   'vladimiro',
   'elia',
   'marco',
@@ -30,8 +30,6 @@ export type FighterKey = (typeof FIGHTER_KEYS)[number];
 export const SILVIO_KEY = 'silvio';
 export { NEW_CHARACTER_SLUG };
 
-const ALIASES: Record<string, FighterKey> = { francesco: 'ciz' };
-
 function compact(name: string): string {
   return name
     .normalize('NFD')
@@ -40,11 +38,9 @@ function compact(name: string): string {
     .replace(/[^a-z0-9]/g, '');
 }
 
-/** The glb key of a member by name ("Francesco" gives ciz), or null when there is no model yet. */
+/** The glb key of a member by name ("Francesco" gives francesco), or null when there is no model yet. */
 export function fighterKey(name: string): FighterKey | null {
   const key = compact(name);
-  const alias = ALIASES[key];
-  if (alias) return alias;
   return (FIGHTER_KEYS as readonly string[]).includes(key) ? (key as FighterKey) : null;
 }
 

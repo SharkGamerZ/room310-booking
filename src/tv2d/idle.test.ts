@@ -7,7 +7,7 @@ const PEOPLE: [string, number][] = [
   ['lorenzo', 2],
   ['matteo', 6],
   ['chiara', 7],
-  ['ciz', 8],
+  ['francesco', 8],
   ['guest', 3],
   ['guest', 4],
   ['matteo', 9]

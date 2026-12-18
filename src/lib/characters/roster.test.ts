@@ -8,7 +8,7 @@ const PEOPLE = [
   ['lorenzo', 'Lorenzo', []],
   ['matteo', 'Matteo', []],
   ['chiara', 'Chiara', []],
-  ['ciz', 'Ciz', ['Francesco']],
+  ['francesco', 'Francesco', []],
   ['vladimiro', 'Vladimiro', []],
   ['elia', 'Elia', []],
   ['marco', 'Marco', []],
@@ -29,8 +29,7 @@ describe('slugFromName', () => {
     expect(slugFromName(roster, 'De Sensi')).toBe('desensi');
     expect(slugFromName(roster, 'Pontarelli')).toBe('pontarelli');
     expect(slugFromName(roster, '  Taha  ')).toBe('taha');
-    expect(slugFromName(roster, 'Francesco')).toBe('ciz');
-    expect(slugFromName(roster, 'Ciz')).toBe('ciz');
+    expect(slugFromName(roster, 'Francesco')).toBe('francesco');
   });
 
   it('sends guests, blanks and strangers to guest', () => {
@@ -45,7 +44,7 @@ describe('slugFromName', () => {
 
   it('agrees with the hard-coded avatarKey() for many inputs', () => {
     const inputs = [
-      'Lorenzo', 'matteo', 'CHIARA', 'Francesco', 'ciz', 'De Sensi', 'de-sensi', 'D. E. Sensi', 'Taha', 'Pontarelli',
+      'Lorenzo', 'matteo', 'CHIARA', 'Francesco', 'FRANCESCO', 'De Sensi', 'de-sensi', 'D. E. Sensi', 'Taha', 'Pontarelli',
       'Saverio', 'Elena', '', '  ', 'Guest', 'Vladìmiro', 'MARCO ', 'andrea'
     ];
     for (const name of inputs) {

@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { delay, launchChrome, newPage } from './cdp.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const KEYS = ['lorenzo', 'matteo', 'chiara', 'ciz', 'vladimiro', 'elia', 'marco', 'andrea', 'taha', 'saverio', 'silvio'];
+const KEYS = ['lorenzo', 'matteo', 'chiara', 'francesco', 'vladimiro', 'elia', 'marco', 'andrea', 'taha', 'saverio', 'silvio'];
 const PORT = Number(process.env.FIGHTER_PORT ?? 5188);
 const BASE = process.env.FIGHTER_BASE ?? `http://127.0.0.1:${PORT}`;
 const RAW = path.join(ROOT, 'design-shots/fighter/raw');

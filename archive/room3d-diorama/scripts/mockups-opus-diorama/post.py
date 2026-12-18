@@ -67,7 +67,7 @@ PHOTOS = {   # name: (photo, crop box) in the original photos
     'matteo': ('scan/people/group-7.png', (110, 190, 480, 820)),
     'chiara': ('scan/people/group-7.png', (400, 350, 650, 860)),
     'elia': ('scan/people/group-7.png', (590, 220, 840, 820)),
-    'ciz': ('scan/people/group-7.png', (790, 130, 1080, 760)),
+    'francesco': ('scan/people/group-7.png', (790, 130, 1080, 760)),
     'vladimiro': ('scan/people/group-7.png', (1020, 210, 1300, 820)),
     'marco': ('scan/people/group-7.png', (1250, 220, 1570, 860)),
     'andrea': ('scan/people/group-7.png', (1490, 220, 1830, 860)),
@@ -75,7 +75,7 @@ PHOTOS = {   # name: (photo, crop box) in the original photos
     'lorenzo': ('scan/people/sc25-3.png', (375, 225, 515, 480)),
     'saverio': ('scan/people/sc25-3.png', (490, 230, 625, 485)),
 }
-ORDER = ['lorenzo', 'matteo', 'chiara', 'ciz', 'vladimiro', 'elia', 'marco', 'andrea', 'taha', 'desensi', 'saverio']
+ORDER = ['lorenzo', 'matteo', 'chiara', 'francesco', 'vladimiro', 'elia', 'marco', 'andrea', 'taha', 'desensi', 'saverio']
 
 
 def compare(front, out):

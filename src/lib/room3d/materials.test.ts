@@ -146,8 +146,8 @@ describe('glasses frame flag', () => {
 
   it('marks frames with aFrame and aFeature, the face decal with aFeature only', () => {
     const root = new Group();
-    const frame = mesh('detail-glasses-ciz', 0);
-    const face = mesh('detail-ciz', 2);
+    const frame = mesh('detail-glasses-francesco', 0);
+    const face = mesh('detail-francesco', 2);
     root.add(frame, face);
     applyThemeMaterials(root, 'habbo');
     expect(frame.geometry.getAttribute('aFrame').getX(0)).toBe(1);

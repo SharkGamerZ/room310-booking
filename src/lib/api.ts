@@ -408,10 +408,11 @@ export const api = {
     );
   },
 
-  away(date: string, startHour: number, endHour: number, away = true) {
+  /** `wholeDay` (undo only): take back every away hour of the day, the ones already gone too. */
+  away(date: string, startHour: number, endHour: number, away = true, wholeDay = false) {
     return request<AwayUndoResult | { ok: true }>('/api/away', {
       method: 'POST',
-      body: JSON.stringify({ date, startHour, endHour, away })
+      body: JSON.stringify({ date, startHour, endHour, away, ...(wholeDay && !away ? { wholeDay: true } : {}) })
     });
   },
 

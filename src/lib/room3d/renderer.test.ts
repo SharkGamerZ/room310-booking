@@ -19,10 +19,10 @@ describe('renderer picking names', () => {
 
   it('returns avatar groups too', () => {
     const avatar = new Group();
-    avatar.name = 'avatar-ciz';
+    avatar.name = 'avatar-francesco';
     const head = meshNamed('head');
     avatar.add(head);
-    expect(findInteractiveName(head)).toBe('avatar-ciz');
+    expect(findInteractiveName(head)).toBe('avatar-francesco');
   });
 
   it('returns the nearest matching ancestor', () => {

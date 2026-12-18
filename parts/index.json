@@ -76,7 +76,7 @@
         "seated": 418,
         "stand": 418
       },
-      "source_hash": "b18b2e780d6302b1e3c91a1bab4e52b9ed873ac7ac6b436c0f16f01e44dbcdd9",
+      "source_hash": "528d4de39b99b3ca474cf929cfdc19ec3cadfaa786796aa36ec0e6f390c3be49",
       "bytes": 17548
     },
     "anchor": {
@@ -187,7 +187,7 @@
         "seated": 160,
         "stand": 160
       },
-      "source_hash": "7d011e29e5285b53bb53614d687280a0b27f0a6662198b6b92e21ec10f2d9dd3",
+      "source_hash": "618f8142bf2f159d77bccc7f320d0188b610b43e940fc464c643b4eb49870c25",
       "bytes": 13372
     },
     "backpack": {
@@ -268,7 +268,7 @@
         "seated": 112,
         "stand": 160
       },
-      "source_hash": "ad2fbe078ad01be08b4a9ecdb883300f6197a8230b961bb7466e919f7e1df76a",
+      "source_hash": "4bfc8dc9b6de4c0853e5831501d5307515fb59d0896732e0d549995012f14c4f",
       "bytes": 9496
     },
     "badge-round": {
@@ -337,7 +337,7 @@
         "seated": 56,
         "stand": 56
       },
-      "source_hash": "73c74e5cc30cf24a22c0d98ece723ca769508427af6700c63edd3c236050cc0a",
+      "source_hash": "2af04fcf39b0d16d60b5175c9050b66ad3ae7b45841adb5d602bc9f5a77422f5",
       "bytes": 3184
     },
     "bald": {
@@ -417,7 +417,7 @@
         "seated": 28,
         "stand": 28
       },
-      "source_hash": "ffb4ae0a9cb10a158c2e809590f71ed5a79a460baf92d639e56358e426d78661",
+      "source_hash": "82d63d27a9c8ff09220e5f00034b87730fb51bc5e5be807d9051c6c90e7422d7",
       "bytes": 3280
     },
     "bandana-tied": {
@@ -495,7 +495,7 @@
         "seated": 432,
         "stand": 432
       },
-      "source_hash": "e755774d6dbf0ea77917f032ce15adf98cf1f3da5f0ff6d9ae5994e7a2bc76d2",
+      "source_hash": "2a49f8ccc7fdf237c3cb24a3e3d6e2ae115cc5582bfa0256d9e27306bb0e9fb5",
       "bytes": 12144
     },
     "beard-trim": {
@@ -603,7 +603,7 @@
         "seated": 266,
         "stand": 266
       },
-      "source_hash": "6c38c0212cb2dd49226ba3d9e22e3765e12f58281db17663ffcc2ab910000b2a",
+      "source_hash": "615ea86b283d35ea4922fa36830e353521b4a807ceb27d50759dac1de57a9ade",
       "bytes": 30100
     },
     "belt-plain": {
@@ -670,7 +670,7 @@
         "seated": 76,
         "stand": 76
       },
-      "source_hash": "feab7ace6d5fbf3ee0143842c38b01ad023a779ac27650ebbb1dcceca8af201c",
+      "source_hash": "f88c086d9e46d3a32e9dbe755c870cd7259dad47fe780bb5260b5a06a0a906e8",
       "bytes": 3488
     },
     "belt-thin": {
@@ -734,7 +734,7 @@
         "seated": 60,
         "stand": 60
       },
-      "source_hash": "b508521c58762c9c673a9a35046b3e48144316dee10ca26ab6ca320e168e48c3",
+      "source_hash": "104868e31fd683de60ae323dc7ba123385c0546a0bee4e3fe3df55ba8b770ce3",
       "bytes": 3208
     },
     "blazer": {
@@ -884,7 +884,7 @@
         "seated": 520,
         "stand": 344
       },
-      "source_hash": "e19b879d2e52e9729af99c8bad69c4aafbc61e85bb306b8bade28e2842d9ea1a",
+      "source_hash": "bd109768dc6e083806514bcfc364cbb5983437d735924848fb9afbbf6f5cfc97",
       "bytes": 25868
     },
     "bob": {
@@ -961,7 +961,7 @@
         "seated": 520,
         "stand": 520
       },
-      "source_hash": "cb254ea9913be554e0e739124dd6589d3e8167755c0503c0502a7f4c6ddcd4ad",
+      "source_hash": "a99fc540f41dfa798fd602a66ccc6cd862ae751424be04ef74501da76c9a56cb",
       "bytes": 20760
     },
     "bomber": {
@@ -1098,7 +1098,7 @@
         "seated": 320,
         "stand": 296
       },
-      "source_hash": "81d086bed2ca15f2f260cd510e86b73f33c50eda9a1209719194b59869c6d1e2",
+      "source_hash": "c48712038ac4484cdc49a2b5555153b0895d5d77c15afb041c61a49cad36e49b",
       "bytes": 19280
     },
     "boots-chelsea": {
@@ -1186,7 +1186,7 @@
         "seated": 192,
         "stand": 192
       },
-      "source_hash": "fab3a2a24ebef21ebc8311087bebfef6722929c6143c8b1b18484de3bb1bf2d8",
+      "source_hash": "e04ab6ab66426c3f7629e15d47dc92731a5254be51982ea4d7f23139fa9f4693",
       "bytes": 12976
     },
     "boots-work": {
@@ -1223,7 +1223,7 @@
       "options": {
         "fit": [
           "scaled",
-          "ciz"
+          "francesco"
         ]
       },
       "patterns": [],
@@ -1238,7 +1238,7 @@
         "stand": "shoes/boots-work.stand.glb"
       },
       "nodes": {
-        "legs@seated#fit=ciz": {
+        "legs@seated#fit=francesco": {
           "tris": 112,
           "min": [
             -0.158654,
@@ -1264,7 +1264,7 @@
             0.38
           ]
         },
-        "legs@stand#fit=ciz": {
+        "legs@stand#fit=francesco": {
           "tris": 112,
           "min": [
             -0.159654,
@@ -1299,8 +1299,8 @@
         "seated": 112,
         "stand": 112
       },
-      "source_hash": "b0342454e96071b166e57ebfdb100c914b0b34a3ee1840970eef0f7550c3b5b9",
-      "bytes": 15212
+      "source_hash": "63c6c3f98d08905d60c36854ad227d837a7dbf53671c8f43beec593e9c72f04d",
+      "bytes": 15236
     },
     "boxed": {
       "id": "boxed",
@@ -1368,7 +1368,7 @@
         "seated": 516,
         "stand": 516
       },
-      "source_hash": "4ca270b4471e00fe7fcb37ca43db77094351c74cb8f82a6579d4bd4f84e84d5d",
+      "source_hash": "b8ec146a5164c361ed16ce7fd1aa1555f22b1adb28a2fda0aedc88d19e275bca",
       "bytes": 14524
     },
     "bracelet-bead": {
@@ -1450,7 +1450,7 @@
         "seated": 68,
         "stand": 72
       },
-      "source_hash": "eb04ae28a071fff41c6dcc5b296f47f99004c286a40f53a356929b6bb37bf90b",
+      "source_hash": "bc1f37e7fde199d284812114beffa1a3545c3c8f64cba969ac10d3e6bc49c1cd",
       "bytes": 7244
     },
     "braids": {
@@ -1540,7 +1540,7 @@
         "seated": 616,
         "stand": 616
       },
-      "source_hash": "faed7e0f3c8b9235f6df0e7cb21bc3214ac38a2468e8d7effc8d769c46909c7c",
+      "source_hash": "44857ff3e7bcbd0633a9dfbffc8b95bb84fdf6485bed0827e936378c4d2128e8",
       "bytes": 24976
     },
     "breton-stripes": {
@@ -1670,7 +1670,7 @@
         "seated": 424,
         "stand": 304
       },
-      "source_hash": "96ae30a834dc0a0c854615085c203b710b35a33e8b0b9a416de6f8585286c79a",
+      "source_hash": "383a8e8aed6c0a55ab6b25b7bf97db5e8d1bf4c2f4d3b1abac493df49537ff28",
       "bytes": 25064
     },
     "brow-bar": {
@@ -1733,7 +1733,7 @@
         "seated": 28,
         "stand": 28
       },
-      "source_hash": "71008cab257d51dd2b8b21319932fb7a9348cf6320c260a348f47b5791a6aa52",
+      "source_hash": "56776fe214c0232e426a6f51645b5da73100ce8c236c3e3f671c3e30161ce0c4",
       "bytes": 2180
     },
     "buzz": {
@@ -1814,7 +1814,7 @@
         "seated": 432,
         "stand": 432
       },
-      "source_hash": "88fb8088eb4e7831c3e3139c1624dd06468127d462c3e45043a56ee767bb13af",
+      "source_hash": "2e74cedb79c11579d89cacdc018cece69d385217dde43722e917003fce9c1edb",
       "bytes": 15652
     },
     "caesar": {
@@ -1897,7 +1897,7 @@
         "seated": 492,
         "stand": 492
       },
-      "source_hash": "ba56873d44f81a1b7e80cb435b9ad3c367cd91147e112692189f929b9ed85511",
+      "source_hash": "ce6ca964b815c58d4e15aaa5e9d4f10ba5ca978f05b889a6cc4c68aa38826eb3",
       "bytes": 14820
     },
     "cap-baseball": {
@@ -1977,7 +1977,7 @@
         "seated": 176,
         "stand": 176
       },
-      "source_hash": "35c5207d16ca7373bbce319d0a50cbe5991483ec63823bf5e3607f815dfc06ee",
+      "source_hash": "1051d6b4d4363236e38e8ff59a53e2e6a012fba7e271d99e92767ac80b7fdaac",
       "bytes": 5828
     },
     "cardigan": {
@@ -2107,7 +2107,7 @@
         "seated": 374,
         "stand": 350
       },
-      "source_hash": "e90c2c48f30f18a0e33bfe5af6e70073d7db70746d605e861073988b47139075",
+      "source_hash": "460d5d37a746f2a8f3fc5da345e4640da83475ce434a9ec7ddc259cdaf7f4130",
       "bytes": 17644
     },
     "cargo-pants": {
@@ -2248,7 +2248,7 @@
         "seated": 272,
         "stand": 184
       },
-      "source_hash": "85221487b669875f895b2cf764b51bf1cfb41ad579365be17d1c16f238f43843",
+      "source_hash": "492319aac8bdff7956f964b0e190140f06ab78b44db5526967c5064cb98e09b2",
       "bytes": 23080
     },
     "cargo-pants-marco": {
@@ -2332,7 +2332,7 @@
         "seated": 200,
         "stand": 112
       },
-      "source_hash": "acd7be3e0cb2099bc3cdc7104771c4c843eb07ed24778d19f76d1dc533511697",
+      "source_hash": "6caf1711306d7ea4517dd694d03708697707ca85a584619bb5ad7049adb551de",
       "bytes": 10668
     },
     "chain-pendant": {
@@ -2401,7 +2401,7 @@
         "seated": 64,
         "stand": 64
       },
-      "source_hash": "563c4d8c104889a61c8df57cadfee7ca885d8da5c5d082c00e0f60f2bcc1be79",
+      "source_hash": "ba11ba9dd1475b332a5193ec8ddcef436976e60a1d2410f993d54da174f8af0c",
       "bytes": 3536
     },
     "chevron": {
@@ -2495,7 +2495,7 @@
         "seated": 40,
         "stand": 40
       },
-      "source_hash": "3e13c2eeb30c976a6b929de552358861ef1981ae2e71d3dbc9d2b589d60aebdb",
+      "source_hash": "2e7a61c51ccfd710304b697a20c770dbc37634aa6fb39d84f2b3a4a6881971f4",
       "bytes": 5868
     },
     "chin-strap": {
@@ -2590,7 +2590,7 @@
         "seated": 348,
         "stand": 348
       },
-      "source_hash": "d64e6ed14f71f04cbf7639c5f77579ce4042978d691f0d7d3f163c209e78a0b4",
+      "source_hash": "80d99d6f52c99c783ac6cca12de6683c90dcc9b5a8b03ed150c74214cc59eb81",
       "bytes": 34268
     },
     "chinos": {
@@ -2681,7 +2681,7 @@
         "seated": 224,
         "stand": 224
       },
-      "source_hash": "bb3072b2af1d93d525ac052196633c74b9129502d935930e3feac5ed3810e61f",
+      "source_hash": "2b1d48cd33ca25332fccccf2c49694c5df5a0f8cec537d228ab1d26101aa5bd7",
       "bytes": 13356
     },
     "circle": {
@@ -2779,139 +2779,8 @@
         "seated": 280,
         "stand": 280
       },
-      "source_hash": "f589320f88214a6fb5edd43135df670b1bd01777f7568e69d1479ca0fdfb3af5",
+      "source_hash": "23fce629d56c736057dddd7476c018d2640f2cb3f234e3e8304890a876e671d3",
       "bytes": 24852
-    },
-    "ciz-glasses": {
-      "id": "ciz-glasses",
-      "name": "Champagne rectangle glasses",
-      "category": "eyewear",
-      "tags": [
-        "glasses",
-        "metal",
-        "rectangle"
-      ],
-      "author": "room310",
-      "licence": "CC0-1.0",
-      "legacy": true,
-      "slots": [
-        "eyewear"
-      ],
-      "occupies": [],
-      "layer": 2,
-      "hides": [],
-      "conflicts": [],
-      "channels": {
-        "frame": {
-          "label": "Frame",
-          "default": "#a6967a",
-          "family": "frame"
-        }
-      },
-      "options": {},
-      "patterns": [],
-      "seated": "show",
-      "deprecated": false,
-      "poses": [
-        "seated",
-        "stand"
-      ],
-      "files": {
-        "seated": "eyewear/ciz-glasses.glb",
-        "stand": null
-      },
-      "nodes": {
-        "head": {
-          "tris": 376,
-          "min": [
-            -0.2155,
-            0.201513,
-            0.020278
-          ],
-          "max": [
-            0.2155,
-            0.273763,
-            0.2124
-          ]
-        }
-      },
-      "materials": {
-        "ch:frame": "#a6967a",
-        "fx:glasses-pad": "#dcd6cb",
-        "fx:glint": "#f4f8fa"
-      },
-      "tris": {
-        "seated": 376,
-        "stand": 376
-      },
-      "source_hash": "542db7067412028b7caf9bf47930a7fb228331273c770d7c67f4cd63bca5e5f0",
-      "bytes": 9972
-    },
-    "ciz-studs": {
-      "id": "ciz-studs",
-      "name": "Pale face studs",
-      "category": "piercing",
-      "tags": [
-        "brow",
-        "jewellery",
-        "lip",
-        "piercing"
-      ],
-      "author": "room310",
-      "licence": "CC0-1.0",
-      "legacy": true,
-      "slots": [
-        "lip-piercing"
-      ],
-      "occupies": [
-        "brow-piercing"
-      ],
-      "layer": 2,
-      "hides": [],
-      "conflicts": [],
-      "channels": {
-        "metal": {
-          "label": "Metal",
-          "default": "#e8e6de",
-          "family": "frame"
-        }
-      },
-      "options": {},
-      "patterns": [],
-      "seated": "show",
-      "deprecated": false,
-      "poses": [
-        "seated",
-        "stand"
-      ],
-      "files": {
-        "seated": "piercing/ciz-studs.glb",
-        "stand": null
-      },
-      "nodes": {
-        "head": {
-          "tris": 56,
-          "min": [
-            -0.036,
-            0.12152,
-            0.1952
-          ],
-          "max": [
-            0.094,
-            0.30504,
-            0.2032
-          ]
-        }
-      },
-      "materials": {
-        "ch:metal": "#e8e6de"
-      },
-      "tris": {
-        "seated": 56,
-        "stand": 56
-      },
-      "source_hash": "1faa2c3000508549b5264f8588514a7b47bf885bd64a0a55eecae66dd09cfabd",
-      "bytes": 2640
     },
     "clogs": {
       "id": "clogs",
@@ -2998,7 +2867,7 @@
         "seated": 160,
         "stand": 160
       },
-      "source_hash": "3cff03bf738fca4b6c051f37e752c4859a60eab74b1032b1250fd33f8afb28f3",
+      "source_hash": "a18e1ef46acf65ac23e7f058a7a5377698340e703578d45fc62eefce3daed505",
       "bytes": 11672
     },
     "copper": {
@@ -3063,7 +2932,7 @@
         "seated": 376,
         "stand": 376
       },
-      "source_hash": "22d005cec71f18af8c0475930ce689be1c8da7ae5ffbe352dea6560049bed0e5",
+      "source_hash": "f6e35ebdd89279687e8d45fb64e232542b02d77fc84bf0fc2211411c31c291a5",
       "bytes": 9976
     },
     "crew": {
@@ -3140,7 +3009,7 @@
         "seated": 412,
         "stand": 412
       },
-      "source_hash": "f366083d7b6719c76a0a2dbfce257bd9ea83de5d4b345d521a36767f00939bd4",
+      "source_hash": "9620c1f3a9214171a8aab0e7ff2b1f3ae027e0e6b8d18faac74600290e86a0b9",
       "bytes": 13564
     },
     "crop": {
@@ -3269,7 +3138,7 @@
         "seated": 584,
         "stand": 464
       },
-      "source_hash": "7158c4ad7b4571e442dcfad734aef8289995429b7469923a1955431659e51236",
+      "source_hash": "71d27c4fbe8ee842aee44b08af0228180190d61507838618e52bd0d2f2a006d8",
       "bytes": 28312
     },
     "crop-fade": {
@@ -3357,7 +3226,7 @@
         "seated": 724,
         "stand": 724
       },
-      "source_hash": "9ab268a3f2b98f604cac9b4b0673cf76a64d95992e62f90ae9b0fbe84a165f3d",
+      "source_hash": "ac5ee5faaa03565319562bb67a3e2efc554cbf91fae967d27ca281afbbd30625",
       "bytes": 19264
     },
     "curls-medium": {
@@ -3446,7 +3315,7 @@
         "seated": 1376,
         "stand": 1376
       },
-      "source_hash": "5c4671d4d9b3d93703b328230bb254affe9ed87d343bf7c96f1deb3f0dd03ddd",
+      "source_hash": "bc50e4834f4f4e765025b94a68078f8603cd525b7ce0bbfcd1041a4126e71867",
       "bytes": 49504
     },
     "curls-short": {
@@ -3535,7 +3404,7 @@
         "seated": 1576,
         "stand": 1576
       },
-      "source_hash": "734589a13d52ee4f2b6451de6ac6927b50bf85617c41fe66e7f361ef95264178",
+      "source_hash": "539541ed3899d13baf4392e2cb359e10906ef4138cf75dc08c6fc0408459f3a8",
       "bytes": 55648
     },
     "curly-long": {
@@ -3612,7 +3481,7 @@
         "seated": 518,
         "stand": 518
       },
-      "source_hash": "fdf9b16f469aa46956527c43a9bdca1abbd8122b11492b15afc65e6e8e5922cf",
+      "source_hash": "05e7879dd82e1e9de8840c2f510a1da91b50ae4f5e6a0cbac192966415723b87",
       "bytes": 20996
     },
     "curly-mop": {
@@ -3702,7 +3571,7 @@
         "seated": 932,
         "stand": 932
       },
-      "source_hash": "07964359a36816928a761af03db8d6fb8fd6e2c539a740aa1e9ef3a615ac2fed",
+      "source_hash": "d292b6aef5c79f6d3d1a81c6b51150f17e17a14c28a1b1c963b44c4faa689514",
       "bytes": 35188
     },
     "curtains": {
@@ -3785,7 +3654,7 @@
         "seated": 548,
         "stand": 548
       },
-      "source_hash": "a1a2e434aa16f604af12ae211e5a5731df8699f1948186b082d523bbbf32e7ce",
+      "source_hash": "21ff0647222f9c052f2ad2f5327293e1abc903c3d85359610a10caa9eb317021",
       "bytes": 22000
     },
     "dark-full": {
@@ -3849,7 +3718,7 @@
         "seated": 674,
         "stand": 674
       },
-      "source_hash": "e8903edc915a61a9b144827c20f3a246cebdbc1c52986f846c5acec385fdae83",
+      "source_hash": "d4fa06a3eccbf760cacad4e4a627b98350bee74ed076519d538a7346d1433035",
       "bytes": 17780
     },
     "dark-saddle": {
@@ -3930,7 +3799,7 @@
         "seated": 328,
         "stand": 328
       },
-      "source_hash": "b557c2d3381e820a518748dc23898f9088602a19bb6be79688c8cf31126167a4",
+      "source_hash": "84f88256b9f10a4143d099d8929671b8f52ea31e25987649b94d2651dc744512",
       "bytes": 15044
     },
     "dreadlocks": {
@@ -4007,7 +3876,7 @@
         "seated": 640,
         "stand": 640
       },
-      "source_hash": "3d42f29131fd03242a2bbdf1a97f1e03f01e2b619eb15c124770886aa0506422",
+      "source_hash": "09fd43e9303e40134970cdce6e0094385498c37ab74eae23802112c7ac75438b",
       "bytes": 25536
     },
     "dress-long": {
@@ -4165,7 +4034,7 @@
         "seated": 260,
         "stand": 260
       },
-      "source_hash": "fc59daebfda437e321f84097c85adc730269680a7b8231ca7f6ccb3d84f405a8",
+      "source_hash": "5b59350bee02d3a29543b18ac0dd46c5cdc70bd5a48a3693b98493f45c396baf",
       "bytes": 19380
     },
     "dress-short": {
@@ -4323,7 +4192,7 @@
         "seated": 268,
         "stand": 236
       },
-      "source_hash": "5171f11da79393d89c12c3cfffa044bdc52e77286550815411fa2770fe849ad7",
+      "source_hash": "d965e043121b2e651fea76c35e3244a42b66d5b97d9a1ed7c4bc59ad828f2bb5",
       "bytes": 18424
     },
     "flats": {
@@ -4417,7 +4286,7 @@
         "seated": 184,
         "stand": 184
       },
-      "source_hash": "545a6d7fd88d9ee18686d815d3087470783ccc804bb5a9708381e8d204ef2725",
+      "source_hash": "01d59340e50fb83106dd98f3adf793dc23b3979b58feafde7e688bc9c223e9ff",
       "bytes": 13524
     },
     "forearm-bands": {
@@ -4516,7 +4385,7 @@
         "seated": 12,
         "stand": 12
       },
-      "source_hash": "ab561384732233e0e177019529545ea8a94c4f2f03527d620806f528a208e5ea",
+      "source_hash": "f3256d4f73828259403e36f65ccc75ad45557b8f5030a7a297df27056c5ab284",
       "bytes": 6568
     },
     "forearm-ink": {
@@ -4643,8 +4512,139 @@
         "seated": 88,
         "stand": 28
       },
-      "source_hash": "aa24b14e8549a801b13fb325a63ec5d48ade16c10ed3c9b5b57367e8784ed2bd",
+      "source_hash": "8e67170c320523fd060c8b7ac69880cf9bf217397003d829a7aa7d6a75d2c95b",
       "bytes": 17924
+    },
+    "francesco-glasses": {
+      "id": "francesco-glasses",
+      "name": "Champagne rectangle glasses",
+      "category": "eyewear",
+      "tags": [
+        "glasses",
+        "metal",
+        "rectangle"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": true,
+      "slots": [
+        "eyewear"
+      ],
+      "occupies": [],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "frame": {
+          "label": "Frame",
+          "default": "#a6967a",
+          "family": "frame"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "eyewear/francesco-glasses.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 376,
+          "min": [
+            -0.2155,
+            0.201513,
+            0.020278
+          ],
+          "max": [
+            0.2155,
+            0.273763,
+            0.2124
+          ]
+        }
+      },
+      "materials": {
+        "ch:frame": "#a6967a",
+        "fx:glasses-pad": "#dcd6cb",
+        "fx:glint": "#f4f8fa"
+      },
+      "tris": {
+        "seated": 376,
+        "stand": 376
+      },
+      "source_hash": "9b891c7a6f983a54ffcc6c58b44508733f05fee4b01fe1048f60f498c52c584c",
+      "bytes": 9972
+    },
+    "francesco-studs": {
+      "id": "francesco-studs",
+      "name": "Pale face studs",
+      "category": "piercing",
+      "tags": [
+        "brow",
+        "jewellery",
+        "lip",
+        "piercing"
+      ],
+      "author": "room310",
+      "licence": "CC0-1.0",
+      "legacy": true,
+      "slots": [
+        "lip-piercing"
+      ],
+      "occupies": [
+        "brow-piercing"
+      ],
+      "layer": 2,
+      "hides": [],
+      "conflicts": [],
+      "channels": {
+        "metal": {
+          "label": "Metal",
+          "default": "#e8e6de",
+          "family": "frame"
+        }
+      },
+      "options": {},
+      "patterns": [],
+      "seated": "show",
+      "deprecated": false,
+      "poses": [
+        "seated",
+        "stand"
+      ],
+      "files": {
+        "seated": "piercing/francesco-studs.glb",
+        "stand": null
+      },
+      "nodes": {
+        "head": {
+          "tris": 56,
+          "min": [
+            -0.036,
+            0.12152,
+            0.1952
+          ],
+          "max": [
+            0.094,
+            0.30504,
+            0.2032
+          ]
+        }
+      },
+      "materials": {
+        "ch:metal": "#e8e6de"
+      },
+      "tris": {
+        "seated": 56,
+        "stand": 56
+      },
+      "source_hash": "29726fdb6debd915f5fc4e6fc6c91cf3c486aa6c395df769339a690aa48c3a1d",
+      "bytes": 2640
     },
     "fringe-bob": {
       "id": "fringe-bob",
@@ -4734,7 +4734,7 @@
         "seated": 536,
         "stand": 536
       },
-      "source_hash": "385b9d12092aba0ccc0a25cfa0501799ed628952c2973e6ed1b3a26fba79151f",
+      "source_hash": "3e43524778719fff01136ce62f0a05228cd487cfb12e2f60c8a13d945c3b6f9b",
       "bytes": 21828
     },
     "fu-manchu": {
@@ -4829,7 +4829,7 @@
         "seated": 164,
         "stand": 164
       },
-      "source_hash": "1829a1c516212337ea550c9474d11399bec9109e8f36a07ebfde9afa5f75b608",
+      "source_hash": "9ecf3ccd9f33e0e26ffdfb02cc03e2b5adf2af809a72a405ee6bd77590e43fba",
       "bytes": 11776
     },
     "full-heavy-moustache": {
@@ -4905,7 +4905,7 @@
         "seated": 484,
         "stand": 484
       },
-      "source_hash": "1ac1ef7e6e262c5dc1100058feeead4ad85a504146bea3503a83143cb4f6c0cb",
+      "source_hash": "72009f30bffc15ae3aefe70c391ba222cd2c70c1f68f29c804ba272da18184a7",
       "bytes": 14672
     },
     "fun-backpack-bear": {
@@ -4994,7 +4994,7 @@
         "seated": 188,
         "stand": 236
       },
-      "source_hash": "24f2706faea1985d4597c38c7efceb56011f4b69b26d4336c75f89975cac1a0d",
+      "source_hash": "43896b750bf00121100fd4986da974cb02334a48da11ecda2db957c409496474",
       "bytes": 13748
     },
     "fun-bangles": {
@@ -5083,7 +5083,7 @@
         "seated": 36,
         "stand": 36
       },
-      "source_hash": "4b46de85d827244951c9214fb32f4694b9c9afa17c664f60bf315ec0a2ac59ea",
+      "source_hash": "68e68cabadb5d3ce0d9d8e1ba4bcb0d4e2dd16a7d193ef0e218173de11c20667",
       "bytes": 6972
     },
     "fun-beanie": {
@@ -5171,7 +5171,7 @@
         "seated": 164,
         "stand": 164
       },
-      "source_hash": "cba072d72cc52bae353ee5023401f76317569bc54fd88eee293588d48a354d77",
+      "source_hash": "2580097fec8f5dc16940069bd581ec33a216421d15eb67ed9fefa029bddae653",
       "bytes": 6228
     },
     "fun-beehive": {
@@ -5255,7 +5255,7 @@
         "seated": 608,
         "stand": 608
       },
-      "source_hash": "758ee67a8839792a7a31d3b6abc50068ad849ddebbf4850e2f3c12e16c833c52",
+      "source_hash": "dfc00a0f142fb707d7501f81bd81025ff03be47d018d3bd28872f98f6413ee8a",
       "bytes": 21812
     },
     "fun-beret": {
@@ -5337,7 +5337,7 @@
         "seated": 124,
         "stand": 124
       },
-      "source_hash": "4a5d6d323729710991e23a57afc95b1b2da15622bed8b6774f0e57797f2cf64e",
+      "source_hash": "edd660d56e0b1b3c1ce0201ffd15fb3a0e934fc21961dc2e8c42c164ad6c7e71",
       "bytes": 5584
     },
     "fun-bow-tie": {
@@ -5406,7 +5406,7 @@
         "seated": 44,
         "stand": 44
       },
-      "source_hash": "8f1b1bdaa731d765e10febd788670587bf090630eefd7b87e869cf392bb41a21",
+      "source_hash": "8ea75a416f13a655c3887a378179f32074e8a453197211801b2ec025ee490f1f",
       "bytes": 3144
     },
     "fun-bucket-hat": {
@@ -5487,7 +5487,7 @@
         "seated": 200,
         "stand": 200
       },
-      "source_hash": "0399c56fedae3371f91ae32c7e95a8694c7b9c2204d1d7e61cb24e5800d9aee6",
+      "source_hash": "f4b21d46eb4621d7ca1e298e42b3d25d6e12b3f76fb5b0e383496d8bb7fb63c2",
       "bytes": 7320
     },
     "fun-bun-bows": {
@@ -5577,7 +5577,7 @@
         "seated": 504,
         "stand": 504
       },
-      "source_hash": "ab5f02126b1e98a378d94923217cee7a64b423f147171dcfd32469bb642ea859",
+      "source_hash": "d4b049760bf6eb0f213b30d5e6c0042d869f5b46f822c0279a2502244f1b81b5",
       "bytes": 20492
     },
     "fun-cape": {
@@ -5681,7 +5681,7 @@
         "seated": 132,
         "stand": 132
       },
-      "source_hash": "257c8e6d8a9f143767ac5de0f757cbc09b0ea011b0eb2eba4a5a61214481deb3",
+      "source_hash": "afb0f0a2f73006b8a5f395b1b88a92789266b5b2fead96275fafb78f6a7a2e69",
       "bytes": 8776
     },
     "fun-cat-ears": {
@@ -5754,7 +5754,7 @@
         "seated": 100,
         "stand": 100
       },
-      "source_hash": "6145624715c0bad757818880189683d1dd9b592b050943981cfa0c5258a02a49",
+      "source_hash": "ab2341f77a7e9e8cd93935508a6083275d71f82ff8b204d11e64a13b0479b5a5",
       "bytes": 4380
     },
     "fun-chain-chunky": {
@@ -5824,7 +5824,7 @@
         "seated": 80,
         "stand": 80
       },
-      "source_hash": "7785510edfe5916bb4fad453baa4de08c05a5d5fec16ccd86a1a332d1e8ed3b7",
+      "source_hash": "b627b45e97cd284353d0c27b436e4da9ece940b9094d62ac290c6c58ff04746d",
       "bytes": 3772
     },
     "fun-clown-puff": {
@@ -5901,7 +5901,7 @@
         "seated": 224,
         "stand": 224
       },
-      "source_hash": "f07cc932bf4c3a58f8475c3426144af1a3bf3af6d7f5e05dc14002783a446b64",
+      "source_hash": "18f5328317b4277900a0ebd0a1f0ea2acc7324f73ba059df89627ef29df104b5",
       "bytes": 9564
     },
     "fun-cowboy-hat": {
@@ -5982,7 +5982,7 @@
         "seated": 244,
         "stand": 244
       },
-      "source_hash": "eac74f9d4f24010f50352f90a32b799635a351c4126b6efdfe660d6a203b7f16",
+      "source_hash": "25eaf1e672e5be1c24bee45f9bfce83908e212820a9a82e4038b4d63f1a61b4e",
       "bytes": 8252
     },
     "fun-crown": {
@@ -6058,7 +6058,7 @@
         "seated": 184,
         "stand": 184
       },
-      "source_hash": "a5fe3fd2dac449fc1154ce8d4320dad78d0cb5371398afa35354d52dd7a7d8d5",
+      "source_hash": "47053a7ee9c36f7bf4c04df3e43820ca65f296d2daf6a99f39dbfe3661a2d62a",
       "bytes": 5848
     },
     "fun-flower-crown": {
@@ -6143,7 +6143,7 @@
         "seated": 176,
         "stand": 176
       },
-      "source_hash": "0dfbc60f52cd2f2e3a1910d29b1bc24dc19c0fbc3a3ca8ddf7cec247c68f31e3",
+      "source_hash": "de8482beeb2d1af8705d790d7f230436249dcc0f73a832dadb8059d0f7ceb7b5",
       "bytes": 6444
     },
     "fun-hawaiian-shirt": {
@@ -6281,7 +6281,7 @@
         "seated": 656,
         "stand": 536
       },
-      "source_hash": "6ae0a696b72e30038beea90bec1fcebd85f32aabfbf6b8403bcc2d861ecfc126",
+      "source_hash": "e80b1d4713d662177b5c548c837801b7ed16a4c22161a1df4e6cb7b17b56c972",
       "bytes": 29920
     },
     "fun-headphones": {
@@ -6353,7 +6353,7 @@
         "seated": 164,
         "stand": 164
       },
-      "source_hash": "4ad9769451a3104eedfd6a6c948ca9d508c4e143ad50875fd6f593e586f0a883",
+      "source_hash": "d28a32631b189cbd551ed846bae38ada5ef59fda241272eb8bcae93fb0c8cbc0",
       "bytes": 5120
     },
     "fun-heart-shades": {
@@ -6423,7 +6423,7 @@
         "seated": 212,
         "stand": 212
       },
-      "source_hash": "aaf784cc4076f0354e6ecb7108ed99b1c31a854144e0d3a9c86961c421d19873",
+      "source_hash": "3614ed2da21f1743909737c1c4bcf9524c5303f17e87690f8fe55480255c8bc2",
       "bytes": 6996
     },
     "fun-hoops-big": {
@@ -6489,7 +6489,7 @@
         "seated": 120,
         "stand": 120
       },
-      "source_hash": "b3934e114ead5e1a027729b5e86f3498ed0b2415cd78a77f1cd2f1f3fca7a579",
+      "source_hash": "a968eb0d134335ff38d4d20ea8ac20612aaf74e4117d5eb250aeae40259fd45e",
       "bytes": 4968
     },
     "fun-kimono-robe": {
@@ -6619,7 +6619,7 @@
         "seated": 376,
         "stand": 320
       },
-      "source_hash": "87a2df20ac3f46cf4e373a3a8795516fcc7636792a9a2ac5409a2d4c24fbedeb",
+      "source_hash": "7b7077279fc3ec865e94ef00646ab5139d47bc55b0f8862405eee7c02cccd7cd",
       "bytes": 17600
     },
     "fun-liberty-spikes": {
@@ -6708,7 +6708,7 @@
         "seated": 546,
         "stand": 546
       },
-      "source_hash": "a5821154d5cfb824dcb31525f1cdca433cffce83c40645fde506f76de0bfa101",
+      "source_hash": "6f4fe9269e630a7e76d506590d6c4cc697bd657e33ebdce307da24dcbf2cc8a4",
       "bytes": 19448
     },
     "fun-messenger": {
@@ -6797,7 +6797,7 @@
         "seated": 84,
         "stand": 120
       },
-      "source_hash": "d6c6de63818b4fc05f85c8ffd448b69e8b885efe5a4cb1bdac182f9d7562fb03",
+      "source_hash": "095c4fa6656b8d3ec8bcf0905ecf503e4e3611abf199ee93f79eae519ddf068f",
       "bytes": 9548
     },
     "fun-party-hat": {
@@ -6881,7 +6881,7 @@
         "seated": 156,
         "stand": 156
       },
-      "source_hash": "86476eb5841443dc7e4ddcc21c831b57816273f2fc98fa7159b6d110fb088d66",
+      "source_hash": "464c30afd36367f73ceb299aea4b12b8e97c356e73785bcd1926a8ff4e835a79",
       "bytes": 6556
     },
     "fun-poncho": {
@@ -6979,7 +6979,7 @@
         "seated": 132,
         "stand": 132
       },
-      "source_hash": "8b1e8a1e59153f2ad68c254845595d8679b15485ad5a68c810b5a2cd3fae47dd",
+      "source_hash": "409b4bf2396d9bb0e2dc24c03711f31ee1f21e17b6ffc9ffa8687231e9a02570",
       "bytes": 9232
     },
     "fun-rainbow-split": {
@@ -7062,7 +7062,7 @@
         "seated": 492,
         "stand": 492
       },
-      "source_hash": "a5427115b26dd8e4baba00cf6e841d4272cf1a179d3e97e95ed901ee06c3a82b",
+      "source_hash": "e6301170cd6dcdfdd0edc09fedb3a848ed5cb7090898c2c20e6424fe25e13e7b",
       "bytes": 20048
     },
     "fun-ruff-collar": {
@@ -7134,7 +7134,7 @@
         "seated": 112,
         "stand": 112
       },
-      "source_hash": "208c260daa54e66224ee011b71a08fd773b1da6623443e8ccc114614ca1469b9",
+      "source_hash": "09e4ef4339fbd9b0c63c522139db0076fd588ef165423dd7c5c5d3ed65e5aab7",
       "bytes": 5572
     },
     "fun-sequin-jacket": {
@@ -7264,7 +7264,7 @@
         "seated": 476,
         "stand": 452
       },
-      "source_hash": "3ea9a5c5290b2798f661082e5f6c4d2699933455659d1ac3cc2a51799818cd29",
+      "source_hash": "e48bb251b87a8e329bd77e8b7073032e2f03fd1f020b84688bce96a6e45b7e60",
       "bytes": 21152
     },
     "fun-shades-big": {
@@ -7333,7 +7333,7 @@
         "seated": 244,
         "stand": 244
       },
-      "source_hash": "0529f4d0d0a2c5f8d9059fbcc28a5f9433533bdfb80ae5abecbe44fa02a95503",
+      "source_hash": "0b3c30550006865910aefd3ff354313e8342210f3c772f6cc0c73c4c21cee76a",
       "bytes": 7200
     },
     "fun-side-shave": {
@@ -7416,7 +7416,7 @@
         "seated": 388,
         "stand": 388
       },
-      "source_hash": "44081cfb6975d7573860c67c237f4806768e024ab57e9d05615bf453d5c8418e",
+      "source_hash": "8b9fb67eb019a58ffd9cd26dae8849f2d169d0011854fe649f3952bbf42b3938",
       "bytes": 16108
     },
     "fun-space-suit": {
@@ -7559,7 +7559,7 @@
         "seated": 556,
         "stand": 380
       },
-      "source_hash": "b9113e469108b5f8c058361d63d2ee8c9b7a33a28796c4a04177b8789d2fa668",
+      "source_hash": "a0f79918533ae8d5d679c49197f550a60143034d6492aea2b7a7426906871765",
       "bytes": 23340
     },
     "fun-spiky-anime": {
@@ -7635,7 +7635,7 @@
         "seated": 632,
         "stand": 632
       },
-      "source_hash": "6cdf3e8ba543ab02365c1347a41cc936534834459250837bb2f18839e98605c1",
+      "source_hash": "ed36484b1e49ca4abf3bb5c8de1879ffbd7aad70c5ea55c8497d8df9aeae9be3",
       "bytes": 20116
     },
     "fun-top-hat": {
@@ -7715,7 +7715,7 @@
         "seated": 232,
         "stand": 232
       },
-      "source_hash": "4065940033db94aac2b18bc5a72c51986699df32d5223e71fee0fc1e29eb1aab",
+      "source_hash": "4caa66fb50151181bb9102993f94c1dba370370a94d523b9ba405f9a79182eb1",
       "bytes": 7252
     },
     "fun-topknot-sticks": {
@@ -7811,7 +7811,7 @@
         "seated": 548,
         "stand": 548
       },
-      "source_hash": "1c0619d700b8e002eef519b6c0c05f10decc0fced8af07988bd1903db1f06f8d",
+      "source_hash": "87aca753e55f1bddfcb43ea288ce23e2f8094c42d82a20a9ced3da4859b1cbbc",
       "bytes": 21808
     },
     "fun-visor-shades": {
@@ -7881,7 +7881,7 @@
         "seated": 148,
         "stand": 148
       },
-      "source_hash": "c647b0c97a40a6a03887b5dc6629c315c6fc9e3fbb73187ed62c259ed776c93f",
+      "source_hash": "52bdb9598c5765e6d41f5b75f353a3d1c7893ff9fd700c23c1fab6e5a3ee47d8",
       "bytes": 4968
     },
     "glasses-round": {
@@ -7944,7 +7944,7 @@
         "seated": 248,
         "stand": 248
       },
-      "source_hash": "a9027a2c8c5254d34a74db367f765d4ac565e426d5e9037745821067e0ce616f",
+      "source_hash": "c2f892df0960e0387f60df51642a5a8ebb0f8a80d44dd3383eaf071f9c143e90",
       "bytes": 7696
     },
     "goatee": {
@@ -8042,7 +8042,7 @@
         "seated": 216,
         "stand": 216
       },
-      "source_hash": "152eeae4107a64b50e90ee8b8aefba8859cf591e190a445167cc7e50de07a3d2",
+      "source_hash": "3a7a3a4d80148a76b64543a5f6bee9a2204a9c4e8cf63a2c613a85033034146f",
       "bytes": 20928
     },
     "grey-wire": {
@@ -8107,7 +8107,7 @@
         "seated": 376,
         "stand": 376
       },
-      "source_hash": "803367dcd0eda295cdb88d2f9ae35e932aca4be3fcbe1fe21e626782166f1acf",
+      "source_hash": "180153d925141803b10a77a41996606431e939454b63f576b59d2ade8cce2671",
       "bytes": 10040
     },
     "handlebar": {
@@ -8201,7 +8201,7 @@
         "seated": 164,
         "stand": 164
       },
-      "source_hash": "7425f173d63a47487ce5195f7d6eea4d517210b3f02f9a5fa8eaeca74d3c9992",
+      "source_hash": "28fdad0a4302c45af23ef4ffb2f0936fb3915541cea41c2aeedb629b29840ed0",
       "bytes": 11672
     },
     "heels": {
@@ -8289,7 +8289,7 @@
         "seated": 96,
         "stand": 96
       },
-      "source_hash": "cee7a05202ee2549fcdbe6a8a2dc201c71a8ad82bff7e217982d3cc9e0b12907",
+      "source_hash": "92d5a499e334e53b288122f52567c743138aa27c42f7377df54f6615bd48e8aa",
       "bytes": 9168
     },
     "henley": {
@@ -8425,7 +8425,7 @@
         "seated": 552,
         "stand": 384
       },
-      "source_hash": "03741abd61d5e102903251cea153e0aa71ff89d97b42a5ba6b91ba5b08b0771f",
+      "source_hash": "52f3ddc9f7c4c1fb1bec9a81a0ef6666f9cf3f97b095b088b5090ebce0362362",
       "bytes": 26216
     },
     "high-ponytail": {
@@ -8508,7 +8508,7 @@
         "seated": 498,
         "stand": 498
       },
-      "source_hash": "e3f843739178e56cd6b00329817f6aded0dfced9cb0f3efd29bb80b1616443fb",
+      "source_hash": "c8ebd5b134efc2d7131cb804ba5d71393f5f56e6d551e784b1de235962d0b44a",
       "bytes": 20272
     },
     "hoodie-pullover": {
@@ -8665,7 +8665,7 @@
         "seated": 750,
         "stand": 574
       },
-      "source_hash": "b176e5761b5e70dfc9c8672523310ba730112d50b30d3d8e9cdc56eb32fe086c",
+      "source_hash": "6dea66fc48e4023f452cc8ca60e406492421cfecd196524f5d50bef55a553381",
       "bytes": 32020
     },
     "hoodie-zip": {
@@ -8810,7 +8810,7 @@
         "seated": 384,
         "stand": 360
       },
-      "source_hash": "cea7727b7fe1e78b6c69147f0cfd2949d0e45cf3bc52b442875a909e413634ab",
+      "source_hash": "36da15dd6b689e0ced6db0491c81b6a33dc392a8f61054748e93d967982d6da0",
       "bytes": 18300
     },
     "jacket-denim": {
@@ -8947,7 +8947,7 @@
         "seated": 400,
         "stand": 376
       },
-      "source_hash": "4f1c4e1d0f2ea3c90e898feb7a9df95e2150b3c93d8b186e8e18de37fc6adb16",
+      "source_hash": "144add2a23533bf5ae14c0e9107520e064cb8d2022af8cba7bd506efc58f8f16",
       "bytes": 18760
     },
     "jacket-leather": {
@@ -9078,7 +9078,7 @@
         "seated": 372,
         "stand": 348
       },
-      "source_hash": "0658366498fc7cfd78ae1e702a9cb598b5fcfc4b683c04c2d47660e9f307892b",
+      "source_hash": "60268c595a8444120ef47cccb185163be81340229eaff955fa77669fd7aab3ca",
       "bytes": 17768
     },
     "jacket-open": {
@@ -9201,7 +9201,7 @@
         "seated": 332,
         "stand": 308
       },
-      "source_hash": "38122cac5a06955f78ba9762000c14436c2e846e4ffd40531e339887e9eed408",
+      "source_hash": "703189dc955d5302a3ed2028642266ce2fbc9eb5b685a13fac422f748acdab3f",
       "bytes": 16304
     },
     "jeans-baggy": {
@@ -9286,7 +9286,7 @@
         "seated": 168,
         "stand": 168
       },
-      "source_hash": "f3d33bd5fb792336d9108b6a907d5535dd0deefa24e7df0cf10b6c03ff4112fb",
+      "source_hash": "7c18badf6c6a18c49500829910f6cc3ca96a5cd7c500cbaa894e6030004d95ba",
       "bytes": 10472
     },
     "jeans-slim": {
@@ -9371,7 +9371,7 @@
         "seated": 168,
         "stand": 168
       },
-      "source_hash": "660fe46cc2eeda7cf784fb686f96c8226bca5e471f55f37e3181301b2468cddb",
+      "source_hash": "95a5f6e791ae5852beb923475e1d5ec87d22f4d1aa4b1ad25f4b9b86f7a14a8b",
       "bytes": 10408
     },
     "jeans-straight": {
@@ -9455,7 +9455,7 @@
         "seated": 232,
         "stand": 144
       },
-      "source_hash": "5128b6fdb72c66af00482c564560eb0f83c86368f48c60fb0230a5d5c60ab991",
+      "source_hash": "772e1ad6245f23b12a4668a5a0e70fcb0762dbc8f6222d3330dc51a47a5b3224",
       "bytes": 11936
     },
     "joggers": {
@@ -9540,7 +9540,7 @@
         "seated": 252,
         "stand": 252
       },
-      "source_hash": "c1568a0a2762f421776bc6a8173bab41ac4459b8f5633b6bce6cf85eff9ac91e",
+      "source_hash": "89977c487b2c30855242712778f7b4925ab6b23a55ed625a2f032ef523f0d805",
       "bytes": 13360
     },
     "labcoat": {
@@ -9672,7 +9672,7 @@
         "seated": 344,
         "stand": 320
       },
-      "source_hash": "45bd2733a4b16d9a23e717be23576824f9ece259869120082dc40cd349616630",
+      "source_hash": "9de69ebb0f506440cb84f86eb114ee344057cb349fbbbf1180da25045ee9f177",
       "bytes": 17244
     },
     "lanyard": {
@@ -9742,7 +9742,7 @@
         "seated": 64,
         "stand": 64
       },
-      "source_hash": "63f721f765f4519972cba983e6571ea5aa3d0acd166897b43bd0255fae86ef1c",
+      "source_hash": "5814ba7c957c70d748395b6eceb40a6a36befe4a9deffeeafcf41cd1bebfc370",
       "bytes": 4012
     },
     "leggings": {
@@ -9826,7 +9826,7 @@
         "seated": 196,
         "stand": 196
       },
-      "source_hash": "3dde23d5d93455fad25f37f7005dd9803b66c9aad7547677d8fb4ce0cbc80832",
+      "source_hash": "15a2552344afc00cf73df626c4a03ab48719b9f263e892335d88308675f9f7c5",
       "bytes": 11512
     },
     "lip-ring": {
@@ -9889,7 +9889,7 @@
         "seated": 28,
         "stand": 28
       },
-      "source_hash": "e50009a4e78b1f2f520e30e6af08ffae45b3741bb88d332677d7a4f9e5fc8243",
+      "source_hash": "355bb09140706836c84e27991c3f47ac8d1fa077492c45111bcfa2a0c8ccf463",
       "bytes": 2232
     },
     "loafers": {
@@ -9978,7 +9978,7 @@
         "seated": 160,
         "stand": 160
       },
-      "source_hash": "e718c6eed7944195817b6c8dcc707e126d90c670381eb09da68b9b087ec41366",
+      "source_hash": "924e9a4561733873842c76ddebd7e2b29648108e2916e4335f87fb08afa36601",
       "bytes": 11760
     },
     "long-full": {
@@ -10089,7 +10089,7 @@
         "seated": 410,
         "stand": 410
       },
-      "source_hash": "7f440347ecc4d09838cb2cb0370e540f7b6a674cef4b563b7340ae18ca572816",
+      "source_hash": "e2fca634c52d9201371fd19053921d848657027ecd77e00940e70ff1e68cdb6d",
       "bytes": 37640
     },
     "long-layered-streaks": {
@@ -10196,7 +10196,7 @@
         "seated": 1096,
         "stand": 1096
       },
-      "source_hash": "640996d2c907635978c1cd2d54cf225ba2468003f3a4139090567245138aced5",
+      "source_hash": "26889ecca79c98769d6d77768818099e01ddfad51f8bf1d68cb2824238aa3a57",
       "bytes": 57816
     },
     "long-sleek": {
@@ -10274,7 +10274,7 @@
         "seated": 584,
         "stand": 584
       },
-      "source_hash": "32011532e151c2c8de42ff8b9534a4ff7e235579abf67e1cd9e9a9f1daf5b980",
+      "source_hash": "b9507fa6cec37ab497e4a375bdfad5c3cbacc473993408d53b2346e9099d0c43",
       "bytes": 23516
     },
     "long-straight": {
@@ -10337,7 +10337,7 @@
         "seated": 632,
         "stand": 632
       },
-      "source_hash": "0ec31fefcbbc390eda7875db5925853112ad041b3548e7229a40aa8444081bdd",
+      "source_hash": "9d01ceccdd923c76fa3497ad6c6f9edf1a6281d52b2892732a089e7065418384",
       "bytes": 17260
     },
     "long-straight-centre": {
@@ -10415,7 +10415,7 @@
         "seated": 640,
         "stand": 640
       },
-      "source_hash": "9cfc6a69c879e1b28a18a8e358c863cc8106c4357a6f946cba7d42199ba234a8",
+      "source_hash": "214deca712d27b90edc4be49c15e8c0c1395c5ca0e0f4e1391952d904279165d",
       "bytes": 25236
     },
     "mohawk": {
@@ -10510,7 +10510,7 @@
         "seated": 588,
         "stand": 588
       },
-      "source_hash": "25d2931a4e91ecdaaf61a63e3fafa311b41c6485cc3e23732cc7884fccb8c443",
+      "source_hash": "d0631e61a6bddd43d7d3c9c05a4c021b2a26997757c2a6fc3fb573d2488d571e",
       "bytes": 20352
     },
     "moustache-classic": {
@@ -10603,7 +10603,7 @@
         "seated": 84,
         "stand": 84
       },
-      "source_hash": "f85fcba1aefd1d092aaf3172c703262badbc4b43f0a9454b492f2d1b8c9bc2e4",
+      "source_hash": "ed0df6cce797cf35490e627bae79b68792793bf11c170a7874fae2ed13f9d96d",
       "bytes": 6684
     },
     "mullet": {
@@ -10681,7 +10681,7 @@
         "seated": 498,
         "stand": 498
       },
-      "source_hash": "8660ddf01d25e36f4a0e7cc0f86c13ebd7a8a9df215da081e51637317c84b441",
+      "source_hash": "2268cb8cbba8b55343087a1ae36e70a90614cc627239e3a8991cc4e7fafe78bc",
       "bytes": 20516
     },
     "mutton-chops": {
@@ -10776,7 +10776,7 @@
         "seated": 298,
         "stand": 298
       },
-      "source_hash": "57c32b7dfa2046b51d5a7e37df726b196247f3d96d4c3bdc4ddf7e7fbaa12347",
+      "source_hash": "4557fa7263af6ce0bae06f498bad8ced7b3ba312b269579cd522ecec57a0eb1e",
       "bytes": 26268
     },
     "nose-stud": {
@@ -10839,7 +10839,7 @@
         "seated": 28,
         "stand": 28
       },
-      "source_hash": "d8db7eded678088cf87065deed373ac9c54c06abf8ef5c5824e256947e95a151",
+      "source_hash": "4fe322e226948ac3a887a82438defc93e36a60314e8f13cec1e80b2ab5e29ac3",
       "bytes": 2204
     },
     "pants-desensi": {
@@ -10948,7 +10948,7 @@
         "seated": 176,
         "stand": 88
       },
-      "source_hash": "322021c1f58f984cc616e12f4d20393e870059ee414c3b32348437f98f0b1367",
+      "source_hash": "ddeb5e8d92ff48b401348924a84912d3b7c3bb2af1c13c1f40483f27f2c0bc2b",
       "bytes": 15132
     },
     "pants-plain": {
@@ -11026,7 +11026,7 @@
         "seated": 176,
         "stand": 88
       },
-      "source_hash": "64e62a80fa368c88b7a029331bd89d16cf23b3d1340b557ce8069b0fd22c0765",
+      "source_hash": "bd65a0edf5771f9e8d907548b1f5b4d74cd22278f3fd25d94290581606b29165",
       "bytes": 8888
     },
     "pants-plain-tall": {
@@ -11057,7 +11057,7 @@
       },
       "options": {
         "fit": [
-          "ciz"
+          "francesco"
         ]
       },
       "patterns": [
@@ -11074,7 +11074,7 @@
         "stand": "bottom/pants-plain-tall.stand.glb"
       },
       "nodes": {
-        "legs@seated#fit=ciz": {
+        "legs@seated#fit=francesco": {
           "tris": 176,
           "min": [
             -0.153654,
@@ -11087,7 +11087,7 @@
             0.340369
           ]
         },
-        "legs@stand#fit=ciz": {
+        "legs@stand#fit=francesco": {
           "tris": 88,
           "min": [
             -0.153654,
@@ -11108,8 +11108,8 @@
         "seated": 176,
         "stand": 88
       },
-      "source_hash": "d5253a1a4e08dedfbec536a897ab09b4d3f583bb9fb3df8c8230683316261af0",
-      "bytes": 8968
+      "source_hash": "0234c8452f4bdc03894a6711b350c9419892101a59ee699e26c377e3783df017",
+      "bytes": 8992
     },
     "pants-slim": {
       "id": "pants-slim",
@@ -11217,7 +11217,7 @@
         "seated": 176,
         "stand": 88
       },
-      "source_hash": "aaa6a926ef118ff1a92c3cdb77243404fb57a4f75bdb20e6fb1b32d2255e8e88",
+      "source_hash": "a86d12d9e22ef4d8ebd637aa514aa59d45bdbdbce323cd6ff4bce5a4f99a86f2",
       "bytes": 15264
     },
     "pants-taha": {
@@ -11326,7 +11326,7 @@
         "seated": 176,
         "stand": 88
       },
-      "source_hash": "08c7fd175a713a6f47d4c6c67221b9fd4f6a9d6c6a8789150df036a95588cac7",
+      "source_hash": "a84702b21e0afde47c49ec2f99c585cefa7a8464a6221ed3b9a9b733b7c4d451",
       "bytes": 15220
     },
     "pencil": {
@@ -11419,7 +11419,7 @@
         "seated": 28,
         "stand": 28
       },
-      "source_hash": "b43dd9744a3d9c55f9e1dbc5d4f6af7e6e7bc48ecb71fd103e56a9f1cac7a82e",
+      "source_hash": "0613ae9d681f2ed1d15f0817b36a73995d9d0a7d53166a391200119bf7180bac",
       "bytes": 3968
     },
     "pigtails": {
@@ -11501,7 +11501,7 @@
         "seated": 524,
         "stand": 524
       },
-      "source_hash": "cbf6649caa1a7e504c638fecb40830c56aca6ad4e88adfe2b7927413f226404d",
+      "source_hash": "38ae03dfa347009fb6c597f658ea36526a9986e9399f154ef5e925d7083c12c5",
       "bytes": 18812
     },
     "pixie": {
@@ -11578,7 +11578,7 @@
         "seated": 264,
         "stand": 264
       },
-      "source_hash": "d766563dd856afe0dd08d6642f123151880da6c0d53b09a29c8a79bef0a3978d",
+      "source_hash": "a96e80599b04b04d0f3bef2ec5da096a0fed945cf7dbd4b7e78126be87ba189e",
       "bytes": 11676
     },
     "plain-full": {
@@ -11655,7 +11655,7 @@
         "seated": 556,
         "stand": 556
       },
-      "source_hash": "a0344143b4abaf781023882a93021421f571b5ab2a5e2de9e029dc802e702ff3",
+      "source_hash": "f6411bd0891dfa29bbaf317c6a3261b302ca0dd926af14fb122c1cf12d697030",
       "bytes": 16908
     },
     "pocket-square": {
@@ -11718,7 +11718,7 @@
         "seated": 16,
         "stand": 16
       },
-      "source_hash": "eb4b73c6e8389dfd1856a2dbf56c8e3cf25669f0ec17f2f97bc7cfb31a4e204a",
+      "source_hash": "4d43ee89505817d863883df433f6ec568294e883b4d0371274cb39defedc90d9",
       "bytes": 2136
     },
     "polo": {
@@ -11956,7 +11956,7 @@
         "seated": 636,
         "stand": 516
       },
-      "source_hash": "f1303e0f334308274e66cd223982263d60109f3b23d05e594a84100c4886ef2d",
+      "source_hash": "3ee0b6990d6fd9ac071516a626f0d375ad49a9a9db25206cd790664d7345b302",
       "bytes": 62412
     },
     "polo-stripe": {
@@ -12097,7 +12097,7 @@
         "seated": 572,
         "stand": 452
       },
-      "source_hash": "0074605e3c31be03ec23ad7408352e94fe4abae5d7f3900b07fbd989aa9c0219",
+      "source_hash": "d5d1cf9b59078c76e319e07f2de70613277cb2a33e33712095e6b0dc667676b8",
       "bytes": 31604
     },
     "pompadour": {
@@ -12175,7 +12175,7 @@
         "seated": 532,
         "stand": 532
       },
-      "source_hash": "0e629751b75472058b612bdd94d7dd265751f01b9b7e40ae63d9aad92ac5dbb6",
+      "source_hash": "862a2c137e58561bce695c6edccb9e3d83250a5d494101a93063724b0d9a54a9",
       "bytes": 18424
     },
     "ponytail-low": {
@@ -12258,7 +12258,7 @@
         "seated": 972,
         "stand": 972
       },
-      "source_hash": "6b2839a03ce92726bf5eefafb746f1de8442e3b342169d5c5432e18b6ddf7555",
+      "source_hash": "91cbf51bf250625f154fbc4a6cfae8106ad0fc988bc7f65b387d92dd772fc94c",
       "bytes": 27992
     },
     "puffer-vest": {
@@ -12337,7 +12337,7 @@
         "seated": 362,
         "stand": 362
       },
-      "source_hash": "b9913605f9f70564a9e7074f9dd24b68c5c7afdafbf512a19f97e296da129e9f",
+      "source_hash": "91780f1ac0b8034b3170945c80cb309304648cbab5b315c48c6a33f111df6da1",
       "bytes": 9960
     },
     "quiff": {
@@ -12414,7 +12414,7 @@
         "seated": 464,
         "stand": 464
       },
-      "source_hash": "d58b4ac95710c1f51d781c5195965b29433055f1f9429356dc23275960412c67",
+      "source_hash": "f28159efafed2ce5785c51a35c616df5f94fd30895c1fad21cf9a185a053e19d",
       "bytes": 15864
     },
     "round-gold": {
@@ -12479,7 +12479,7 @@
         "seated": 272,
         "stand": 272
       },
-      "source_hash": "4f9f68de49e723df0acad11a39eed68092b698d9839d5eb4e23ff775ed1b4a84",
+      "source_hash": "459e9e93ebbe5fb88aec9f68272f026b2256fce64b425be6c02bd4ae0195f977",
       "bytes": 8064
     },
     "runners": {
@@ -12567,7 +12567,7 @@
         "seated": 160,
         "stand": 160
       },
-      "source_hash": "111d6fb1e925934d70448a695a177e93983578592b4db53c38f7edce2a9efb04",
+      "source_hash": "78de8b12963bb92479fcbba8a140625b082cf16deec2c626a6774f2058e4dc84",
       "bytes": 11744
     },
     "sandals": {
@@ -12655,7 +12655,7 @@
         "seated": 144,
         "stand": 144
       },
-      "source_hash": "4abcc31f12842661f9bf49254525af6e7f79a94a8cd4e219b6ccac1b7db3a756",
+      "source_hash": "56f8b6c753a8e71ecd842e32b32fd1b83d0e75dfd63358742ec1ccf4d9090faa",
       "bytes": 10852
     },
     "scarf-wrap": {
@@ -12725,7 +12725,7 @@
         "seated": 100,
         "stand": 100
       },
-      "source_hash": "3a22be5caa5e35eb6cea2edfdbda95da7ecf356d617078d1e628fad2a3f328ad",
+      "source_hash": "46c2945779cd527d561a3972dd0897f7b27e636d69404c99247992c81e2f3bb1",
       "bytes": 3992
     },
     "shag": {
@@ -12803,7 +12803,7 @@
         "seated": 580,
         "stand": 580
       },
-      "source_hash": "e1f3a4835a880c387df237bbc8bf01a761a09cdefea47a13e874e9d660b2cf4e",
+      "source_hash": "67be49499a8abb0a1f68c7d358d3b0c09feb35632f5ec54098b11e651396529d",
       "bytes": 23724
     },
     "shirt-button": {
@@ -12876,7 +12876,7 @@
         "seated": 68,
         "stand": 68
       },
-      "source_hash": "28eb1ad75d7e7cbde6da285a138af5f06dd9e6e31e4dd1dac1b088ff0626030c",
+      "source_hash": "a21ae8abc51e5354574c1c0576b43ced5ba24840712511c65c57998046ff0cc2",
       "bytes": 4388
     },
     "shirt-colourblock": {
@@ -12925,7 +12925,7 @@
       "options": {
         "fit": [
           "scaled",
-          "ciz"
+          "francesco"
         ]
       },
       "patterns": [
@@ -12942,7 +12942,7 @@
         "stand": "top/shirt-colourblock.stand.glb"
       },
       "nodes": {
-        "arm-l@desk#fit=ciz": {
+        "arm-l@desk#fit=francesco": {
           "tris": 176,
           "min": [
             -0.128522,
@@ -12968,7 +12968,7 @@
             0.33
           ]
         },
-        "arm-l@hang#fit=ciz": {
+        "arm-l@hang#fit=francesco": {
           "tris": 132,
           "min": [
             -0.040868,
@@ -12994,7 +12994,7 @@
             0.0395
           ]
         },
-        "arm-r@desk#fit=ciz": {
+        "arm-r@desk#fit=francesco": {
           "tris": 176,
           "min": [
             -0.038868,
@@ -13020,7 +13020,7 @@
             0.33
           ]
         },
-        "arm-r@hang#fit=ciz": {
+        "arm-r@hang#fit=francesco": {
           "tris": 132,
           "min": [
             -0.040868,
@@ -13046,7 +13046,7 @@
             0.0395
           ]
         },
-        "torso#fit=ciz": {
+        "torso#fit=francesco": {
           "tris": 292,
           "min": [
             -0.162654,
@@ -13083,8 +13083,8 @@
         "seated": 644,
         "stand": 556
       },
-      "source_hash": "0a195c295226c4b6c4455fa9b88d34ac6daf86fd950cf7565a605e1ecf1d3bb1",
-      "bytes": 50372
+      "source_hash": "9ce76a64de8dec53b6c6a4cd9640f139f165a36e342f13947742bb1e9e7455ef",
+      "bytes": 50432
     },
     "shirt-dress": {
       "id": "shirt-dress",
@@ -13207,7 +13207,7 @@
         "seated": 448,
         "stand": 272
       },
-      "source_hash": "c01b3e75fb54447dee68b22b2f6701305ea24e53110d9f585d00cd54632f0fea",
+      "source_hash": "fe2b395066a26876eb59992012b8bd73a1c3fc7b13f8076e0b2f27fbf726592f",
       "bytes": 20008
     },
     "shirt-flannel": {
@@ -13446,7 +13446,7 @@
         "seated": 456,
         "stand": 280
       },
-      "source_hash": "06311d599624b1373445bfea501f882b0554ce2bbaf836ce69004e142c54399d",
+      "source_hash": "a6f509cd33dd661fc8108ae9b8f043a82832843044f580207511b06be9d4e660",
       "bytes": 59384
     },
     "shirt-hawaii": {
@@ -13599,7 +13599,7 @@
         "seated": 588,
         "stand": 468
       },
-      "source_hash": "fdc6a140d2f42ae84e3898d4e0c15e3db709a8b87fb664bf99298bbf50354044",
+      "source_hash": "c74e0f51d16302189d9fd7cc28070a0a947d91ff34204bc3f62bc16d50935415",
       "bytes": 32360
     },
     "shirt-oxford": {
@@ -13736,7 +13736,7 @@
         "seated": 680,
         "stand": 576
       },
-      "source_hash": "022f5b11f0f8e57a487629a619aa931c9694f0bee172413b538f9763b630502d",
+      "source_hash": "7f107aacef3dc5fbe0d29e14e7d03002b99f1efa2b52e3a9d00690c970a52d1a",
       "bytes": 31940
     },
     "shoes-dark": {
@@ -13849,7 +13849,7 @@
         "seated": 112,
         "stand": 112
       },
-      "source_hash": "9e861542f699a240aa6b96dfc65e143163dac0e4201cf95b9c861b345bac5bcf",
+      "source_hash": "12fe793c23a7bf9b41ee88a0c00649ffe402758e9dafc0ec1dc9e332d854add2",
       "bytes": 15392
     },
     "shoes-dress": {
@@ -13926,7 +13926,7 @@
         "seated": 112,
         "stand": 112
       },
-      "source_hash": "f3515a37fd129450e3f096383a420304bf2e3f7e9c2a57785882524f8b374dc2",
+      "source_hash": "b13c5bc947dde33a44d5063d0d1dbf7e2da0400ba2277a7493d9d973cea39042",
       "bytes": 9020
     },
     "short-crop": {
@@ -14009,7 +14009,7 @@
         "seated": 724,
         "stand": 724
       },
-      "source_hash": "41c6fa4c7cbd23f9bc7ff493bff9270416f1c11639b68aa597e55958e82c06c7",
+      "source_hash": "f2ceb593719bb9a95c08faf3e2b86d3a994ce85f645ae4432c20a20d70a38ffa",
       "bytes": 23460
     },
     "short-dark": {
@@ -14098,7 +14098,7 @@
         "seated": 394,
         "stand": 394
       },
-      "source_hash": "389f9a344e0b648015f026b077d2de03bf22df037cf2f1b9b3c2fac1b528c2b7",
+      "source_hash": "2305d6b89f5509a23cc7403d1121be5783d28e0e2999caa6033431347917751e",
       "bytes": 14668
     },
     "short-dense": {
@@ -14162,7 +14162,7 @@
         "seated": 516,
         "stand": 516
       },
-      "source_hash": "48aa954cee88d8ef0067599c7198b3d1b63e66f24e828cc8c42b83a2c4120c95",
+      "source_hash": "98cc920c2a50cc3bec9f6408846f7cf6bc5a386f2510d6ac85482cdcac48975e",
       "bytes": 14572
     },
     "short-full": {
@@ -14226,7 +14226,7 @@
         "seated": 276,
         "stand": 276
       },
-      "source_hash": "4a1d3b8593e88665ffa952542b372f5acd1cc74ee8497552e555b2bed35a9f34",
+      "source_hash": "75f98ca98cc2a80db8bef23307ad1139bd10eeb4477e1b900ffbbb66e519f25f",
       "bytes": 8668
     },
     "short-messy": {
@@ -14314,7 +14314,7 @@
         "seated": 519,
         "stand": 519
       },
-      "source_hash": "3fa343aa504de9c90cedeeaafb18090c28439a50265070fc966c14af17f39847",
+      "source_hash": "2bda499111d95dc39e48e8f018a0a653c0403c0e64804ee94f08d53ba9e6a3cd",
       "bytes": 16272
     },
     "short-middle-part": {
@@ -14351,7 +14351,7 @@
       "options": {
         "style": [
           "elia",
-          "ciz"
+          "francesco"
         ]
       },
       "patterns": [],
@@ -14366,19 +14366,6 @@
         "stand": null
       },
       "nodes": {
-        "head#style=ciz": {
-          "tris": 140,
-          "min": [
-            -0.219893,
-            0.172608,
-            -0.216296
-          ],
-          "max": [
-            0.219893,
-            0.39928,
-            0.071443
-          ]
-        },
         "head#style=elia": {
           "tris": 140,
           "min": [
@@ -14389,6 +14376,19 @@
           "max": [
             0.219893,
             0.391468,
+            0.071443
+          ]
+        },
+        "head#style=francesco": {
+          "tris": 140,
+          "min": [
+            -0.219893,
+            0.172608,
+            -0.216296
+          ],
+          "max": [
+            0.219893,
+            0.39928,
             0.071443
           ]
         },
@@ -14427,8 +14427,8 @@
         "seated": 694,
         "stand": 694
       },
-      "source_hash": "19b49310aef71b819ed868dcf115ac8e84568a707d09ba19e13e063676475a7e",
-      "bytes": 43916
+      "source_hash": "370c1f428f232d08ecc5fea8f98952a8aed8b983066aa12267df701da9991cd2",
+      "bytes": 43928
     },
     "short-round": {
       "id": "short-round",
@@ -14516,7 +14516,7 @@
         "seated": 408,
         "stand": 408
       },
-      "source_hash": "351c54ed2c9c31651bf34135a67332e0fc181d38ae26b526eb6e11a9d51d6bca",
+      "source_hash": "69eccd338aeb0e75e7005b042f3ad446996450775692be40a35a5a250c311afa",
       "bytes": 17092
     },
     "shorts-bermuda": {
@@ -14606,7 +14606,7 @@
         "seated": 224,
         "stand": 168
       },
-      "source_hash": "19ee66426216832627b47a943b39b08fff17f9c06a0cd18b7de5d13f5974e814",
+      "source_hash": "a7bebf4a648ad9b1e8c99a19d831aef1fd7414f548c0a1d658fa6a2c0358742f",
       "bytes": 12440
     },
     "shorts-sport": {
@@ -14696,7 +14696,7 @@
         "seated": 212,
         "stand": 188
       },
-      "source_hash": "c4dc8b2a14fa5f448f31499c08b53a99696e8e53ae565d9820c67faca2073aa2",
+      "source_hash": "40d1d457d8cbceff6b05482c14eba2da35ab44f86e6289b8bf4b693d365dd27f",
       "bytes": 12588
     },
     "side-part": {
@@ -14774,7 +14774,7 @@
         "seated": 456,
         "stand": 456
       },
-      "source_hash": "d51196f48940cc0f200bdafd6e88fb75e39a9c8e2ffa2def9fddae79b0046140",
+      "source_hash": "9f30edcf980735495c8dcad062c6ebe031fd72d7e3db9fba6709fafe39fb72c6",
       "bytes": 16652
     },
     "silver": {
@@ -14839,7 +14839,7 @@
         "seated": 376,
         "stand": 376
       },
-      "source_hash": "c335f273c787c1f359f4b4b2a97c1d60c00bbc51faa4b47a5030fd718507eae1",
+      "source_hash": "117daf6d0614abd7229c858808fb7bb2ca0661fa688240df16645a82c7291e37",
       "bytes": 10076
     },
     "skirt-midi": {
@@ -14929,7 +14929,7 @@
         "seated": 140,
         "stand": 208
       },
-      "source_hash": "6a1080a164afd827d50ac2308769805220f56cc126e4bcfbbe046353ef197e00",
+      "source_hash": "72971acecf41f306990d085c737a05f94f571cbc0284a368990eeda5ec462052",
       "bytes": 13072
     },
     "skirt-mini": {
@@ -15019,7 +15019,7 @@
         "seated": 196,
         "stand": 196
       },
-      "source_hash": "bc46c45ec0d6af601d5601972ef3eea8e6832d0965ced1070cd80220d3e7a230",
+      "source_hash": "d9e5607238a6ea7aa36e72148925bac6f18830f54800f35b14ed91db177e977e",
       "bytes": 13588
     },
     "skirt-pleated": {
@@ -15109,7 +15109,7 @@
         "seated": 168,
         "stand": 196
       },
-      "source_hash": "8f6887b102eae81d7dd8e878d575f7103417dc6e8a8aa3ffffaf624f1152c860",
+      "source_hash": "359b8c30fce7e14cd8913767c76e8d2a852a2769c3051eeab09c09004f85e51a",
       "bytes": 13288
     },
     "slick-back": {
@@ -15186,7 +15186,7 @@
         "seated": 460,
         "stand": 460
       },
-      "source_hash": "65c3bf9bc7b58abc8fc020f4a141073b8db23796e293c43dd400c0b2327d3333",
+      "source_hash": "e932c7c18c18754fed5ef9c375a375852ad4944a4de10d476be64e111d8b23f6",
       "bytes": 16232
     },
     "slides": {
@@ -15275,7 +15275,7 @@
         "seated": 160,
         "stand": 160
       },
-      "source_hash": "f5f0e71d10c43039ccfff08bf293c95c5d684f666add2fd92cc33b9604f17560",
+      "source_hash": "8a762e26543951435c313e874cdf812de484248e5d684ff83e782caa202900e0",
       "bytes": 11776
     },
     "sneakers-chunky": {
@@ -15363,7 +15363,7 @@
         "seated": 192,
         "stand": 192
       },
-      "source_hash": "ac4266f14c1b76b2d0162ee30b5680f16727c45b0d1798e908cbfce031ab6eb5",
+      "source_hash": "9a2630b7453219df3a050806b3ee6fc1da0e968a99ffc23af422a5a3b96c4325",
       "bytes": 12864
     },
     "sneakers-desensi": {
@@ -15475,7 +15475,7 @@
         "seated": 112,
         "stand": 112
       },
-      "source_hash": "5e282aead0766bd7bf939c3977e29fe577384d7988c481fd755de89761d52a06",
+      "source_hash": "b0c48db132ac9fc0b35bc2d961bece11f3e762cfe964109d5cf9e47ddb7318ed",
       "bytes": 15224
     },
     "sneakers-high": {
@@ -15563,7 +15563,7 @@
         "seated": 192,
         "stand": 192
       },
-      "source_hash": "aadf8bf49245c7ee9ec3440b29ed58679710a322419664d8ca064e15aedb558c",
+      "source_hash": "2d8097670f7b3e1f2ace3d409b32b5edbaff84e55506670dc4f0166b65185b12",
       "bytes": 12956
     },
     "sneakers-low": {
@@ -15644,7 +15644,7 @@
         "seated": 112,
         "stand": 112
       },
-      "source_hash": "fd63c225c1d24f99a066d83504afd26d9b91cf9bbd7150c70fa708733efd794b",
+      "source_hash": "c1b95729a4c14e8d0b8bbd3a078031db188a5ac7f7588cff97a017f097b81bcd",
       "bytes": 9088
     },
     "sneakers-soft": {
@@ -15756,7 +15756,7 @@
         "seated": 112,
         "stand": 112
       },
-      "source_hash": "cbcadd0896866e9fbdf1a914a87f8dd3ea4af6de97bd737556c7af396f8400cc",
+      "source_hash": "6b78c55250b4e7cae8b0ac47cded00ee61f77ff91f40d4f6136ab522df0bea46",
       "bytes": 15220
     },
     "sneakers-taha": {
@@ -15869,7 +15869,7 @@
         "seated": 112,
         "stand": 112
       },
-      "source_hash": "8674006e0da39bb261ce98080f06812afecc96c42b5c8bf467708ad466a30305",
+      "source_hash": "a26719bae0a932d35fd82323af67b86b82a8d7abd92c1d7a919cfd0a001771a6",
       "bytes": 15248
     },
     "soft": {
@@ -15943,7 +15943,7 @@
         "seated": 242,
         "stand": 242
       },
-      "source_hash": "ea1996039889d75ebe0e3e3c56f0b60bf4e4704fa12526b81ff49bf8ca9ea63d",
+      "source_hash": "181f06d540d29ee4b0ea30a86afb3ca790954e245be7e248bbdc869197c206de",
       "bytes": 8128
     },
     "soul-patch": {
@@ -16024,7 +16024,7 @@
         "seated": 62,
         "stand": 62
       },
-      "source_hash": "4d8ee7e8867ff2fca855c52ee3572454bc6860345266a6aff3de4c54817019e3",
+      "source_hash": "80234657a0a3c58e802494eb88406ac78d1e2dce76cebd17a1c81d901b0fdce7",
       "bytes": 6804
     },
     "spiky": {
@@ -16100,7 +16100,7 @@
         "seated": 476,
         "stand": 476
       },
-      "source_hash": "05b0e91f2f0e40e29cecacabb5490565aeb106821eced31ce43f56b15bd30d46",
+      "source_hash": "5c2bf2aaebab4d3172c2a6b69faec652845c0cd5d7679b8e4f939a00aa9f199b",
       "bytes": 15484
     },
     "square": {
@@ -16174,7 +16174,7 @@
         "seated": 242,
         "stand": 242
       },
-      "source_hash": "8c2e3ec37783b80c7914a661f909222d928e1067768db14a4d33662e09e70b57",
+      "source_hash": "0c21da2edfac1089db2985a50a8a7f3c798faec4015c9812339347a93c4a7fa8",
       "bytes": 8448
     },
     "standard": {
@@ -16278,7 +16278,7 @@
         "seated": 242,
         "stand": 242
       },
-      "source_hash": "2a59e0892feab832df5d1f8b669f3fd324282de3851e0a8062c7fbe002bb4fee",
+      "source_hash": "42be1c707dc2851ebb2d2c5a2643ed49938b478b0eb314d0754f927fc3ff9c79",
       "bytes": 15328
     },
     "stubble": {
@@ -16351,7 +16351,7 @@
         "seated": 386,
         "stand": 386
       },
-      "source_hash": "13eb20212665b094847b8965456f633047d7b5c2d4f4733d7930104f8087f3be",
+      "source_hash": "0f5480b7eac75911b88e76db484bf25fbb982b6533099136839b2a4a7c9a5ccf",
       "bytes": 12900
     },
     "stud": {
@@ -16448,7 +16448,7 @@
         "seated": 24,
         "stand": 24
       },
-      "source_hash": "78d543698e33a8df6e52faef754d8890c513ac90934dcdd3a8da6437fefa8e43",
+      "source_hash": "23c3cd56ccb2811dd9915837b43595b04df93feb45c6e19b7ef787f747b220af",
       "bytes": 3576
     },
     "stud-pair": {
@@ -16513,7 +16513,7 @@
         "seated": 56,
         "stand": 56
       },
-      "source_hash": "d57bf9a290433ff605eb21ef92c0e6eab317306f8274e8b2510b2cb5be148889",
+      "source_hash": "ba01ea5d296c0fa7188a78720751903b97a9c35d520814f30f1678094917e719",
       "bytes": 2684
     },
     "suit-double": {
@@ -16716,7 +16716,7 @@
         "seated": 582,
         "stand": 558
       },
-      "source_hash": "7767bf4e6b04285c0ca96ef450a66d4a1abe738b7a5f4d74fdfb005bbbac17ee",
+      "source_hash": "e842842323b859c9c082c5c421fc4c94b3b167c01cc3c9435a0a2a90bb35fb63",
       "bytes": 39528
     },
     "suit-jacket": {
@@ -16841,7 +16841,7 @@
         "seated": 386,
         "stand": 362
       },
-      "source_hash": "7b5057ce44c3fc5479ba4a8c8f5d8de48de06012da1cb0021e96123791aaa75e",
+      "source_hash": "b6917025245e81164cae0a0626d4d1c56f61b7b23b2595d6d81d263f2a17bb12",
       "bytes": 17540
     },
     "sweatband": {
@@ -16914,7 +16914,7 @@
         "seated": 172,
         "stand": 172
       },
-      "source_hash": "ff3d8c06e9901ac524d8c066a0d80b1c1e6cbfb31782586b02fc74c454982590",
+      "source_hash": "2a831d73024fb203b76143da334eedfdf349e1389af64cdf38c28bef35963d89",
       "bytes": 6332
     },
     "sweater-cable": {
@@ -17045,7 +17045,7 @@
         "seated": 532,
         "stand": 364
       },
-      "source_hash": "caa11703e8c509d15722f71db0ef535fb1f8461d83992ca742897e57a17ece28",
+      "source_hash": "e9fa6fcb665a0a3abcf8208dc8d14f5c192efb995752a5be0432b2c370911203",
       "bytes": 30740
     },
     "sweater-crew": {
@@ -17196,7 +17196,7 @@
         "seated": 448,
         "stand": 272
       },
-      "source_hash": "9b036d59e9c840fca89a364aecc8f3ce81b07d554901396bbbe8cbeeb24b51a8",
+      "source_hash": "3d97dab13543b6bca7184dd26e23d4664133219fc6613fb2194da9bfd02c35c0",
       "bytes": 24700
     },
     "sweater-ribbed": {
@@ -17416,7 +17416,7 @@
         "seated": 516,
         "stand": 428
       },
-      "source_hash": "7427dbd7e5541019584f0e536fe2e24141a17f03ae003dc687842611e8e7566b",
+      "source_hash": "c27ca311e00fc710098a57aabb6401af0e3e7dc2c968b413b5c09b62aeb0e789",
       "bytes": 48840
     },
     "swept-back-bun": {
@@ -17518,7 +17518,7 @@
         "seated": 790,
         "stand": 790
       },
-      "source_hash": "c196b0d12e4f7cb0370ec8885d99581a5d01c262e820775c924fb8a03bf37505",
+      "source_hash": "caee01dd7a38af2506669eb1aab10b4573042feae938213cd794ba18aa3036ed",
       "bytes": 24328
     },
     "swept-back-receding": {
@@ -17595,7 +17595,7 @@
         "seated": 404,
         "stand": 404
       },
-      "source_hash": "d80fc169a2e20c1fb2f8fd7b3f98f51a71a581608ee72629dd7cc6bc467ea58f",
+      "source_hash": "c310ecb574478eaa8761a7b2bfbb90f3ba8e47599583b29751b7a979ca7eb7e1",
       "bytes": 14520
     },
     "tank": {
@@ -17724,7 +17724,7 @@
         "seated": 566,
         "stand": 390
       },
-      "source_hash": "884b4bb0286ae3128c822086e904537fba88601e768ffe460cf9c18bf3824205",
+      "source_hash": "ed8b1233216761b4d8c27d816c9565d09693e33a0af05443047c99b1f7861157",
       "bytes": 20496
     },
     "tee-crew": {
@@ -17847,7 +17847,7 @@
         "seated": 512,
         "stand": 392
       },
-      "source_hash": "995b7719ec14c001fa127cf0ffc9a95e004c51c60c3bc18ec76df19f1ba56193",
+      "source_hash": "16c55c45dd6044c881f0669dd771500a65cd506e615550935f33556021371d26",
       "bytes": 25300
     },
     "tee-crew-heather": {
@@ -18010,7 +18010,7 @@
         "seated": 512,
         "stand": 392
       },
-      "source_hash": "2c88cb7a87413ba4aff526c1f8a6d9b1cc61acf54942437b14fa7c99196ecf1c",
+      "source_hash": "0bdf1b047ae505c35be7486177d461172b2ef1ae7063316491adb4f9e2dd5c1b",
       "bytes": 34792
     },
     "tee-crew-print-banana": {
@@ -18146,7 +18146,7 @@
         "seated": 628,
         "stand": 508
       },
-      "source_hash": "e0e57b980033b964ab3ff54d29923ab1e30623e0cfe02a2fd6bb2046803dddc2",
+      "source_hash": "f11849dd993f626c2c82b8ea9447cf7e79876017b0c43aa9100cd8b27a8d1e70",
       "bytes": 27800
     },
     "tee-crew-print-marco": {
@@ -18340,7 +18340,7 @@
         "seated": 632,
         "stand": 512
       },
-      "source_hash": "f594047e88af3cc377b7afa34ab158bb0a5cdaf5d170f32e9df445e25c3a45ed",
+      "source_hash": "09c5649adf833c4252831e6af069576d8c34a3a95df4fb26a54bf8bbb7e95b69",
       "bytes": 41052
     },
     "tee-long": {
@@ -18463,7 +18463,7 @@
         "seated": 408,
         "stand": 232
       },
-      "source_hash": "518cba8d1c8588b2a7dcb6252cc9a5756468cf8a9dae4b94d728cd21b2ad4bdf",
+      "source_hash": "d1c142a62e6e6ebd265d597fafee3a454db80c916b992bdaeacf771a938d2b34",
       "bytes": 18484
     },
     "tee-oversized": {
@@ -18593,7 +18593,7 @@
         "seated": 512,
         "stand": 392
       },
-      "source_hash": "9f6a649d76e94f8a7ad688f5e1a3f3076bb07ba67d1eaedcc7985b178c1d5a71",
+      "source_hash": "681f69a60bc03754bc7e94b05c5ad2226f3d07e49765dddee126b2fb4b34d87f",
       "bytes": 26108
     },
     "tee-scoop-fitted": {
@@ -18926,7 +18926,7 @@
         "seated": 736,
         "stand": 616
       },
-      "source_hash": "7d5b751c7478031ea89606333401c3ef92ff032df02454cfbfc731e9b851ff45",
+      "source_hash": "67d1e18afa6bae4d1f32d68dad8c3c79b4019b1851e806b382c1b75ad249279d",
       "bytes": 107068
     },
     "tee-v": {
@@ -19055,7 +19055,7 @@
         "seated": 528,
         "stand": 408
       },
-      "source_hash": "198a87f6aca913355a7c29a60d2f28ebb300f26f7ee24f422f33dbcf99fb269b",
+      "source_hash": "33eb7113cec13b20ee9b9e6e5d7b11274c070d215fa0e0e14ed8d6751f0e08f6",
       "bytes": 27384
     },
     "tie-classic": {
@@ -19124,7 +19124,7 @@
         "seated": 28,
         "stand": 28
       },
-      "source_hash": "5dc89afb5612f88ae843ab105f84051130c8305e8bcd8ed1083cb0eb804633fd",
+      "source_hash": "ab3956d8bad62ec6d89af987102621036a622e1a38bc5ab4e645f6a3218e33c6",
       "bytes": 2876
     },
     "top-knot": {
@@ -19207,7 +19207,7 @@
         "seated": 520,
         "stand": 520
       },
-      "source_hash": "b21d7d0b8352bfc8bead5df24c042d7dc824d5e76b61a552a84d972860359c5b",
+      "source_hash": "0898a42ea9e6e757e61029c2f255695c0420a2dbe367b9f8584c16a4010b5e2e",
       "bytes": 21036
     },
     "tortoise-round": {
@@ -19291,7 +19291,7 @@
         "seated": 376,
         "stand": 376
       },
-      "source_hash": "7013dee46d808ba72cd076bb58002d035d5b7867c98d8abf53245a12ab0c58ec",
+      "source_hash": "b4dabf26facd7006e270294b9c3d788eef5975257b254b9aef623def6d9d62a3",
       "bytes": 18516
     },
     "track-jacket": {
@@ -19448,7 +19448,7 @@
         "seated": 720,
         "stand": 648
       },
-      "source_hash": "4d06591884a340c814258876fbf9fdcfa6d1767d80d1875afcded8ddf299c324",
+      "source_hash": "39bf1ceedba5a50532ade0e05d23b1cb9a422f87922de539fd57db3dc6e31b0c",
       "bytes": 44896
     },
     "trainers-stripe": {
@@ -19536,7 +19536,7 @@
         "seated": 136,
         "stand": 136
       },
-      "source_hash": "659745f7e12fe05248b554514ea5fc0b216466403857f1e1cde454e4d0c632fd",
+      "source_hash": "d4c3e6b9cfb0f3a8e17133e50acab6c3f580a9df20942bfce9ac959de562948a",
       "bytes": 10824
     },
     "trousers-suit": {
@@ -19615,7 +19615,7 @@
         "seated": 200,
         "stand": 144
       },
-      "source_hash": "aab9d5c0c9950ae3346076a7c492fdea23fba85bc90cc37c85ee4f821e0dc8fe",
+      "source_hash": "d4adb84c6a2b88253df5e4ea3d5a1a9429f8dbe4998473ba881e55da5facec87",
       "bytes": 11476
     },
     "twin-buns": {
@@ -19705,7 +19705,7 @@
         "seated": 612,
         "stand": 612
       },
-      "source_hash": "1c38955457f7b669d7496c29bc253e2fcdf422b5376690f1d70519eb54e00a8b",
+      "source_hash": "7d5c788457a1b28573c5c2796ea5336a22d18cc553a35adf005d31f878c094c5",
       "bytes": 24540
     },
     "undercut": {
@@ -19788,7 +19788,7 @@
         "seated": 440,
         "stand": 440
       },
-      "source_hash": "7cafc236ffbe460cd5536c447c1423c41f1c7cfbc2c7e074adadc87d2c7cc586",
+      "source_hash": "bac58f169c8acadd6ebd90b4c86849de1ab8316d6a0237b5139aeb8e0e664617",
       "bytes": 17204
     },
     "van-dyke": {
@@ -19899,7 +19899,7 @@
         "seated": 132,
         "stand": 132
       },
-      "source_hash": "997915f7d17200fd421610ae4bd2e8dcf15621de9948f5269fbef95b56600ba3",
+      "source_hash": "6e6f06bb0a00a3b599cdf84d817bba6bca48aba1e63e42d7af75298782ed8ceb",
       "bytes": 12036
     },
     "walrus": {
@@ -19993,7 +19993,7 @@
         "seated": 108,
         "stand": 108
       },
-      "source_hash": "09aed4a4cc66e748440c2d6869b2b91db56a196097828bcdaf09bd3f8672f140",
+      "source_hash": "d959ba3c918a818dc6d7f9e3f301770ce60276cbb1fb230eec5fdd5c7373122b",
       "bytes": 9128
     },
     "watch": {
@@ -20074,7 +20074,7 @@
         "seated": 72,
         "stand": 72
       },
-      "source_hash": "734613d6f4198f4c2c790e9b7fbd03b8cd1a9da65f9758c09a6ef6b9fa4b2911",
+      "source_hash": "a179c59831b6c3fb9b37154bc28461ce8a6943695118d40d924fe63d0541021c",
       "bytes": 7332
     },
     "watch-band": {
@@ -20181,7 +20181,7 @@
         "seated": 44,
         "stand": 44
       },
-      "source_hash": "73af1fd9cc0aaa1229b8efb9d7be751b8d33545b02154e2cc080fce86063fb6d",
+      "source_hash": "131c04562b59dd5f212df2bfbad6b08ec4dee4a4af3c9e0f0285b675a9c2d6ac",
       "bytes": 7968
     },
     "wavy-medium": {
@@ -20258,7 +20258,7 @@
         "seated": 624,
         "stand": 624
       },
-      "source_hash": "7279c9e497f80a4e1365ad30b90e1fa72de92a9990f991dd27332afed102bcf2",
+      "source_hash": "0b5080fe75c00bfe7ed686d5641bd183ca004eabc64e5c1973aa806602439f8c",
       "bytes": 24556
     },
     "windbreaker": {
@@ -20395,7 +20395,7 @@
         "seated": 444,
         "stand": 420
       },
-      "source_hash": "46e1be863b11b1e7cba9b1b8cabc12b297a5ad22df5260286cd44c88fe82c625",
+      "source_hash": "63bf121ecc93bc621a85683eb5196d3b965db719fb7467af427bc92b1c7bc6a1",
       "bytes": 19192
     }
   }

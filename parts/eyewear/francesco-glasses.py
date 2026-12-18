@@ -1,6 +1,6 @@
-"""Ciz's champagne rectangular glasses: wide lens rims, an arch bridge, nose pads and a lens glint.
+"""Francesco's champagne rectangular glasses: wide lens rims, an arch bridge, nose pads and a lens glint.
 
-Wrapped from Ciz's `glasses_mesh` spec of the legacy export, with the pads and the glint as fixed colours.
+Wrapped from Francesco's `glasses_mesh` spec of the legacy export, with the pads and the glint as fixed colours.
 Channel `frame` is the metal. The frame is modelled, never painted; the painted brows stay visible under it
 and the part hides nothing.
 """
@@ -9,7 +9,7 @@ from lib.glasses import glasses_wire_mesh
 from lib.legacy_tess import fixed_diagonal
 
 META = dict(
-    id='ciz-glasses', name='Champagne rectangle glasses', category='eyewear',
+    id='francesco-glasses', name='Champagne rectangle glasses', category='eyewear',
     tags=['glasses', 'rectangle', 'metal'],
     author='room310', licence='CC0-1.0', legacy=True, layer=2,
     channels={'frame': dict(label='Frame', default='#a6967a', family='frame')},

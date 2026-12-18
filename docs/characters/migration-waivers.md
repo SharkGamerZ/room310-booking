@@ -20,14 +20,14 @@ Rules:
 ## Waivers
 
 M12 (2026-12-10) ran the whole gate: 363 panels (13 people, seated, standing, mug, point, four room azimuths and the sheet close-ups).
-Before M12: 337 pass, 26 fail (Lorenzo 3, Marco 2, Chiara 12, Ciz 1, De Sensi 7 plus one sheet panel, Taha 1).
+Before M12: 337 pass, 26 fail (Lorenzo 3, Marco 2, Chiara 12, Francesco 1, De Sensi 7 plus one sheet panel, Taha 1).
 After M12: 360 pass, 3 fail, all three proposed below. Every sheet panel passes (worst ratio 0.51 %, lowest IoU 0.997).
 Run it with `npm run characters:diff` (exit 1 while a panel fails and is not ticked).
 Strips (legacy | new | diff) of the three panels were reviewed by the owner during the migration.
 
 - standing/lorenzo-mug/room-135: one art-pixel column on the left (inked) arm at the sleeve hem, 16 px cluster against 12, 0.21 % diff (limit 0.8 %). The new `arm-l@mug` swept tube and the ink shell over it equal the legacy arm to 1e-5 cm with the same UVs, and the shell width (0.03 or 0.06 cm) does not change the panel, so it is an outline or tie pixel, not geometry. The other ten Lorenzo mug panels pass, accepted by the owner 2026-12-10 [x]
 - standing/desensi/room-45: the pale crown shine, 16 px cluster against 12, 0.32 % diff. The legacy `habbo-skin-shine` stamp renders its own pale colour (`fae9d8`); a part cannot name that material because the `skin` channel always takes the body skin, so the stamp renders as plain lit skin (`f1ccb1`) on four art pixels. Fix would be a skin-family channel with its own colour (a schema and assembler change), not a part change, accepted by the owner 2026-12-10 [x]
-- standing/ciz/room-315: the navy back block of the colourblock shirt shifts by one art pixel (6 art pixels, 24 px cluster against 12, 0.30 % diff). Arms and legs equal the legacy glb to 1e-5 cm, the torso box and colours are the legacy ones, and neither the assembled reference scale, the baked 1.88 m fit nor a baked Ciz head changes the panel, so it is a texel or depth tie on the torso back, not a size fit. Cannot be fixed inside the shirt part, accepted by the owner 2026-12-10 [x]
+- standing/francesco/room-315: the navy back block of the colourblock shirt shifts by one art pixel (6 art pixels, 24 px cluster against 12, 0.30 % diff). Arms and legs equal the legacy glb to 1e-5 cm, the torso box and colours are the legacy ones, and neither the assembled reference scale, the baked 1.88 m fit nor a baked Francesco head changes the panel, so it is a texel or depth tie on the torso back, not a size fit. Cannot be fixed inside the shirt part, accepted by the owner 2026-12-10 [x]
 
 Round 1211b W8 (2026-12-11), accepted by the owner 2026-12-11 after design-shots/round-1211b/W8/review.html: 120 panels.
 Two causes only: (1) the face decal now takes the head-skin tone rule in the pixel pass, so every room-315 panel loses the
@@ -45,7 +45,7 @@ Saverio, Vladimiro), so all their panels differ. The owner saw the review page a
 - standing/vladimiro/*: hair round 2, curls-medium: clumped cloud under the curls, curls pushed out (was a box cap). Intended change, see design-shots/round-1211b/W8/review.html, accepted by the owner 2026-12-11 [x]
 - seated/andrea/room-315: face-decal tone fix (pixel pass): the face no longer shows a darker rectangle in this view; the legacy baseline has the bug, accepted by the owner 2026-12-11 [x]
 - seated/chiara/room-315: face-decal tone fix (pixel pass): the face no longer shows a darker rectangle in this view; the legacy baseline has the bug, accepted by the owner 2026-12-11 [x]
-- seated/ciz/room-315: face-decal tone fix (pixel pass): the face no longer shows a darker rectangle in this view; the legacy baseline has the bug, accepted by the owner 2026-12-11 [x]
+- seated/francesco/room-315: face-decal tone fix (pixel pass): the face no longer shows a darker rectangle in this view; the legacy baseline has the bug, accepted by the owner 2026-12-11 [x]
 - seated/desensi/room-315: face-decal tone fix (pixel pass): the face no longer shows a darker rectangle in this view; the legacy baseline has the bug, accepted by the owner 2026-12-11 [x]
 - seated/elia/room-315: face-decal tone fix (pixel pass): the face no longer shows a darker rectangle in this view; the legacy baseline has the bug, accepted by the owner 2026-12-11 [x]
 - seated/marco/room-315: face-decal tone fix (pixel pass): the face no longer shows a darker rectangle in this view; the legacy baseline has the bug, accepted by the owner 2026-12-11 [x]

@@ -29,7 +29,7 @@ This page is generated from [schema/character-1.schema.json](schema/character-1.
 | `version` | `1` | yes | Format version. This schema is version 1. |
 | `id` | id (lowercase, digits, hyphens) | yes | Roster key, equal to the file name without .json. |
 | `name` | string | yes | Display name on the name chip. |
-| `aliases` | list of string (max 8) | no | Other names that map to this character (Francesco for ciz). |
+| `aliases` | list of string (max 8) | no | Other names that map to this character (Franci for francesco). |
 | `github` | string | no | GitHub username, repo files only (code owner for pull requests). |
 | `consent` | boolean | no | Repo files only. true when the person named in the file agreed to publish their name and look. Required in characters/room310/. |
 | `body` | object | yes | Size and shape. |

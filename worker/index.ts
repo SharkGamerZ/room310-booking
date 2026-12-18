@@ -1105,8 +1105,10 @@ app.post('/api/away', async (c) => {
   const body = await readBody(c);
   const date = typeof body.date === 'string' ? body.date : '';
   const away = body.away === true;
-  const startHour = parseHour(body.startHour);
-  const endHour = parseHour(body.endHour);
+  // "I'm back, whole day": every away hour of the day goes, the ones that have already passed too.
+  const wholeDay = !away && body.wholeDay === true;
+  const startHour = wholeDay ? DAY_START_HOUR : parseHour(body.startHour);
+  const endHour = wholeDay ? DAY_END_HOUR : parseHour(body.endHour);
   const now = new Date();
   const today = todayInRome(now);
   const nowHour = hourInRome(now);
@@ -1164,14 +1166,16 @@ app.post('/api/away', async (c) => {
     startHour,
     endHour,
     today,
-    nowHour
+    nowHour,
+    wholeDay
   );
   if (!plan.ok) {
     return fail(c, plan.code === 'no-fixed-seat' ? 403 : 400, plan.code, plan.reason);
   }
 
-  const removedStart = Math.min(startHour, ...plan.remove.map((range) => range.startHour));
-  const removedEnd = Math.max(endHour, ...plan.remove.map((range) => range.endHour));
+  // A whole-day undo asks for the whole day but logs only the hours it really took back.
+  const removedStart = Math.min(wholeDay ? DAY_END_HOUR : startHour, ...plan.remove.map((range) => range.startHour));
+  const removedEnd = Math.max(wholeDay ? DAY_START_HOUR : endHour, ...plan.remove.map((range) => range.endHour));
   const spanStart = plan.remove.length > 0 ? removedStart : startHour;
   const spanEnd = plan.remove.length > 0 ? removedEnd : endHour;
   const results = await db.batch([
@@ -1211,7 +1215,7 @@ app.post('/api/away', async (c) => {
         seat: person.fixed_seat,
         startHour: spanStart,
         endHour: spanEnd,
-        detail: { mode: 'single', removed: plan.remove, kept: plan.keep }
+        detail: { mode: 'single', removed: plan.remove, kept: plan.keep, ...(wholeDay ? { wholeDay: true } : {}) }
       }),
       WHEN_PREVIOUS_CHANGED
     )

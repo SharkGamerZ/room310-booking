@@ -34,7 +34,7 @@ The legacy painter drew the straight brows and the moustache stripe in the **hai
 | lorenzo | straight `#3a2a23` | `#2c201b` | smile `#9a4b3c` | | |
 | matteo | straight `#4d3427` | `#3b2a20` | smile `#9a4b3c` | | |
 | chiara | thin `#6b4a36` | `#4e6b3a` | full `#c06e6c` | blush, lashes-long | |
-| ciz | straight `#2c2326` | `#211a1c` | smile `#8a4a40` | | |
+| francesco | straight `#2c2326` | `#211a1c` | smile `#8a4a40` | | |
 | vladimiro | straight `#7c5638` | `#3a2a20` | smile `#8f4a3a` | | none (`stache=False`) |
 | elia | straight `#2c201b` | `#211814` | smile `#9a4b3c` | | |
 | marco | straight `#6b4e33` | `#483323` | smile `#8f4a3a` | | |

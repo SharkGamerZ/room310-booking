@@ -24,7 +24,7 @@ FULL_ROSTER = [
     {"seat": 1, "name": "Lorenzo", "sprite": "lorenzo", "from": 8, "to": 20},
     {"seat": 2, "name": "Chiara", "sprite": "chiara", "from": 8, "to": 20},
     {"seat": 3, "name": "Elia", "sprite": "elia", "from": 8, "to": 20},
-    {"seat": 4, "name": "Francesco", "sprite": "ciz", "from": 8, "to": 20},
+    {"seat": 4, "name": "Francesco", "sprite": "francesco", "from": 8, "to": 20},
     {"seat": 5, "name": "Vladimiro", "sprite": "vladimiro", "from": 8, "to": 20},
     {"seat": 6, "name": "Matteo", "sprite": "matteo", "from": 8, "to": 20},
     {"seat": 7, "name": "Marco", "sprite": "marco", "from": 8, "to": 20},

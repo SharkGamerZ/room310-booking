@@ -569,7 +569,9 @@ export function toRoomState(week: WeekData): RoomState {
         date: range.date,
         hour
       }))
-    )
+    ),
+    // Closed days count as closed in the repeat preview too ("Every day this week" must not promise them).
+    closedDays: (week.closed ?? []).map((entry) => ({ date: entry.date, label: entry.label }))
   };
 }
 
@@ -618,7 +620,8 @@ const WHY: Partial<Record<RuleCode, string>> = {
   fixed: 'fixed seat',
   'guest-limit': 'guest limit',
   'no-fixed-seat': 'no fixed seat',
-  hours: 'hours'
+  hours: 'hours',
+  closed: 'closed'
 };
 
 export function whyOf(code: RuleCode): string {

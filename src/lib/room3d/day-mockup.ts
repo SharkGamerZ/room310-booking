@@ -79,7 +79,7 @@ export const USUAL_SEATS: Record<number, string> = {
   1: 'Lorenzo',
   2: 'Andrea',
   3: 'Marco',
-  4: 'Ciz',
+  4: 'Francesco',
   5: 'Vladimiro',
   6: 'Matteo',
   7: 'Elia',
@@ -159,9 +159,9 @@ export const DAY_PLANS: HourPlan[] = [
     hour: 11,
     seated: seats(1, 2, 3, 5, 6, 7, 8, 10),
     standing: [
-      // Ciz left his chair for the 3D printer: he stands in the passage, one
+      // Francesco left his chair for the 3D printer: he stands in the passage, one
       // step off the object column.
-      personAt('ciz', 'Ciz', 'stand', 2.65, 2.25, 2.0, 2.25)
+      personAt('francesco', 'Francesco', 'stand', 2.65, 2.25, 2.0, 2.25)
     ]
   },
   {
@@ -202,10 +202,10 @@ export const DAY_PLANS: HourPlan[] = [
     standing: [
       // The whiteboard group in the clear strip along the window wall: Matteo
       // in front of the board looking east at De Sensi, who points back at it,
-      // Ciz on his other side under the window glancing back to the room.
+      // Francesco on his other side under the window glancing back to the room.
       personAt('desensi', 'De Sensi', 'point', 2.4, 0.26, 2.74, 1.2),
       personAt('matteo', 'Matteo', 'stand', 0.9, 0.27, 2.4, 0.26),
-      personAt('ciz', 'Ciz', 'stand', 3.35, 0.45, 2.4, 0.26, 1.3)
+      personAt('francesco', 'Francesco', 'stand', 3.35, 0.45, 2.4, 0.26, 1.3)
     ]
   },
   {

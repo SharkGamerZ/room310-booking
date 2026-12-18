@@ -5,7 +5,7 @@
  *
  *   node scripts/characters/baseline.mjs                  # render all into docs/characters/baseline
  *   node scripts/characters/baseline.mjs --check          # render into scratch, compare with the manifest
- *   node scripts/characters/baseline.mjs --only matteo,ciz --out some/dir
+ *   node scripts/characters/baseline.mjs --only matteo,francesco --out some/dir
  *
  * Seated people (archive/legacy-people/people/*.glb) and standing variants
  * (archive/legacy-people/standing/*.glb, mug and point poses included) each get

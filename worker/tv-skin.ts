@@ -53,8 +53,12 @@ export interface PiSprite {
   bake: string | null;
 }
 
-/** Names that do not equal their art key; used only when no look matches the name at all. */
-const LEGACY_ALIASES: Record<string, string> = { francesco: 'ciz' };
+/**
+ * Compatibility only: Francesco used to be called "ciz" (his nickname) in the art, the roster and the saved looks. His one
+ * identity is now "francesco" everywhere; this maps the old name onto it for any stored person, device or look that
+ * still carries it. Used only when no look matches the name at all.
+ */
+const LEGACY_ALIASES: Record<string, string> = { ciz: 'francesco' };
 
 /** The two visitors have art only as walkers, never for a seat. */
 export const WALKERS_ONLY = new Set(['desensi', 'pontarelli']);

@@ -62,13 +62,11 @@ describe('people colours', () => {
     expect(memberSlots).not.toContain(12);
   });
 
-  it('every known person has a colour of their own (members and visitors, aliases excepted)', () => {
+  it('every known person has a colour of their own (members and visitors)', () => {
     const known = ['Lorenzo', 'Andrea', 'Marco', 'Francesco', 'Vladimiro', 'Matteo', 'Elia', 'Chiara', 'Taha', 'Saverio', 'De Sensi', 'Pontarelli'];
     const slots = known.map((name) => colorSlot(name));
     expect(new Set(slots).size).toBe(known.length);
     expect(slots.every((slot) => Number.isInteger(slot) && slot >= 0 && slot < PERSON_COLOR_SLOTS)).toBe(true);
-    // an alias is the same person
-    expect(colorSlot('Ciz')).toBe(colorSlot('Francesco'));
   });
 
   it('an unknown name never hashes onto a visitor colour, and nobody can pick one', () => {
@@ -79,9 +77,9 @@ describe('people colours', () => {
     expect(colorSlot('Lorenzo', new Map([['Lorenzo', 12]]))).toBe(colorSlot('Lorenzo'));
   });
 
-  it('is stable, case-blind, and treats Ciz as Francesco', () => {
+  it('is stable, case-blind', () => {
     expect(colorSlot('ELIA')).toBe(colorSlot('Elia'));
-    expect(colorSlot('Ciz')).toBe(colorSlot('Francesco'));
+    expect(colorSlot('FRANCESCO')).toBe(colorSlot('Francesco'));
     expect(colorSlot('Someone New')).toBe(colorSlot('someone new'));
   });
 

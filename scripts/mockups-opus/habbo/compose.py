@@ -63,7 +63,7 @@ ph.paste(card, (0, 96))
 y = 96 + room.height + 18
 d.text((20, y), 'In the room now', font=font(15), fill=INK)
 y += 28
-who = [('1', 'Lorenzo'), ('2', 'Matteo'), ('3', 'Chiara'), ('4', 'Ciz'), ('5', 'Vladimiro'), ('6', 'Elia'),
+who = [('1', 'Lorenzo'), ('2', 'Matteo'), ('3', 'Chiara'), ('4', 'Francesco'), ('5', 'Vladimiro'), ('6', 'Elia'),
        ('7', 'Marco'), ('8', 'Andrea'), ('9', 'free'), ('10', 'Taha')]
 for i, (n, nm) in enumerate(who):
     cx = 20 + (i % 2) * 180
@@ -121,11 +121,11 @@ G7 = os.path.join(ROOT, 'scan/people/group-7.png')
 SC = os.path.join(ROOT, 'scan/people/sc25-3.png')
 CROPS = {
     'lorenzo': (SC, (372, 228, 518, 602)), 'matteo': (G7, (110, 190, 480, 1333)), 'chiara': (G7, (405, 360, 645, 1300)),
-    'ciz': (G7, (775, 130, 1095, 1300)), 'vladimiro': (G7, (1030, 215, 1300, 1310)), 'elia': (G7, (580, 230, 850, 1300)),
+    'francesco': (G7, (775, 130, 1095, 1300)), 'vladimiro': (G7, (1030, 215, 1300, 1310)), 'elia': (G7, (580, 230, 850, 1300)),
     'marco': (G7, (1255, 230, 1565, 1300)), 'andrea': (G7, (1500, 225, 1830, 1333)), 'taha': None,
     'desensi': (SC, (245, 185, 398, 602)), 'saverio': (SC, (490, 238, 628, 602)),
 }
-NOTES = {'ciz': 'photo: graduation day suit', 'taha': 'no photo yet'}
+NOTES = {'francesco': 'photo: graduation day suit', 'taha': 'no photo yet'}
 CH = 330
 cells = []
 boxes = jpl['boxes']

@@ -35,7 +35,7 @@ LEGACY_BODIES = {
     'lorenzo': (1.75, 'average', 'average', 'standard'),
     'matteo': (1.75, 'average', 'average', 'standard'),
     'chiara': (1.50, 'curvy', 'average', 'soft'),
-    'ciz': (1.88, 'average', 'average', 'standard'),
+    'francesco': (1.88, 'average', 'average', 'standard'),
     'vladimiro': (1.75, 'average', 'average', 'standard'),
     'elia': (1.75, 'average', 'average', 'standard'),
     'marco': (1.75, 'average', 'average', 'standard'),

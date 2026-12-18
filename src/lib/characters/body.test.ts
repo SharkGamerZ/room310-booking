@@ -149,7 +149,7 @@ const LEGACY_BODIES: Record<string, Pick<Body, 'height' | 'build' | 'legs' | 'he
   lorenzo: { height: 1.75, build: 'average', legs: 'average', head: 'standard' },
   matteo: { height: 1.75, build: 'average', legs: 'average', head: 'standard' },
   chiara: { height: 1.5, build: 'curvy', legs: 'average', head: 'soft' },
-  ciz: { height: 1.88, build: 'average', legs: 'average', head: 'standard' },
+  francesco: { height: 1.88, build: 'average', legs: 'average', head: 'standard' },
   vladimiro: { height: 1.75, build: 'average', legs: 'average', head: 'standard' },
   elia: { height: 1.75, build: 'average', legs: 'average', head: 'standard' },
   marco: { height: 1.75, build: 'average', legs: 'average', head: 'standard' },

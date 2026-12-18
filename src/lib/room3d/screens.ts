@@ -51,7 +51,7 @@ export const SCREEN_BY_PERSON: Record<AvatarKey, ScreenKind> = {
   lorenzo: 'code',
   matteo: 'terminal',
   chiara: 'slides',
-  ciz: 'paper',
+  francesco: 'paper',
   vladimiro: 'plot',
   elia: 'code',
   marco: 'terminal',
