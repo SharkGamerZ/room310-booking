@@ -239,6 +239,39 @@ describe('fixed seats and away hours', () => {
     ).toMatchObject({ ok: true });
   });
 
+  it('undoes only the hours still ahead today unless the whole day is asked for', () => {
+    // Monday 7 Dec, 10:00: the away day 07 to 19 is half gone.
+    const current = state([], away('francesco', TODAY));
+    expect(planUndoAway(current, 'francesco', TODAY, 7, 19, TODAY, 10)).toMatchObject({ ok: false, code: 'past' });
+    expect(planUndoAway(current, 'francesco', TODAY, 10, 19, TODAY, 10)).toEqual({
+      ok: true,
+      remove: [{ startHour: 10, endHour: 19 }],
+      keep: []
+    });
+    // whole day (includePast): the hours already gone come back too
+    expect(planUndoAway(current, 'francesco', TODAY, 7, 19, TODAY, 10, true)).toEqual({
+      ok: true,
+      remove: [{ startHour: 7, endHour: 19 }],
+      keep: []
+    });
+  });
+
+  it('whole-day undo still keeps hours somebody booked, and refuses past days', () => {
+    const current = state([booking('b1', 'anna', TODAY, 4, 12, 14)], away('francesco', TODAY));
+    expect(planUndoAway(current, 'francesco', TODAY, 7, 19, TODAY, 10, true)).toEqual({
+      ok: true,
+      remove: [
+        { startHour: 7, endHour: 12 },
+        { startHour: 14, endHour: 19 }
+      ],
+      keep: [{ startHour: 12, endHour: 14 }]
+    });
+    const yesterday = '2026-12-04';
+    expect(
+      planUndoAway(state([], away('francesco', yesterday)), 'francesco', yesterday, 7, 19, TODAY, 10, true)
+    ).toMatchObject({ ok: false });
+  });
+
   it('keeps away hours that overlap the owner own booking', () => {
     const current = state(
       [booking('b1', 'lorenzo', '2026-12-09', 2, 7, 13)],

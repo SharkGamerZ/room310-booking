@@ -40,7 +40,15 @@
   } from '../lib/booking';
   import { dayNumber, weekdayShort } from '../lib/dates';
   import { shortRange, type PlanSeat } from '../lib/plan';
-  import { includedDays, repeatAllowed, sheetSummary, toggleSkipped } from '../lib/seat-copy';
+  import {
+    includedDays,
+    repeatAfterKindChange,
+    repeatAllowed,
+    sheetSummary,
+    toggleSkipped,
+    weekAwayLine,
+    wholeDayBack
+  } from '../lib/seat-copy';
   import HourPicker from './HourPicker.svelte';
 
   let {
@@ -107,7 +115,8 @@
     onAway: (range: HourRange) => void;
     /** "I'm away" on several days (the dates the person left switched on). */
     onAwayWeek: (range: HourRange, days: string[]) => void;
-    onUndoAway: (range: HourRange) => void;
+    /** "I'm back"; `wholeDay` takes every away hour of today back, the ones already gone too. */
+    onUndoAway: (range: HourRange, wholeDay?: boolean) => void;
   } = $props();
 
   let minStart = $derived(date === today ? Math.max(DAY_START_HOUR, nowHour) : DAY_START_HOUR);
@@ -129,6 +138,10 @@
     )
   );
   let repeat = $state(false);
+  /** Going away for several days is read once more before it is saved (a week away is easy to tap by mistake). */
+  let confirmingWeek = $state(false);
+  /** "I'm back" today takes the whole day back (earlier away hours too) unless this is switched off. */
+  let wholeDay = $state(true);
   /** Days of "Every day this week" the person switched off. */
   let skipped = $state<string[]>([]);
   let guest = $state(false);
@@ -167,6 +180,7 @@
   function setPick(next: Pick): void {
     pick = next;
     confirming = false;
+    confirmingWeek = false;
     failure = '';
     const at = activeSel(next);
     if (at) onHour(at.start);
@@ -175,6 +189,28 @@
   /* ---------- derived facts about the selection ---------- */
   let canRepeat = $derived(repeatAllowed(action.kind));
   let canGuest = $derived(action.kind === 'book');
+  // Away is about the shown day only: when the sheet starts to mark away, "Every day this week" is off again.
+  let lastKind: string = untrack(() => action.kind);
+  $effect(() => {
+    const next = action.kind;
+    untrack(() => {
+      const after = repeatAfterKindChange(lastKind as Parameters<typeof repeatAfterKindChange>[0], next, repeat);
+      lastKind = next;
+      if (after !== repeat) repeat = after;
+      confirmingWeek = false;
+    });
+  });
+  function setRepeat(value: boolean): void {
+    repeat = value;
+    confirmingWeek = false;
+  }
+  /** Away hours earlier today that "I'm back" can take back too (see wholeDayBack). */
+  let backScope = $derived(
+    action.kind === 'back' && isOwner
+      ? wholeDayBack({ date, today, nowHour, awayRanges: status.awayRanges, selStart: sel ? sel.start : null })
+      : { offer: false, pastHours: 0 }
+  );
+  let wholeDayOn = $derived(backScope.offer && wholeDay);
   /** "All day": the largest span of what the selection is about (an owner's present or released hours). */
   let freeSpan = $derived(
     largestSpan(groups, isOwner ? (group === 'released' ? 'released' : 'present') : 'free')
@@ -208,6 +244,9 @@
   let summary = $derived.by((): string => {
     const kind = action.kind;
     if (!sel || kind === 'none') return '';
+    if (kind === 'back' && wholeDayOn) {
+      return `You take seat ${status.seat} back for the whole day.`;
+    }
     return sheetSummary({
       kind,
       seat: status.seat,
@@ -265,14 +304,14 @@
           tone: 'primary'
         };
       case 'away':
-        if (repeat) return { label: `I'm away ${days} · ${text}`, disabled: repeatDays === 0, tone: 'primary' };
+        if (repeat) return { label: `Away ${days}: check and confirm`, disabled: repeatDays === 0, tone: 'primary' };
         return {
           label: awayAll ? (date === today ? "I'm away today" : "I'm away all day") : `I'm away ${text}`,
           disabled: false,
           tone: 'primary'
         };
       case 'back':
-        return { label: `I'm back ${text}`, disabled: false, tone: 'primary' };
+        return { label: wholeDayOn ? "I'm back, whole day" : `I'm back ${text}`, disabled: false, tone: 'primary' };
       case 'cancel': {
         const started = ownBooking !== null && ownBooking.date === today && nowHour > ownBooking.startHour;
         return { label: started ? `End now · ${text}` : `Cancel ${text}`, disabled: false, tone: 'danger' };
@@ -295,16 +334,23 @@
         }
         break;
       case 'away':
-        if (repeat) onAwayWeek(range, included);
+        // One day goes through at once; several days wait for a second, explicit tap on the full sentence.
+        if (repeat) confirmingWeek = true;
         else onAway(range);
         break;
       case 'back':
-        onUndoAway(range);
+        if (wholeDayOn) onUndoAway({ startHour: DAY_START_HOUR, endHour: DAY_END_HOUR }, true);
+        else onUndoAway(range);
         break;
       case 'cancel':
         if (ownBooking) onCancel(ownBooking);
         break;
     }
+  }
+
+  function confirmWeek(): void {
+    if (busy || !sel || repeatDays === 0) return;
+    onAwayWeek({ startHour: sel.start, endHour: sel.end }, included);
   }
 
   let candidate = $derived(sel && !multi ? moveCandidate(others, sel) : null);
@@ -428,9 +474,24 @@
         </div>
         <button class="ui-link link" type="button" onclick={() => (confirming = false)}>Back</button>
       </div>
+    {:else if confirmingWeek && repeating && sel}
+      <div class="warn week" role="alertdialog" aria-labelledby="week-t">
+        <p id="week-t"><b>{weekAwayLine(included, [{ startHour: sel.start, endHour: sel.end }])}</b> Seat {status.seat} opens for others on {included.length === 1 ? 'that day' : 'those days'}.</p>
+        <div class="warn-row">
+          <button class="ui-btn btn primary" type="button" disabled={busy || repeatDays === 0} onclick={confirmWeek}
+            >{busy ? 'Saving…' : `Yes, I'm away ${repeatDays} day${repeatDays === 1 ? '' : 's'}`}</button>
+          <button class="ui-btn btn" type="button" disabled={busy} onclick={() => (confirmingWeek = false)}>Back</button>
+        </div>
+      </div>
     {:else}
       <div class="opts">
-        {#if canRepeat}
+        {#if canRepeat && action.kind === 'away'}
+          <div class="scope" role="group" aria-label="How long are you away?">
+            <button type="button" aria-pressed={!repeat} disabled={busy} onclick={() => setRepeat(false)}
+              >{date === today ? 'Today only' : `${weekdayShort(date)} only`}</button>
+            <button type="button" aria-pressed={repeat} disabled={busy} onclick={() => setRepeat(true)}>Whole week</button>
+          </div>
+        {:else if canRepeat}
           <label class="sw" class:off={busy}>
             <input type="checkbox" role="switch" bind:checked={repeat} disabled={busy} />
             <i aria-hidden="true"></i>
@@ -438,6 +499,10 @@
           </label>
         {/if}
         <span class="grow"></span>
+        {#if backScope.offer}
+          <button class="ui-link link" type="button" aria-pressed={wholeDayOn} disabled={busy}
+            onclick={() => (wholeDay = !wholeDay)}>{wholeDayOn ? 'Only from now on' : 'Whole day'}</button>
+        {/if}
         {#if freeSpan && !isAllDay}
           <button class="ui-link link" type="button" disabled={busy} onclick={pickAllDay}>All day</button>
         {/if}
@@ -717,6 +782,39 @@
   }
   .link[aria-pressed='true'] {
     text-decoration-thickness: 2px;
+  }
+  /* away: one day or the whole week, never a hidden switch */
+  .scope {
+    display: inline-flex;
+    padding: 3px;
+    gap: 2px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .scope button {
+    height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 9px;
+    background: none;
+    color: var(--muted);
+    font: 600 14px/1 var(--font-sans);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .scope button[aria-pressed='true'] {
+    background: var(--accent-soft);
+    color: var(--accent-soft-ink);
+    box-shadow: inset 0 0 0 1.5px var(--accent);
+  }
+  .scope button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .scope button:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 1px;
   }
 
   .info {

@@ -12,7 +12,7 @@
   import { addDays, dayNumber, isWeekday, mediumDate, sameWeekday, shortDate, weekdayShort } from '../lib/dates';
   import { openingHoursText } from '../lib/hours-text';
   import { introDue } from '../lib/intro';
-  import { awayText, bookedText, cancelledText, movedText } from '../lib/seat-copy';
+  import { awayBannerText, awayText, awayUntilToday, bookedText, cancelledText, movedText } from '../lib/seat-copy';
   import { seats } from '../lib/layout';
   import type { SeatViewData } from '../lib/seat-view';
   import { SHOW_ROOM_3D } from '../lib/features';
@@ -36,6 +36,7 @@
   } from '../lib/plan';
   import {
     DAY_END_HOUR,
+    DAY_START_HOUR,
     formatHour,
     formatHourRange,
     seatStatus as computeSeatStatus,
@@ -375,6 +376,13 @@
   let releasedHours = $derived(
     week ? week.away.filter((range) => range.personId === session.person.id).reduce((sum, range) => sum + range.endHour - range.startHour, 0) : 0
   );
+  /** The viewer's own away hours today (they live in the loaded week, which holds today only while it is shown). */
+  let awayToday = $derived(
+    week && isOwner ? week.away.filter((range) => range.personId === session.person.id && range.date === week!.today) : []
+  );
+  /** Set while the owner is marked away today and the day is not over: the banner and its one-tap "I'm here". */
+  let awayUntil = $derived(awayUntilToday(awayToday, nowHourLive));
+  let awayBanner = $derived(awayUntil !== null && !closedMap.has(today));
   let presenceNote = $derived(
     !week || locked || loading ? '' : headCount === 0 ? 'Nobody in at this hour. The room is all yours.' : headCount >= 10 ? 'Full house: every seat is taken.' : ''
   );
@@ -916,21 +924,31 @@
     });
   }
 
-  async function undoAway(range: HourRange): Promise<void> {
-    const date = selectedDate;
+  /** "I'm back". `wholeDay`: every away hour of the day goes, the earlier ones of today included. */
+  async function undoAway(range: HourRange, wholeDay = false, date = selectedDate): Promise<void> {
     await act(async () => {
-      const result = await api.away(date, range.startHour, range.endHour, false);
+      const result = await api.away(date, range.startHour, range.endHour, false, wholeDay);
       const kept =
         'kept' in result && result.kept.length > 0
           ? ` Kept ${result.kept
               .map((entry) => formatHourRange(entry.startHour, entry.endHour))
               .join(', ')} because those hours are booked.`
           : '';
+      // "Away again" can only mark the hours that are still ahead; the ones already gone cannot be marked.
+      const removed = 'removed' in result ? result.removed : [range];
       showToast(`You are back, hours taken back.${kept}`, async () => {
-        await api.away(date, range.startHour, range.endHour, true);
+        for (const entry of removed) {
+          const from = date === today ? Math.max(entry.startHour, nowHourLive) : entry.startHour;
+          if (from < entry.endHour) await api.away(date, from, entry.endHour, true);
+        }
         showToast('Away again.');
       });
     });
+  }
+
+  /** The banner's "I'm here": today's away is cleared completely in one tap. */
+  async function imHere(): Promise<void> {
+    await undoAway({ startHour: DAY_START_HOUR, endHour: DAY_END_HOUR }, true, today);
   }
 
   async function signOut(): Promise<void> {
@@ -1227,6 +1245,15 @@
 
 <svelte:window onkeydown={onKeydown} bind:innerHeight={viewportH} />
 
+{#snippet awayBar()}
+  {#if awayBanner && awayUntil !== null}
+    <p class="away-bar" role="status">
+      <span>{awayBannerText(awayUntil)}</span>
+      <button type="button" class="ui-btn primary" disabled={busy} onclick={() => void imHere()}>I'm here</button>
+    </p>
+  {/if}
+{/snippet}
+
 {#snippet seatPanel(compact: boolean)}
   {#if sheetStatus && week && roomState && sheetSeat !== null && dayGrid.length}
     {@const seatNo = sheetSeat}
@@ -1341,6 +1368,8 @@
       {#if net.offline}<span class="off" role="status">Offline · read-only</span>{/if}
       <AccountMenu name={session.person.name} items={menuItems} onSignOut={() => void signOut()} />
     </header>
+
+    {@render awayBar()}
 
     {#if error && sheetSeat === null}
       <p class="alert-bar" role="alert">
@@ -1604,13 +1633,16 @@
       <AccountMenu name={session.person.name} showName={false} admin={false} items={menuItems} onSignOut={() => void signOut()} />
     </header>
 
-    {#if error && sheetSeat === null}
-      <p class="alert-bar phone-alert" role="alert">
-        <span>{error}</span>
-        {#if !week}<button type="button" class="retry" onclick={() => void loadWeek(true)}>Try again</button>{/if}
-        <button type="button" aria-label="Dismiss error" onclick={() => (error = '')}>×</button>
-      </p>
-    {/if}
+    <div class="phone-notes">
+      {@render awayBar()}
+      {#if error && sheetSeat === null}
+        <p class="alert-bar phone-alert" role="alert">
+          <span>{error}</span>
+          {#if !week}<button type="button" class="retry" onclick={() => void loadWeek(true)}>Try again</button>{/if}
+          <button type="button" aria-label="Dismiss error" onclick={() => (error = '')}>×</button>
+        </p>
+      {/if}
+    </div>
 
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
     <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -2098,6 +2130,29 @@
   }
   .alert-bar span {
     flex: 1;
+  }
+  /* an owner who is marked away today: said plainly, cleared with one tap */
+  .away-bar {
+    margin: 0 24px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 6px 6px 14px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    color: var(--accent-soft-ink);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 18px;
+  }
+  .away-bar span {
+    flex: 1;
+    min-width: 0;
+    text-wrap: balance;
+  }
+  .away-bar .ui-btn {
+    flex: none;
+    min-width: 80px;
   }
   .alert-bar .retry {
     width: auto;
@@ -2619,6 +2674,13 @@
     flex: none;
   }
   .phone-alert {
+    margin: 0 10px 6px;
+  }
+  .phone-notes {
+    grid-row: 2;
+    min-width: 0;
+  }
+  .phone-notes .away-bar {
     margin: 0 10px 6px;
   }
   .stage {
