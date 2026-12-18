@@ -53,8 +53,8 @@
    "size": 30374
   },
   "layout.json": {
-   "sha256": "79dfd76fa08fcb753040d4e070fee9ba5546f9e8c40d4945beeb625c4e79395c",
-   "size": 71490
+   "sha256": "750694cd9535d475fbe23dc12adf3ac6a62e5eef1523afef169c8c331f9b9e63",
+   "size": 71514
   },
   "occ.png": {
    "sha256": "dcad1d2cb0a6aa76ae5b5b37e5f81c968b31522d7b83e506c1ce1b89203ea100",
@@ -162,5 +162,5 @@
   }
  },
  "schema": 1,
- "version": "205bc5a48c4c"
+ "version": "fc5fe42a56a6"
 }
