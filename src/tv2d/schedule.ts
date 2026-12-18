@@ -46,6 +46,8 @@ export interface PiPayload {
   board?: number | null;
   /** The deployed build (the sha of dist/version.json); empty on a server with no stamp, absent on an older one. */
   build?: string;
+  /** People in the office now (opt-in presence, worker/presence.ts); absent on an older server. */
+  present?: Array<{ name: string; since: string }>;
 }
 
 export type Phase = 'open' | 'before' | 'after' | 'closed';

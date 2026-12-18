@@ -17,6 +17,16 @@ export function freeSeatCount(roster: readonly Stretch[], hour: number): number 
   return SEAT_COUNT - presentAt(roster, hour).size;
 }
 
+/** Booked people who are in the office (their names), and people in the office with no stretch today. */
+export function presenceMarks(
+  roster: readonly Stretch[],
+  present: ReadonlyArray<{ name: string }> | undefined
+): { inOffice: ReadonlySet<string>; alsoIn: string[] } {
+  const booked = new Set(roster.map((entry) => entry.name));
+  const names = (present ?? []).map((entry) => entry.name);
+  return { inOffice: new Set(names.filter((name) => booked.has(name))), alsoIn: names.filter((name) => !booked.has(name)) };
+}
+
 export interface DayEvent {
   hour: number;
   kind: 'arrives' | 'leaves';

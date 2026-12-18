@@ -22,6 +22,7 @@ import { ACTOR_ADMIN, deviceHint, eventStatement, isVisitorRow, type PersonRow }
 import type { Bindings } from './env';
 import { lockedResponse, lockedSeconds } from './attempt-limit';
 import { recordWrongCode } from './events';
+import { forgetPerson } from './presence';
 
 type AppContext = Context<{ Bindings: Bindings }>;
 
@@ -175,6 +176,7 @@ export function registerFighter(app: Hono<{ Bindings: Bindings }>, deps: Fighter
         detail: { before: { name: person.name, fixedSeat: person.fixed_seat }, after: null }
       })
     ]);
+    await forgetPerson(db, person.id); // office presence data (docs/presence.md), best effort
     return c.json({ ok: true });
   });
 }

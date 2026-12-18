@@ -35,6 +35,8 @@ ADMIN_CODE=admin310
 ```
 
 `OFFICE_CODE` is asked on the join screen. `ADMIN_CODE` unlocks `/admin`.
+Add `PRESENCE_SECRET=` and any long random text (16 characters or more) to switch on office presence (opt-in,
+[docs/presence.md](docs/presence.md)); leave it out and those endpoints answer 503.
 
 ```sh
 npm run dev
