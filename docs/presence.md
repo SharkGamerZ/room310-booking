@@ -31,7 +31,7 @@ The Pi is trusted with the **cable network**: it can see every machine there. It
 
 - **One person:** account menu, "Detect me in the office", "Remove" on a laptop, or "Forget everything" (laptops, seen times, open codes). Removing the last laptop also removes the seen times.
 - **The Pi:** admin page, "Pis with access", "Revoke". Without a valid token the Pi gets 401 and nothing is recorded.
-- **Everything:** delete the worker secret (`wrangler secret delete PRESENCE_SECRET`). Every presence endpoint then answers 503 and the screen shows no one. The tables stay until you delete the rows:
+- **Everything:** the worker variable `PRESENCE_ENABLED` in `wrangler.jsonc`. Unless it is exactly `on`, every presence endpoint (pairing included) answers 503 before it touches the database, the admin card says it is off and the screen shows no one. **It is `off` now.** Set it to `on`, put the menu line in `src/components/Main.svelte` back, and deploy to bring the feature back. The tables stay until you delete the rows:
   `DELETE FROM presence_devices; DELETE FROM presence_days;` (and the other `presence_*` tables).
 - A person deleted or merged by the admin takes (delete) or passes on (merge: laptops follow, seen times of the merged person go) their presence data.
 
@@ -40,7 +40,7 @@ Changing `PRESENCE_SECRET` makes all enrolled laptops stop matching (the stored 
 ## Set up (owner)
 
 1. Apply the migration `migrations/0011_presence.sql` (additive; the app works before and after).
-2. `wrangler secret put PRESENCE_SECRET` with a long random text (at least 16 characters). For local dev add `PRESENCE_SECRET=` and any long text to `.dev.vars` (see the README).
+2. Set `PRESENCE_ENABLED` to `on` in `wrangler.jsonc` and run `wrangler secret put PRESENCE_SECRET` with a long random text (at least 16 characters). For local dev add `PRESENCE_SECRET=` and any long text to `.dev.vars` (see the README).
 3. On the Pi, the display-access service pairs itself: `POST /api/presence/pair` shows a code in its log; in the admin page tap **Approve** if the code matches.
 
 ## Worker interface
@@ -59,7 +59,7 @@ People (session cookie): `GET /api/presence/me`, `POST /api/presence/enroll/star
 
 Display: `GET /api/tv/pi` has `present: [{name, since}]` (`since` is the ISO time of the first sighting today).
 
-Without `PRESENCE_SECRET`, or before the migration, every one of these answers `503 presence_unavailable`.
+Unless `PRESENCE_ENABLED` is `on`, without `PRESENCE_SECRET`, or before the migration, every one of these answers `503 presence_unavailable`.
 
 ### Hashes (what the Pi must compute)
 

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { FRAME_POLICY } from '../worker/frame-policy';
 
 /**
  * public/_headers (Cloudflare Workers assets): long-lived immutable caching only for files whose name changes
@@ -38,24 +39,31 @@ function walk(dir: string, base = ''): string[] {
 }
 
 describe('public/_headers', () => {
-  it('has a catch-all rule only for the two security headers (a Cache-Control there would be joined into the immutable ones)', () => {
+  it('has a catch-all rule only for the three security headers (a Cache-Control there would be joined into the immutable ones)', () => {
     expect(rules.length).toBeGreaterThan(0);
     const catchAll = rules.filter((rule) => rule.pattern === '/*');
     expect(catchAll).toHaveLength(1);
     expect(catchAll[0].headers).toEqual([
       'X-Content-Type-Options: nosniff',
-      'Referrer-Policy: strict-origin-when-cross-origin'
+      'Referrer-Policy: strict-origin-when-cross-origin',
+      `Content-Security-Policy: ${FRAME_POLICY}`
     ]);
   });
 
-  it('sends nosniff and a referrer policy for every path, and never a frame or content policy (the kiosk iframes /tv2d)', () => {
+  it('sends nosniff, a referrer policy and one frame policy for every path, and never X-Frame-Options (the kiosk iframes /tv2d)', () => {
     const all = (path: string) => rules.filter((rule) => matches(rule.pattern, path)).flatMap((rule) => rule.headers);
     for (const path of ['/', '/index.html', '/tv2d', '/admin', '/assets/main-CSUvS0i6.js', '/room3d/habbo/room.glb', '/room3d/habbo/hashed/pack.3fa9c1d2.glb']) {
       expect(all(path), path).toEqual(expect.arrayContaining(['X-Content-Type-Options: nosniff', 'Referrer-Policy: strict-origin-when-cross-origin']));
+      // Two policies would both apply (the stricter wins), so there is exactly one.
+      expect(all(path).filter((header) => /^Content-Security-Policy:/i.test(header)), path).toEqual([`Content-Security-Policy: ${FRAME_POLICY}`]);
     }
     for (const rule of rules) {
-      for (const header of rule.headers) expect(header).not.toMatch(/^(Content-Security-Policy|X-Frame-Options)/i);
+      for (const header of rule.headers) expect(header).not.toMatch(/^X-Frame-Options/i);
     }
+  });
+
+  it('lets the site itself and the office screen shell frame it, nobody else, and restricts nothing else', () => {
+    expect(FRAME_POLICY).toBe("frame-ancestors 'self' http://127.0.0.1:8080 http://localhost:8080");
   });
 
   it('makes only the content-hashed locations immutable', () => {

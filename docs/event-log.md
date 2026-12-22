@@ -117,13 +117,16 @@ The look diff is the model: `look.save` stores `changed: ["wear"]` and `diff: ["
 - No address is stored in clear. The rate limit table keeps a SHA-256 of the address (an IPv6 address cut to /64);
   the log keeps only the first 8 hex characters of that hash (`src`), enough to tell two sources apart.
 - `auth.code_failed` is written for the first wrong code of a streak and for the one that locks the source
-  (10 for office and admin, 8 for display, within ten minutes). The tries in between are not logged, so nobody can
-  flood the log by guessing. The History tab also shows the live counts of the last ten minutes, per code.
+  (10 for office and admin, 8 for display, within ten minutes). The tries in between are not logged, which keeps
+  the log readable while somebody is guessing. When 20 wrong codes of one kind come in within two minutes from all sources together, one
+  row with `everyone: true` is written (at most one every ten minutes per kind): networks that gave no right code in
+  the last 30 days then wait until the last two minutes are quieter. Those known networks are kept as a keyed hash (`auth_trusted`), with
+  no link to a person, for 30 days. The History tab also shows the live counts of the last ten minutes, per code.
 - `device` is a coarse label ("Windows, Edge"), no version, no id.
 
 ## Reading it: the admin API
 
-Both endpoints need the admin cookie (401 otherwise) and never cache.
+Both endpoints need an admin session (401 otherwise) and never cache.
 
 - `GET /api/admin/history` returns `{ events, total, page, pageSize, pages, subjects, groups, kinds, codeFailures }`.
 - `GET /api/admin/history.csv` returns the same filters as a file (up to 20000 rows; narrow the dates for more).

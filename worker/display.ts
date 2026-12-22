@@ -30,8 +30,9 @@ import { buildPiPayload } from './tv-pi';
 import { LOOKS_DEFAULTS, LOOKS_INDEX } from './looks-data';
 import { bakedHashes, loadEffectiveLooks } from './tv-sprites';
 import { latestBoardVersion } from './whiteboard';
-import { presentNow } from './presence';
-import { recordCodeFailure } from './events';
+import { presenceOn, presentNow } from './presence';
+import { recordWrongCode } from './events';
+import { lockedResponse, openAttempt } from './attempt-limit';
 import type { TvData } from '../src/tv/summary';
 
 export const DISPLAY_COOKIE = 'room310_display';
@@ -39,9 +40,6 @@ export const DISPLAY_COOKIE = 'room310_display';
 export const DISPLAY_MAX_AGE = 400 * 24 * 60 * 60;
 export const DISPLAY_CODE_MIN = 6;
 export const DISPLAY_CODE_MAX = 32;
-/** Wrong codes allowed in the window below before /api/tv/login answers 429. */
-export const DISPLAY_MAX_ATTEMPTS = 8;
-export const DISPLAY_ATTEMPT_WINDOW_MS = 10 * 60 * 1000;
 /** last_seen_at is refreshed at most this often (it only informs the admin). */
 const SEEN_REFRESH_MS = 10 * 60 * 1000;
 
@@ -135,15 +133,6 @@ async function replaceCode(
   ]);
 }
 
-async function recentFailures(db: D1Database, now: Date): Promise<number> {
-  const since = new Date(now.getTime() - DISPLAY_ATTEMPT_WINDOW_MS).toISOString();
-  const row = await db
-    .prepare('SELECT COUNT(*) AS n FROM display_attempts WHERE at >= ?')
-    .bind(since)
-    .first<{ n: number }>();
-  return row?.n ?? 0;
-}
-
 /**
  * SameSite=None + Partitioned (CHIPS): the office kiosk shows /tv and /tv2d inside an iframe on another
  * origin, where a Lax cookie is never sent, so the screen asked for the code again after every pairing.
@@ -194,15 +183,11 @@ export function registerDisplayRoutes(
 
   app.post('/api/tv/login', async (c) => {
     const db = c.env.DB;
-    const now = new Date();
     c.header('Cache-Control', 'no-store');
 
-    if ((await recentFailures(db, now)) >= DISPLAY_MAX_ATTEMPTS) {
-      return c.json(
-        { error: 'too_many', message: 'Too many wrong codes. Try again in ten minutes.' },
-        429 as 400
-      );
-    }
+    // Its own counters (attempt-limit.ts): a wrong code from one network never holds up the screen's.
+    const attempt = await openAttempt(c, 'display');
+    if (attempt.locked > 0) return lockedResponse(c, attempt);
 
     let raw: unknown = '';
     try {
@@ -221,27 +206,14 @@ export function registerDisplayRoutes(
         (await sha256Hex(`room310-display:${normaliseDisplayCode(current.code)}`));
 
     if (!match) {
-      await db
-        .prepare('INSERT INTO display_attempts (at) VALUES (?)')
-        .bind(now.toISOString())
-        .run();
-      // Old failures are of no use: keep the table tiny.
-      await db
-        .prepare('DELETE FROM display_attempts WHERE at < ?')
-        .bind(new Date(now.getTime() - DISPLAY_ATTEMPT_WINDOW_MS).toISOString())
-        .run();
-      try {
-        // Counted in the history log (first wrong code of a streak, and the one that locks); best effort.
-        await recordCodeFailure(c, 'display', await recentFailures(db, now), DISPLAY_MAX_ATTEMPTS);
-      } catch {
-        // logging never changes the answer
-      }
+      await recordWrongCode(c, 'display', attempt);
       return c.json(
         { error: 'display_code', message: 'That display code is not correct.' },
         401
       );
     }
 
+    await attempt.right();
     const token = randomToken();
     await db.batch([
       db
@@ -345,7 +317,7 @@ export function registerDisplayRoutes(
         baked,
         board,
         build,
-        present: await presentNow(db, now)
+        present: presenceOn(c.env) ? await presentNow(db, now) : []
       })
     );
   });

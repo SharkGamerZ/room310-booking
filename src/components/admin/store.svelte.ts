@@ -96,6 +96,23 @@ class AdminStore {
 
   async lock(): Promise<void> {
     await api.adminLogout().catch(() => undefined);
+    this.#forget();
+  }
+
+  /** Ends the admin session of every browser, this one too. Stays open and says so when that failed. */
+  async lockEverywhere(): Promise<void> {
+    this.error = '';
+    try {
+      await api.adminLogout(true);
+      this.#forget();
+    } catch (caught) {
+      // A session that was already over could not lock the others: back to the code, with the server's reason.
+      if (caught instanceof ApiError && caught.status === 401) this.#forget();
+      this.error = messageOf(caught);
+    }
+  }
+
+  #forget(): void {
     this.authed = false;
     this.data = null;
     this.presence = null;

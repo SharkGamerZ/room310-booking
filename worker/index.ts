@@ -36,7 +36,9 @@ import { registerOfficeStats } from './office-stats';
 import { registerDisplayRoutes } from './display';
 import { registerAdminBookings } from './admin-bookings';
 import { registerTvSprites } from './tv-sprites';
-import { lockedResponse, lockedSeconds } from './attempt-limit';
+import { lockedResponse, openAttempt } from './attempt-limit';
+import { clearAdminCookie, endAdminSession, isAdmin, startAdminSession } from './admin-session';
+import { FRAME_POLICY } from './frame-policy';
 import { movePresence, registerPresence } from './presence';
 import { recordAdminSession, recordWrongCode } from './events';
 import {
@@ -94,18 +96,17 @@ import { LOOKS_DEFAULTS, LOOKS_INDEX } from './looks-data';
 
 const app = new Hono<{ Bindings: Bindings }>();
 
-// Two safe security headers on every worker response (static files get them from public/_headers).
-// No Content-Security-Policy and no X-Frame-Options: the office kiosk shows /tv2d inside an iframe.
+// Security headers on every worker response (static files get the same ones from public/_headers).
+// The only content policy is who may show the site in a frame: see worker/frame-policy.ts.
 app.use('*', async (c, next) => {
   await next();
   c.header('X-Content-Type-Options', 'nosniff');
   c.header('Referrer-Policy', 'strict-origin-when-cross-origin');
+  c.header('Content-Security-Policy', FRAME_POLICY);
 });
 
 const SESSION_COOKIE = 'room310_session';
-const ADMIN_COOKIE = 'room310_admin';
 const SESSION_MAX_AGE = 400 * 24 * 60 * 60;
-const ADMIN_MAX_AGE = 12 * 60 * 60;
 /** The admin "Closed days" list looks this many days ahead. */
 const CLOSED_DAYS_HORIZON = 400;
 const CLOSED_LABEL_MAX = 60;
@@ -153,17 +154,6 @@ async function currentPerson(c: AppContext): Promise<PersonRow | null> {
   // people who use the app never get signed out.
   if (person) setSessionCookie(c, token);
   return person;
-}
-
-async function adminToken(env: Bindings): Promise<string | null> {
-  if (!env.ADMIN_CODE) return null;
-  return sha256Hex(`room310-admin:${env.ADMIN_CODE}`);
-}
-
-async function isAdmin(c: AppContext): Promise<boolean> {
-  const cookie = getCookie(c, ADMIN_COOKIE);
-  const expected = await adminToken(c.env);
-  return Boolean(cookie && expected && cookie === expected);
 }
 
 /** Built-in holidays the admin has hidden (the office is open those days). */
@@ -342,15 +332,16 @@ app.post('/api/join', async (c) => {
     return fail(c, 500, 'config', 'OFFICE_CODE is not configured.');
   }
 
-  const locked = await lockedSeconds(c, 'join');
-  if (locked > 0) return lockedResponse(c, locked);
+  const attempt = await openAttempt(c, 'join');
+  if (attempt.locked > 0) return lockedResponse(c, attempt);
 
   const body = await readBody(c);
   const code = typeof body.code === 'string' ? body.code : '';
   if (code !== c.env.OFFICE_CODE) {
-    await recordWrongCode(c, 'join');
+    await recordWrongCode(c, 'join', attempt);
     return fail(c, 401, 'office_code', 'That office code is not correct.');
   }
+  await attempt.right();
 
   const db = c.env.DB;
 
@@ -596,7 +587,7 @@ registerDisplayRoutes(app, { isAdmin, version: currentVersion, rangeView });
 registerPresence(app, { currentPerson, isAdmin, rangeView });
 
 // Baked sprites of the office screen (own file: worker/tv-sprites.ts).
-registerTvSprites(app, { currentPerson });
+registerTvSprites(app, { currentPerson, isAdmin });
 
 // Insights, stats and badges (own file: worker/stats-routes.ts)
 registerStatsRoutes(app, async (c) => {
@@ -1460,31 +1451,31 @@ app.post('/api/admin/login', async (c) => {
   if (!c.env.ADMIN_CODE) {
     return fail(c, 500, 'config', 'ADMIN_CODE is not configured.');
   }
-  const locked = await lockedSeconds(c, 'admin');
-  if (locked > 0) return lockedResponse(c, locked);
+  const attempt = await openAttempt(c, 'admin', (await currentPerson(c)) !== null);
+  if (attempt.locked > 0) return lockedResponse(c, attempt);
   const body = await readBody(c);
   const code = typeof body.code === 'string' ? body.code : '';
   if (code !== c.env.ADMIN_CODE) {
-    await recordWrongCode(c, 'admin');
+    await recordWrongCode(c, 'admin', attempt);
     return fail(c, 401, 'admin_code', 'That admin code is not correct.');
   }
-  const token = await adminToken(c.env);
-  if (!token) return fail(c, 500, 'config', 'ADMIN_CODE is not configured.');
-  setCookie(c, ADMIN_COOKIE, token, {
-    httpOnly: true,
-    secure: true,
-    sameSite: 'Lax',
-    path: '/',
-    maxAge: ADMIN_MAX_AGE
-  });
+  await attempt.right();
+  await startAdminSession(c);
   await recordAdminSession(c, 'auth.admin_login');
   return c.json({ ok: true });
 });
 
+/** Ends this session on the server; body { everywhere: true } ends every admin session. */
 app.post('/api/admin/logout', async (c) => {
-  // Only a real admin session is logged: a stray POST without the cookie writes nothing.
-  if (await isAdmin(c)) await recordAdminSession(c, 'auth.admin_logout');
-  deleteCookie(c, ADMIN_COOKIE, { path: '/' });
+  const everywhere = (await readBody(c)).everywhere === true;
+  // Only a real admin session counts: a stray POST without one writes nothing and ends nothing.
+  if (await isAdmin(c)) {
+    await endAdminSession(c, everywhere);
+    await recordAdminSession(c, 'auth.admin_logout');
+  } else if (everywhere) {
+    return fail(c, 401, 'admin_required', 'Nothing was locked: this session was already over. Enter the admin code, then lock everywhere again.');
+  }
+  clearAdminCookie(c);
   return c.json({ ok: true });
 });
 

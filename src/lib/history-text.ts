@@ -305,6 +305,9 @@ export function describeEvent(event: HistoryEventInput): string {
       const scope = str(detail.scope);
       const failures = num(detail.failures);
       const place = scope === 'admin' ? 'admin' : scope === 'display' ? 'display' : 'office';
+      if (detail.everyone === true) {
+        return `Many wrong ${place} codes from several places, new connections wait up to two minutes`;
+      }
       if (detail.locked === true) {
         return `${failures ?? 'Many'} wrong ${place} codes in a row, that connection is locked for a few minutes`;
       }

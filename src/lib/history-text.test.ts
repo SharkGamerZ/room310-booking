@@ -132,6 +132,9 @@ describe('namespaced kinds and the new events', () => {
     expect(
       describeEvent(event({ action: 'auth.code_failed', personId: null, detail: { scope: 'admin', failures: 10, locked: true } }))
     ).toBe('10 wrong admin codes in a row, that connection is locked for a few minutes');
+    expect(
+      describeEvent(event({ action: 'auth.code_failed', personId: null, detail: { scope: 'display', failures: 20, locked: true, everyone: true } }))
+    ).toBe('Many wrong display codes from several places, new connections wait up to two minutes');
   });
 
   it('reads admin sign-in and sign-out', () => {

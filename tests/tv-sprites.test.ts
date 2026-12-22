@@ -59,9 +59,12 @@ async function join(name: string): Promise<string> {
   return cookieFrom(response, 'room310_session');
 }
 
+async function adminCookie(): Promise<string> {
+  return cookieFrom(await call('/api/admin/login', { method: 'POST', body: { code: 'admin-test' } }), 'room310_admin');
+}
+
 async function pairedDisplay(): Promise<string> {
-  const login = await call('/api/admin/login', { method: 'POST', body: { code: 'admin-test' } });
-  const admin = cookieFrom(login, 'room310_admin');
+  const admin = await adminCookie();
   await call('/api/admin/display', { method: 'POST', cookie: admin, body: { code: 'pidisplay1' } });
   const paired = await call('/api/tv/login', { method: 'POST', body: { code: 'pidisplay1' } });
   return cookieFrom(paired, 'room310_display');
@@ -119,7 +122,7 @@ describe('GET /api/tv/sprites/missing', () => {
   it('names the looks without a complete sprite for a signed-in person, and drops them once both atlases are in', async () => {
     const look = francescoLook();
     saveLook(look);
-    const cookie = await join('Leyla');
+    const cookie = await join('Francesco');
     const first = (await (await call('/api/tv/sprites/missing', { cookie })).json()) as { missing: Array<{ hash: string; slug: string }> };
     expect(first.missing).toEqual([{ hash: bakeHash(look), slug: 'francesco' }]);
 
@@ -140,7 +143,7 @@ describe('PUT /api/tv/sprite/:hash/:kind', () => {
     const look = francescoLook();
     saveLook(look);
     hash = bakeHash(look);
-    cookie = await join('Leyla');
+    cookie = await join('Francesco');
   });
 
   it('refuses someone who is not signed in', async () => {
@@ -202,7 +205,38 @@ describe('PUT /api/tv/sprite/:hash/:kind', () => {
     expect(await second.json()).toMatchObject({ complete: true });
   });
 
+  it('refuses the look of somebody else, whatever the picture', async () => {
+    const other = await join('Leyla');
+    const response = await put(hash, 'seat', png('seat'), other);
+    expect(response.status).toBe(403);
+    expect(((await response.json()) as { error: string }).error).toBe('not_your_look');
+    expect(db.raw.prepare('SELECT COUNT(*) AS n FROM tv_sprites').get()).toEqual({ n: 0 });
+    // Not on their list of looks to draw either.
+    const list = (await (await call('/api/tv/sprites/missing', { cookie: other })).json()) as { missing: Array<{ slug: string }> };
+    expect(list.missing.map((entry) => entry.slug)).not.toContain('francesco');
+  });
+
+  it('lets somebody in the very same look draw it: the two share one sprite', async () => {
+    const other = await join('Leyla');
+    saveLook({ ...francescoLook(), id: 'leyla', name: 'Leyla' }, 'leyla');
+    expect((await put(hash, 'seat', png('seat'), other)).status).toBe(201);
+  });
+
+  it("lets the admin draw anybody's look, signed in as a member or not", async () => {
+    const admin = await adminCookie();
+    const list = (await (await call('/api/tv/sprites/missing', { cookie: admin })).json()) as { missing: Array<{ slug: string }> };
+    expect(list.missing.map((entry) => entry.slug)).toContain('francesco');
+    expect((await put(hash, 'seat', png('seat'), admin)).status).toBe(201);
+    expect((await put(hash, 'walk', png('walk'), `${admin}; ${await join('Leyla')}`)).status).toBe(201);
+  });
+
+  it('refuses a body that does not say it is a PNG', async () => {
+    const response = await call(`/api/tv/sprite/${hash}/seat`, { method: 'PUT', body: png('seat'), cookie, headers: { 'content-type': 'text/html' } });
+    expect(response.status).toBe(415);
+  });
+
   it('lets a person start only a dozen new rows an hour', async () => {
+    cookie = await adminCookie(); // only the admin may draw this many different looks
     const hashes: string[] = [];
     for (let i = 0; i < SPRITE_ROWS_PER_HOUR; i += 1) {
       const look = francescoLook();
@@ -238,7 +272,7 @@ describe('GET /api/tv/sprite/:hash/:kind', () => {
     const look = francescoLook();
     saveLook(look);
     const hash = bakeHash(look);
-    const cookie = await join('Leyla');
+    const cookie = await join('Francesco');
     const bytes = png('seat');
     await put(hash, 'seat', bytes, cookie);
 
@@ -256,7 +290,7 @@ describe('GET /api/tv/sprite/:hash/:kind', () => {
     const look = francescoLook();
     saveLook(look);
     const hash = bakeHash(look);
-    await put(hash, 'seat', png('seat'), await join('Leyla'));
+    await put(hash, 'seat', png('seat'), await join('Francesco'));
     expect((await call(`/api/tv/sprite/${hash}/walk`)).status).toBe(404);
     expect((await call('/api/tv/sprite/zzz/seat')).status).toBe(404);
     expect((await call(`/api/tv/sprite/${hash}/idle`)).status).toBe(404);
@@ -281,7 +315,7 @@ describe('GET /api/tv/pi with baked sprites', () => {
     expect(before.bake).toBeUndefined();
     expect(before.skin).toMatch(/^guest~/);
 
-    const cookie = await join('Leyla');
+    const cookie = await join('Francesco');
     await put(hash, 'seat', png('seat'), cookie);
     expect((await fetchPi()).roster.find((entry) => entry.name === 'Francesco')!.bake).toBeUndefined();
 

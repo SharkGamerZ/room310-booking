@@ -25,6 +25,8 @@ export interface Bindings {
   ASSETS: Fetcher;
   OFFICE_CODE?: string;
   ADMIN_CODE?: string;
+  /** The switch of the office presence feature: only "on" turns it on (wrangler.jsonc, docs/presence.md). */
+  PRESENCE_ENABLED?: string;
   /** Worker secret of the office presence feature (docs/presence.md). Without it the presence endpoints answer 503. */
   PRESENCE_SECRET?: string;
 }

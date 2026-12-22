@@ -459,8 +459,9 @@ export const api = {
     });
   },
 
-  adminLogout() {
-    return request<{ ok: true }>('/api/admin/logout', { method: 'POST' });
+  /** Ends this admin session on the server, or (everywhere) the one of every browser. */
+  adminLogout(everywhere = false) {
+    return request<{ ok: true }>('/api/admin/logout', { method: 'POST', body: JSON.stringify({ everywhere }) });
   },
 
   adminData() {

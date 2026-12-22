@@ -777,13 +777,13 @@ describe('GET /api/admin/history', () => {
   });
 
   it('filters by the day the event was logged, in Rome time', async () => {
-    const admin = await adminCookie();
     const marco = await join('Marco');
     // 23:30 on 10 Dec in Rome is 22:30 UTC; 00:30 on 11 Dec in Rome is 23:30 UTC the day before.
     vi.setSystemTime(new Date('2026-12-10T22:30:00Z'));
     await book(marco.cookie, { date: '2026-12-14', seat: 7, startHour: 9, endHour: 10 });
     vi.setSystemTime(new Date('2026-12-10T23:30:00Z'));
     await book(marco.cookie, { date: '2026-12-15', seat: 7, startHour: 9, endHour: 10 });
+    const admin = await adminCookie(); // after the clock moved: a session lasts twelve hours
     const get = async (query: string) => ((await (await history(query, admin)).json()) as Page).events;
 
     const tenth = await get('?action=book&from=2026-12-10&to=2026-12-10');

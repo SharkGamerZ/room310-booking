@@ -20,7 +20,7 @@ import type { Context, Hono } from 'hono';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import { ACTOR_ADMIN, deviceHint, eventStatement, isVisitorRow, type PersonRow } from './db';
 import type { Bindings } from './env';
-import { lockedResponse, lockedSeconds } from './attempt-limit';
+import { lockedResponse, openAttempt } from './attempt-limit';
 import { recordWrongCode } from './events';
 import { forgetPerson } from './presence';
 
@@ -79,14 +79,15 @@ export function registerFighter(app: Hono<{ Bindings: Bindings }>, deps: Fighter
       return err(c, 500, 'config', 'OFFICE_CODE is not configured.');
     }
     // The same counter as /api/join: this route also answers to the office code.
-    const locked = await lockedSeconds(c, 'join');
-    if (locked > 0) return lockedResponse(c, locked);
+    const attempt = await openAttempt(c, 'join');
+    if (attempt.locked > 0) return lockedResponse(c, attempt);
     const body = await readBody(c);
     const code = typeof body.code === 'string' ? body.code : '';
     if (code !== c.env.OFFICE_CODE) {
-      await recordWrongCode(c, 'join');
+      await recordWrongCode(c, 'join', attempt);
       return err(c, 401, 'office_code', 'That office code is not correct.');
     }
+    await attempt.right();
     const rows = await c.env.DB.prepare(
       `SELECT id, name, name_key, color, default_look FROM people
        WHERE visitor = 0 ORDER BY name_key`
