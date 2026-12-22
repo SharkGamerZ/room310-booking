@@ -19,6 +19,9 @@
  *   POST   /api/admin/presence/pairings/:id/approve | /reject
  *   POST   /api/admin/presence/tokens/:id/revoke
  *
+ * One switch: the worker variable PRESENCE_ENABLED (wrangler.jsonc). Unless it is exactly "on", every endpoint above
+ * answers 503 before it reads or writes anything, and the office screen shows nobody as in.
+ *
  * Fail closed: without PRESENCE_SECRET (or without the tables of migration 0011) every presence endpoint answers 503
  * and nothing else changes. No-shows are only logged: nothing here releases a seat.
  */
@@ -82,6 +85,11 @@ export interface PresenceDeps {
   rangeView: (db: D1Database, start: string, end: string) => Promise<Record<string, unknown>>;
 }
 
+/** The one switch of the whole feature. Anything but "on" (unset included) is off. */
+export function presenceOn(env: Bindings): boolean {
+  return env.PRESENCE_ENABLED === 'on';
+}
+
 // ---------------------------------------------------------------- small helpers
 
 function unavailable(c: AppContext): Response {
@@ -106,10 +114,10 @@ function refuse(c: AppContext, status: Status, code: string, message: string, ex
 
 type Handler = (c: AppContext, secret: string) => Promise<Response>;
 
-/** Secret present, tables present, never cached. Anything else is a 503, not a crash. */
+/** Switched on, secret present, tables present, never cached. Anything else is a 503, not a crash. */
 function guarded(handler: Handler): (c: AppContext) => Promise<Response> {
   return async (c) => {
-    const secret = usableSecret(c.env.PRESENCE_SECRET);
+    const secret = presenceOn(c.env) ? usableSecret(c.env.PRESENCE_SECRET) : null;
     if (!secret) return unavailable(c);
     c.header('Cache-Control', 'no-store');
     try {
@@ -658,13 +666,16 @@ export function registerPresence(app: Hono<{ Bindings: Bindings }>, deps: Presen
   function adminOnly(handler: Handler): (c: AppContext) => Promise<Response> {
     return async (c) => {
       if (!(await deps.isAdmin(c))) return refuse(c, 401, 'admin_required', 'Enter the admin code.');
-      return guarded(handler)(c);
+      return guarded(handler)(c); // 503 while the feature is off
     };
   }
 
   app.get('/api/admin/presence', async (c) => {
     if (!(await deps.isAdmin(c))) return refuse(c, 401, 'admin_required', 'Enter the admin code.');
     c.header('Cache-Control', 'no-store');
+    if (!presenceOn(c.env)) {
+      return c.json({ available: false, message: 'It is switched off on this server.' });
+    }
     if (!usableSecret(c.env.PRESENCE_SECRET)) {
       return c.json({ available: false, message: 'PRESENCE_SECRET is not set on this server.' });
     }

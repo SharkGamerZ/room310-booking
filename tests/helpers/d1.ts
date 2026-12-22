@@ -49,6 +49,13 @@ class Statement implements D1PreparedStatement {
     return this.runSync();
   }
 
+  /** One statement of a batch: rows when it reads or returns some, else the change count (like D1). */
+  batchSync() {
+    if (!/^\s*SELECT\b|\bRETURNING\b/i.test(this.sql)) return this.runSync();
+    const rows = this.db.prepare(this.sql).all(...this.params);
+    return { results: rows.map((row) => ({ ...row })), success: true, meta: {} };
+  }
+
   runSync() {
     const result = this.db.prepare(this.sql).run(...this.params);
     return { success: true, meta: { changes: Number(result.changes) } };
@@ -80,7 +87,7 @@ export function createDb(upTo?: string): TestDb {
       raw.exec('BEGIN');
       try {
         const results = statements.map((statement) =>
-          (statement as Statement).runSync()
+          (statement as Statement).batchSync()
         );
         raw.exec('COMMIT');
         return results;

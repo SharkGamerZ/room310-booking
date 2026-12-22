@@ -59,6 +59,15 @@
     const done = await admin.run(() => api.adminRestoreWhiteboard(save.id), 'Whiteboard restored.');
     if (done) await admin.loadBoard();
   }
+
+  async function lockEverywhere(): Promise<void> {
+    const yes = await admin.ask({
+      title: 'Lock the admin page everywhere?',
+      body: 'Every browser with the admin page open, this one too, has to enter the admin code again.',
+      confirm: 'Lock everywhere'
+    });
+    if (yes) await admin.lockEverywhere();
+  }
 </script>
 
 <div class="adm-head">
@@ -134,6 +143,18 @@
         <button class="button button-secondary of-more" type="button" onclick={() => (showAll = true)}>Show all {admin.boardSaves.length} drawings</button>
       {/if}
     {/if}
+  </section>
+
+  <section class="adm-card" aria-labelledby="of-access">
+    <div class="adm-card-head">
+      <div>
+        <h3 id="of-access">Admin access</h3>
+        <p class="adm-sub">The admin page locks itself 12 hours after the code was entered. "Lock" at the top locks this browser only.</p>
+      </div>
+    </div>
+    <div class="adm-acts">
+      <button class="button button-secondary" type="button" disabled={admin.busy} onclick={() => void lockEverywhere()}>Lock everywhere</button>
+    </div>
   </section>
 </div>
 

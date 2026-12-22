@@ -14,7 +14,15 @@
 import type { Context } from 'hono';
 import type { Bindings, D1Database } from './env';
 import { ACTOR_ADMIN, ACTOR_SYSTEM, deviceHint, logEvent, type EventInput } from './db';
-import { addressKey, AUTH_MAX_FAILURES, AUTH_WINDOW_MS, recordFailure, type AuthScope } from './attempt-limit';
+import {
+  addressKey,
+  AUTH_WINDOW_MS,
+  maxFailures,
+  SHARED_MAX_FAILURES,
+  SHARED_WINDOW_MS,
+  type Attempt,
+  type AuthScope
+} from './attempt-limit';
 import { pluginKind } from '../src/lib/event-kinds';
 
 type EventContext = Context<{ Bindings: Bindings }>;
@@ -70,18 +78,20 @@ async function sourceTag(c: EventContext): Promise<string> {
   return (await addressKey(c)).slice(0, 8);
 }
 
+/** Below this many recent wrong codes from everybody, the first one of each address gets a log line of its own. */
+const QUIET_ABOVE = 10;
+
 /**
- * Log wrong codes as counts: one event for the first wrong code of a streak and one when the limit is reached
- * (the streak is then locked). Between the two nothing is written, so a guesser cannot flood the log.
- * `failures` is how many wrong codes the source has in the current window, this one included.
+ * A wrong code. It is already counted for the rate limit (openAttempt in attempt-limit.ts); this logs it in the
+ * history as a count: one event for the first wrong code of a streak and one when the address reaches its limit,
+ * plus one (at most every ten minutes per scope) when the shared limit is reached. Between those nothing is
+ * written, so a guesser cannot flood the log. Never throws, never stores the code.
  */
-export async function recordCodeFailure(
-  c: EventContext,
-  scope: AuthScope | 'display',
-  failures: number,
-  limit: number = AUTH_MAX_FAILURES
-): Promise<void> {
-  if (failures !== 1 && failures !== limit) return;
+export async function recordWrongCode(c: EventContext, scope: AuthScope, attempt: Attempt): Promise<void> {
+  const { failures, sharedFailures } = attempt;
+  const limit = maxFailures(scope);
+  const everyone = sharedFailures >= SHARED_MAX_FAILURES && (await firstAlert(c, scope));
+  if (!everyone && failures !== limit && !(failures === 1 && sharedFailures <= QUIET_ABOVE)) return;
   await recordEvent(c.env.DB, {
     personId: null,
     actor: ACTOR_SYSTEM,
@@ -90,38 +100,29 @@ export async function recordCodeFailure(
     device: deviceHint(c.req.header('user-agent')),
     detail: {
       scope,
-      failures,
-      locked: failures >= limit,
-      windowMinutes: Math.round(AUTH_WINDOW_MS / 60_000),
+      failures: everyone ? sharedFailures : failures,
+      locked: everyone || failures >= limit,
+      ...(everyone ? { everyone: true } : {}),
+      windowMinutes: Math.round((everyone ? SHARED_WINDOW_MS : AUTH_WINDOW_MS) / 60_000),
       src: await sourceTag(c)
     }
   });
 }
 
-/**
- * A wrong office or admin code: count it for the rate limit (attempt-limit.ts) and log it as a count in the
- * history. Never throws, never stores the code.
- */
-export async function recordWrongCode(c: EventContext, scope: AuthScope): Promise<void> {
-  await recordFailure(c, scope);
+/** True once per ten minutes and scope: a marker row next to the attempts (pruned with them) says it was logged. */
+async function firstAlert(c: EventContext, scope: AuthScope, now = new Date()): Promise<boolean> {
   try {
-    await recordCodeFailure(c, scope, await failuresInWindow(c, scope));
-  } catch (error) {
-    console.error('wrong code not logged', error);
-  }
-}
-
-/** Wrong codes of one source in the current window, read from the rate limit table. 0 when it is not there. */
-export async function failuresInWindow(c: EventContext, scope: AuthScope, now = new Date()): Promise<number> {
-  try {
-    const since = new Date(now.getTime() - AUTH_WINDOW_MS).toISOString();
-    const row = await c.env.DB
-      .prepare('SELECT COUNT(*) AS n FROM auth_attempts WHERE scope = ? AND ip_hash = ? AND at >= ?')
-      .bind(scope, await addressKey(c), since)
-      .first<{ n: number }>();
-    return Number(row?.n ?? 0);
+    const marker = `alert:${scope}`;
+    const result = await c.env.DB
+      .prepare(
+        `INSERT INTO auth_attempts (scope, ip_hash, at) SELECT ?, '', ?
+         WHERE NOT EXISTS (SELECT 1 FROM auth_attempts WHERE scope = ? AND at >= ?)`
+      )
+      .bind(marker, now.toISOString(), marker, new Date(now.getTime() - AUTH_WINDOW_MS).toISOString())
+      .run();
+    return Number((result.meta as { changes?: number } | undefined)?.changes ?? 0) === 1;
   } catch {
-    return 0;
+    return false;
   }
 }
 
@@ -140,18 +141,10 @@ export async function currentFailureCounts(
     for (const row of rows.results) {
       if (row.scope === 'join') counts.join = Number(row.n);
       if (row.scope === 'admin') counts.admin = Number(row.n);
+      if (row.scope === 'display') counts.display = Number(row.n);
     }
   } catch {
     // table missing: leave zeros
-  }
-  try {
-    const row = await db
-      .prepare('SELECT COUNT(*) AS n FROM display_attempts WHERE at >= ?')
-      .bind(since)
-      .first<{ n: number }>();
-    counts.display = Number(row?.n ?? 0);
-  } catch {
-    // table missing: leave zero
   }
   return counts;
 }

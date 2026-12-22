@@ -3,25 +3,27 @@
  * art does not have is drawn from a sprite that a browser WITH WebGL baked from the look the site shows
  * (src/lib/tvbake). This file is the Worker side: a small store keyed by a hash of the look.
  *
- *   GET /api/tv/sprites/missing         the current looks that have no complete sprite yet (empty unless signed in)
+ *   GET /api/tv/sprites/missing         the looks this caller may draw that have no complete sprite yet
  *   GET /api/tv/sprite/:hash/:kind      the PNG (seat | walk); public, cached for a year (a hash never changes)
- *   PUT /api/tv/sprite/:hash/:kind      upload one atlas; a signed-in person only (the device cookie)
+ *   PUT /api/tv/sprite/:hash/:kind      upload one atlas; the person who wears the look, or the admin
  *
  * An upload must be a real 8-bit RGBA PNG of exactly the size of its atlas (src/lib/tvbake/png.ts) for a hash that
  * belongs to a look some roster person has right now (the defaults with the saved looks laid over them, minus the
- * looks the pre-rendered art already is). Nobody can store a picture under a hash of their choosing. A column is
- * written once: the first upload wins. A person may start about a dozen new rows an hour.
+ * looks the pre-rendered art already is). Nobody can store a picture under a hash of their choosing, and the hash must
+ * be the look the uploader wears right now (people in the same look share one sprite, so any of them may draw it); the admin may
+ * draw anybody's. A column is written once: the first upload wins. A person may start about a dozen new rows an hour.
  *
  * The table is migrations/0010_tv_sprites.sql; without it every route here answers as if nothing were baked.
  */
 import type { Context, Hono } from 'hono';
 import type { Bindings, D1Database } from './env';
-import { isVisitorRow, nowIso, type PersonRow } from './db';
+import { ACTOR_ADMIN, isVisitorRow, nowIso, type PersonRow } from './db';
+import { slugForPerson } from './looks';
 import { LOOKS_DEFAULTS } from './looks-data';
 import { PI_SPRITES } from './tv-pi';
 import { WALKERS_ONLY } from './tv-skin';
 import { renderHash } from '../src/lib/characters/hash';
-import { GUEST_SLUG, NEW_CHARACTER_SLUG } from '../src/lib/characters/roster';
+import { GUEST_SLUG, NEW_CHARACTER_SLUG, rosterFromLooks } from '../src/lib/characters/roster';
 import type { Look } from '../src/lib/characters/types';
 import { BAKE_HASH_PATTERN, BAKE_VERSION, MAX_PNG_BYTES, bakeHash, isBakeKind, type BakeKind } from '../src/lib/tvbake/geometry';
 import { checkBakePng } from '../src/lib/tvbake/png';
@@ -40,6 +42,7 @@ const DAY_MS = 24 * HOUR_MS;
 export interface SpriteDeps {
   /** The signed-in person of the request (device cookie), or null. */
   currentPerson: (c: AppContext) => Promise<PersonRow | null>;
+  isAdmin: (c: AppContext) => Promise<boolean>;
   /** Repo defaults by slug; the real ones unless a test passes its own. */
   defaults?: Readonly<Record<string, Look>>;
 }
@@ -145,16 +148,29 @@ const REASON_STATUS: Record<string, 400 | 413> = {
 
 export function registerTvSprites(app: Hono<{ Bindings: Bindings }>, deps: SpriteDeps): void {
   const defaults = deps.defaults ?? LOOKS_DEFAULTS;
+  const roster = rosterFromLooks(defaults);
+
+  /** Whose sprites this caller may draw: their own look's hash, every one for the admin, none for anybody else. */
+  async function painter(c: AppContext): Promise<{ id: string; may: (hash: string, effective: Record<string, Look>) => boolean } | null> {
+    const person = await deps.currentPerson(c);
+    if (await deps.isAdmin(c)) return { id: person?.id ?? ACTOR_ADMIN, may: () => true };
+    if (!person || isVisitorRow(person)) return null;
+    const slug = slugForPerson(roster, person);
+    return {
+      id: person.id,
+      may: (hash, effective) => Object.prototype.hasOwnProperty.call(effective, slug) && bakeHash(effective[slug]) === hash
+    };
+  }
 
   app.get('/api/tv/sprites/missing', async (c) => {
     c.header('Cache-Control', 'private, no-store');
-    const person = await deps.currentPerson(c);
-    // Only someone who could upload is told what to draw.
-    if (!person || isVisitorRow(person)) return c.json({ v: BAKE_VERSION, missing: [] });
+    // Only what this caller could upload is listed.
+    const who = await painter(c);
+    if (!who) return c.json({ v: BAKE_VERSION, missing: [] });
     const effective = await loadEffectiveLooks(c.env.DB, defaults);
     const have = await bakedHashes(c.env.DB);
     const missing = [...bakeCandidates(effective, defaults)]
-      .filter(([hash]) => !have.has(hash))
+      .filter(([hash]) => !have.has(hash) && who.may(hash, effective))
       .map(([hash, slug]) => ({ hash, slug }));
     return c.json({ v: BAKE_VERSION, missing });
   });
@@ -187,14 +203,17 @@ export function registerTvSprites(app: Hono<{ Bindings: Bindings }>, deps: Sprit
 
   app.put('/api/tv/sprite/:hash/:kind', async (c) => {
     c.header('Cache-Control', 'no-store');
-    const person = await deps.currentPerson(c);
-    if (!person || isVisitorRow(person)) {
+    const who = await painter(c);
+    if (!who) {
       return c.json({ error: 'sign_in_required', message: 'Sign in to upload a sprite.' }, 401);
     }
     const hash = c.req.param('hash');
     const kind = c.req.param('kind');
     if (!BAKE_HASH_PATTERN.test(hash) || !isBakeKind(kind)) {
       return c.json({ error: 'bad_request', message: 'Unknown sprite.' }, 400);
+    }
+    if ((c.req.header('content-type') ?? '').split(';')[0].trim().toLowerCase() !== 'image/png') {
+      return c.json({ error: 'not_png', message: 'Send the sprite as image/png.' }, 415);
     }
     const bytes = await readBounded(c, MAX_PNG_BYTES[kind]);
     if (!bytes) return c.json({ error: 'too_large', message: 'The sprite is too large.' }, 413);
@@ -210,6 +229,9 @@ export function registerTvSprites(app: Hono<{ Bindings: Bindings }>, deps: Sprit
     if (slug === undefined) {
       return c.json({ error: 'unknown_look', message: 'No current look has this hash.' }, 404);
     }
+    if (!who.may(hash, effective)) {
+      return c.json({ error: 'not_your_look', message: 'You can only draw your own look.' }, 403);
+    }
 
     try {
       const existing = await db
@@ -221,7 +243,7 @@ export function registerTvSprites(app: Hono<{ Bindings: Bindings }>, deps: Sprit
         const since = new Date(now.getTime() - HOUR_MS).toISOString();
         const recent = await db
           .prepare('SELECT COUNT(*) AS n FROM tv_sprites WHERE uploaded_by = ? AND created_at >= ?')
-          .bind(person.id, since)
+          .bind(who.id, since)
           .first<{ n: number }>();
         if (Number(recent?.n ?? 0) >= SPRITE_ROWS_PER_HOUR) {
           return c.json({ error: 'rate_limited', message: 'Too many sprites just now. Try again later.' }, 429);
@@ -241,7 +263,7 @@ export function registerTvSprites(app: Hono<{ Bindings: Bindings }>, deps: Sprit
              seat_png = COALESCE(tv_sprites.seat_png, excluded.seat_png),
              walk_png = COALESCE(tv_sprites.walk_png, excluded.walk_png)`
         )
-        .bind(hash, slug, seat, walk, nowIso(), person.id)
+        .bind(hash, slug, seat, walk, nowIso(), who.id)
         .run();
       const complete = existing ? (kind === 'seat' ? Boolean(existing.has_walk) : Boolean(existing.has_seat)) : false;
       // Housekeeping: rows of looks nobody wears, long gone.

@@ -2,11 +2,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import app from '../worker/index';
 import type { Bindings } from '../worker/env';
 import {
-  DISPLAY_MAX_ATTEMPTS,
   generateDisplayCode,
   normaliseDisplayCode,
   validateDisplayCode
 } from '../worker/display';
+import { DISPLAY_MAX_FAILURES } from '../worker/attempt-limit';
 import { createDb, type TestDb } from './helpers/d1';
 
 // Thursday 10 December 2026, 10:00 in Rome. Only Date is faked.
@@ -189,7 +189,7 @@ describe('pairing', () => {
 
   it('slows guessing: a locked window answers 429, even for the right code', async () => {
     const code = await setCode();
-    for (let i = 0; i < DISPLAY_MAX_ATTEMPTS; i += 1) {
+    for (let i = 0; i < DISPLAY_MAX_FAILURES; i += 1) {
       const wrong = await call('/api/tv/login', { method: 'POST', body: { code: `wrong-code-${i}` } });
       expect(wrong.status).toBe(401);
     }

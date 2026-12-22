@@ -104,7 +104,7 @@ interface World {
 }
 
 function world(secret: string | null = PEPPER, db: DatabaseSync = freshDatabase()): World {
-  const env = { DB: d1(db), ASSETS: { fetch: async () => new Response('') }, PRESENCE_SECRET: secret ?? undefined } as unknown as Bindings;
+  const env = { DB: d1(db), ASSETS: { fetch: async () => new Response('') }, PRESENCE_ENABLED: 'on', PRESENCE_SECRET: secret ?? undefined } as unknown as Bindings;
   const app = new Hono<{ Bindings: Bindings }>();
   const booked: Booked[] = [];
   registerPresence(app, {

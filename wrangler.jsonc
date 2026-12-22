@@ -11,6 +11,8 @@
     // so they do not count against the Worker request quota and _headers applies.
     "run_worker_first": ["/api/*"]
   },
+  // Office presence (docs/presence.md): "on" opens its endpoints, anything else keeps every one of them shut.
+  "vars": { "PRESENCE_ENABLED": "off" },
   "d1_databases": [
     {
       "binding": "DB",
