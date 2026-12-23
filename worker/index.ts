@@ -41,7 +41,6 @@ import {
   openNotices,
   registerDeviceNotices,
   takeSignin,
-  trustStatement
 } from './device-notices';
 import { registerAdminBookings } from './admin-bookings';
 import { registerTvSprites } from './tv-sprites';
@@ -357,6 +356,10 @@ app.post('/api/join', async (c) => {
     return fail(c, 500, 'config', 'OFFICE_CODE is not configured.');
   }
 
+  // Another website can post a form or plain text here, but not JSON: it must not replace the session of a visitor.
+  const type = (c.req.header('content-type') ?? '').split(';')[0].trim().toLowerCase();
+  if (type !== 'application/json') return c.json({ error: 'json', message: 'Send JSON.' }, 415);
+
   const attempt = await openAttempt(c, 'join');
   if (attempt.locked > 0) return lockedResponse(c, attempt);
 
@@ -449,6 +452,7 @@ app.post('/api/join', async (c) => {
              VALUES (?, ?, ?, NULL, ?)`
           )
           .bind(row.id, row.name, row.name_key, created),
+        ...device.notices, // before the log row: the first device of a new character is trusted
         eventStatement(db, {
           personId: row.id,
           actor: row.id,
@@ -457,8 +461,7 @@ app.post('/api/join', async (c) => {
           device: deviceOf(c),
           detail: { via: create ? 'new_character' : 'name' }
         }),
-        device.statement,
-        trustStatement(db, device.id, 'first')
+        device.statement
       ]);
     } catch (error) {
       if (isUniqueError(error)) {
@@ -512,6 +515,8 @@ app.post('/api/logout', async (c) => {
     const hash = await sha256Hex(token);
     const person = await personByToken(db, hash);
     const statements = [
+      // Its place in the limit of new devices per hour is free again.
+      db.prepare('DELETE FROM device_signins WHERE device_id IN (SELECT id FROM devices WHERE token_hash = ?)').bind(hash),
       db.prepare('DELETE FROM devices WHERE token_hash = ?').bind(hash)
     ];
     // The event goes first and only counts while the device row is still there.

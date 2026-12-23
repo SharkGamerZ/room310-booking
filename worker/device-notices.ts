@@ -8,10 +8,11 @@
  *
  *  - A trusted device sees every device of the member that is not trusted, older or newer, and confirms it or signs it
  *    out, for everybody. "That wasn't me" can take all of them at once.
- *  - Any other device sees the same devices but can only close the notice for itself. Who signed in first gives no
- *    right: a stranger can be first. Without a trusted device nobody signs anybody out, the admin decides.
+ *  - Any other device gets one line about all of them (how many, never the kind, only the day of one from before its
+ *    own) and can only close it for itself. Without a trusted device nobody signs anybody out, the admin decides.
+ *  - The first device ever may be a stranger's who came before the member did. It is trusted, so a device that is not
+ *    hears about it like about the others. After an admin merge the devices that came along hear who is trusted there.
  *  - A visit that ended is told for 30 days, all of them in one line.
- *  - A device that is not trusted never learns the kind or the hour of a sign-in from before its own.
  *
  * New devices are limited per member AND network: a stranger who uses it up holds up nobody on another network, and
  * removing or confirming the devices frees it at once.
@@ -38,7 +39,7 @@ export interface DeviceNotice {
   id: string;
   /** Time of the sign-in; only the day (`YYYY-MM-DD`) for an earlier one shown to a device that is not trusted. */
   at: string;
-  /** Coarse kind of device ("iPhone, Safari"), null when unknown or not for this device to know. */
+  /** Coarse kind of device ("iPhone, Safari"), null when unknown or when this device is not trusted. */
   device: string | null;
   /** False when that device is signed out already. */
   active: boolean;
@@ -46,8 +47,12 @@ export interface DeviceNotice {
   earlier: boolean;
   /** This device is trusted: it may confirm that one or sign it out. */
   canRemove: boolean;
-  /** Active: all devices of the member that nobody confirmed. Ended: visits told by this one line. */
+  /** Active: devices this line stands for (trusted: all that nobody confirmed). Ended: visits told by this one line. */
   total: number;
+  /** Visits that ended, told by the same line about signed-in devices. Only for a device that is not trusted. */
+  ended: number;
+  /** One of the devices of this line is trusted. Only for a device that is not. */
+  confirmed: boolean;
 }
 
 const ago = (ms: number, from = Date.now()): string => new Date(from - ms).toISOString();
@@ -56,9 +61,15 @@ const ago = (ms: number, from = Date.now()): string => new Date(from - ms).toISO
 const TRUSTED = 'EXISTS (SELECT 1 FROM device_trust t WHERE t.device_id = d.id AND t.person_id = d.person_id)';
 /** Same for the device of notice `n`, signed in or not. */
 const KNOWN = 'EXISTS (SELECT 1 FROM device_trust t WHERE t.device_id = n.device_id AND t.person_id = n.person_id)';
+/**
+ * Known to a device that is not trusted itself: not the first device ever, which nobody confirmed, and not a row that
+ * a merge wrote to tell about a trusted device (id 'm-...').
+ */
+const KNOWN_TO_OTHERS = `(n.id NOT LIKE 'm-%' AND EXISTS
+  (SELECT 1 FROM device_trust t WHERE t.device_id = n.device_id AND t.person_id = n.person_id AND t.how <> 'first'))`;
 const ACTIVE = 'EXISTS (SELECT 1 FROM devices d WHERE d.id = n.device_id AND d.person_id = n.person_id)';
 
-/** The rows for one sign-in as an existing member; they go in the batch that adds the device, before its log row. */
+/** The rows for one sign-in, also of a new character; they go in the batch that adds the device, before its log row. */
 export function noticeStatements(
   db: D1Database,
   notice: { personId: string; deviceId: string; at: string; hint: string | null }
@@ -81,14 +92,14 @@ export function noticeStatements(
   ];
 }
 
-/** Trust for a device (the first one of a new character, or by the admin). Nothing happens when it is gone. */
-export function trustStatement(db: D1Database, deviceId: string, how: 'first' | 'admin'): D1PreparedStatement {
+/** Trust given by the admin. Nothing happens when the device is gone. */
+function trustStatement(db: D1Database, deviceId: string): D1PreparedStatement {
   return db
     .prepare(
-      `INSERT INTO device_trust (device_id, person_id, at, how) SELECT id, person_id, ?, ? FROM devices WHERE id = ?
+      `INSERT INTO device_trust (device_id, person_id, at, how) SELECT id, person_id, ?, 'admin' FROM devices WHERE id = ?
        ON CONFLICT (device_id) DO UPDATE SET person_id = excluded.person_id, at = excluded.at, how = excluded.how`
     )
-    .bind(nowIso(), how, deviceId);
+    .bind(nowIso(), deviceId);
 }
 
 /** Take a place for one more device of this member from this network. False: the limit of the last hour is reached. */
@@ -120,11 +131,13 @@ export function forgetDeviceStatements(db: D1Database, deviceId: string): D1Prep
 /**
  * For an admin merge, before the merged person is deleted: their notices move along, and a device that has none gets
  * one, so the devices of the person they join hear about it. Their trust does not move: it was given by the merged
- * character, which anybody can create.
+ * character, which anybody can create. They are told which devices are trusted now by rows with an id 'm-...', which only
+ * devices that are not trusted ever see; a first device that has its own row is told by that one.
  */
 export function mergeNoticeStatements(db: D1Database, fromId: string, toId: string): D1PreparedStatement[] {
   return [
     db.prepare('DELETE FROM device_trust WHERE person_id = ?').bind(fromId),
+    db.prepare("DELETE FROM device_notices WHERE person_id = ? AND id LIKE 'm-%'").bind(fromId),
     db.prepare('UPDATE device_notices SET person_id = ? WHERE person_id = ?').bind(toId, fromId),
     db
       .prepare(
@@ -132,7 +145,16 @@ export function mergeNoticeStatements(db: D1Database, fromId: string, toId: stri
          SELECT 'n-' || d.id, ?, d.id, d.created_at FROM devices d
          WHERE d.person_id = ? AND NOT EXISTS (SELECT 1 FROM device_notices n WHERE n.device_id = d.id)`
       )
-      .bind(toId, fromId)
+      .bind(toId, fromId),
+    db
+      .prepare(
+        `INSERT OR IGNORE INTO device_notices (id, person_id, device_id, at)
+         SELECT 'm-' || d.id, d.person_id, d.id, d.created_at FROM devices d
+         JOIN device_trust t ON t.device_id = d.id AND t.person_id = d.person_id
+         WHERE d.person_id = ?
+           AND NOT (t.how = 'first' AND EXISTS (SELECT 1 FROM device_notices n WHERE n.device_id = d.id AND n.person_id = d.person_id))`
+      )
+      .bind(toId)
   ];
 }
 
@@ -154,34 +176,40 @@ async function deviceOfToken(db: D1Database, token: string): Promise<Me | null> 
  * Notices `n` that are open for `me`, with their three parameters. Closing one for itself ("seen") counts only while
  * the device is not trusted: what a trusted one answers is settled for everybody and needs no such row.
  */
-const OPEN = `n.person_id = ? AND n.device_id <> ? AND n.removed_at IS NULL AND NOT ${KNOWN}`;
+const OPEN = 'n.person_id = ? AND n.device_id <> ? AND n.removed_at IS NULL';
 const NOT_CLOSED = 'NOT EXISTS (SELECT 1 FROM device_notice_seen s WHERE s.notice_id = n.id AND s.device_id = ?)';
 const openFor = (me: Me): { sql: string; params: string[] } =>
   me.trusted === 1
-    ? { sql: OPEN, params: [me.person_id, me.id] }
-    : { sql: `${OPEN} AND ${NOT_CLOSED}`, params: [me.person_id, me.id, me.id] };
+    ? { sql: `${OPEN} AND NOT ${KNOWN}`, params: [me.person_id, me.id] }
+    : { sql: `${OPEN} AND NOT ${KNOWN_TO_OTHERS} AND ${NOT_CLOSED}`, params: [me.person_id, me.id, me.id] };
 
-/** The open notices of the device behind this session: signed-in devices, then one line for ended visits. Never breaks the page. */
+/**
+ * The open notices of the device behind this session. Trusted: signed-in devices, then one line for ended visits. Any
+ * other device: a single line for everything, so a browser that signs in every day has one tap a day at most. Never
+ * breaks the page.
+ */
 export async function openNotices(db: D1Database, token: string | undefined): Promise<DeviceNotice[]> {
   if (!token) return [];
   try {
     const me = await deviceOfToken(db, token);
     if (!me) return [];
     const open = openFor(me);
-    type Row = { id: string; at: string; hint: string | null; total: number };
+    type Row = { id: string; at: string; hint: string | null; total: number; confirmed: number };
+    const trusted = me.trusted === 1;
     const [active, ended] = await Promise.all([
       db
         .prepare(
           `SELECT n.id, n.at, n.hint,
-                  (SELECT COUNT(*) FROM devices d WHERE d.person_id = ? AND d.id <> ? AND NOT ${TRUSTED}) AS total
+                  ${trusted ? `(SELECT COUNT(*) FROM devices d WHERE d.person_id = ? AND d.id <> ? AND NOT ${TRUSTED})` : 'COUNT(*) OVER ()'} AS total,
+                  MAX(${KNOWN}) OVER () AS confirmed
            FROM device_notices n WHERE ${open.sql} AND ${ACTIVE}
-           ORDER BY n.at DESC, n.id LIMIT ${MAX_SHOWN}`
+           ORDER BY n.at DESC, n.id LIMIT ${trusted ? MAX_SHOWN : 1}`
         )
-        .bind(me.person_id, me.id, ...open.params)
+        .bind(...(trusted ? [me.person_id, me.id] : []), ...open.params)
         .all<Row>(),
       db
         .prepare(
-          `SELECT n.id, n.at, n.hint, COUNT(*) OVER () AS total
+          `SELECT n.id, n.at, n.hint, COUNT(*) OVER () AS total, 0 AS confirmed
            FROM device_notices n WHERE ${open.sql} AND n.at >= ? AND NOT ${ACTIVE}
            ORDER BY n.at DESC, n.id LIMIT 1`
         )
@@ -190,17 +218,24 @@ export async function openNotices(db: D1Database, token: string | undefined): Pr
     ]);
     const view = (row: Row, isActive: boolean): DeviceNotice => {
       const earlier = row.at <= me.created_at;
-      const hidden = earlier && me.trusted !== 1;
       return {
         id: row.id,
-        at: hidden ? todayInRome(new Date(row.at)) : row.at,
-        device: hidden ? null : row.hint,
+        at: earlier && !trusted ? todayInRome(new Date(row.at)) : row.at,
+        device: trusted ? row.hint : null,
         active: isActive,
         earlier,
-        canRemove: me.trusted === 1,
-        total: row.total
+        canRemove: trusted,
+        total: row.total,
+        ended: 0,
+        confirmed: row.confirmed === 1
       };
     };
+    const [device] = active.results;
+    const [visit] = ended.results;
+    if (!trusted && device && visit) {
+      // Told together, so closed together: the answer covers everything up to the later one of the two.
+      return [{ ...view(device, true), id: visit.at > device.at ? visit.id : device.id, ended: visit.total }];
+    }
     return [...active.results.map((row) => view(row, true)), ...ended.results.map((row) => view(row, false))];
   } catch (error) {
     console.error('device notices not readable', error);
@@ -217,8 +252,8 @@ export function registerDeviceNotices(
   }
 ): void {
   /**
-   * { mine: true }               "That was me" from a trusted device, else only "close it here"
-   * { mine: true, visits: true } close this ended visit and the ones before it
+   * { mine: true }               "That was me" from a trusted device. From any other: close this one and all before it, here
+   * { mine: true, visits: true } trusted: close this ended visit and the ones before it
    * { mine: false }              "That wasn't me": signs that device out (trusted devices only)
    * { mine: false, all: true }   signs out every device of the member that nobody confirmed (trusted devices only)
    */
@@ -249,17 +284,13 @@ export function registerDeviceNotices(
       return c.json({ error: 'not_trusted', message: 'This device is not confirmed yet. Ask the admin to remove the other one.' }, 403);
     }
 
-    // What the notice covers: itself, or with `visits` every ended visit up to it.
-    const visits = mine && body?.visits === true && row.active !== 1;
-    const covered = visits ? { sql: `n.at <= ? AND NOT ${ACTIVE}`, param: row.at } : { sql: 'n.id = ?', param: row.id };
-
     if (mine && me.trusted !== 1) {
       await db
         .prepare(
           `INSERT OR IGNORE INTO device_notice_seen (notice_id, device_id)
-           SELECT n.id, d.id FROM device_notices n JOIN devices d ON d.id = ? WHERE ${open.sql} AND ${covered.sql}`
+           SELECT n.id, d.id FROM device_notices n JOIN devices d ON d.id = ? WHERE ${open.sql} AND n.at <= ?`
         )
-        .bind(me.id, ...open.params, covered.param)
+        .bind(me.id, ...open.params, row.at)
         .run();
       return c.json({ ok: true, removed: 0 });
     }
@@ -270,6 +301,9 @@ export function registerDeviceNotices(
     const stillParams = [me.id, person.id];
 
     if (mine) {
+      // What the answer covers: this device, or with `visits` every ended visit up to it.
+      const visits = body?.visits === true && row.active !== 1;
+      const covered = visits ? { sql: `n.at <= ? AND NOT ${ACTIVE}`, param: row.at } : { sql: 'n.id = ?', param: row.id };
       const results = await db.batch([
         db
           .prepare(
@@ -352,7 +386,7 @@ export function registerDeviceNotices(
           },
           { sql: 'EXISTS (SELECT 1 FROM devices WHERE id = ?)', params: [device.id] }
         ),
-        trustStatement(db, device.id, 'admin'),
+        trustStatement(db, device.id),
         db.prepare('DELETE FROM device_signins WHERE device_id = ?').bind(device.id)
       ]);
     }

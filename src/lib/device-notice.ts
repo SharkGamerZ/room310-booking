@@ -26,9 +26,24 @@ export function deviceNoticeText(notice: Omit<NewDevice, 'id'>): string {
   const what = notice.device ? `${notice.device}, ${when}` : when;
   if (!notice.active) {
     const visits = notice.total > 1 ? `${notice.total} devices signed in as you and signed out again, the last one` : 'A device signed in as you and signed out again';
-    return `${visits}: ${what}. Not you? Tell the admin.`;
+    return `${visits}: ${what}. If that was you, there is nothing to do. If not, tell the admin.`;
   }
-  const lead = notice.earlier ? 'Another device is signed in as you, since' : 'New device signed in as you:';
-  const text = notice.earlier ? `${lead} ${when}${notice.device ? ` (${notice.device})` : ''}.` : `${lead} ${what}.`;
-  return notice.canRemove ? text : `${text} Not you? Ask the admin to remove it.`;
+  if (notice.canRemove) {
+    return notice.earlier
+      ? `Another device is signed in as you, since ${when}${notice.device ? ` (${notice.device})` : ''}.`
+      : `New device signed in as you: ${what}.`;
+  }
+  // One line for everything this device has not closed yet. Mostly these are the member's own: say that first.
+  const several = notice.total > 1;
+  const parts = [
+    several ? `${notice.total} other devices are signed in as you, the last one since ${when}.` : `Another device is signed in as you, since ${when}.`
+  ];
+  if (notice.confirmed) parts.push(several ? 'The confirmed one is among them.' : 'It is the confirmed one.');
+  if (notice.ended > 0) parts.push(`${notice.ended} more signed in and out again.`);
+  parts.push(
+    several || notice.ended > 0
+      ? 'If they are all yours, there is nothing to do. If not, ask the admin to remove the one that is not.'
+      : 'If it is yours, there is nothing to do. If not, ask the admin to remove it.'
+  );
+  return parts.join(' ');
 }
