@@ -33,7 +33,8 @@ import {
 } from './rules';
 import { registerStatsRoutes } from './stats-routes';
 import { registerOfficeStats } from './office-stats';
-import { registerDisplayRoutes } from './display';
+import { displayAllowed, registerDisplayRoutes } from './display';
+import { noticeStatements, openNotices, registerDeviceNotices } from './device-notices';
 import { registerAdminBookings } from './admin-bookings';
 import { registerTvSprites } from './tv-sprites';
 import { lockedResponse, openAttempt } from './attempt-limit';
@@ -86,6 +87,7 @@ import {
   base64ToBytes,
   bytesToBase64,
   inspectBoardImage,
+  latestBoardVersion,
   parseBaseVersion
 } from './whiteboard';
 
@@ -300,22 +302,24 @@ function adminEvent(
 
 /**
  * The statement that links this browser to a person (a new device row) and the session token for
- * it. The cookie is set by the caller once the batch that holds the statement has gone through.
+ * it. `notices` tells the person's other devices (worker/device-notices.ts): put them in the same batch. The cookie is set by the caller once the batch that holds the statement has gone through.
  */
 async function deviceStatement(
   c: AppContext,
   person: Pick<PersonRow, 'id'>
-): Promise<{ statement: D1PreparedStatement; token: string }> {
+): Promise<{ statement: D1PreparedStatement; notices: D1PreparedStatement[]; token: string }> {
   const token = randomToken(32);
   const tokenHash = await sha256Hex(token);
   const now = nowIso();
+  const id = newId('d');
   const statement = c.env.DB
     .prepare(
       `INSERT INTO devices (id, token_hash, person_id, created_at, last_seen_at)
        VALUES (?, ?, ?, ?, ?)`
     )
-    .bind(newId('d'), tokenHash, person.id, now, now);
-  return { statement, token };
+    .bind(id, tokenHash, person.id, now, now);
+  const notices = noticeStatements(c.env.DB, { personId: person.id, deviceId: id, at: now, hint: deviceOf(c) });
+  return { statement, notices, token };
 }
 
 /**
@@ -363,7 +367,8 @@ app.post('/api/join', async (c) => {
         db,
         { personId: chosen.id, actor: chosen.id, personName: chosen.name, action: 'link', device: deviceOf(c), detail: { via: 'character_list' } }
       ),
-      device.statement
+      device.statement,
+      ...device.notices
     ]);
     setSessionCookie(c, device.token);
     return c.json({ person: toPerson(chosen), linked: true });
@@ -467,7 +472,8 @@ app.post('/api/join', async (c) => {
         device: deviceOf(c),
         detail: { via: 'name_confirm' }
       }),
-      device.statement
+      device.statement,
+      ...device.notices
     ]);
     setSessionCookie(c, device.token);
   }
@@ -555,7 +561,8 @@ app.get('/api/week', async (c) => {
     bookings: stateWithNames(state),
     away: awayViews(state),
     closed: state.closedDays ?? [],
-    looksRev: await currentLooksRev(db) // CUSTOM-E4 (8/22): the room refetches /api/looks when this moves
+    looksRev: await currentLooksRev(db), // CUSTOM-E4 (8/22): the room refetches /api/looks when this moves
+    newDevices: await openNotices(db, getCookie(c, SESSION_COOKIE)) // sign-ins this device has not answered yet
   });
 });
 
@@ -585,6 +592,9 @@ registerDisplayRoutes(app, { isAdmin, version: currentVersion, rangeView });
 
 // Office presence, opt-in (own file: worker/presence.ts, docs/presence.md).
 registerPresence(app, { currentPerson, isAdmin, rangeView });
+
+// "A new device signed in as you" (own file: worker/device-notices.ts).
+registerDeviceNotices(app, { currentPerson, sessionCookie: SESSION_COOKIE });
 
 // Baked sprites of the office screen (own file: worker/tv-sprites.ts).
 registerTvSprites(app, { currentPerson, isAdmin });
@@ -1339,21 +1349,36 @@ async function pruneBoard(db: Bindings['DB']): Promise<void> {
     .run();
 }
 
-// Reads are open: the picture is only ever shown inside the room view.
+const BOARD_PRIVATE = 'The whiteboard is only for people signed in to Room 310.';
+
+/**
+ * Who may read a drawing: a signed-in person, the admin page (its list of saves), and the paired office screen,
+ * which gets only the drawing that is on the wall now.
+ */
+async function mayReadBoard(c: AppContext, version: number): Promise<boolean> {
+  if (await currentPerson(c)) return true;
+  if (await isAdmin(c)) return true;
+  return (await displayAllowed(c)) && (await latestBoardVersion(c.env.DB)) === version;
+}
+
 app.get('/api/whiteboard', async (c) => {
+  c.header('Cache-Control', 'private, no-store');
+  if (!(await currentPerson(c))) return fail(c, 401, 'sign_in', BOARD_PRIVATE);
   const row = await c.env.DB
     .prepare(`${BOARD_LIST} ORDER BY s.id DESC LIMIT 1`)
     .first<BoardRow>();
-  c.header('Cache-Control', 'no-cache');
   return c.json(boardView(row));
 });
 
-// One save never changes, so its image can be cached for good.
+// Never stored by a browser or a proxy: a copy would stay readable after signing out.
 app.get('/api/whiteboard/image/:version', async (c) => {
+  c.header('Cache-Control', 'private, no-store');
   const version = Number.parseInt(c.req.param('version'), 10);
   if (!Number.isInteger(version) || version < 1) {
     return fail(c, 404, 'not_found', 'Not found.');
   }
+  // Before the lookup: an outsider learns nothing about which versions exist.
+  if (!(await mayReadBoard(c, version))) return fail(c, 401, 'sign_in', BOARD_PRIVATE);
   const row = await c.env.DB
     .prepare('SELECT mime, image_base64 FROM whiteboard_saves WHERE id = ?')
     .bind(version)
@@ -1361,13 +1386,7 @@ app.get('/api/whiteboard/image/:version', async (c) => {
   if (!row) {
     return fail(c, 404, 'not_found', 'Not found.');
   }
-  return new Response(base64ToBytes(row.image_base64), {
-    headers: {
-      'Content-Type': row.mime,
-      'Cache-Control': 'public, max-age=31536000, immutable',
-      'X-Content-Type-Options': 'nosniff'
-    }
-  });
+  return c.body(base64ToBytes(row.image_base64), 200, { 'Content-Type': row.mime });
 });
 
 app.put('/api/whiteboard', async (c) => {

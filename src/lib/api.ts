@@ -83,6 +83,17 @@ export interface WeekData {
   away: AwayRangeView[];
   /** Closed days of this week, to grey them in the UI (the server always sends it). */
   closed?: ClosedDayView[];
+  /** Newer devices that signed in as this person and that this device has not answered yet (worker/device-notices.ts). */
+  newDevices?: NewDevice[];
+}
+
+export interface NewDevice {
+  id: string;
+  at: string;
+  /** Coarse kind ("iPhone, Safari"), null when unknown. */
+  device: string | null;
+  /** False when it has signed out already. */
+  active: boolean;
 }
 
 export interface WeekPlanResult {
@@ -420,6 +431,14 @@ export const api = {
     return request<AwayWeekResult>('/api/away/week', {
       method: 'POST',
       body: JSON.stringify({ start, startHour, endHour })
+    });
+  },
+
+  /** Answer a new device notice: `mine` false signs that device out. */
+  answerNewDevice(id: string, mine: boolean) {
+    return request<{ ok: true; removed: boolean }>(`/api/device-notices/${encodeURIComponent(id)}`, {
+      method: 'POST',
+      body: JSON.stringify({ mine })
     });
   },
 

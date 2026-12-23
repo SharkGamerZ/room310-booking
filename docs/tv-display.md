@@ -11,8 +11,8 @@ clock, who is in now, the next arrivals and leaves, and the free seat count. Fro
 1. Open the admin page, section "Office display". Press "Generate new code" (or type your own,
    6-32 letters and digits). Pressing it again revokes every paired display.
 2. On the Pi, open `https://<host>/tv` and type the code once. The page stores a read-only
-   cookie (`room310_display`, about 400 days). The cookie only reads the current day and week
-   and the live version counter. It cannot book anything and it is useless on the admin API.
+   cookie (`room310_display`, about 400 days). The cookie only reads the current day and week,
+   the live version counter and the whiteboard drawing that is on the wall now. It cannot book anything and it is useless on the admin API.
 3. "Turn off" in the admin page removes the code and every paired display.
 
 Wrong codes are rate limited: 8 failures in 10 minutes answer 429.

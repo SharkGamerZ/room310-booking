@@ -55,8 +55,8 @@ async function put(cookie: string, base?: string): Promise<Response> {
   return await app.request('/api/whiteboard', { method: 'PUT', headers, body: PNG as BodyInit }, env);
 }
 
-async function current(): Promise<{ version: number | null; drawn: boolean }> {
-  return (await app.request('/api/whiteboard', {}, env)).json() as Promise<{ version: number | null; drawn: boolean }>;
+async function current(cookie: string): Promise<{ version: number | null; drawn: boolean }> {
+  return (await app.request('/api/whiteboard', { headers: { cookie } }, env)).json() as Promise<{ version: number | null; drawn: boolean }>;
 }
 
 const saves = () => (db.raw.prepare('SELECT COUNT(*) AS n FROM whiteboard_saves').get() as { n: number }).n;
@@ -96,7 +96,7 @@ describe('PUT /api/whiteboard with a base version', () => {
     const elia = await join('Elia');
     // both open the empty board (version 0); Elia saves first
     expect((await put(elia, '0')).status).toBe(200);
-    const eliaVersion = (await current()).version;
+    const eliaVersion = (await current(marco)).version;
     const late = await put(marco, '0');
     expect(late.status).toBe(409);
     const body = (await late.json()) as { error: string; message: string; board: { version: number; drawn: boolean; by: string } };
@@ -105,7 +105,7 @@ describe('PUT /api/whiteboard with a base version', () => {
     expect(saves()).toBe(1);
     expect(saveEvents()).toBe(1);
     // the board is unchanged and Marco can save against the version he was given
-    expect((await current()).version).toBe(eliaVersion);
+    expect((await current(marco)).version).toBe(eliaVersion);
     expect((await put(marco, String(body.board.version))).status).toBe(200);
     expect(saves()).toBe(2);
   });
@@ -113,7 +113,7 @@ describe('PUT /api/whiteboard with a base version', () => {
   it('rejects an old version after several saves', async () => {
     const marco = await join('Marco');
     expect((await put(marco, '0')).status).toBe(200);
-    const v1 = (await current()).version as number;
+    const v1 = (await current(marco)).version as number;
     expect((await put(marco, String(v1))).status).toBe(200);
     expect((await put(marco, String(v1))).status).toBe(409);
     expect(saves()).toBe(2);

@@ -190,7 +190,7 @@ export class BoardSync<Picture, Sprite> {
   }
 }
 
-/** Fetch one saved board and decode it. Same origin, the route is a plain read. */
+/** Fetch one saved board and decode it. Same origin: the display cookie opens it (only the current version). */
 export async function fetchBoardPicture(version: number): Promise<ImageBitmap | HTMLImageElement> {
   const response = await fetch(`/api/whiteboard/image/${version}`, {
     credentials: 'same-origin',

@@ -142,6 +142,7 @@ export function startTv2d(canvas: HTMLCanvasElement, options: Tv2dOptions): Tv2d
     try {
       const response = await fetch('/api/tv/pi', { credentials: 'same-origin', cache: 'no-store' });
       if (response.status === 401) {
+        board?.update(null); // not paired any more: the drawing leaves the screen too
         setStage('pair');
         return;
       }

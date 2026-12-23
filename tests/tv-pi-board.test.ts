@@ -86,7 +86,7 @@ describe('whiteboard on the office display', () => {
     expect((await save(marco)).status).toBe(200);
     const first = await piBoard(display);
     expect(typeof first).toBe('number');
-    const state = (await (await app.request('/api/whiteboard', {}, env)).json()) as { version: number };
+    const state = (await (await app.request('/api/whiteboard', { headers: { cookie: marco } }, env)).json()) as { version: number };
     expect(first).toBe(state.version);
 
     expect((await save(marco)).status).toBe(200);
