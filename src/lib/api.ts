@@ -90,7 +90,7 @@ export interface WeekData {
 export interface NewDevice {
   id: string;
   at: string;
-  /** Coarse kind ("iPhone, Safari"), null when unknown. */
+  /** Coarse kind ("iPhone, Safari"), null when unknown or when this device is not trusted. */
   device: string | null;
   /** False when it has signed out already. */
   active: boolean;
@@ -98,8 +98,12 @@ export interface NewDevice {
   earlier: boolean;
   /** This device is trusted: it can confirm that one or sign it out. Else the admin decides. */
   canRemove: boolean;
-  /** Active: all devices of this person that nobody confirmed. Ended: visits told by this one line. */
+  /** Active: devices this line stands for (trusted: all that nobody confirmed). Ended: visits told by this one line. */
   total: number;
+  /** Visits that ended, told by the same line. Only for a device that is not trusted. */
+  ended: number;
+  /** One of the devices of this line is a confirmed one. Only for a device that is not. */
+  confirmed: boolean;
 }
 
 export interface WeekPlanResult {

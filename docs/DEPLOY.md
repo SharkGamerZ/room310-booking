@@ -125,6 +125,8 @@ Mind the privacy fixes when you go back:
   `"preview_urls": false`. Wrangler then leaves the choice to Cloudflare, whose default for a Worker on workers.dev is
   on, so expect the addresses of older versions to open (read from wrangler's code, not tried). Turn it off right after:
   dashboard, Workers, room310-booking, Settings, Domains & Routes, Preview URLs. The next deploy of `main` closes it too.
+- `fb52bf3`: nothing opens. Unconfirmed devices get one notice per device again, and are not told about a stranger who
+  signed in before the member ever did.
 - `4c9b080`: the whiteboard stays private and preview addresses stay off, but a stranger's older device can sign out
   a member's newer ones again. Devices that sign in while it runs are "not confirmed" after going forward.
 

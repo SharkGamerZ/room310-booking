@@ -9,7 +9,8 @@
   /**
    * "New device signed in as you" (worker/device-notices.ts decides who gets one). One at a time; the one on screen
    * stays until it is answered, a newer one never slides in under the finger. A confirmed device can sign the other out
-   * (just that one, or all unconfirmed ones after one question); any other device is sent to the admin.
+   * (just that one, or all unconfirmed ones after one question). Any other device gets one line for all of them, closed
+   * with one OK, and is sent to the admin.
    */
   import { api, ApiError, type NewDevice } from '../lib/api';
   import { deviceNoticeText } from '../lib/device-notice';
@@ -17,10 +18,16 @@
   let { notices, onAnswered }: { notices: NewDevice[]; onAnswered: () => void } = $props();
 
   let open = $derived(notices.filter((notice) => !answered.has(notice.id)));
-  let shownId = $state<string | null>(null);
-  let current = $derived(open.find((notice) => notice.id === shownId) ?? open[0] ?? null);
+  let shown = $state.raw<NewDevice | null>(null);
+  let current = $derived.by(() => {
+    const same = open.find((notice) => notice.id === shown?.id);
+    if (same) return same;
+    // The one line of an unconfirmed device gets a new id with every sign-in: OK must close what is on screen, no more.
+    if (shown && !shown.canRemove && !answered.has(shown.id) && open[0] && !open[0].canRemove) return shown;
+    return open[0] ?? null;
+  });
   $effect(() => {
-    shownId = current?.id ?? null;
+    shown = current;
   });
   let sending = $state(false);
   let error = $state('');
@@ -74,7 +81,7 @@
     {:else}
       <p>
         {deviceNoticeText(notice)}
-        {#if notice.active && notice.total > 1}<span class="more">{notice.total} devices are not confirmed.</span>{/if}
+        {#if notice.active && notice.canRemove && notice.total > 1}<span class="more">{notice.total} devices are not confirmed.</span>{/if}
         {#if error}<strong class="failed">{error}</strong>{/if}
       </p>
       <div class="answers">
