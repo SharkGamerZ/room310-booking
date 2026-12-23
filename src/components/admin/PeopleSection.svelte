@@ -245,7 +245,7 @@
                     {#each devices as device (device.id)}
                       <li class="adm-row">
                         <div class="adm-who">
-                          <strong>Signed in {when(device.createdAt)}</strong>
+                          <strong>{device.device ? `${device.device}, signed in` : 'Signed in'} {when(device.createdAt)}</strong>
                           <small>{device.lastSeenAt ? `Last seen ${when(device.lastSeenAt)}` : 'Never seen again'}</small>
                         </div>
                         <button class="button button-tiny button-danger" type="button" disabled={admin.busy} onclick={() => void revoke(device)}>Revoke</button>

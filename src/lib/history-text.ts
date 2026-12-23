@@ -55,7 +55,7 @@ export const ACTION_GROUPS: ReadonlyArray<{
   {
     key: 'signins',
     label: 'Sign-ins and wrong codes',
-    actions: ['join', 'link', 'logout', 'auth.code_failed', 'auth.admin_login', 'auth.admin_logout']
+    actions: ['join', 'link', 'logout', 'auth.code_failed', 'auth.admin_login', 'auth.admin_logout', 'auth.device_removed']
   },
   {
     key: 'people',
@@ -169,6 +169,10 @@ export function describeEvent(event: HistoryEventInput): string {
       return `${who} joined as a new character`;
     case 'link':
       return `${who} signed in on another device`;
+    case 'auth.device_removed': {
+      const kind = str(detail.removedDevice);
+      return `${who} said a new device was not theirs and signed it out${kind ? ` (${kind})` : ''}`;
+    }
     case 'logout':
       return `${who} signed out of a device`;
     case 'book': {

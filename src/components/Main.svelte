@@ -53,6 +53,7 @@
   import ThemeSwitch from './ThemeSwitch.svelte';
   import { colorOverridesOf, colorSlot } from '../lib/people-colors';
   import DayBar from './DayBar.svelte';
+  import DeviceNotice from './DeviceNotice.svelte';
   import Toast from './Toast.svelte';
   import ShortcutHelp from './ShortcutHelp.svelte';
   import CharacterEditorHost from './character/CharacterEditorHost.svelte'; // CUSTOM-E4 (13/22)
@@ -1247,6 +1248,7 @@
 <svelte:window onkeydown={onKeydown} bind:innerHeight={viewportH} />
 
 {#snippet awayBar()}
+  <DeviceNotice notices={week?.newDevices ?? []} onAnswered={() => void refreshQuiet()} />
   {#if awayBanner && awayUntil !== null}
     <p class="away-bar" role="status">
       <span>{awayBannerText(awayUntil)}</span>

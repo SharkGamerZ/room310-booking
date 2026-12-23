@@ -48,7 +48,7 @@ export const KIND_BY_ACTION: Readonly<Record<string, string>> = {
 };
 
 /** Kinds the app writes under their dotted name (nothing older to map). */
-export const NATIVE_KINDS = ['auth.code_failed', 'auth.admin_login', 'auth.admin_logout'] as const;
+export const NATIVE_KINDS = ['auth.code_failed', 'auth.admin_login', 'auth.admin_logout', 'auth.device_removed'] as const;
 
 const ACTION_BY_KIND = new Map<string, string>([
   ...Object.entries(KIND_BY_ACTION).map(([action, kind]) => [kind, action] as [string, string]),
@@ -69,6 +69,7 @@ export const KIND_LABELS: Readonly<Record<string, string>> = {
   'auth.code_failed': 'Wrong code',
   'auth.admin_login': 'Admin signed in',
   'auth.admin_logout': 'Admin signed out',
+  'auth.device_removed': 'Signed out an unknown device',
   'person.color': 'Changed colour',
   'look.save': 'Saved a look',
   'look.reset': 'Reset a look',

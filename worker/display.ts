@@ -3,9 +3,10 @@
  *
  * Pairing: the admin sets (or generates) a "display code" on the admin page. The
  * display asks for it once (POST /api/tv/login) and gets a long-lived display
- * token in an httpOnly cookie. The token opens exactly one thing,
- * GET /api/tv/data (this week and next week of the room, no names of devices,
- * no write route). The live version counter is the public GET /api/version.
+ * token in an httpOnly cookie. The token opens the room's data, read-only:
+ * GET /api/tv/data and /api/tv/pi (this week and next week, no names of devices)
+ * and the current whiteboard picture (worker/index.ts). No write route. The live
+ * version counter is the public GET /api/version.
  *
  * Revoking: setting a new code (or generating one) deletes every display token,
  * so every paired display is signed out at its next request.
@@ -151,7 +152,7 @@ function setDisplayCookie(c: AppContext, token: string): void {
 }
 
 /** True when the request carries a display token that is still valid. */
-async function displayAllowed(c: AppContext): Promise<boolean> {
+export async function displayAllowed(c: AppContext): Promise<boolean> {
   const token = getCookie(c, DISPLAY_COOKIE);
   if (!token) return false;
   const db = c.env.DB;
@@ -257,7 +258,7 @@ export function registerDisplayRoutes(
     return c.json({ ok: true });
   });
 
-  /** This week and next week, read-only. The only data a display token opens. */
+  /** This week and next week, read-only. */
   app.get('/api/tv/data', async (c) => {
     c.header('Cache-Control', 'private, no-store');
     if (!(await displayAllowed(c))) {
