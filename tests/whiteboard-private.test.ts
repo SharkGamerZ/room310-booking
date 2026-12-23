@@ -119,7 +119,8 @@ describe('the people and the screen it is for', () => {
 
   it('a signed-out or unlinked session is an outsider again', async () => {
     const cookie = await member();
-    await call('/api/logout', 'POST', cookie);
+    const out = await call('/api/logout', 'POST', cookie);
+    expect(out.headers.get('clear-site-data')).toBe('"cache"');
     await expectShut(cookie);
     const second = await member();
     db.raw.exec('DELETE FROM devices');

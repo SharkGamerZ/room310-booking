@@ -94,6 +94,8 @@ export interface NewDevice {
   device: string | null;
   /** False when it has signed out already. */
   active: boolean;
+  /** It was there before this device: the admin can remove it, this device cannot. */
+  earlier: boolean;
 }
 
 export interface WeekPlanResult {
@@ -118,6 +120,8 @@ export interface AdminDevice {
   personName: string;
   createdAt: string;
   lastSeenAt: string | null;
+  /** Coarse kind ("iPhone, Safari"), null for older sign-ins. */
+  device: string | null;
 }
 
 export interface AdminRelease extends AwayRangeView {

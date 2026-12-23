@@ -34,7 +34,7 @@ import {
 import { registerStatsRoutes } from './stats-routes';
 import { registerOfficeStats } from './office-stats';
 import { displayAllowed, registerDisplayRoutes } from './display';
-import { noticeStatements, openNotices, registerDeviceNotices } from './device-notices';
+import { mergeNoticeStatements, noticeStatements, openNotices, registerDeviceNotices } from './device-notices';
 import { registerAdminBookings } from './admin-bookings';
 import { registerTvSprites } from './tv-sprites';
 import { lockedResponse, openAttempt } from './attempt-limit';
@@ -503,6 +503,8 @@ app.post('/api/logout', async (c) => {
     await db.batch(statements);
   }
   deleteCookie(c, SESSION_COOKIE, { path: '/' });
+  // Whiteboard pictures used to be cached for a year: drop those copies from a browser that signs out.
+  c.header('Clear-Site-Data', '"cache"');
   return c.json({ ok: true });
 });
 
@@ -1510,7 +1512,8 @@ app.get('/api/admin/data', async (c) => {
     loadStateRange(db, today, windowEnd),
     db
       .prepare(
-        `SELECT d.id, d.person_id, d.created_at, d.last_seen_at, p.name AS person_name
+        `SELECT d.id, d.person_id, d.created_at, d.last_seen_at, p.name AS person_name,
+                (SELECT n.hint FROM device_notices n WHERE n.device_id = d.id LIMIT 1) AS hint
          FROM devices d JOIN people p ON p.id = d.person_id
          WHERE p.visitor = 0
          ORDER BY d.created_at DESC`
@@ -1521,6 +1524,7 @@ app.get('/api/admin/data', async (c) => {
         created_at: string;
         last_seen_at: string | null;
         person_name: string;
+        hint: string | null;
       }>(),
     loadClosedDayRows(db, today),
     db
@@ -1550,7 +1554,8 @@ app.get('/api/admin/data', async (c) => {
       personId: row.person_id,
       personName: row.person_name,
       createdAt: row.created_at,
-      lastSeenAt: row.last_seen_at
+      lastSeenAt: row.last_seen_at,
+      device: row.hint // null for sign-ins from before the notices
     })),
     bookings: stateWithNames(state),
     releases: awayViews(state).map((range) => ({
@@ -1930,6 +1935,7 @@ app.post('/api/admin/merge', async (c) => {
   }
   statements.push(
     db.prepare('DELETE FROM releases WHERE person_id = ?').bind(from.id),
+    ...mergeNoticeStatements(db, from.id, to.id), // before the devices move and the person is deleted
     db.prepare('UPDATE devices SET person_id = ? WHERE person_id = ?').bind(to.id, from.id)
   );
 

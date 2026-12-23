@@ -1248,7 +1248,7 @@
 <svelte:window onkeydown={onKeydown} bind:innerHeight={viewportH} />
 
 {#snippet awayBar()}
-  <DeviceNotice notices={week?.newDevices ?? []} />
+  <DeviceNotice notices={week?.newDevices ?? []} onAnswered={() => void refreshQuiet()} />
   {#if awayBanner && awayUntil !== null}
     <p class="away-bar" role="status">
       <span>{awayBannerText(awayUntil)}</span>

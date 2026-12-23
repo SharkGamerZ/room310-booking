@@ -17,6 +17,9 @@ export function noticeTime(iso: string): string {
   return `${part.weekday} ${part.day} ${part.month}, ${part.hour}:${part.minute}`;
 }
 
-export function deviceNoticeText(notice: Pick<NewDevice, 'at' | 'device'>): string {
-  return `New device signed in as you: ${notice.device ?? 'unknown kind'}, ${noticeTime(notice.at)}.`;
+export function deviceNoticeText(notice: Pick<NewDevice, 'at' | 'device' | 'active' | 'earlier'>): string {
+  const what = `${notice.device ?? 'unknown kind'}, ${noticeTime(notice.at)}.`;
+  if (notice.earlier) return `Also signed in as you, from before this device: ${what} Not yours? Tell the admin.`;
+  if (!notice.active) return `New device signed in as you: ${what} It has signed out since. Not you? Tell the admin.`;
+  return `New device signed in as you: ${what}`;
 }

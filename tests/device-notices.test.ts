@@ -16,6 +16,7 @@ interface Notice {
   at: string;
   device: string | null;
   active: boolean;
+  earlier: boolean;
 }
 
 let db: TestDb;
@@ -62,10 +63,12 @@ async function signIn(personId = ANNA, agent = IPHONE): Promise<string> {
   return (response.headers.getSetCookie()[0] ?? '').split(';')[0];
 }
 
-async function notices(cookie: string): Promise<Notice[]> {
+/** What the device is told. `all` includes sign-ins from before it (read-only). */
+async function notices(cookie: string, all = false): Promise<Notice[]> {
   const response = await call('/api/week', 'GET', cookie);
   expect(response.status).toBe(200);
-  return ((await response.json()) as { newDevices: Notice[] }).newDevices;
+  const list = ((await response.json()) as { newDevices: Notice[] }).newDevices;
+  return all ? list : list.filter((notice) => !notice.earlier);
 }
 
 const answer = (cookie: string, id: string, mine: unknown): Promise<Response> =>
@@ -79,7 +82,7 @@ describe('who is told', () => {
     expect(await notices(phone)).toEqual([]);
     const at = new Date().toISOString();
     const other = await signIn(ANNA, ANDROID);
-    expect(await notices(phone)).toEqual([{ id: expect.any(String), at, device: 'Android, Chrome', active: true }]);
+    expect(await notices(phone)).toEqual([{ id: expect.any(String), at, device: 'Android, Chrome', active: true, earlier: false }]);
     expect(await notices(other)).toEqual([]);
   });
 
@@ -179,7 +182,7 @@ describe('"that wasn\'t me"', () => {
     // The phone's own sign-in has a row as well: a newer device must not be able to use it.
     const ids = db.raw.prepare('SELECT id FROM device_notices').all() as Array<{ id: string }>;
     expect(ids).toHaveLength(2);
-    for (const { id } of ids) expect((await answer(stranger, id, false)).status).toBe(404);
+    for (const { id } of ids) expect([403, 404]).toContain((await answer(stranger, id, false)).status);
     expect(await me(phone)).toBe(200);
     expect(await notices(phone)).toHaveLength(1);
   });
@@ -203,6 +206,70 @@ describe('"that wasn\'t me"', () => {
     const [notice] = await notices(phone);
     expect((await answer(phone, notice.id, value)).status).toBe(400);
     expect(await me(other)).toBe(200);
+  });
+});
+
+describe('a sign-in while the member had no device', () => {
+  it('is told to the next device, which can close it but not remove the older one', async () => {
+    const stranger = await signIn(ANNA, ANDROID);
+    const phone = await signIn();
+    const [notice] = await notices(phone, true);
+    expect(notice).toMatchObject({ device: 'Android, Chrome', active: true, earlier: true });
+    expect((await answer(phone, notice.id, false)).status).toBe(403);
+    expect(await me(stranger)).toBe(200);
+    expect((await answer(phone, notice.id, true)).status).toBe(200);
+    expect(await notices(phone, true)).toEqual([]);
+  });
+
+  it('a newer device cannot confirm it for the others; an older one can, and visits that ended are left out', async () => {
+    const laptop = await signIn();
+    const stranger = await signIn(ANNA, ANDROID);
+    const helper = await signIn();
+    const seen = (await notices(helper, true)).find((entry) => entry.device === 'Android, Chrome');
+    await answer(helper, seen?.id ?? '', true);
+    const tablet = await signIn();
+    expect((await notices(tablet, true)).some((entry) => entry.id === seen?.id)).toBe(true);
+    await answer(laptop, seen?.id ?? '', true);
+    expect((await notices(tablet, true)).some((entry) => entry.id === seen?.id)).toBe(false);
+    await call('/api/logout', 'POST', stranger);
+    await call('/api/logout', 'POST', helper);
+    expect((await notices(await signIn(), true)).filter((entry) => !entry.active)).toEqual([]);
+  });
+
+  it('the admin sees the kind of every device, to pick the right one', async () => {
+    await signIn(ANNA, ANDROID);
+    const login = await call('/api/admin/login', 'POST', '', { code: 'admin-test' });
+    const data = await call('/api/admin/data', 'GET', (login.headers.getSetCookie()[0] ?? '').split(';')[0]);
+    expect(((await data.json()) as { devices: unknown[] }).devices).toMatchObject([{ personId: ANNA, device: 'Android, Chrome' }]);
+  });
+});
+
+describe('many visits', () => {
+  it('cannot bury a device that is still signed in', async () => {
+    const phone = await signIn();
+    await signIn(ANNA, ANDROID);
+    for (let i = 0; i < 25; i += 1) await call('/api/logout', 'POST', await signIn());
+    const list = await notices(phone);
+    expect(list).toHaveLength(20);
+    expect(list[0]).toMatchObject({ device: 'Android, Chrome', active: true });
+  });
+});
+
+describe('an admin merge', () => {
+  it('keeps the open notices and tells about the devices that came along', async () => {
+    const phone = await signIn();
+    const made = await call('/api/join', 'POST', '', { code: 'office-test', name: 'Anna R', create: true });
+    const stranger = (made.headers.getSetCookie()[0] ?? '').split(';')[0];
+    const { person } = (await made.json()) as { person: { id: string } };
+    later();
+    await signIn(person.id, ANDROID);
+    const login = await call('/api/admin/login', 'POST', '', { code: 'admin-test' });
+    const admin = (login.headers.getSetCookie()[0] ?? '').split(';')[0];
+    expect((await call('/api/admin/merge', 'POST', admin, { fromId: person.id, toId: ANNA })).status).toBe(200);
+    const list = await notices(phone);
+    expect(list.map((entry) => entry.device)).toEqual(['Android, Chrome', null]);
+    expect(await (await answer(phone, list[1].id, false)).json()).toEqual({ ok: true, removed: true });
+    expect(await me(stranger)).toBe(401);
   });
 });
 
@@ -245,9 +312,11 @@ describe('housekeeping', () => {
 describe('the words', () => {
   it('says the kind and the office time', () => {
     expect(noticeTime('2026-12-22T13:05:00.000Z')).toBe('Tue 22 Dec, 14:05');
-    expect(deviceNoticeText({ at: '2026-07-01T06:00:00.000Z', device: 'iPhone, Safari' })).toBe(
+    const at = '2026-07-01T06:00:00.000Z';
+    expect(deviceNoticeText({ at, device: 'iPhone, Safari', active: true, earlier: false })).toBe(
       'New device signed in as you: iPhone, Safari, Wed 1 Jul, 08:00.'
     );
-    expect(deviceNoticeText({ at: '2026-07-01T06:00:00.000Z', device: null })).toContain('unknown kind');
+    expect(deviceNoticeText({ at, device: null, active: false, earlier: false })).toMatch(/unknown kind.*signed out since/);
+    expect(deviceNoticeText({ at, device: null, active: true, earlier: true })).toMatch(/^Also signed in as you.*Tell the admin/);
   });
 });

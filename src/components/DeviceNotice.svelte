@@ -8,15 +8,20 @@
 <script lang="ts">
   /**
    * "New device signed in as you", for the devices that were signed in before it (worker/device-notices.ts decides
-   * who gets one). One at a time, newest first. "That wasn't me" signs that device out and says what to do next.
+   * who gets one). One at a time. "That wasn't me" signs that device out and says what to do next. The one on screen
+   * stays until it is answered: a newer one never slides in under the finger.
    */
   import { api, ApiError, type NewDevice } from '../lib/api';
   import { deviceNoticeText } from '../lib/device-notice';
 
-  let { notices }: { notices: NewDevice[] } = $props();
+  let { notices, onAnswered }: { notices: NewDevice[]; onAnswered: () => void } = $props();
 
   let open = $derived(notices.filter((notice) => !answered.has(notice.id)));
-  let current = $derived(open[0] ?? null);
+  let shownId = $state<string | null>(null);
+  let current = $derived(open.find((notice) => notice.id === shownId) ?? open[0] ?? null);
+  $effect(() => {
+    shownId = current?.id ?? null;
+  });
   let sending = $state(false);
   let error = $state('');
   let removed = $state(false);
@@ -29,6 +34,7 @@
       await api.answerNewDevice(notice.id, mine);
       answered.add(notice.id);
       removed = !mine;
+      onAnswered(); // the server sends at most 20: the next ones come with a fresh week
     } catch (caught) {
       // Answered on another device of theirs in the meantime: nothing left to do here.
       if (caught instanceof ApiError && caught.status === 404) answered.add(notice.id);
@@ -49,12 +55,11 @@
   <div class="device-bar" role="status">
     <p>
       {deviceNoticeText(notice)}
-      {#if !notice.active}It has signed out since. Not you? Tell the admin.{/if}
       {#if open.length > 1}<span class="more">{open.length - 1} more after this one.</span>{/if}
       {#if error}<strong class="failed">{error}</strong>{/if}
     </p>
     <div class="answers">
-      {#if notice.active}
+      {#if notice.active && !notice.earlier}
         <button type="button" class="ui-btn" disabled={sending} onclick={() => void answer(notice, true)}>That was me</button>
         <button type="button" class="ui-btn primary" disabled={sending} onclick={() => void answer(notice, false)}>That wasn't me</button>
       {:else}
