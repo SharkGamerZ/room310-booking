@@ -34,7 +34,15 @@ import {
 import { registerStatsRoutes } from './stats-routes';
 import { registerOfficeStats } from './office-stats';
 import { displayAllowed, registerDisplayRoutes } from './display';
-import { mergeNoticeStatements, noticeStatements, openNotices, registerDeviceNotices } from './device-notices';
+import {
+  forgetDeviceStatements,
+  mergeNoticeStatements,
+  noticeStatements,
+  openNotices,
+  registerDeviceNotices,
+  takeSignin,
+  trustStatement
+} from './device-notices';
 import { registerAdminBookings } from './admin-bookings';
 import { registerTvSprites } from './tv-sprites';
 import { lockedResponse, openAttempt } from './attempt-limit';
@@ -307,7 +315,7 @@ function adminEvent(
 async function deviceStatement(
   c: AppContext,
   person: Pick<PersonRow, 'id'>
-): Promise<{ statement: D1PreparedStatement; notices: D1PreparedStatement[]; token: string }> {
+): Promise<{ id: string; at: string; statement: D1PreparedStatement; notices: D1PreparedStatement[]; token: string }> {
   const token = randomToken(32);
   const tokenHash = await sha256Hex(token);
   const now = nowIso();
@@ -319,7 +327,20 @@ async function deviceStatement(
     )
     .bind(id, tokenHash, person.id, now, now);
   const notices = noticeStatements(c.env.DB, { personId: person.id, deviceId: id, at: now, hint: deviceOf(c) });
-  return { statement, notices, token };
+  return { id, at: now, statement, notices, token };
+}
+
+/** 429 for one more device of a member from a network that signed in too many in the last hour. */
+function tooManyDevices(c: AppContext, name: string): Response {
+  c.header('Retry-After', '3600');
+  c.header('Cache-Control', 'no-store');
+  return c.json(
+    {
+      error: 'too_many_devices',
+      message: `Too many new devices signed in as ${name} from this connection in the last hour. Use another connection, for example mobile data, or ask the admin.`
+    },
+    429 as 400
+  );
 }
 
 /**
@@ -362,13 +383,14 @@ app.post('/api/join', async (c) => {
       return fail(c, 403, 'visitor', 'That character is not available.');
     }
     const device = await deviceStatement(c, chosen);
+    if (!(await takeSignin(c, chosen.id, device.id, device.at))) return tooManyDevices(c, chosen.name);
     await db.batch([
+      ...device.notices, // before the log row: it tells a first sign-in from the log
       eventStatement(
         db,
         { personId: chosen.id, actor: chosen.id, personName: chosen.name, action: 'link', device: deviceOf(c), detail: { via: 'character_list' } }
       ),
-      device.statement,
-      ...device.notices
+      device.statement
     ]);
     setSessionCookie(c, device.token);
     return c.json({ person: toPerson(chosen), linked: true });
@@ -435,7 +457,8 @@ app.post('/api/join', async (c) => {
           device: deviceOf(c),
           detail: { via: create ? 'new_character' : 'name' }
         }),
-        device.statement
+        device.statement,
+        trustStatement(db, device.id, 'first')
       ]);
     } catch (error) {
       if (isUniqueError(error)) {
@@ -463,7 +486,9 @@ app.post('/api/join', async (c) => {
   } else {
     linked = true;
     const device = await deviceStatement(c, person);
+    if (!(await takeSignin(c, person.id, device.id, device.at))) return tooManyDevices(c, person.name);
     await db.batch([
+      ...device.notices,
       eventStatement(db, {
         personId: person.id,
         actor: person.id,
@@ -472,8 +497,7 @@ app.post('/api/join', async (c) => {
         device: deviceOf(c),
         detail: { via: 'name_confirm' }
       }),
-      device.statement,
-      ...device.notices
+      device.statement
     ]);
     setSessionCookie(c, device.token);
   }
@@ -596,7 +620,7 @@ registerDisplayRoutes(app, { isAdmin, version: currentVersion, rangeView });
 registerPresence(app, { currentPerson, isAdmin, rangeView });
 
 // "A new device signed in as you" (own file: worker/device-notices.ts).
-registerDeviceNotices(app, { currentPerson, sessionCookie: SESSION_COOKIE });
+registerDeviceNotices(app, { currentPerson, isAdmin, sessionCookie: SESSION_COOKIE });
 
 // Baked sprites of the office screen (own file: worker/tv-sprites.ts).
 registerTvSprites(app, { currentPerson, isAdmin });
@@ -1513,7 +1537,8 @@ app.get('/api/admin/data', async (c) => {
     db
       .prepare(
         `SELECT d.id, d.person_id, d.created_at, d.last_seen_at, p.name AS person_name,
-                (SELECT n.hint FROM device_notices n WHERE n.device_id = d.id LIMIT 1) AS hint
+                (SELECT n.hint FROM device_notices n WHERE n.device_id = d.id LIMIT 1) AS hint,
+                EXISTS (SELECT 1 FROM device_trust t WHERE t.device_id = d.id AND t.person_id = d.person_id) AS trusted
          FROM devices d JOIN people p ON p.id = d.person_id
          WHERE p.visitor = 0
          ORDER BY d.created_at DESC`
@@ -1525,6 +1550,7 @@ app.get('/api/admin/data', async (c) => {
         last_seen_at: string | null;
         person_name: string;
         hint: string | null;
+        trusted: number;
       }>(),
     loadClosedDayRows(db, today),
     db
@@ -1555,7 +1581,8 @@ app.get('/api/admin/data', async (c) => {
       personName: row.person_name,
       createdAt: row.created_at,
       lastSeenAt: row.last_seen_at,
-      device: row.hint // null for sign-ins from before the notices
+      device: row.hint, // null for sign-ins from before the notices
+      trusted: row.trusted === 1 // may confirm and sign out this person's other devices
     })),
     bookings: stateWithNames(state),
     releases: awayViews(state).map((range) => ({
@@ -2324,6 +2351,7 @@ app.delete('/api/admin/devices/:id', async (c) => {
       ),
       { sql: 'EXISTS (SELECT 1 FROM devices WHERE id = ?)', params: [device.id] }
     ),
+    ...forgetDeviceStatements(db, device.id),
     db.prepare('DELETE FROM devices WHERE id = ?').bind(device.id)
   ]);
   return c.json({ ok: true });

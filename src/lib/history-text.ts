@@ -67,7 +67,8 @@ export const ACTION_GROUPS: ReadonlyArray<{
       'admin_color',
       'admin_merge',
       'admin_remove_person',
-      'admin_unlink_device'
+      'admin_unlink_device',
+      'admin.device_trust'
     ]
   },
   { key: 'looks', label: 'Characters', actions: ['look_saved', 'look_reset', 'look_restored', 'look_seeded'] },
@@ -171,6 +172,8 @@ export function describeEvent(event: HistoryEventInput): string {
       return `${who} signed in on another device`;
     case 'auth.device_removed': {
       const kind = str(detail.removedDevice);
+      const count = num(detail.count) ?? 1;
+      if (detail.all === true && count > 1) return `${who} signed out ${count} devices that were not theirs`;
       return `${who} said a new device was not theirs and signed it out${kind ? ` (${kind})` : ''}`;
     }
     case 'logout':
@@ -275,6 +278,8 @@ export function describeEvent(event: HistoryEventInput): string {
     }
     case 'admin_remove_person':
       return `admin removed the character ${who === 'Someone' ? str(plain) ?? 'someone' : who}`;
+    case 'admin.device_trust':
+      return `admin confirmed a device of ${who}`;
     case 'admin_unlink_device':
       return `admin unlinked a device of ${who}`;
     case 'admin_closed_add': {

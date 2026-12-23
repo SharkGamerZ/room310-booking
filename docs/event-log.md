@@ -38,7 +38,8 @@ A kind is `namespace.name`, lower case. Every kind the app writes today:
 | `auth.code_failed` | `auth.code_failed` | Wrong office, admin or display code, as counts (see Privacy). |
 | `auth.admin_login` | `auth.admin_login` | The admin signed in. |
 | `auth.admin_logout` | `auth.admin_logout` | The admin signed out. |
-| `auth.device_removed` | `auth.device_removed` | A member answered "that wasn't me" to a new device notice; that device was signed out. |
+| `auth.device_removed` | `auth.device_removed` | A member answered "that wasn't me" to a new device notice; that device was signed out, or with `all` every unconfirmed one (`count`). |
+| `admin.device_trust` | `admin.device_trust` | The admin confirmed a device of a member (it can then sign out the member's other devices). |
 | `person.color` | `color` | A person changed their colour. |
 | `look.save` | `look_saved` | A look was saved. Payload has `changed` (field names) and `diff` (short lines, see below). |
 | `look.reset` | `look_reset` | A look went back to the default. |

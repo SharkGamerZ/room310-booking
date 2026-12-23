@@ -120,6 +120,14 @@ Pick the quickest that fits.
 "sha". It must be a commit that is in `main` and whose CI was green. Then fix `main` with a revert pull request
 (`git revert <bad sha>`), or the next merge deploys the problem again.
 
+Mind the privacy fixes when you go back:
+- `df26f9f` or older: the whiteboard is public again and there are no new device notices. Their config also lacks
+  `"preview_urls": false`. Wrangler then leaves the choice to Cloudflare, whose default for a Worker on workers.dev is
+  on, so expect the addresses of older versions to open (read from wrangler's code, not tried). Turn it off right after:
+  dashboard, Workers, room310-booking, Settings, Domains & Routes, Preview URLs. The next deploy of `main` closes it too.
+- `4c9b080`: the whiteboard stays private and preview addresses stay off, but a stranger's older device can sign out
+  a member's newer ones again. Devices that sign in while it runs are "not confirmed" after going forward.
+
 **B. Cloudflare roll back (fastest, a few seconds).** From your own computer, logged in with `wrangler login`:
 
 ```sh

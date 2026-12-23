@@ -94,8 +94,12 @@ export interface NewDevice {
   device: string | null;
   /** False when it has signed out already. */
   active: boolean;
-  /** It was there before this device: the admin can remove it, this device cannot. */
+  /** It was there before this device. */
   earlier: boolean;
+  /** This device is trusted: it can confirm that one or sign it out. Else the admin decides. */
+  canRemove: boolean;
+  /** Active: all devices of this person that nobody confirmed. Ended: visits told by this one line. */
+  total: number;
 }
 
 export interface WeekPlanResult {
@@ -122,6 +126,8 @@ export interface AdminDevice {
   lastSeenAt: string | null;
   /** Coarse kind ("iPhone, Safari"), null for older sign-ins. */
   device: string | null;
+  /** Confirmed: it can confirm and sign out the person's other devices. */
+  trusted: boolean;
 }
 
 export interface AdminRelease extends AwayRangeView {
@@ -438,11 +444,11 @@ export const api = {
     });
   },
 
-  /** Answer a new device notice: `mine` false signs that device out. */
-  answerNewDevice(id: string, mine: boolean) {
-    return request<{ ok: true; removed: boolean }>(`/api/device-notices/${encodeURIComponent(id)}`, {
+  /** Answer a new device notice (worker/device-notices.ts). `removed`: how many devices were signed out. */
+  answerNewDevice(id: string, answer: { mine: boolean; all?: boolean; visits?: boolean }) {
+    return request<{ ok: true; removed: number }>(`/api/device-notices/${encodeURIComponent(id)}`, {
       method: 'POST',
-      body: JSON.stringify({ mine })
+      body: JSON.stringify(answer)
     });
   },
 
@@ -583,6 +589,10 @@ export const api = {
 
   adminDisableDisplay() {
     return request<{ ok: true }>('/api/admin/display', { method: 'DELETE' });
+  },
+
+  adminTrustDevice(deviceId: string) {
+    return request<{ ok: true }>(`/api/admin/devices/${encodeURIComponent(deviceId)}/trust`, { method: 'POST' });
   },
 
   adminUnlinkDevice(deviceId: string) {

@@ -7,9 +7,9 @@
 
 <script lang="ts">
   /**
-   * "New device signed in as you", for the devices that were signed in before it (worker/device-notices.ts decides
-   * who gets one). One at a time. "That wasn't me" signs that device out and says what to do next. The one on screen
-   * stays until it is answered: a newer one never slides in under the finger.
+   * "New device signed in as you" (worker/device-notices.ts decides who gets one). One at a time; the one on screen
+   * stays until it is answered, a newer one never slides in under the finger. A confirmed device can sign the other out
+   * (just that one, or all unconfirmed ones after one question); any other device is sent to the admin.
    */
   import { api, ApiError, type NewDevice } from '../lib/api';
   import { deviceNoticeText } from '../lib/device-notice';
@@ -24,16 +24,20 @@
   });
   let sending = $state(false);
   let error = $state('');
-  let removed = $state(false);
+  let removed = $state(0);
+  /** "That wasn't me" was tapped and there is more than one unconfirmed device: which ones? */
+  let asking = $state<string | null>(null);
 
-  async function answer(notice: NewDevice, mine: boolean): Promise<void> {
+  async function answer(notice: NewDevice, reply: { mine: boolean; all?: boolean }): Promise<void> {
     if (sending) return;
     sending = true;
     error = '';
     try {
-      await api.answerNewDevice(notice.id, mine);
+      const result = await api.answerNewDevice(notice.id, notice.active ? reply : { ...reply, visits: true });
+      if (reply.all) for (const entry of notices) if (entry.active) answered.add(entry.id);
       answered.add(notice.id);
-      removed = !mine;
+      removed = reply.mine ? 0 : Math.max(1, result.removed);
+      asking = null;
       onAnswered(); // the server sends at most 20: the next ones come with a fresh week
     } catch (caught) {
       // Answered on another device of theirs in the meantime: nothing left to do here.
@@ -43,29 +47,45 @@
       sending = false;
     }
   }
+
+  function notMine(notice: NewDevice): void {
+    if (notice.total > 1) asking = notice.id;
+    else void answer(notice, { mine: false });
+  }
 </script>
 
-{#if removed}
+{#if removed > 0}
   <div class="device-bar" role="status">
-    <p>That device is signed out. Whoever used it knows the office code: tell the admin, a new code keeps them out.</p>
-    <div class="answers"><button type="button" class="ui-btn" onclick={() => (removed = false)}>OK</button></div>
+    <p>{removed === 1 ? 'That device is' : `${removed} devices are`} signed out. Whoever used {removed === 1 ? 'it' : 'them'} knows the office code: tell the admin, a new code keeps them out.</p>
+    <div class="answers"><button type="button" class="ui-btn" onclick={() => (removed = 0)}>OK</button></div>
   </div>
 {:else if current}
   {@const notice = current}
   <div class="device-bar" role="status">
-    <p>
-      {deviceNoticeText(notice)}
-      {#if open.length > 1}<span class="more">{open.length - 1} more after this one.</span>{/if}
-      {#if error}<strong class="failed">{error}</strong>{/if}
-    </p>
-    <div class="answers">
-      {#if notice.active && !notice.earlier}
-        <button type="button" class="ui-btn" disabled={sending} onclick={() => void answer(notice, true)}>That was me</button>
-        <button type="button" class="ui-btn primary" disabled={sending} onclick={() => void answer(notice, false)}>That wasn't me</button>
-      {:else}
-        <button type="button" class="ui-btn" disabled={sending} onclick={() => void answer(notice, true)}>OK</button>
-      {/if}
-    </div>
+    {#if asking === notice.id}
+      <p>
+        {notice.total} devices signed in as you are not confirmed. Sign out all of them? Any of your own just signs in again.
+        {#if error}<strong class="failed">{error}</strong>{/if}
+      </p>
+      <div class="answers">
+        <button type="button" class="ui-btn" disabled={sending} onclick={() => void answer(notice, { mine: false })}>Only this one</button>
+        <button type="button" class="ui-btn primary" disabled={sending} onclick={() => void answer(notice, { mine: false, all: true })}>All {notice.total}</button>
+      </div>
+    {:else}
+      <p>
+        {deviceNoticeText(notice)}
+        {#if notice.active && notice.total > 1}<span class="more">{notice.total} devices are not confirmed.</span>{/if}
+        {#if error}<strong class="failed">{error}</strong>{/if}
+      </p>
+      <div class="answers">
+        {#if notice.active && notice.canRemove}
+          <button type="button" class="ui-btn" disabled={sending} onclick={() => void answer(notice, { mine: true })}>That was me</button>
+          <button type="button" class="ui-btn primary" disabled={sending} onclick={() => notMine(notice)}>That wasn't me</button>
+        {:else}
+          <button type="button" class="ui-btn" disabled={sending} onclick={() => void answer(notice, { mine: true })}>OK</button>
+        {/if}
+      </div>
+    {/if}
   </div>
 {/if}
 
