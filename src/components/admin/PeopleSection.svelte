@@ -108,6 +108,16 @@
     if (done) openId = null;
   }
 
+  async function trust(device: { id: string; personName: string }): Promise<void> {
+    const yes = await admin.ask({
+      title: `Confirm this device of ${device.personName}?`,
+      body: `Only if ${device.personName} says it is theirs: a confirmed device can sign out their other devices.`,
+      confirm: 'Confirm device'
+    });
+    if (!yes) return;
+    await admin.run(() => api.adminTrustDevice(device.id), 'Device confirmed.');
+  }
+
   async function revoke(device: { id: string; personName: string }): Promise<void> {
     const yes = await admin.ask({
       title: `Revoke this device of ${device.personName}?`,
@@ -246,8 +256,11 @@
                       <li class="adm-row">
                         <div class="adm-who">
                           <strong>{device.device ? `${device.device}, signed in` : 'Signed in'} {when(device.createdAt)}</strong>
-                          <small>{device.lastSeenAt ? `Last seen ${when(device.lastSeenAt)}` : 'Never seen again'}</small>
+                          <small>{device.lastSeenAt ? `Last seen ${when(device.lastSeenAt)}` : 'Never seen again'} · {device.trusted ? 'confirmed' : 'not confirmed'}</small>
                         </div>
+                        {#if !device.trusted}
+                          <button class="button button-tiny button-secondary" type="button" disabled={admin.busy} onclick={() => void trust(device)}>Confirm</button>
+                        {/if}
                         <button class="button button-tiny button-danger" type="button" disabled={admin.busy} onclick={() => void revoke(device)}>Revoke</button>
                       </li>
                     {/each}

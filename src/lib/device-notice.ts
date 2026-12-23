@@ -17,9 +17,18 @@ export function noticeTime(iso: string): string {
   return `${part.weekday} ${part.day} ${part.month}, ${part.hour}:${part.minute}`;
 }
 
-export function deviceNoticeText(notice: Pick<NewDevice, 'at' | 'device' | 'active' | 'earlier'>): string {
-  const what = `${notice.device ?? 'unknown kind'}, ${noticeTime(notice.at)}.`;
-  if (notice.earlier) return `Also signed in as you, from before this device: ${what} Not yours? Tell the admin.`;
-  if (!notice.active) return `New device signed in as you: ${what} It has signed out since. Not you? Tell the admin.`;
-  return `New device signed in as you: ${what}`;
+const DAY = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+export function deviceNoticeText(notice: Omit<NewDevice, 'id'>): string {
+  // Only the day: this device is not confirmed and that sign-in was before its own.
+  const dayOnly = notice.at.length === 10;
+  const when = dayOnly ? DAY.format(new Date(`${notice.at}T00:00:00Z`)).replace(',', '') : noticeTime(notice.at);
+  const what = notice.device ? `${notice.device}, ${when}` : when;
+  if (!notice.active) {
+    const visits = notice.total > 1 ? `${notice.total} devices signed in as you and signed out again, the last one` : 'A device signed in as you and signed out again';
+    return `${visits}: ${what}. Not you? Tell the admin.`;
+  }
+  const lead = notice.earlier ? 'Another device is signed in as you, since' : 'New device signed in as you:';
+  const text = notice.earlier ? `${lead} ${when}${notice.device ? ` (${notice.device})` : ''}.` : `${lead} ${what}.`;
+  return notice.canRemove ? text : `${text} Not you? Ask the admin to remove it.`;
 }
